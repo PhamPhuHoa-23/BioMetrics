@@ -103,7 +103,8 @@ def run(cfg, seeds):
     return {m: (float(np.mean(v)), float(np.std(v))) for m, v in out.items()}
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
+    np.seterr(all="ignore")  # macOS Accelerate emits spurious matmul FP warnings; weights are asserted finite
     base = dict(stable_band=3, stable_amp=0.35, short_amp=1.2, b_src=6, b_tgt=7)
     seeds = list(range(10))
     res = {

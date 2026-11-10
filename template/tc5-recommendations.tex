@@ -17,7 +17,7 @@ nhưng mất dấu hiệu vật lý dưới da và dựa vào chi tiết mịn d
 \marginnote{\footnotesize\textbf{Vì sao HQ-WMCA?} Mỗi mẫu có sẵn ảnh màu, độ sâu, nhiệt, hồng ngoại gần và hồng ngoại sóng ngắn (SWIR) ở nhiều bước sóng \cite{mostaani2020}, gần nhất với dữ liệu đa phổ của chương 20. Trên bộ này, mô hình dùng ảnh SWIR đã vượt mô hình dùng ảnh màu hay tổ hợp các kênh khác \cite{heusch2020}, nên thông tin đa phổ đáng được khai thác.}
 \begin{margintable}
 	\footnotesize
-	\caption{Kiểm chứng sơ bộ trên dữ liệu tổng hợp hai kênh: AUC trên miền đích (trung bình $\pm$ độ lệch chuẩn, 10 lần chạy). Mã: \texttt{analysis/toy\_channel\_dfm} trong kho của nhóm.}
+	\caption{Minh họa cơ chế trên dữ liệu tổng hợp hai kênh: AUC trên miền đích (trung bình $\pm$ độ lệch chuẩn, 10 lần chạy). Mã: \texttt{analysis/toy\_channel\_dfm} trong kho của nhóm.}
 	\label{tab:toy}
 	\setlength{\tabcolsep}{2pt}
 	\begin{tabular}{@{}lcc@{}}
@@ -38,9 +38,9 @@ $\mathcal{M}'$. Mỗi mẫu vẫn chỉ chạy phần sau của mạng $K$ lần
 
 \emph{Lập luận.} Nếu mô hình chỉ dựa vào một kênh (chẳng hạn vân Moiré trong ảnh màu), mặt nạ trên kênh đó sẽ liên tục
 được chọn, buộc mô hình học thêm dấu hiệu ở kênh khác. Khi đó, giống MSI, vật giả phải đúng ở mọi kênh cùng lúc mới
-qua mặt được hệ thống. \emph{Kiểm chứng sơ bộ:} trên ảnh tổng hợp hai kênh, với dấu hiệu ổn định ở một kênh và đường tắt
-đổi dải tần ở miền đích nằm ở kênh kia, DFM chỉ trên kênh màu còn kém huấn luyện thường khi đường tắt ở hồng ngoại, còn
-đề xuất ổn định ở cả hai trường hợp (Bảng~\ref{tab:toy}); đây chỉ là mô hình đồ chơi, chưa phải bằng chứng trên ảnh thật.
+qua mặt được hệ thống. \emph{Minh họa cơ chế:} trên ảnh tổng hợp hai kênh do nhóm dựng (Bảng~\ref{tab:toy}), khi đường tắt nằm ở kênh màu thì
+DFM chỉ trên màu nhỉnh hơn đề xuất; khi đường tắt nằm ở hồng ngoại, DFM chỉ trên màu còn kém huấn luyện thường, còn đề
+xuất vẫn giữ được AUC. Đây chỉ minh họa lập luận trong một cấu hình chọn tay, không phải bằng chứng trên ảnh thật.
 \emph{Giả thuyết trên dữ liệu thật:} trên giao thức bỏ một kiểu tấn công của HQ-WMCA, ACER trung
 bình giảm và độ lệch chuẩn giữa các kiểu tấn công (hiện $\pm10{,}2$ điểm) thu hẹp so với hai mốc so sánh: DFM chỉ trên
 ảnh màu, và mạng hai nhánh màu và độ sâu dùng hàm mất mát tập trung xuyên kênh của George và Marcel \cite{george2021}. Báo cáo trung

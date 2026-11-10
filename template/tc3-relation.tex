@@ -17,10 +17,9 @@ khuôn mặt để phát hiện mặt giả. Bài báo trích lại đúng công
 \textbf{Phát triển: đảo ngược câu hỏi.} Chương và Li 2004 hỏi tần số nào phân biệt thật và giả; bài báo hỏi mô hình đang
 dựa vào tần số nào và tần số đó có còn đúng ở miền khác không.
 
-\textbf{Kế thừa ở chính kỹ thuật cốt lõi: đặc trưng theo dải tần.} Bộ phát hiện vật giả của MSI (Hình~\ref{fig:msi-pipeline})
-tóm tắt mỗi ảnh bằng độ lớn hệ số wavelet ở từng mức phân rã. Mỗi mức wavelet ứng với một dải tần (mỗi mức thấp hơn
-mức trước khoảng một quãng tám), nên $\boldsymbol{v}$ thực chất là thống kê năng lượng theo dải tần, và phép chiếu Fisher
-học trọng số cho từng dải. Bài báo cũng làm việc trên dải tần: Thuật toán 1 đo mô hình dựa vào dải nào, DFM chia phổ
+\textbf{Tương đồng ở kỹ thuật cốt lõi: đặc trưng theo dải tần.} Bộ phát hiện vật giả của MSI (Hình~\ref{fig:msi-pipeline})
+tóm tắt mỗi ảnh bằng độ lớn hệ số wavelet ở từng mức phân rã. Mỗi mức wavelet ứng với một dải tần, nên $\boldsymbol{v}$
+thực chất là thống kê độ lớn hệ số theo từng dải, và phép chiếu Fisher học trọng số cho từng dải. Bài báo cũng làm việc trên dải tần: Thuật toán 1 đo mô hình dựa vào dải nào, DFM chia phổ
 thành các dải $\mathcal{B}_i$. Khác biệt nằm ở vai trò của dải: ở MSI, bộ phân loại được tự do dồn trọng số vào dải
 phân biệt tốt nhất trên dữ liệu huấn luyện; ở bài báo, chính việc dồn trọng số đó bị coi là đường tắt nên dải bị dựa
 vào nhiều nhất bị che đi. Theo nhóm, nếu trọng số Fisher của MSI dồn vào vài mức wavelet, MSI cũng có thể gặp đường tắt

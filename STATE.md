@@ -24,3 +24,9 @@ Trên TeX Live/TinyTeX cần `\usepackage[english,vietnamese]{babel}` và không
 
 ## Việc cho Seminar 2
 - Mã nguồn: docs/UniDefense (submodule). Cấu hình mô hình: config_template/ocim/model_fsl.yml, engine OCIM. Cần dữ liệu OCIM (phải xin giấy phép) và trọng số ResNet18 ImageNet.
+- 2026-11-10: vòng 4 chấm giả lập khoảng 9,45/10. TC3 thêm tương đồng đặc trưng theo dải tần (wavelet theo mức của MSI và dải tần của DFM); TC5 thêm Heusch 2020 và Bảng 5.1 minh họa cơ chế trên dữ liệu tổng hợp (analysis/toy_channel_dfm, 10 seed, chạy lại cho kết quả trùng từng byte). Sửa nốt 4 lỗi vòng 4. Trần còn lại: chạy thật trên HQ-WMCA thuộc Seminar 2.
+
+## Manual steps trước khi nộp (cập nhật)
+1. Điền số nhóm (3 chỗ XX trong template/main.tex), build lại, đổi tên file nộp.
+2. Mỗi bạn đọc phần mình được ghi trong Bảng A.1; ai phụ trách chương 5 chạy lại `python3 analysis/toy_channel_dfm/toy_dfm.py` (phụ lục B ghi nhóm đã chạy lại).
+3. Ai dùng công cụ AI khác thì bổ sung vào phụ lục B.
