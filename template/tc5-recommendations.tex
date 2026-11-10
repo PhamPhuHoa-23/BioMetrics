@@ -10,8 +10,8 @@ với 7,83\% của SA-FAS) và không kèm độ lệch chuẩn. Bù lại, ba p
 Về tính thực tiễn, phương pháp hợp với mở khóa khuôn mặt trên điện thoại: chỉ cần camera RGB, nhãn thật/giả và ba lớp
 đầu của ResNet-18. Nhóm dựng mô hình từ mã nguồn và đo: toàn mô hình có 12,0 triệu tham số (ngang ResNet-18 đầy đủ,
 vì hai khối 512 kênh sau SIM chiếm 8,4 triệu) và 6,42 GFLOPs với ảnh $256\times256$. Khi suy luận, mã vẫn chạy cả ba khối
-giải mã dù SIM chỉ cần khối đầu; bỏ hai khối sau giảm FLOPs 17\% (còn 5,35 G) mà logit không đổi (mã:
-\texttt{analysis/fsl\_cost.py}). So với MSI, cách này rẻ hơn nhiều
+giải mã dù SIM chỉ cần khối đầu; bỏ hai khối sau giảm FLOPs 17\% (còn 5,35 G) mà logit không đổi.
+So với MSI, cách này rẻ hơn nhiều
 nhưng mất dấu hiệu vật lý dưới da và dựa vào chi tiết mịn dễ đổi khi camera nén ảnh hoặc đổi độ phân giải. Với hệ thống cần an toàn cao, nhóm cho rằng phương pháp nên đi kèm một tín hiệu phần cứng chứ không thay thế hoàn toàn.
 
 \section{Đề xuất cải tiến hoặc ứng dụng}
@@ -20,7 +20,7 @@ nhưng mất dấu hiệu vật lý dưới da và dựa vào chi tiết mịn d
 \marginnote{\footnotesize\textbf{Vì sao HQ-WMCA?} Mỗi mẫu có sẵn ảnh màu, độ sâu, nhiệt, hồng ngoại gần và hồng ngoại sóng ngắn (SWIR) ở nhiều bước sóng \cite{mostaani2020}, gần nhất với dữ liệu đa phổ của chương 20. Trên bộ này, mô hình dùng hiệu ảnh SWIR đã vượt mô hình dùng ảnh màu hay tổ hợp các kênh khác \cite{heusch2020}, nên thông tin đa phổ đáng được khai thác.}
 \begin{margintable}
 	\footnotesize
-	\caption{Minh họa cơ chế (không phải thực nghiệm trên ảnh thật). Ảnh tổng hợp $32\times32$ hai kênh; đặc trưng là năng lượng 8 dải tần mỗi kênh; hồi quy logistic; 3.000 mẫu huấn luyện, 2.000 mẫu miền đích, $K=4$. Dấu hiệu thật ở một kênh, đường tắt ở kênh kia đổi dải tần ở miền đích. AUC miền đích, trung bình $\pm$ độ lệch chuẩn qua 10 lần chạy. Khảo sát thêm 9 cấu hình biên độ (cùng cách dựng dữ liệu): khi đường tắt ở hồng ngoại, đề xuất tốt nhất ở cả 9; khi ở màu, DFM chỉ màu luôn nhỉnh hơn.}
+	\caption[Minh họa cơ chế trên dữ liệu tổng hợp hai kênh]{Minh họa cơ chế (không phải thực nghiệm trên ảnh thật). Ảnh tổng hợp $32\times32$ hai kênh; đặc trưng là năng lượng 8 dải tần mỗi kênh; hồi quy logistic; 3.000 mẫu huấn luyện, 2.000 mẫu miền đích, $K=4$. Dấu hiệu thật ở một kênh, đường tắt ở kênh kia đổi dải tần ở miền đích. AUC miền đích, trung bình $\pm$ độ lệch chuẩn qua 10 lần chạy. Khảo sát thêm 9 cấu hình biên độ (cùng cách dựng dữ liệu): khi đường tắt ở hồng ngoại, đề xuất tốt nhất ở cả 9; khi ở màu, DFM chỉ màu luôn nhỉnh hơn.}
 	\label{tab:toy}
 	\setlength{\tabcolsep}{2pt}
 	\begin{tabular}{@{}lcc@{}}
