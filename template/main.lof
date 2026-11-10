@@ -1,0 +1,27 @@
+\babel@toc {vietnamese}{}\relax
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {1.1}{\ignorespaces Luồng xử lý của một hệ thống sinh trắc học. Vẽ lại theo Hình 20.1 của \cite {nixon2008}.}}{1}{figure.caption.3}%
+\contentsline {figure}{\numberline {1.2}{\ignorespaces Vật giả (\textit {spoof}): vân tay (trên, nguồn \cite {chugh2021}) và khuôn mặt (dưới, nguồn \cite {khairnar2023}).}}{1}{figure.caption.4}%
+\contentsline {figure}{\numberline {1.3}{\ignorespaces Mống mắt thật (trái), mống mắt in (phải) và phổ Fourier ở dưới. Nguồn: Hình 20.2 của \cite {nixon2008}, đã cắt nền đen.}}{1}{figure.caption.5}%
+\contentsline {figure}{\numberline {1.4}{\ignorespaces Ánh sáng xuyên vào da theo bước sóng (trái) và khoảng cách đầu thu (phải). Nguồn: Hình 1 của \cite {kim2018}.}}{1}{figure.caption.6}%
+\contentsline {figure}{\numberline {1.5}{\ignorespaces Sự phát triển của lĩnh vực chống giả mạo từ thời điểm chương sách xuất bản (2008) đến bài báo (2025). Nguồn ảnh: 2008 \cite {nixon2008}, 2012 \cite {yang2014}, 2019 \cite {shao2019}, 2025 \cite {cao2025}.}}{1}{figure.caption.7}%
+\contentsline {figure}{\numberline {1.6}{\ignorespaces Cấu trúc dưới da ở đầu ngón tay: hình vẽ các nhú bì và mao mạch (trái), ảnh hiển vi điện tử quét các hàng mao mạch (phải). Nguồn: Hình 20.3 của \cite {nixon2008}.}}{2}{figure.caption.8}%
+\contentsline {figure}{\numberline {1.7}Vân tay bên ngoài và bên trong của da}{2}{figure.1.7}%
+\contentsline {figure}{\numberline {1.8}{\ignorespaces Cấu hình quang của cảm biến MSI; các nét đậm là đường đi của ánh sáng khi chiếu trực tiếp bằng đèn phân cực. Nguồn: Hình 20.4 của \cite {nixon2008}.}}{2}{figure.caption.9}%
+\contentsline {figure}{\numberline {1.9}{\ignorespaces Chiếu sáng theo kiểu phản xạ toàn phần (TIR) trong cảm biến MSI. Nguồn: Hình 20.5 của \cite {nixon2008}.}}{2}{figure.caption.10}%
+\contentsline {figure}{\numberline {1.10}{\ignorespaces Chiếu sáng nhiều màu, nhiều góc và phân cực cho ảnh bề mặt, ảnh dưới da và thông tin về sự sống. Nguồn: \cite {hid2022}.}}{3}{figure.caption.11}%
+\contentsline {figure}{\numberline {1.11}{\ignorespaces Đường ROC của việc phát hiện giả mạo bằng MSI. Nguồn: Hình 20.6 của \cite {nixon2008}.}}{3}{figure.caption.12}%
+\contentsline {figure}{\numberline {1.12}{\ignorespaces Một vân tay giả do Michigan State University chế tạo để thử máy quét. Nguồn: \cite {hid2022}.}}{3}{figure.caption.13}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2.1}Phân tích tổng quát hóa từ góc nhìn đường tắt tần số}{4}{figure.2.1}%
+\contentsline {figure}{\numberline {2.2}Tần số trội của các phương pháp trước và của bài báo}{5}{figure.2.2}%
+\contentsline {figure}{\numberline {2.3}Quy trình huấn luyện của bài báo}{5}{figure.2.3}%
+\contentsline {figure}{\numberline {2.4}Chọn mặt nạ trong DFM}{5}{figure.2.4}%
+\contentsline {figure}{\numberline {2.5}Biểu đồ t-SNE của đặc trưng}{7}{figure.2.5}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\def \@chapapp {\appendixname }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file

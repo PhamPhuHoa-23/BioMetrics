@@ -1,0 +1,223 @@
+% Kaobook-based report template for Seminar 1.
+% Keep the kaobook class and its 10pt type size; replace the marked fields
+% and example prompts with your group's own verified analysis.
+\PassOptionsToPackage{T5}{fontenc}
+\documentclass[
+	b4paper,
+	fontsize=10pt,
+	twoside=false,
+	secnumdepth=1,
+]{kaobook}
+
+\usepackage[vietnamese]{babel}
+\usepackage{kaotheorems}
+\usepackage{kaorefs}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric}
+\usepackage{longtable}
+
+\DeclareFontFamilySubstitution{T5}{zpllf}{ppl}
+\DeclareFontFamilySubstitution{T5}{fvm}{pcr}
+\addto\captionsvietnamese{%
+	\renewcommand{\listfigurename}{Danh sách hình}
+	\renewcommand{\listtablename}{Danh sách bảng}
+}
+
+\graphicspath{{images/}{./}}
+
+\input{context-macros}
+
+\ihead{\small Seminar 1 -- Sinh trắc học}
+\ohead{\small HCMUS}
+\cfoot{\pagemark}
+
+\hypersetup{
+	hidelinks,
+	pdftitle={Báo cáo Seminar 1 -- Phân tích phương pháp},
+	pdfauthor={Nhóm XX},
+	bookmarksnumbered=true,
+}
+
+\title[Seminar 1]{Phân tích phương pháp trong sinh trắc học}
+\author[Nhóm XX]{Nhóm XX}
+\date{TP. Hồ Chí Minh, \today}
+
+\usepackage{needspace}
+\newcommand{\chapternobreak}[1]{\Needspace{13cm}\vspace{4cm}\begingroup\let\clearpage\relax\let\cleardoublepage\relax\let\newpage\relax\chapter{#1}\endgroup}
+\begin{document}
+
+\frontmatter
+
+\begin{titlepage}
+	\thispagestyle{empty}
+	\begin{addmargin}[-\dimexpr1in+\hoffset+\oddsidemargin-1.5cm\relax]{-\dimexpr\paperwidth-2in-2\hoffset-2\oddsidemargin-\textwidth+\dimexpr1in+\hoffset+\oddsidemargin-1.5cm\relax\relax}
+	\centering
+	\vspace*{0.4cm}
+
+	{\large\bfseries ĐẠI HỌC QUỐC GIA TP. HỒ CHÍ MINH}\\[0.2cm]
+	{\large\bfseries TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN}\\[0.2cm]
+	{\large\bfseries KHOA CÔNG NGHỆ THÔNG TIN}\\[0.8cm]
+
+	\includegraphics[width=0.36\textwidth]{logo.png}
+
+	\vspace{0.8cm}
+	{\color{hcmublue}\rule{\linewidth}{0.8pt}}\\[0.35cm]
+	{\LARGE\bfseries BÁO CÁO SEMINAR 1}\\[0.25cm]
+	{\Large\bfseries Phân tích phương pháp}\\[0.15cm]
+	{\large Môn Sinh trắc học}\\[0.35cm]
+	{\color{hcmublue}\rule{\linewidth}{0.8pt}}
+
+	\vspace{0.8cm}
+	\begin{tabular}{@{}rp{12.5cm}@{}}
+		\textbf{Nhóm:} & XX\\[0.2cm]
+		\textbf{Chương sách được phân công:} & Chapter 20 -- \textit{Spoof Detection Schemes}, Kristin Adair Nixon, Valerio Aimale, and Robert K. Rowe\\[0.2cm]
+		\textbf{Bài báo được chọn:} & J. Cao and C. Ma, ``Towards generalized face anti-spoofing from a frequency shortcut view,'' \textit{Proc. IEEE/CVF WACV}, 2025, pp. 1005--1015.\\
+		& DOI: \url{https://doi.org/10.1109/WACV61041.2025.00107}\\[0.2cm]
+		\textbf{Mã nguồn bài báo:} & \url{https://github.com/VISION-SJTU/UniDefense}
+	\end{tabular}
+
+	\vfill
+	\textbf{Thành viên nhóm}\\[0.2cm]
+	\begin{tabular}{@{}rll@{}}
+		1. & Phạm Phú Hòa & MSSV: 23122030\\
+		2. & Huỳnh Trung Kiệt & MSSV: 23122039\\
+		3. & Đào Sỹ Duy Minh & MSSV: 23122041\\
+		4. & Trần Chí Nguyên & MSSV: 23122044\\
+		5. & Nguyễn Lâm Phú Quý & MSSV: 23122048
+	\end{tabular}
+
+	\vfill
+	{\large TP. Hồ Chí Minh, \today}
+	\end{addmargin}
+\end{titlepage}
+
+\begingroup
+\etocstandarddisplaystyle
+\etocstandardlines
+\tableofcontents
+\endgroup
+
+\begingroup
+\let\chapter\section
+\let\clearpage\relax
+\let\cleardoublepage\relax
+\addcontentsline{toc}{chapter}{Danh sách hình và bảng}
+\listoffigures
+\listoftables
+\endgroup
+
+\chapter*{Bảng thuật ngữ}
+\addcontentsline{toc}{chapter}{Bảng thuật ngữ}
+Các thuật ngữ tiếng Anh dưới đây được giữ nguyên (in nghiêng) trong báo cáo vì chưa có
+cách dịch thống nhất hoặc vì là tên riêng của chỉ số, bộ dữ liệu.
+
+\small
+\begin{addmargin}[0pt]{-\dimexpr\marginparwidth+\marginparsep\relax}
+\begin{longtable}{@{}p{4.6cm}p{12cm}@{}}
+\toprule
+\textbf{Thuật ngữ} & \textbf{Ý nghĩa dùng trong báo cáo}\\
+\midrule
+\endhead
+\tn{template} & Bản mã hóa đặc trưng của một mẫu sinh trắc, dùng để so khớp với dữ liệu đã đăng ký.\\
+\tn{spoof} & Vật giả (ngón tay silicone, kính áp tròng in mống mắt, ảnh in\ldots) đưa lên cảm biến thay cho bộ phận thật của cơ thể.\\
+\tn{spoof detection} & Phân biệt mẫu sinh trắc đến từ người sống với mẫu đến từ vật giả.\\
+\tn{multispectral imaging} (MSI) & Chụp vân tay dưới nhiều bước sóng ánh sáng để thu cả đặc trưng bề mặt lẫn lớp dưới da (chương 20, \S20.3).\\
+Phổ Fourier & Biểu diễn ảnh theo tần số (nét thô, nét mịn); ảnh in thường để lại dấu vết riêng trong phổ (các đốm sáng bất thường, Hình~\ref{fig:iris-fourier}).\\
+\tn{TAR}, \tn{FAR} & \tn{True Accept Rate}: tỷ lệ mẫu người thật được nhận đúng; \tn{False Accept Rate}: tỷ lệ vật giả bị nhận nhầm là thật (mục 20.3.3).\\
+\tn{TIR} & \tn{Total Internal Reflection}: phản xạ toàn phần; ánh sáng truyền trong kính và chỉ thoát ra tại chỗ da chạm kính.\\
+\tn{wavelet} & Biến đổi phân tích ảnh theo nhiều tỷ lệ, dùng để lấy đặc trưng về phổ và kết cấu.\\
+\tn{Fisher's linear discriminant} & Phép chiếu tuyến tính chọn các đặc trưng làm hai lớp (thật, giả) tách nhau nhất có thể.\\
+\tn{dermal papillae} & Các nhú bì: phần lớp bì nhô vào biểu bì, chạy theo hình dạng vân tay.\\
+\tn{false accept} & Hệ thống gán nhầm một mẫu giả là mẫu thật.\\
+\tn{false reject} & Hệ thống gán nhầm một mẫu thật là mẫu giả.\\
+\tn{domain generalization} & Huấn luyện trên một số miền dữ liệu (thiết bị, ánh sáng, bộ dữ liệu) nhưng vẫn hoạt động tốt trên miền chưa gặp.\\
+\tn{shortcut} & Quy tắc đơn giản mà mô hình học được, đúng trên dữ liệu huấn luyện nhưng không áp dụng được ở nơi khác.\\
+\tn{autoencoder} & Bộ tự mã hóa: mạng gồm bộ mã hóa và bộ giải mã, được huấn luyện để tái tạo lại đầu vào.\\
+\tn{intra-class correlation} (ICC) & Tỷ số giữa độ biến thiên giữa các lớp và độ biến thiên trong cùng một lớp; càng cao thì các lớp càng tách và mỗi lớp càng chặt.\\
+HTER & Trung bình của tỷ lệ chấp nhận nhầm vật giả và tỷ lệ từ chối nhầm mẫu thật; càng thấp càng tốt.\\
+AUC & Diện tích dưới đường ROC; càng cao càng tốt.\\
+OCIM & Giao thức gồm OULU-NPU, CASIA-MFSD, Replay-Attack, MSU-MFSD; lần lượt bỏ một bộ làm miền đích.\\
+ROC & Đường vẽ xác suất \tn{false accept} theo \tn{false reject} qua các ngưỡng quyết định; dùng để chọn ngưỡng và so sánh các phương pháp.\\
+\bottomrule
+\end{longtable}
+\end{addmargin}
+\normalsize
+
+\mainmatter
+\setchapterstyle{kao}
+
+\chapter{Kỹ thuật trong chương sách}
+\margintoc
+\label{ch:book-technique}
+
+\input{context-body}
+
+\input{core-technique}
+
+\chapternobreak{Phương pháp trong bài báo}
+\margintoc
+\label{ch:paper-method}
+
+\input{tc2-method}
+
+\chapternobreak{Quan hệ giữa chương sách và bài báo}
+\margintoc
+\label{ch:comparison}
+
+\input{tc3-relation}
+
+\chapternobreak{Đánh giá kỹ thuật}
+\margintoc
+\label{ch:evaluation}
+
+\input{tc4-evaluation}
+
+\chapternobreak{Nhận xét và đề xuất của nhóm}
+\margintoc
+\label{ch:recommendations}
+
+\section{Nhận xét của nhóm}
+\textit{Đưa ra nhận xét riêng của nhóm về hiệu quả hoặc tính thực tiễn, cùng ít nhất
+một đánh giá có căn cứ.}
+
+\section{Đề xuất cải tiến hoặc ứng dụng}
+\textit{Nêu ít nhất một đề xuất cải tiến hay ứng dụng khác và giải thích lập luận
+kỹ thuật cho đề xuất đó.}
+
+\setchapterstyle{plain}
+
+\addcontentsline{toc}{chapter}{Tài liệu tham khảo}
+\begin{thebibliography}{99}
+	\input{context-refs}
+\end{thebibliography}
+
+\appendix
+\setchapterstyle{kao}
+\chapter{Phân công và tỷ lệ đóng góp}
+\margintoc
+\section{Bảng phân công đóng góp}
+\begin{table}[htbp]
+	\centering
+	\refstepcounter{table}
+	\addcontentsline{lot}{table}{\protect\numberline{\thetable}Member contributions}
+	\label{tab:contributions}
+	\textbf{Bảng \thetable. Phân công công việc và tỷ lệ đóng góp của các thành viên.}\par\medskip
+	\begin{tabular}{l p{5.5cm} c}
+		\toprule
+		Thành viên & Công việc & Tỷ lệ\\
+		\midrule
+		Thành viên 1 & Phần việc đảm nhận & --\\
+		Thành viên 2 & Phần việc đảm nhận & --\\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\chapter{Khai báo sử dụng công cụ AI}
+\margintoc
+\section{Công cụ và mục đích sử dụng}
+\textit{Liệt kê công cụ AI đã dùng và mục đích sử dụng; nêu rõ phần nào do nhóm tự
+phân tích, kiểm chứng và chịu trách nhiệm.}
+
+\backmatter
+
+\end{document}

@@ -1,0 +1,105 @@
+% Nội dung mục "Bối cảnh chương sách" (dùng chung cho main.tex và context_b4.tex).
+\section{Bối cảnh chương sách}
+\label{sec:context}
+
+\begin{marginfigure}
+	\resizebox{\marginparwidth}{!}{%
+	\begin{tikzpicture}[font=\large,
+		box/.style={fill=#1,text=white,rounded corners=3pt,minimum width=2.4cm,minimum height=1.2cm,align=center,inner sep=2pt},
+		arr/.style={-{Stealth[length=6pt]},line width=1.3pt,black!55}]
+		\node[box=eraA] (s) at (0,0) {Cảm biến\\thu mẫu};
+		\node[box=eraB] (f) at (3.1,0) {Trích\\đặc trưng};
+		\node[box=eraD] (m) at (6.2,0) {So khớp};
+		\node[align=center,text=black!80] (r) at (8.9,0) {Kết quả};
+		\node[cylinder,shape border rotate=90,aspect=0.35,draw=black!60,fill=black!6,minimum height=1.4cm,minimum width=2.1cm,align=center,inner sep=1pt] (d) at (6.2,2.2) {CSDL\\đăng ký};
+		\draw[arr] (s) -- (f);
+		\draw[arr] (f) -- (m);
+		\draw[arr] (m) -- (r);
+		\draw[arr,dashed] (d) -- (m);
+	\end{tikzpicture}}
+	\caption{Luồng xử lý của một hệ thống sinh trắc học. Vẽ lại theo Hình 20.1 của \cite{nixon2008}.}
+	\label{fig:pipeline}
+\end{marginfigure}
+
+Lĩnh vực sinh trắc học nhận diện một người bằng chính những đặc điểm cơ thể của họ, chẳng hạn như vân tay, hoa văn mống mắt
+hay khuôn mặt. Để làm được điều đó, các hệ thống nhận diện thường đi qua ba bước: 
+(1) Đầu tiên, cảm biến chụp lại mẫu sinh trắc, (2) tiếp theo, bộ trích đặc trưng biến mẫu thành một bản
+mã hóa gọi là \tn{template}, (3) cuối cùng, bộ so khớp đem \tn{template} này so với dữ liệu đã đăng
+ký để quyết định người trước cảm biến có phải người cần tìm hay không (Hình~\ref{fig:pipeline}).
+
+\begin{marginfigure}
+	\centering\includegraphics[width=\marginparwidth]{fig-spoof-fingerprint.png}\\[3pt]
+	\includegraphics[width=\marginparwidth]{fig-spoof-face.png}
+	\caption{Vật giả (\tn{spoof}): vân tay (trên, nguồn \cite{chugh2021}) và khuôn mặt (dưới, nguồn \cite{khairnar2023}).}
+	\label{fig:spoof-examples}
+\end{marginfigure}
+
+Một hệ thống như vậy có thể bị tấn công vì ba lý do: (1) che giấu danh tính của kẻ tấn công,
+(2) mạo danh người có quyền truy cập, hoặc (3) tạo một danh tính giả để nhiều người cùng sử dụng.
+Trong ba bước trên, cảm biến là nơi dễ bị tấn công nhất vì ai cũng có thể tiếp xúc trực tiếp với nó. Kẻ tấn công
+không cần can thiệp vào phần mềm phía sau (\tn{extractor} hay \tn{matcher}), mà chỉ cần đưa trước
+cảm biến một thứ trông giống bộ phận thật, ví dụ như ngón tay làm bằng gelatin hay silicone, kính
+áp tròng in sẵn hoa văn mống mắt, hoặc một tấm ảnh in khuôn mặt (Hình~\ref{fig:spoof-examples}).
+Những vật giả này gọi là \tn{spoof}, còn việc phân biệt mẫu của người sống với mẫu của vật giả gọi
+là \tn{spoof detection}.
+
+\begin{marginfigure}
+	\centering
+	\figslot[2.5cm]{fig-iris-fourier-crop.png}{\marginparwidth}{}
+	\caption{Mống mắt thật (trái), mống mắt in (phải) và phổ Fourier ở dưới. Nguồn: Hình 20.2 của \cite{nixon2008}, đã cắt nền đen.}
+	\label{fig:iris-fourier}
+\end{marginfigure}
+
+\begin{marginfigure}
+	\includegraphics[width=\marginparwidth]{fig-msi-skin.png}
+	\caption{Ánh sáng xuyên vào da theo bước sóng (trái) và khoảng cách đầu thu (phải). Nguồn: Hình 1 của \cite{kim2018}.}
+	\label{fig:msi-sensor}
+\end{marginfigure}
+
+Chương 20 (\tn{Spoof Detection Schemes}, Nixon, Aimale và Rowe) \cite{nixon2008} gồm bốn phần: tổng
+quan về các điểm bị tấn công và cách đo mức kháng giả mạo (20.1), khảo sát lịch sử với vân tay, mống
+mắt và khuôn mặt (20.2), phân tích sâu một cảm biến vân tay (20.3) và kết luận (20.4). Tại thời điểm
+xuất bản (2008), các cách chống giả mạo trong chương đều do con người tự thiết kế.
+Với mống mắt, ảnh in có cấu trúc mịn khác với mống mắt thật, và khác biệt này lộ rõ khi chuyển
+ảnh sang miền tần số bằng biến đổi Fourier (Hình~\ref{fig:iris-fourier}). Với vân tay, cảm biến đa phổ (\tn{multispectral imaging}, MSI) của Lumidigm chụp ngón tay
+dưới nhiều bước sóng ánh sáng để thu cả đặc điểm của lớp da bên dưới bề mặt (Hình~\ref{fig:msi-sensor}),
+thứ mà vật giả rất khó bắt chước. Với khuôn mặt, người ta theo dõi các
+chuyển động nhỏ, nháy mắt, hoặc yêu cầu người dùng làm một động tác. Những cách này hiệu quả với
+các kiểu tấn công đã biết, nhưng phần kết của chương cũng nhắc tới một câu hỏi còn bỏ ngỏ: các
+cách này có còn hiệu quả khi gặp một kiểu tấn công hoàn toàn mới hay không.
+
+Mức kháng giả mạo của một hệ thống được các tác giả đo theo cách quen thuộc của xác thực sinh
+trắc. Hệ thống đặt một ngưỡng để quyết định mẫu là thật hay giả, và ở mỗi ngưỡng có
+thể mắc hai kiểu sai: nhận nhầm mẫu giả là thật (\tn{false accept}), hoặc từ chối nhầm mẫu thật vì
+tưởng là giả (\tn{false reject}). Vẽ hai xác suất này theo nhau qua nhiều ngưỡng sẽ được đường ROC
+(\tn{Receiver Operator Characteristic}), giúp chọn ngưỡng hoạt động và so sánh các phương pháp với
+nhau. Tuy vậy, các tác giả cũng chỉ ra rằng chỉ nhìn vào đường ROC thì chưa đủ để kết luận hệ
+thống tốt hay xấu, vì ROC gộp mọi loại vật giả vào chung một nhóm. Chẳng hạn, nếu chỉ riêng vật
+giả bằng gelatin qua mặt được cảm biến, trong khi phần lớn mẫu thử là các vật liệu khác, thì số
+lượng mẫu của từng vật liệu sẽ làm đường ROC bị lệch và che đi việc vẫn còn một cách đủ sức đánh
+lừa hệ thống, nên thang đo có thể không phản ánh đúng mức an toàn thật sự.
+
+Việc kiểm tra khả năng tổng quát hóa của hệ thống trước các kiểu tấn công và điều kiện thu mẫu
+chưa từng gặp về sau trở thành bài toán trung tâm của lĩnh vực chống giả mạo \cite{shao2019}, khi
+các bộ dữ liệu công khai và học sâu dần thay thế các quy tắc thủ công (Hình~\ref{fig:eras}). Bài báo nhóm chọn \cite{cao2025} thuộc hướng này.
+
+\begin{figure*}[!b]
+	\centering
+	\begin{tikzpicture}[font=\small,
+		arr/.style={-{Stealth[length=6pt]},line width=1.4pt,black!45},
+		lab/.style={text width=4.4cm,align=center,inner sep=1pt},
+		pill/.style={text=white,rounded corners=2pt,minimum width=4.4cm,minimum height=0.5cm,font=\small\bfseries}]
+		\def\dx{4.95}
+		\foreach \i/\c/\yr/\t in {0/eraA/2008/{Dấu hiệu thủ công},1/eraB/2012/{Bộ dữ liệu công khai đầu tiên},2/eraD/2019/{Học sâu, tổng quát hóa},3/hilite/2025/{Phân tích tần số của mô hình}}{
+			\node[pill,fill=\c] at (\i*\dx,1.35) {\yr};
+			\node[lab] at (\i*\dx,-1.4) {\t};
+		}
+		\node at (0*\dx,0) {\figslot[2.3cm]{era-2008-msi.png}{3.4cm}{}};
+		\node at (1*\dx,0) {\figslot[2.3cm]{era-2012-dataset.png}{3.6cm}{Vài khung hình thật/giả của một bộ dữ liệu công khai}};
+		\node at (2*\dx,0) {\figslot[2.3cm]{era-2019-domain.png}{2.8cm}{Cùng một người ở các miền khác nhau, hoặc sơ đồ huấn luyện trên 3 miền, thử trên miền thứ 4}};
+		\node at (3*\dx,0) {\figslot[2.3cm]{era-2025-freq.png}{3.6cm}{}};
+		\foreach \i in {0,1,2}{\draw[arr] ({\i*\dx+2.25},0) -- ({(\i+1)*\dx-2.25},0);}
+	\end{tikzpicture}
+	\caption{Sự phát triển của lĩnh vực chống giả mạo từ thời điểm chương sách xuất bản (2008) đến bài báo (2025). Nguồn ảnh: 2008 \cite{nixon2008}, 2012 \cite{yang2014}, 2019 \cite{shao2019}, 2025 \cite{cao2025}.}
+	\label{fig:eras}
+\end{figure*}

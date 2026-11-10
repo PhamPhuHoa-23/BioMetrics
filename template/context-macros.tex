@@ -1,0 +1,39 @@
+% Macro và màu dùng chung cho phần bối cảnh (main.tex và context_b4.tex).
+\definecolor{hcmublue}{RGB}{0,51,102}
+\definecolor{eraA}{HTML}{2A6FB0}
+\definecolor{eraB}{HTML}{1B998B}
+\definecolor{eraC}{HTML}{5BA83A}
+\definecolor{eraD}{HTML}{E08A1E}
+\definecolor{eraF}{HTML}{C0392B}
+\definecolor{hilite}{HTML}{D4A017}
+
+% Thuật ngữ tiếng Anh: in nghiêng; khai báo ở "Bảng thuật ngữ".
+\newcommand{\tn}[1]{\textit{#1}}
+
+% Ô chèn ảnh: hiện ảnh trong images/ nếu có, nếu chưa có thì hiện khung nhắc việc.
+% \figslot[chiều cao]{tên file}{chiều rộng}{mô tả ảnh cần chèn}
+\newcommand{\figslot}[4][3.4cm]{%
+	\IfFileExists{images/#2}%
+		{\includegraphics[width=#3]{#2}}%
+		{\fcolorbox{black!40}{black!4}{\parbox[c][#1][c]{\dimexpr#3-2\fboxsep-2\fboxrule}{\centering\scriptsize
+			\textbf{[Chèn ảnh]}\\\texttt{#2}\\[2pt]#4}}}}
+
+% Chiều rộng hình khổ rộng (văn bản + lề).
+\newcommand{\figwide}{\dimexpr\textwidth+\marginparsep+\marginparwidth\relax}
+
+% Cho phép hình khổ rộng chiếm phần lớn một trang.
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\topfraction}{0.6}
+\renewcommand{\floatpagefraction}{0.6}
+
+% Giảm khoảng cách giữa các hình ở cột lề để vừa trang.
+\setlength{\kaomarginskipabove}{1mm}
+\setlength{\kaomarginskipbelow}{1mm}
+
+% Hình đặt ở cột chữ, chú thích ở lề phải. \sidefig{nhãn}{tên ngắn cho danh sách hình}{chú thích}
+\newcommand{\sidefig}[4][0pt]{%
+	\refstepcounter{figure}\label{#2}%
+	\addcontentsline{lof}{figure}{\protect\numberline{\thefigure}#3}%
+	\marginnote[#1]{\footnotesize\textbf{Hình~\thefigure.}\enspace #4}}
+\definecolor{bestcell}{HTML}{CDEBC5}
+\definecolor{ourrow}{HTML}{E4EEF8}

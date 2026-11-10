@@ -1,0 +1,38 @@
+% Bản xem trước phần "Bối cảnh chương sách" trên khổ B4 (một trang, nhiều chỗ hơn).
+% Cùng nội dung với main.tex (qua context-body.tex); main.tex vẫn là A4 theo template.
+\PassOptionsToPackage{T5}{fontenc}
+\documentclass[
+	b4paper,
+	fontsize=10pt,
+	twoside=false,
+	secnumdepth=1,
+]{kaobook}
+
+\usepackage[vietnamese]{babel}
+\usepackage{kaotheorems}
+\usepackage{kaorefs}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric}
+
+\DeclareFontFamilySubstitution{T5}{zpllf}{ppl}
+\DeclareFontFamilySubstitution{T5}{fvm}{pcr}
+
+\graphicspath{{images/}{./}}
+\input{context-macros}
+
+\hypersetup{hidelinks}
+
+\begin{document}
+\mainmatter
+\pagestyle{empty}
+
+\input{context-body}
+
+% Tài liệu tham khảo (không tính vào một trang bối cảnh).
+\clearpage
+\begin{thebibliography}{99}
+	\input{context-refs}
+\end{thebibliography}
+
+
+\end{document}

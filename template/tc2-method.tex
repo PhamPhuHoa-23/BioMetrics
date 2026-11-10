@@ -1,0 +1,209 @@
+% TC2: phương pháp trong bài báo Cao & Ma (WACV 2025).
+\section{Động lực và các nghiên cứu liên quan}
+\label{sec:paper-why}
+
+Nhận diện khuôn mặt đã trở thành cách xác thực danh tính quen thuộc, và cùng với đó là các tấn công trình diễn (\tn{presentation attack}, hay tấn công giả mạo) làm đánh lừa hệ thống bằng ảnh in, video phát lại hoặc mặt nạ. Các phương pháp chống giả mạo khuôn mặt (\tn{face anti-spoofing}, FAS) đi từ đặc trưng thủ công như LBP và HoG đến học sâu \cite{cao2025}. Những công trình đầu tiên giả định dữ liệu huấn luyện và kiểm tra độc lập, cùng phân bố, tức thiết bị thu và môi trường giống nhau. Ngoài đời, giả định này không đúng: ảnh khuôn mặt được thu với nhiều tư thế, cảnh nền và chủng tộc khác nhau, nên mô hình thường kém đi khi gặp miền dữ liệu mới.
+
+Để giảm khoảng cách giữa các miền, theo bài báo, các nghiên cứu về tổng quát hóa đi theo hai hướng. Về dữ liệu, các kỹ thuật tăng cường dữ liệu làm đa dạng đặc trưng khi huấn luyện, chẳng hạn IADG tạo ra nhiều đặc trưng phong cách để huấn luyện bộ phân loại ít nhạy với phong cách. Về tối ưu, học meta, mất mát đối kháng miền và học tương phản được dùng để tìm một không gian đặc trưng bất biến theo miền, chẳng hạn AMEL kết hợp học meta với hỗn hợp các chuyên gia, còn UDG-FAS dùng học tương phản. Nhiều phương pháp căn chỉnh đặc trưng trong nhóm này cần nhãn miền định nghĩa trước \cite{cao2025}.
+
+Bài báo chỉ ra điểm các hướng trên bỏ qua: mạng nơ-ron có xu hướng học biểu diễn dễ nhất để giảm mất mát \tn{cross-entropy} nhị phân, nên chỉ nắm được một phần về tấn công. Những biểu diễn đơn giản như vậy gọi là đường tắt (\tn{shortcut}), và theo các nghiên cứu được bài báo dẫn, mô hình lớn hơn hay tăng cường dữ liệu không dễ khắc phục được. Với FAS, sự khác biệt giữa mặt thật và mặt giả chủ yếu là nhiễu mịn thể hiện rõ ở miền tần số, và các nghiên cứu về đường tắt đã chỉ ra mạng thường dựa vào một dải tần hạn chế. Theo các tác giả, chưa có công trình nào xét tổng quát hóa của FAS từ góc nhìn đường tắt tần số. Hình~\ref{fig:cao-why} là minh họa của họ: SSDG giữ được khoảng 90\% AUC trên miền nguồn chỉ với 10\% số tần số trội, tức mô hình dựa vào một dải hẹp, trong khi phương pháp của bài báo dùng dải tần rộng hơn và đạt AUC cao hơn trên miền đích.
+
+\sidefig{fig:cao-why}{Phân tích tổng quát hóa từ góc nhìn đường tắt tần số}{Trái: AUC khi chỉ giữ một tỷ lệ tần số trội; đường liền là miền nguồn, đường đứt là miền đích. Phải: bản đồ tần số trội của SSDG và của bài báo. Nguồn: Hình 1 của \cite{cao2025}.}
+\medskip
+\noindent\includegraphics[page=1,trim=299.9bp 518.8bp 49.0bp 194.0bp,clip,width=0.9\textwidth]{../docs/Cao_Towards_Generalized_Face_Anti-Spoofing_from_a_Frequency_Shortcut_View_WACV_2025_paper.pdf}
+\medskip
+
+\section{Bài toán và mục tiêu}
+\label{sec:paper-problem}
+
+Bài báo của Cao và Ma \cite{cao2025} xét bài toán tổng quát hóa miền cho chống giả mạo khuôn mặt
+(\tn{face anti-spoofing}, FAS). Mô hình được huấn luyện trên một số miền nguồn, tức các bộ dữ liệu
+được thu bằng thiết bị và trong điều kiện khác nhau, rồi phải phân biệt mặt thật với mặt giả trên
+một miền đích chưa từng thấy. Việc đánh giá theo giao thức OCIM gồm bốn bộ dữ liệu OULU-NPU (O),
+CASIA-MFSD (C), Replay-Attack (I) và MSU-MFSD (M): lần lượt giữ một bộ làm miền đích và huấn luyện
+trên ba bộ còn lại.
+
+Điểm xuất phát của bài báo là mạng nơ-ron có xu hướng chọn cách phân loại dễ học nhất, gọi là
+đường tắt (\tn{shortcut}), và với FAS đường tắt này nằm ở miền tần số, vì sự khác biệt giữa mặt thật
+và mặt giả chủ yếu là các chi tiết nhiễu mịn như vân Moiré. Để đo điều đó, các tác giả lần lượt loại
+từng tần số khỏi ảnh bằng biến đổi Fourier và ghi lại mức tăng của hàm mất mát \tn{cross-entropy}
+(Thuật toán 1 của bài báo). Tần số nào làm mất mát tăng nhiều nhất thì mô hình phụ thuộc vào nó
+nhiều nhất. Giữ lại các tần số theo thứ tự đó cho đến khi AUC trên miền nguồn đạt 90\% thì được tập
+tần số trội. Theo bài báo, SSDG, SSAN và SA-FAS chỉ cần khoảng 5\% đến 15\%
+số tần số để đạt 90\% AUC trên miền nguồn, nhưng AUC trên miền đích thấp hơn nhiều, và dải tần được
+chọn còn thay đổi theo từng mô hình và dữ liệu huấn luyện (Hình~\ref{fig:cao-shortcut}).
+
+\sidefig{fig:cao-shortcut}{Tần số trội của các phương pháp trước và của bài báo}{Tần số trội mà từng phương pháp học được trên bốn giao thức OCIM. R là tỷ lệ tần số trội trên tổng số tần số, A là AUC trên miền đích khi chỉ giữ các tần số trội. Nguồn: Hình 3 của \cite{cao2025}.}
+\medskip
+\noindent\includegraphics[page=4,trim=306.0bp 609.2bp 47.4bp 66.6bp,clip,width=0.92\textwidth]{../docs/Cao_Towards_Generalized_Face_Anti-Spoofing_from_a_Frequency_Shortcut_View_WACV_2025_paper.pdf}
+\medskip
+
+Mục tiêu kỹ thuật vì thế gồm hai phần. Một là giữ lại nhiều thông tin tần số hơn trong đặc trưng
+trung gian. Hai là buộc mô hình khám phá những dải tần ít được dùng, thay vì dựa vào một dải hẹp mà
+mô hình tự chọn, đồng thời giảm sự phụ thuộc vào thông tin phong cách (\tn{style}) gắn với từng miền.
+Phương pháp chỉ cần nhãn thật/giả, không cần nhãn miền.
+
+\section{Phương pháp đề xuất}
+\label{sec:paper-method}
+
+\sidefig{fig:cao-pipeline}{Quy trình huấn luyện của bài báo}{Quy trình huấn luyện: (a) bộ tự mã hóa nhận biết tần số, (b) che tần số động (DFM), (c) điều biến ức chế phong cách (SIM). Nguồn: Hình 2 của \cite{cao2025}.}
+\medskip
+\noindent\includegraphics[page=3,trim=67.3bp 526.7bp 67.3bp 67.3bp,clip,width=\textwidth]{../docs/Cao_Towards_Generalized_Face_Anti-Spoofing_from_a_Frequency_Shortcut_View_WACV_2025_paper.pdf}
+\medskip
+
+Bài báo thêm ba thành phần vào một mạng phân loại nhị phân (Hình~\ref{fig:cao-pipeline}). Bộ mã hóa
+là ba lớp đầu của ResNet-18, đầu ra $\boldsymbol{F}$ vừa đi vào bộ phân loại vừa đi vào bộ giải mã.
+
+\sidefig{fig:cao-dfm}{Chọn mặt nạ trong DFM}{Chọn mặt nạ trong DFM: mỗi dải tần có một mặt nạ, và mặt nạ làm mất mát lớn nhất được loại bỏ. Nguồn: Hình 4 của \cite{cao2025}.}
+\medskip
+\noindent\includegraphics[page=5,trim=308.4bp 592.8bp 18.4bp 63.4bp,clip,width=\textwidth]{../docs/Cao_Towards_Generalized_Face_Anti-Spoofing_from_a_Frequency_Shortcut_View_WACV_2025_paper.pdf}
+\medskip
+
+\subsection*{Bộ tự mã hóa nhận biết tần số}
+
+Bộ giải mã gồm ba khối, mỗi khối có các lớp \tn{Conv}, \tn{TransConv} và \tn{Conv}, và tái tạo lại
+ảnh xám của đầu vào. Dùng ảnh xám để tránh giữ lại sắc độ, độ bão hòa và ánh sáng, những thông tin gắn
+với đặc trưng của miền. Nhờ phải tái tạo ảnh, đặc trưng $\boldsymbol{F}$ buộc phải mang thông tin tần
+số đầy đủ chứ không chỉ phần cần cho phân loại. Mất mát tái tạo được tính trên miền tần số, theo từng
+mảnh ảnh để giữ chi tiết cục bộ, với trọng số $\boldsymbol{W}$ nhấn mạnh các tần số bị tái tạo sai nhiều:
+\[
+	\mathcal{L}_{\mathrm{FR}}=\sum_{i}^{P}\sum_{j}^{P}\boldsymbol{W}_{i,j}\otimes
+	\bigl|\mathcal{F}(\mathcal{P}_{i,j}(\hat{\boldsymbol{X}}))-\mathcal{F}(\mathcal{P}_{i,j}(\tilde{\boldsymbol{X}}))\bigr|,
+	\qquad
+	\boldsymbol{W}_{i,j}=\bigl|\mathcal{F}(\mathcal{P}_{i,j}(\hat{\boldsymbol{X}}))-\mathcal{F}(\mathcal{P}_{i,j}(\tilde{\boldsymbol{X}}))\bigr|^{\alpha},
+\]
+trong đó $\tilde{\boldsymbol{X}}$ là ảnh xám đầu vào, $\hat{\boldsymbol{X}}$ là ảnh tái tạo,
+$\mathcal{P}_{i,j}(\cdot)$ tách ảnh thành các mảnh $P\times P$ và $\alpha=1$. Ngoài ra, một mất mát
+\tn{soft-margin triplet} $\mathcal{L}_{\mathrm{ST}}=\delta\bigl(\sum_{p}\lVert\boldsymbol{f}_a-\boldsymbol{f}_p\rVert_2-\sum_{n}\lVert\boldsymbol{f}_a-\boldsymbol{f}_n\rVert_2\bigr)$,
+với $\delta(\cdot)=\ln(1+\exp(\cdot))$, kéo các mẫu cùng nhãn lại gần nhau và đẩy các mẫu khác nhãn ra xa
+trong không gian đặc trưng của bộ mã hóa.
+
+\subsection*{Che tần số động (DFM)}
+
+\marginnote{\footnotesize\textbf{Ký hiệu.} $\boldsymbol{F}$: đặc trưng đầu ra của bộ mã hóa; $\mathcal{B}_i$: dải tần thứ $i$; $\mathcal{M}_i$: mặt nạ của dải đó; $\otimes$: nhân từng phần tử; $\mathcal{F},\mathcal{F}^{-1}$: biến đổi Fourier và Fourier ngược; $K$: số mặt nạ được chọn ngẫu nhiên.}
+\marginnote{\footnotesize\textbf{Vì sao không dùng Thuật toán 1?} Mỗi tần số của ảnh $H\times W$, với mỗi mẫu trong $N$ mẫu, cần một lần chạy mạng, tức chi phí $O(HWN)$.}
+Bộ tự mã hóa giữ được toàn bộ tần số nhưng chưa chỉ ra dải nào mô hình đang dựa quá nhiều, và phép đo ở
+Thuật toán 1 quá tốn kém để dùng khi huấn luyện. DFM thay vào đó làm việc trên các dải tần trong không gian
+đặc trưng (Hình~\ref{fig:cao-dfm}). Phổ tần số được chia thành các dải $\mathcal{B}_i$ có năng lượng
+xấp xỉ nhau, gom các thành phần kề nhau theo khoảng cách $\ell_1$ tới tần số thấp nhất, và mỗi dải có
+một mặt nạ nhị phân $\mathcal{M}_i$ bằng 0 trên dải đó và bằng 1 ở nơi khác. Ở mỗi bước huấn luyện, với
+từng mẫu, bài báo chọn ngẫu nhiên $K$ mặt nạ, lọc đặc trưng và đưa kết quả qua phần mạng phía sau:
+\[
+	\boldsymbol{F}_i=\mathcal{F}^{-1}\bigl(\mathcal{F}(\boldsymbol{F})\otimes\mathcal{M}_i\bigr),
+\]
+rồi tính mất mát $\mathcal{L}_{\mathrm{CE},i}$ tương ứng. Mặt nạ $\mathcal{M}'$ cho mất mát lớn nhất
+được coi là đã loại đúng dải tần mà mô hình đang dựa vào, và được áp dụng để tạo ra $\boldsymbol{F}'$.
+Vì dải bị phụ thuộc nhiều nhất luôn bị che đi ở từng bước, mô hình phải chú ý tới những tần số chưa
+được khai thác. DFM chỉ hoạt động khi huấn luyện.
+
+\subsection*{Điều biến ức chế phong cách (SIM)}
+
+\marginnote{\footnotesize\textbf{Ký hiệu.} $\boldsymbol{E}_{\mathrm{enc}},\boldsymbol{E}_{\mathrm{dec}}$: đặc trưng trung gian của bộ mã hóa và bộ giải mã; $f_\theta,f_\phi$: hai lớp tích chập $1\times1$ chiếu chúng vào cùng một không gian; $\mathrm{Pool}$: trung bình toàn cục; $\sigma$: softmax; $\odot$: nhân theo từng kênh.}
+DFM chỉ chọn và loại bỏ các thành phần tần số chứ không tinh chỉnh chúng, nên thông tin phong cách
+ẩn trong từng thành phần vẫn còn. SIM giải quyết bằng cách so sánh đặc trưng của bộ mã hóa và bộ giải
+mã. Bộ mã hóa nhìn ảnh gốc có màu nên chứa đầy đủ thông tin phong cách, còn bộ giải mã chỉ tái tạo ảnh
+xám nên mất phần lớn thông tin đó, vì vậy chênh lệch giữa hai bên phản ánh mức độ phong cách của từng
+kênh. Sau khi chiếu đặc trưng trung gian của hai bên vào cùng một không gian, ta có
+\[
+	\boldsymbol{r}=\mathrm{Pool}\bigl(\lvert\mathcal{F}(f_\phi(\boldsymbol{E}_{\mathrm{dec}}))-\mathcal{F}(f_\theta(\boldsymbol{E}_{\mathrm{enc}}))\rvert\bigr),
+	\quad
+	\tilde{\boldsymbol{r}}=1-\sigma(\boldsymbol{r}),
+	\quad
+	\boldsymbol{F}''=\mathcal{F}^{-1}\bigl(\mathcal{F}(\boldsymbol{F}')\odot\tilde{\boldsymbol{r}}\bigr)+\boldsymbol{F}',
+\]
+Kênh nào có nhiều phong cách thì $\boldsymbol{r}$ lớn, trọng số $\tilde{\boldsymbol{r}}$ nhỏ, nên kênh đó bị
+giảm trọng số. Đặc trưng $\boldsymbol{F}''$ được đưa vào bộ phân loại nhị phân.
+
+\subsection*{Hàm mất mát và cài đặt}
+
+\marginnote{\footnotesize\textbf{Cài đặt.} Ảnh được chuẩn hóa về $[-1,1]$, cắt ngẫu nhiên, đổi cỡ $256\times256$ và lật ngang ngẫu nhiên. Bộ tối ưu là AdamW, tốc độ học cố định $10^{-4}$, giảm trọng số $5\times10^{-5}$.}
+Mất mát tổng kết hợp ba thành phần,
+$\mathcal{L}_{\mathrm{Total}}=\mathcal{L}_{\mathrm{CE}}+\lambda_1\mathcal{L}_{\mathrm{FR}}+\lambda_2\mathcal{L}_{\mathrm{ST}}$
+với $\lambda_1=1{,}0$ và $\lambda_2=0{,}1$.
+
+\section{Kết quả và bằng chứng}
+\label{sec:paper-results}
+
+\marginnote{\footnotesize\textbf{Hai giao thức khác.} Trên HQ-WMCA, ACER trung bình là $7{,}9\pm10{,}2\%$ so với $11{,}7\pm14{,}8\%$ của phương pháp tốt nhất tiếp theo. Trên giao thức tổng hợp ba bộ dữ liệu CASIA-MFSD, Replay-Attack và MSU-MFSD, AUC trung bình là $94{,}08\pm4{,}60\%$ so với $92{,}43\pm6{,}86\%$ của UDG-FAS \cite{cao2025}.}
+Trên giao thức OCIM (Bảng~\ref{tab:benchmark}), phương pháp của bài báo đạt HTER trung bình
+7,40\% và AUC trung bình 97,86\%, tốt nhất trong các phương pháp được so sánh. So với UDG-FAS, bài
+báo nêu giảm 0,75 điểm HTER và tăng 0,56 điểm AUC, và theo bài báo, khác với các phương pháp căn chỉnh đặc trưng, phương pháp này không cần nhãn miền
+\cite{cao2025}. Bài báo còn đánh giá trên hai giao thức khác và đều cho kết quả tốt hơn (ghi chú bên lề).
+
+\begin{table*}[htbp]
+	\centering
+	\refstepcounter{table}
+	\addcontentsline{lot}{table}{\protect\numberline{\thetable}Kết quả trên giao thức OCIM}
+	\label{tab:benchmark}
+	\textbf{Bảng \thetable. HTER (\%) và AUC (\%) trên giao thức OCIM; ô tô màu và in đậm là kết quả tốt nhất trong cột. Trích từ Bảng 1 của \cite{cao2025}.}\par\medskip
+	\footnotesize
+	\setlength{\tabcolsep}{4pt}
+	
+	\begin{tabular}{llcccccccccc}
+		\toprule
+		& & \multicolumn{2}{c}{O\&C\&I  $\to$ M} & \multicolumn{2}{c}{O\&M\&I  $\to$ C} & \multicolumn{2}{c}{O\&C\&M  $\to$ I} & \multicolumn{2}{c}{I\&C\&M  $\to$ O} & \multicolumn{2}{c}{Trung bình}\\
+		\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}
+		Phương pháp & Hội nghị & HTER & AUC & HTER & AUC & HTER & AUC & HTER & AUC & HTER & AUC\\
+		\midrule
+		MADDG [64] & CVPR'19 & 17,69 & 88,06 & 24,50 & 84,51 & 22,19 & 84,99 & 27,98 & 80,02 & 23,09 & 84,40\\
+		DR-MD-Net [71] & CVPR'20 & 17,02 & 90,10 & 19,68 & 87,43 & 20,87 & 86,72 & 25,02 & 81,47 & 20,65 & 86,43\\
+		SSDG [27] & CVPR'20 & 7,38 & 97,17 & 10,44 & 95,94 & 11,71 & 96,59 & 15,61 & 91,54 & 11,29 & 95,31\\
+		RFM [65] & AAAI'20 & 13,89 & 93,98 & 20,27 & 88,16 & 17,30 & 90,48 & 16,45 & 91,16 & 16,98 & 90,95\\
+		NAS-FAS [87] & TPAMI'20 & 19,53 & 88,63 & 16,54 & 90,18 & 14,51 & 93,84 & 13,80 & 93,43 & 16,10 & 91,52\\
+		D2AM [10] & AAAI'21 & 12,70 & 95,66 & 20,98 & 85,58 & 15,43 & 91,22 & 15,27 & 90,87 & 16,10 & 90,83\\
+		ANRL [45] & ACMMM'21 & 10,83 & 96,75 & 17,83 & 89,26 & 16,03 & 91,04 & 15,67 & 91,90 & 15,09 & 92,24\\
+		AMEL [95] & ACMMM'22 & 10,23 & 96,62 & 11,88 & 94,39 & 18,60 & 88,79 & 11,31 & 93,96 & 13,00 & 93,44\\
+		LMFD-PAD [16] & WACV'22 & 10,48 & 94,55 & 12,50 & 94,17 & 18,49 & 84,72 & 12,41 & 94,95 & 13,47 & 92,10\\
+		SSAN [76] & CVPR'22 & 6,67 & 98,75 & 10,00 & 96,67 & 8,88 & 96,79 & 13,72 & 93,63 & 9,82 & 96,46\\
+		PatchNet [70] & CVPR'22 & 7,10 & 98,46 & 11,33 & 94,58 & 14,60 & 92,51 & 11,82 & 95,07 & 11,21 & 95,16\\
+		SA-FAS [68] & CVPR'23 & 5,95 & 96,55 & 8,78 & 95,37 & 6,58 & 97,54 & 10,00 & 96,23 & 7,83 & 96,42\\
+		UDG-FAS [46] & ICCV'23 & 5,95 & 98,47 & 9,82 & 96,76 & 5,86 & 98,62 & 10,97 & 95,36 & 8,15 & 97,30\\
+		CF-PAD [15] & WACV'24 & 8,11 & 96,43 & 11,78 & 95,64 & 16,50 & 91,50 & \cellcolor{bestcell}\textbf{9,87} & 95,13 & 11,57 & 94,68\\
+		HPDR [25] & CVPR'24 & \cellcolor{bestcell}\textbf{2,50} & \cellcolor{bestcell}\textbf{98,82} & 10,18 & 95,03 & 6,87 & 96,63 & 17,91 & 90,72 & 9,37 & 95,30\\
+		\midrule
+		\cellcolor{ourrow}Bài báo (Cao \& Ma) & \cellcolor{ourrow}WACV'25 & \cellcolor{ourrow}5,95 & \cellcolor{ourrow}98,52 & \cellcolor{bestcell}\textbf{7,33} & \cellcolor{bestcell}\textbf{97,86} & \cellcolor{bestcell}\textbf{5,45} & \cellcolor{bestcell}\textbf{98,77} & \cellcolor{ourrow}10,88 & \cellcolor{bestcell}\textbf{96,29} & \cellcolor{bestcell}\textbf{7,40} & \cellcolor{bestcell}\textbf{97,86}\\
+		\bottomrule
+	\end{tabular}
+\end{table*}
+
+
+Phần đóng góp của từng thành phần được kiểm tra bằng cách thêm lần lượt vào mạng cơ sở
+(Bảng~\ref{tab:ablation}): tái tạo tần số giảm HTER trung bình từ 14,95\% xuống 12,00\%, DFM tiếp tục
+giảm xuống 9,32\% và SIM xuống 7,40\%. Các biến thể thay đổi thiết kế đều kém hơn bản đầy đủ: tái tạo
+tần số của ảnh RGB thay vì ảnh xám cho AUC 96,22\%, che bằng mặt nạ cố định tính từ một mô hình đã
+huấn luyện trước cho 96,86\%, và chọn mặt nạ ngẫu nhiên không qua bước chọn mất mát lớn nhất cho
+96,27\%. Điều này ủng hộ các lý do ở trên: ảnh xám bỏ thông tin miền, mặt nạ cố định không theo kịp việc
+các đường tắt thay đổi trong lúc huấn luyện, và việc chọn mặt nạ theo mất mát mới nhắm đúng dải mô hình
+đang dựa vào.
+
+\begin{margintable}
+	\footnotesize
+	\caption{Nghiên cứu cắt bỏ trên OCIM (HTER và AUC, \%, giá trị trung bình). Trích từ Bảng 4 của \cite{cao2025}.}
+	\label{tab:ablation}
+	\setlength{\tabcolsep}{3pt}
+	\resizebox{\marginparwidth}{!}{%
+\begin{tabular}{@{}lcc@{}}
+	\toprule
+	Cấu hình & HTER & AUC\\
+	\midrule
+	Mạng cơ sở & 14,95 & 93,36\\
+	+ tái tạo tần số & 12,00 & 94,74\\
+	+ DFM & 9,32 & 96,34\\
+	+ SIM (đầy đủ) & \textbf{7,40} & \textbf{97,86}\\
+	\bottomrule
+	\end{tabular}}
+\end{margintable}
+
+Bằng chứng trực tiếp cho tác động lên đường tắt nằm ở Hình~\ref{fig:cao-shortcut}: tỷ lệ tần số trội
+của bài báo là 30\% đến 36\% ở bốn giao thức, trong khi các phương pháp trước chủ yếu ở mức 4\% đến
+26\%. Nói cách khác, mô hình dựa vào dải tần rộng hơn, và AUC trên miền đích khi chỉ giữ các tần số
+trội cũng cao hơn ở cả bốn giao thức.
+
+Biểu đồ t-SNE ở Hình~\ref{fig:cao-tsne} cho thấy sự khác biệt đó ở mức đặc trưng. Với SSDG, mẫu thật và mẫu giả ở các miền nguồn tách
+được, nhưng các mẫu của miền đích nằm lẫn gần ranh giới quyết định. Với phương pháp của bài báo, ranh giới giữa thật và giả rõ hơn ở cả
+miền nguồn lẫn miền đích.
+
+\sidefig[1.4cm]{fig:cao-tsne}{Biểu đồ t-SNE của đặc trưng}{Biểu đồ t-SNE của đặc trưng: SSDG (a) và bài báo (b). Vòng tròn là mẫu thật, dấu nhân là mẫu giả; O là miền đích. Nguồn: Hình 5 của \cite{cao2025}.}
+\medskip
+\noindent\includegraphics[page=7,trim=306.0bp 326.7bp 52.3bp 383.6bp,clip,width=\textwidth]{../docs/Cao_Towards_Generalized_Face_Anti-Spoofing_from_a_Frequency_Shortcut_View_WACV_2025_paper.pdf}
+\medskip

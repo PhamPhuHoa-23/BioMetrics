@@ -1,0 +1,88 @@
+% TC4: đánh giá kỹ thuật của phương pháp trong Cao & Ma (WACV 2025).
+\section{Điểm mạnh}
+\label{sec:eval-strengths}
+
+Điểm mạnh đầu tiên là lập luận của bài báo có phép đo đi kèm, chứ không dừng ở giả thuyết. Việc mô hình
+dựa vào một dải tần hẹp được đo bằng Thuật toán 1, và phương pháp mới cho tỷ lệ tần số trội 30\% đến
+36\% ở bốn giao thức, trong khi các phương pháp trước chủ yếu ở mức 4\% đến 26\% (Hình~\ref{fig:cao-shortcut}).
+Phân tích \tn{intra-class correlation} (ICC) bổ sung một góc nhìn khác: so với SSDG, đặc trưng của
+phương pháp mới kém tách lớp hơn trên miền nguồn nhưng tách lớp tốt hơn trên miền đích ở cả bốn giao thức.
+Ở giao thức O\&M\&I $\to$ C, tỷ số ICC của SSDG so với phương pháp mới là hơn 4,0 trên miền nguồn nhưng chỉ
+còn khoảng 0,5 trên miền đích \cite{cao2025}. Hiện tượng này khớp với cách các tác giả giải thích: SSDG dựa
+vào đường tắt nên tách tốt dữ liệu đã thấy nhưng không mang sang miền mới.
+
+\marginnote{\footnotesize\textbf{Chi phí.} Thuật toán 1 cần một lần chạy mạng cho mỗi tần số của mỗi mẫu. DFM chỉ chọn ngẫu nhiên $K$ mặt nạ ở mỗi bước và chỉ chạy khi huấn luyện \cite{cao2025}.}
+Điểm mạnh thứ hai là phương pháp chỉ cần nhãn thật/giả. Nhiều phương pháp căn chỉnh đặc trưng cần định
+nghĩa nhãn miền trước, trong khi ranh giới giữa các miền vốn không rõ ràng; bỏ yêu cầu này giúp dễ áp
+dụng cho dữ liệu thu từ nhiều nguồn chưa được gán nhãn miền. Về thiết kế, DFM thay phép đo đắt đỏ của
+Thuật toán 1 bằng một phép chọn trong số $K$ mặt nạ và chỉ hoạt động khi huấn luyện, còn bộ mã hóa vẫn
+chỉ là ba lớp đầu của ResNet-18.
+
+Điểm mạnh thứ ba là mỗi thành phần đều có đóng góp riêng và có biến thể thay thế được thử để loại trừ.
+Qua bảng cắt bỏ (Bảng~\ref{tab:ablation}), HTER trung bình giảm dần từ 14,95\% xuống 12,00\%, 9,32\% rồi
+7,40\% khi thêm lần lượt tái tạo tần số, DFM và SIM. Các thiết kế thay thế (tái tạo ảnh RGB, mặt nạ cố định,
+mặt nạ ngẫu nhiên) đều có AUC thấp hơn bản đầy đủ, nghĩa là lựa chọn ảnh xám và lựa chọn mặt nạ theo mất mát
+đều có tác dụng.
+
+Cuối cùng, hướng đi được kiểm chứng trên nhiều tình huống, không chỉ OCIM. Trên HQ-WMCA, với các kiểu tấn
+công mới như mặt nạ 3D, ACER trung bình là $7{,}9\%$ so với $11{,}7\%$ của phương pháp tốt nhất tiếp theo, và
+trên giao thức vừa khác miền vừa khác kiểu tấn công, AUC trung bình cao hơn UDG-FAS 1,65 điểm
+\cite{cao2025}. Đây là các tình huống gần với câu hỏi còn bỏ ngỏ ở cuối chương sách: hệ thống phản ứng thế nào khi gặp kiểu tấn công chưa từng thấy.
+
+\section{Hạn chế, giả định và vấn đề còn bỏ ngỏ}
+\label{sec:eval-limits}
+
+\subsection*{Hạn chế trong bằng chứng}
+
+\begin{margintable}
+	\footnotesize
+	\caption{Các cột của Bảng~\ref{tab:benchmark} mà bài báo không đứng đầu. Số liệu lấy từ Bảng 1 của \cite{cao2025}.}
+	\label{tab:not-best}
+	\setlength{\tabcolsep}{3pt}
+	\resizebox{\marginparwidth}{!}{%
+	\begin{tabular}{@{}llcc@{}}
+		\toprule
+		Cột & Tốt nhất & Giá trị & Bài báo\\
+		\midrule
+		HTER, $\to$M & HPDR & 2,50 & 5,95\\
+		AUC, $\to$M & HPDR & 98,82 & 98,52\\
+		HTER, $\to$O & CF-PAD & 9,87 & 10,88\\
+		\bottomrule
+	\end{tabular}}
+\end{margintable}
+
+Phương pháp không dẫn đầu ở mọi cột. Trên Bảng~\ref{tab:benchmark}, HPDR có HTER thấp hơn rõ rệt ở giao
+thức đích M (2,50\% so với 5,95\%), CF-PAD thấp hơn ở giao thức đích O (9,87\% so với 10,88\%), và AUC ở
+giao thức đích M cũng thấp hơn HPDR và SSAN (Bảng~\ref{tab:not-best}). Ưu thế của phương pháp nằm ở
+giá trị trung bình, và mức hơn cũng không lớn: HTER trung bình 7,40\% so với 7,83\% của SA-FAS và 8,15\%
+của UDG-FAS. Bảng 1 của bài báo ghi một số duy nhất cho mỗi giao thức, không kèm độ lệch chuẩn hay số
+lần chạy, nên khó nói chênh lệch dưới một điểm HTER có nằm ngoài dao động giữa các lần huấn luyện hay không.
+Ngược lại, trên HQ-WMCA độ lệch chuẩn lên tới $\pm 10{,}2$ điểm quanh giá trị trung bình $7{,}9\%$, cho
+thấy kết quả thay đổi nhiều giữa các kiểu tấn công.
+
+Một điểm nữa liên quan trực tiếp đến chương sách: các tác giả chương 20 lưu ý rằng gộp mọi loại vật giả
+vào một đường ROC có thể che đi một kiểu tấn công vẫn qua mặt được hệ thống. Ở giao thức OCIM, bài báo cũng
+chỉ báo cáo HTER và AUC gộp chung, không tách theo kiểu tấn công; phân tích theo từng kiểu chỉ có ở
+HQ-WMCA.
+
+\subsection*{Giả định của phương pháp}
+
+\marginnote{\footnotesize\textbf{Ngưỡng 90\%.} Tập tần số trội là các tần số giữ lại sao cho AUC trên miền nguồn đạt 90\%. Giá trị 90\% là lựa chọn của bài báo cho phép đo, và tỷ lệ tần số trội thu được phụ thuộc vào lựa chọn đó.}
+Phương pháp dựa trên một số giả định mà bài báo không kiểm tra riêng. Thứ nhất, đường tắt được xem là nằm
+ở miền tần số của ảnh, cụ thể là các nhiễu mịn như vân Moiré, và việc che một dải tần ở mỗi bước đủ để
+buộc mô hình tìm sang dải khác. Thứ hai, thông tin phong cách (\tn{style}) được cho là chủ yếu nằm trong
+màu sắc, độ bão hòa và ánh sáng, nên phần mất đi khi bộ giải mã tái tạo ảnh xám được dùng làm thước đo
+phong cách; chính bài báo chỉ nói rằng phép so sánh này đánh giá phong cách ``ở một mức độ nhất định''.
+Thứ ba, các dải tần trong DFM được chia theo khoảng cách $\ell_1$ tới tần số thấp nhất và có năng lượng
+xấp xỉ nhau; cách chia khác có thể cho kết quả khác, và phần chính của bài báo không so sánh các cách chia.
+
+\subsection*{Vấn đề còn bỏ ngỏ}
+
+Bài báo không có mục riêng về hạn chế; phần kết chỉ tóm lại đóng góp. Từ những gì đã trình bày, ít nhất
+còn ba câu hỏi chưa được trả lời. Một là chi phí: mỗi mẫu huấn luyện phải lọc đặc trưng và tính mất mát
+cho $K$ mặt nạ, và bài báo không nêu thời gian huấn luyện hay ảnh hưởng của $K$ trong phần chính. Hai là
+độ bền khi điều kiện thu thay đổi theo hướng khác phong cách: ảnh đầu vào bị đổi cỡ về $256\times256$ và cắt ngẫu nhiên, trong khi dấu vết ở tần số cao như
+vân Moiré có thể thay đổi theo kích thước ảnh, và phần chính của bài báo không thử các độ phân giải khác. Ba là phạm vi áp
+dụng: thử nghiệm chỉ gồm các bộ dữ liệu công khai (OCIM và HQ-WMCA), chưa có thử nghiệm triển khai
+trên thiết bị hay quy trình thật, nên mức tin cậy khi gặp kiểu tấn công thực sự mới vẫn là câu hỏi mở,
+giống như câu hỏi mà chương 20 nêu ra ở phần kết.

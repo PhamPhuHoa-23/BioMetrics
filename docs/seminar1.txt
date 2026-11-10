@@ -1,0 +1,99 @@
+Seminar 1: Phân tích phương pháp – Môn Sinh trắc học
+1. Thông tin chung
+Mỗi nhóm nộp 1 file: pdf báo cáo Seminar 1 (phân tích chương sách và bài báo). Không có buổi thuyết trình; điểm được chấm trên báo cáo viết. Giảng viên có thể yêu cầu vấn đáp với một số nhóm hoặc thành viên khi cần (xem cuối mục 4).
+Mục
+Quy định
+Nơi nộp
+Moodle, mục Seminar 1; chỉ trưởng nhóm nộp
+Tên file
+NhomXX_MSSV_CuaCacThanhVien_Seminar1.pdf (XX là số thứ tự nhóm, ví dụ Nhom05_23XX02__23XX01_Seminar1.pdf)
+Độ dài
+8–10 trang nội dung, không tính trang bìa, tài liệu tham khảo và phụ lục
+Định dạng
+Dùng template của trường (LaTeX hoặc Word); trích dẫn theo chuẩn IEEE
+Ngôn ngữ
+Tiếng Anh hoặc tiếng Việt; toàn bộ báo cáo dùng một ngôn ngữ thống nhất
+Vấn đáp
+Chỉ khi giảng viên yêu cầu; nhóm được báo trước ít nhất 3 ngày, mỗi buổi khoảng 10–15 phút
+Nộp trễ
+Trừ 10% điểm cho mỗi ngày trễ; trễ quá 3 ngày nhận 0 điểm
+
+Nộp lại nhiều lần trước hạn được chấp nhận; hệ thống chỉ chấm bản nộp cuối cùng. TA chỉ có thể góp ý hiệu quả khi báo cáo trình bày đủ chi tiết kỹ thuật.
+2. Yêu cầu chọn chương sách và bài báo
+Mỗi nhóm làm việc với một chương sách  đã được chọn và một bài báo khoa học do nhóm tự chọn, sẽ được TA kiểm tra và duyệt.
+Bài báo phải thỏa tất cả các điều kiện sau:
+Thuộc lĩnh vực sinh trắc học (khuôn mặt, vân tay, mống mắt, tĩnh mạch, giọng nói, dáng đi, chữ ký, sinh trắc đa phương thức…) hoặc chống giả mạo sinh trắc (presentation attack detection).
+Công bố từ năm 2022 cho đến nay (trong khoảng 5 năm gần đây).
+Đăng tại hội nghị hoặc tạp chí uy tín, ví dụ: CVPR, ICCV, ECCV, IJCB, ICB, FG; IEEE TIFS, IEEE T-BIOM, IEEE TPAMI, Pattern Recognition.
+Có mã nguồn công khai, hoặc mô tả đủ chi tiết để tái hiện.
+Kỹ thuật trong bài báo có liên hệ trực tiếp với kỹ thuật trong chương sách được phân công.
+Không trùng với bài báo của nhóm khác.
+Nhóm đăng ký bài báo với TA trước hạn nộp ít nhất 2 tuần. Bài báo chưa được duyệt sẽ không được chấm.
+3. Nội dung báo cáo bắt buộc
+Báo cáo gồm đúng các phần dưới đây, theo thứ tự này. Mỗi phần ứng với một tiêu chí chấm ở mục 4.
+Trang bìa: tên nhóm, họ tên và MSSV các thành viên, chương sách được phân công, trích dẫn đầy đủ của bài báo kèm đường dẫn (DOI hoặc link), đường dẫn mã nguồn gốc của bài báo (nhóm nên kiểm tra sớm mã này tải và chạy được, vì Seminar 2 yêu cầu chạy lại).
+Kỹ thuật trong chương sách (TC1): mở đầu bằng một đoạn bối cảnh ngắn, tối đa 1 trang, gồm tên chương và các nội dung chính của chương, vị trí của kỹ thuật được chọn trong chương, và các khái niệm nền sẽ dùng để so sánh ở TC3. Sau đó nêu tên kỹ thuật cốt lõi; nguyên lý hoạt động, các bước chính hoặc mô hình toán học/kiến trúc.
+Phương pháp trong bài báo (TC2): bài toán và mục tiêu kỹ thuật; phương pháp đề xuất; lý do phương pháp hiệu quả; bằng chứng "state-of-the-art" là bảng so sánh trên benchmark chuẩn (lấy từ bài báo, ghi rõ nguồn).
+Quan hệ giữa chương sách và bài báo (TC3): bài báo kế thừa hoặc phát triển kỹ thuật trong chương sách như thế nào; khác biệt về phương pháp giữa lý thuyết giáo trình và cách tiếp cận hiện đại.
+Đánh giá kỹ thuật (TC4): điểm mạnh; hạn chế, giả định và vấn đề còn bỏ ngỏ của phương pháp.
+Nhận xét và đề xuất của nhóm (TC5): đánh giá riêng của nhóm về hiệu quả hoặc tính thực tiễn; ít nhất một đề xuất cải tiến hoặc ứng dụng khác, có lập luận kỹ thuật.
+Tài liệu tham khảo theo chuẩn IEEE.
+Phụ lục: bảng phân công và tỷ lệ đóng góp của từng thành viên; khai báo sử dụng công cụ AI (xem mục 5).
+Kế hoạch demo, kho GitHub, README và kết quả chạy thử không thuộc Seminar 1; các phần này nộp ở Seminar 2.
+4. Tiêu chí đánh giá (thang 10)
+Mỗi ý được chấm theo tiêu chí sau:
+Tiêu chí
+Ý chấm
+Điểm
+TC1. Kỹ thuật trong chương sách (2.0)
+Bối cảnh chương (tối đa 1 trang) và xác định đúng kỹ thuật cốt lõi
+1.0
+
+
+Mô tả nguyên lý, các bước, mô hình toán/kiến trúc
+1.0
+TC2. Phương pháp trong bài báo (2.0)
+Trình bày phương pháp chính
+1.0
+
+
+Mục tiêu kỹ thuật, cách tiếp cận, lý do hiệu quả, bằng chứng SOTA
+1.0
+TC3. Quan hệ chương sách – bài báo (2.0)
+Bài báo kế thừa/phát triển từ chương sách thế nào
+1.0
+
+
+Phân tích khác biệt về phương pháp
+1.0
+TC4. Đánh giá kỹ thuật (2.0)
+Điểm mạnh
+1.0
+
+
+Hạn chế, giả định, vấn đề bỏ ngỏ
+1.0
+TC5. Nhận xét và đề xuất của nhóm (1.0)
+Nhận xét về hiệu quả, tính thực tiễn
+0.5
+
+
+Đề xuất cải tiến hoặc ứng dụng khác
+0.5
+TC6. Trình bày học thuật (1.0)
+Cấu trúc, hình/bảng, trích dẫn IEEE, ngôn ngữ học thuật
+1.0
+
+Vấn đáp (khi giảng viên yêu cầu): điểm nhóm chấm trên báo cáo viết. Giảng viên có thể gọi vấn đáp khi cần xác minh mức độ hiểu bài, khi phân công trong nhóm không rõ, hoặc khi báo cáo có dấu hiệu không tự thực hiện. Thành viên không trả lời được câu hỏi về phần mình phụ trách có thể bị điều chỉnh điểm cá nhân, tối đa trừ 50% điểm nhóm.
+5. Liêm chính học thuật và sử dụng công cụ AI
+Mọi vi phạm liêm chính học thuật nhận 0 điểm cho cột điểm này và có thể bị báo cáo lên Khoa.
+Được phép dùng công cụ AI (ChatGPT, Claude, Copilot…) để:
+Sửa ngữ pháp, diễn đạt tiếng Anh.
+Tìm hiểu khái niệm, gỡ lỗi mã nguồn.
+Không được phép:
+Để AI viết phần phân tích, đánh giá, nhận xét (TC3–TC5) rồi nộp mà không tự kiểm chứng.
+Bịa đặt kết quả thực nghiệm hoặc tài liệu tham khảo không tồn tại.
+Sao chép nguyên văn từ bài báo, giáo trình hoặc báo cáo của nhóm khác mà không trích dẫn.
+Bắt buộc:
+Hình, bảng lấy từ bài báo phải ghi rõ nguồn.
+Phụ lục có mục Khai báo sử dụng AI: công cụ nào, dùng cho phần nào. Không khai báo mà bị phát hiện được xem là vi phạm.

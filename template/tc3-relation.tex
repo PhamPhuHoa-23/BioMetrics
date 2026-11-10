@@ -1,0 +1,64 @@
+% TC3: quan hệ giữa chương 20 (Nixon et al., 2008) và bài báo Cao & Ma (2025).
+\section{Kế thừa và phát triển}
+\label{sec:relation-inherit}
+
+Hai tài liệu cùng giải một bài toán: phân biệt mẫu đến từ người thật với mẫu đến từ vật giả. Bài báo
+\cite{cao2025} không trích dẫn chương 20 \cite{nixon2008}, và hai bên xử lý hai loại dữ liệu khác nhau (vân tay
+và mống mắt trong chương, ảnh khuôn mặt trong bài báo), nên không thể nói bài báo thừa kế kỹ thuật MSI. Mối
+liên hệ nằm ở ý tưởng chung và ở chuỗi nghiên cứu nối hai bên.
+
+Ý tưởng chung là thông tin phân biệt thật/giả nằm ở các chi tiết mịn mà vật giả khó tái tạo, và miền tần số là nơi
+chi tiết đó lộ ra. Chương 20 minh họa bằng mống mắt: ảnh in có cấu trúc mịn khác mống mắt thật và khác biệt
+hiện rõ trong phổ Fourier (Hình~\ref{fig:iris-fourier}). Với khuôn mặt, chuỗi ý tưởng này được tiếp nối: Li và cộng sự
+(2004) dùng tỷ lệ năng lượng tần số cao trong phổ Fourier để nhận ra ảnh khuôn mặt in \cite{li2004}, Patel và cộng sự
+(2016) phân tích vân Moiré và các méo ảnh khi thu lại từ màn hình \cite{patel2016}. Cả hai đều có trong danh sách tham khảo của bài báo \cite{cao2025}, nơi các tác giả mô tả
+sự khác biệt giữa mặt thật và mặt giả là nhiễu mịn như vân Moiré, rõ nhất ở miền tần số. Bài báo
+phát triển điểm này theo một hướng mới: thay vì hỏi tần số nào phân biệt được thật và giả, họ hỏi mô hình đã học
+đang dựa vào những tần số nào, và những tần số đó có còn đúng ở miền dữ liệu khác hay không.
+
+Ở mức ý tưởng, còn một điểm tương đồng nhỏ. Cảm biến MSI chụp nhiều ảnh dưới nhiều bước sóng, mỗi ảnh bổ
+sung thông tin cho nhau, vì vậy vật giả phải bắt chước được tất cả cùng lúc. Bài báo cũng muốn mô hình dùng nhiều dải
+tần thay vì một dải, và che dải đang bị lạm dụng để buộc mô hình tìm sang dải khác (DFM). Đây là nhận xét của nhóm
+về sự tương đồng, không phải liên hệ mà các tác giả nêu.
+
+Cuối cùng, bài báo trả lời một phần câu hỏi mà chương 20 để ngỏ ở phần kết: các cách chống giả mạo có còn hiệu quả khi
+điều kiện hoặc kiểu tấn công thay đổi hay không. Bài báo đo điều đó bằng giao thức OCIM, trong đó mô hình
+được thử trên bộ dữ liệu chưa gặp.
+
+\section{So sánh cách tiếp cận}
+\label{sec:relation-compare}
+
+\begin{table}[htbp]
+	\centering
+	\refstepcounter{table}
+	\addcontentsline{lot}{table}{\protect\numberline{\thetable}So sánh chương sách và bài báo}
+	\label{tab:compare}
+	\textbf{Bảng \thetable. So sánh cách tiếp cận của chương 20 \cite{nixon2008} và bài báo \cite{cao2025}.}\par\medskip
+	\small
+	\begin{tabular}{@{}p{2.6cm}p{3.5cm}p{3.5cm}@{}}
+		\toprule
+		& Chương 20 (MSI) & Bài báo (Cao \& Ma)\\
+		\midrule
+		Đối tượng & Vân tay (mục 20.3), mống mắt, khuôn mặt (mục 20.2) & Khuôn mặt\\
+		Nguồn dấu hiệu & Thiết kế thủ công, dựa trên tính chất vật lý của da và ảnh in & Học từ dữ liệu, kiểm tra thêm bằng phân tích tần số\\
+		Đầu vào & Nhiều ảnh thô dưới các bước sóng và phân cực khác nhau từ cảm biến chuyên dụng & Ảnh khuôn mặt thông thường\\
+		Tìm đặc trưng & Wavelet, phân vị, phân biệt tuyến tính Fisher & Mạng nơ-ron với bộ tự mã hóa, DFM, SIM\\
+		Cách đo & Đường ROC, TAR tại một giá trị FAR cố định & HTER, AUC, ACER trên giao thức OCIM, HQ-WMCA\\
+		Kiểm tra tổng quát hóa & Một cảm biến, nhiều loại vật giả & Nhiều miền dữ liệu, giữ một miền làm đích\\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Khác biệt đầu tiên là dấu hiệu đến từ đâu. Chương 20 chọn trước dấu hiệu dựa trên hiểu biết về vật lý (ánh sáng xuyên vào
+da ở các độ sâu khác nhau) và dùng phần cứng để thu dấu hiệu đó. Bài báo dùng ảnh thông thường, để mạng tự tìm dấu hiệu, rồi
+mới phân tích xem mạng đã học gì. Vì vậy dấu hiệu của chương có ý nghĩa vật lý rõ ràng, còn dấu hiệu của bài báo
+chỉ được mô tả gián tiếp qua các dải tần.
+
+Khác biệt thứ hai là rủi ro mà mỗi bên lo. Chương lo vật giả mới đánh lừa được cảm biến, và chỉ ra rằng đường
+ROC gộp mọi loại vật giả có thể che đi điều đó. Bài báo lo mô hình học một quy tắc đúng ở dữ liệu huấn luyện nhưng sai ở nơi khác,
+tức đường tắt. Hai nỗi lo này khác nhau nhưng cùng hướng tới một câu hỏi: kết quả tốt trên dữ liệu đã thấy có đáng tin
+khi điều kiện thay đổi hay không.
+
+Khác biệt thứ ba là cách kiểm tra. Chương đánh giá trên một cảm biến và nhiều loại vật giả, báo cáo bằng TAR tại một mức FAR cố định.
+Bài báo đổi cả thiết bị, ánh sáng và bộ dữ liệu giữa huấn luyện và kiểm tra. Hai cách này không so sánh trực tiếp được với nhau,
+vì số liệu của chương (TAR 99,5\% tại FAR khoảng 0,9\%) và của bài báo (HTER, AUC) đo trên dữ liệu và bài toán khác nhau.
