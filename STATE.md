@@ -39,3 +39,4 @@ Trên TeX Live/TinyTeX cần `\usepackage[english,vietnamese]{babel}` và không
 - 2026-11-10: Minh xác nhận Kiệt có dùng AI (Claude Code, như commit 873fd88 của Kiệt ghi). Đã thêm mục (8) vào phụ lục B cho phần Kiệt bổ sung.
 - 2026-11-10: điền Nhóm 01 (bìa, metadata PDF); file nộp đổi tên thành submission/Nhom01_23122030_23122039_23122041_23122044_23122048_Seminar1.pdf. Bước tay còn lại: trưởng nhóm nộp file này lên Moodle, mục Seminar 1.
 - 2026-11-10: TA mới chấm file nộp 9,35 và tìm ra chú thích Hình 1.7 bị Hình 1.8 đè (do hình bị thu nhỏ). Đã sửa: chú thích đặt cạnh hình, nhãn hình/bảng thống nhất dạng 'Hình 1.8.', chú thích ngắn cho Bảng 5.1 trong danh sách bảng, bỏ đường dẫn analysis/ khỏi bài, bảng phân công ghi phần chương 4-5 của Kiệt. Vẫn 10 trang.
+- 2026-11-10: TA chấm lại file nộp: khoảng 9,45/10, 'nộp được'. Căn trái bảng phụ lục B. Bản nộp cuối.
