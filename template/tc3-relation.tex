@@ -14,15 +14,17 @@ khuôn mặt để phát hiện mặt giả. Bài báo trích lại đúng công
 đề rằng khác biệt thật/giả là nhiễu mịn rõ nhất ở miền tần số, và gắn vân Moiré với công trình của Patel và cộng sự
 \cite{patel2015}. Như vậy chuỗi ý tưởng đi từ chương sách, qua Li 2004, tới bài báo.
 
-\textbf{Phát triển: đảo ngược câu hỏi.} Ở chương và ở Li 2004, con người chọn trước tần số nào phân biệt thật và giả, rồi
-dùng nó làm quy tắc cố định. Bài báo hỏi ngược lại: mô hình đã học đang dựa vào những tần số nào, và những tần số đó có
-còn đúng ở miền dữ liệu khác không. Theo nhóm, một quy tắc tần số chọn tay chính là một đường tắt được cài sẵn; bài báo
-đo đường tắt đó (Thuật toán 1) rồi buộc mô hình bỏ nó (DFM).
+\textbf{Phát triển: đảo ngược câu hỏi.} Chương và Li 2004 hỏi tần số nào phân biệt thật và giả; bài báo hỏi mô hình đang
+dựa vào tần số nào và tần số đó có còn đúng ở miền khác không.
 
-Ở mức ý tưởng, còn một điểm tương đồng nhỏ. Cảm biến MSI chụp nhiều ảnh dưới nhiều bước sóng, mỗi ảnh bổ
-sung thông tin cho nhau, vì vậy vật giả phải bắt chước được tất cả cùng lúc. Bài báo cũng muốn mô hình dùng nhiều dải
-tần thay vì một dải, và che dải đang bị lạm dụng để buộc mô hình tìm sang dải khác (DFM). Đây là nhận xét của nhóm
-về sự tương đồng, không phải liên hệ mà các tác giả nêu.
+\textbf{Kế thừa ở chính kỹ thuật cốt lõi: đặc trưng theo dải tần.} Bộ phát hiện vật giả của MSI (Hình~\ref{fig:msi-pipeline})
+tóm tắt mỗi ảnh bằng độ lớn hệ số wavelet ở từng mức phân rã. Mỗi mức wavelet ứng với một dải tần (mỗi mức thấp hơn
+mức trước khoảng một quãng tám), nên $\boldsymbol{v}$ thực chất là thống kê năng lượng theo dải tần, và phép chiếu Fisher
+học trọng số cho từng dải. Bài báo cũng làm việc trên dải tần: Thuật toán 1 đo mô hình dựa vào dải nào, DFM chia phổ
+thành các dải $\mathcal{B}_i$. Khác biệt nằm ở vai trò của dải: ở MSI, bộ phân loại được tự do dồn trọng số vào dải
+phân biệt tốt nhất trên dữ liệu huấn luyện; ở bài báo, chính việc dồn trọng số đó bị coi là đường tắt nên dải bị dựa
+vào nhiều nhất bị che đi. Theo nhóm, nếu trọng số Fisher của MSI dồn vào vài mức wavelet, MSI cũng có thể gặp đường tắt
+kiểu này trước vật liệu giả mới; chương không công bố trọng số nên chưa kiểm được.
 
 Cuối cùng, bài báo trả lời một phần câu hỏi mà chương 20 để ngỏ ở phần kết: các cách chống giả mạo có còn hiệu quả khi
 điều kiện hoặc kiểu tấn công thay đổi hay không. Giao thức OCIM trả lời phần điều kiện thu (thiết bị, ánh sáng, bộ dữ
@@ -48,6 +50,7 @@ liệu vừa khác kiểu tấn công mới gần với phần kiểu tấn côn
 		Mô hình đe dọa & Vật giả phải bắt chước tính chất quang học của da ở nhiều bước sóng & Vật giả chỉ cần giống mặt thật dưới ánh sáng nhìn thấy\\
 		Đầu vào & Nhiều ảnh thô dưới các bước sóng và phân cực khác nhau từ cảm biến chuyên dụng & Ảnh khuôn mặt thông thường\\
 		Tìm đặc trưng & Wavelet, phân vị, phân biệt tuyến tính Fisher & Mạng nơ-ron với bộ tự mã hóa, DFM, SIM\\
+		Vai trò dải tần & Đặc trưng cố định theo mức wavelet & Dải bị dựa nhiều nhất bị che động\\
 		Cách đo & Đường ROC, TAR tại một giá trị FAR cố định & HTER, AUC, ACER trên giao thức OCIM, HQ-WMCA\\
 		Kiểm tra tổng quát hóa & Một cảm biến, nhiều loại vật giả & Nhiều miền dữ liệu, giữ một miền làm đích\\
 		\bottomrule
@@ -61,11 +64,8 @@ chỉ được mô tả gián tiếp qua các dải tần. Hệ quả là mô h�
 có tính chất quang học giống da ở nhiều bước sóng; với bài báo, chỉ cần vật giả trông giống mặt thật trước camera RGB,
 đổi lại hệ thống chạy được trên thiết bị phổ thông không cần phần cứng riêng.
 
-Khác biệt thứ hai là rủi ro mà mỗi bên lo. Chương lo vật giả mới đánh lừa được cảm biến, và chỉ ra rằng đường
-ROC gộp mọi loại vật giả có thể che đi điều đó. Bài báo lo mô hình học một quy tắc đúng ở dữ liệu huấn luyện nhưng sai ở nơi khác,
-tức đường tắt. Hai nỗi lo này khác nhau nhưng cùng hướng tới một câu hỏi: kết quả tốt trên dữ liệu đã thấy có đáng tin
-khi điều kiện thay đổi hay không.
+Khác biệt thứ hai là rủi ro mà mỗi bên lo: chương lo vật giả mới lọt qua và bị đường ROC gộp che đi, bài báo lo đường tắt.
+Cả hai cùng hỏi kết quả tốt trên dữ liệu đã thấy có còn đáng tin khi điều kiện thay đổi hay không.
 
-Khác biệt thứ ba là cách kiểm tra. Chương đánh giá trên một cảm biến và nhiều loại vật giả, báo cáo bằng TAR tại một mức FAR cố định.
-Bài báo đổi cả thiết bị, ánh sáng và bộ dữ liệu giữa huấn luyện và kiểm tra. Hai cách này không so sánh trực tiếp được với nhau,
-vì số liệu của chương (TAR 99,5\% tại FAR khoảng 0,9\%) và của bài báo (HTER, AUC) đo trên dữ liệu và bài toán khác nhau.
+Khác biệt thứ ba là cách kiểm tra: chương dùng một cảm biến và nhiều vật giả, bài báo đổi cả thiết bị, ánh sáng và bộ dữ
+liệu, nên số liệu hai bên (TAR 99,5\% tại FAR 0,9\% so với HTER, AUC) không so sánh trực tiếp được.
