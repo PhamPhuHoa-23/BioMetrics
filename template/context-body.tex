@@ -21,11 +21,9 @@
 	\label{fig:pipeline}
 \end{marginfigure}
 
-Lĩnh vực sinh trắc học nhận diện một người bằng chính những đặc điểm cơ thể của họ, chẳng hạn như vân tay, hoa văn mống mắt
-hay khuôn mặt. Để làm được điều đó, các hệ thống nhận diện thường đi qua ba bước: 
-(1) Đầu tiên, cảm biến chụp lại mẫu sinh trắc, (2) tiếp theo, bộ trích đặc trưng biến mẫu thành một bản
-mã hóa gọi là \tn{template}, (3) cuối cùng, bộ so khớp đem \tn{template} này so với dữ liệu đã đăng
-ký để quyết định người trước cảm biến có phải người cần tìm hay không (Hình~\ref{fig:pipeline}).
+Hệ thống sinh trắc nhận diện một người qua vân tay, mống mắt hay khuôn mặt theo ba bước: cảm biến chụp mẫu, bộ
+trích đặc trưng biến mẫu thành bản mã hóa \tn{template}, và bộ so khớp đem \tn{template} so với dữ liệu đã đăng ký
+(Hình~\ref{fig:pipeline}).
 
 \begin{marginfigure}
 	\centering\includegraphics[width=\marginparwidth]{fig-spoof-fingerprint.png}\\[3pt]
@@ -34,14 +32,10 @@ ký để quyết định người trước cảm biến có phải người c�
 	\label{fig:spoof-examples}
 \end{marginfigure}
 
-Một hệ thống như vậy có thể bị tấn công vì ba lý do: (1) che giấu danh tính của kẻ tấn công,
-(2) mạo danh người có quyền truy cập, hoặc (3) tạo một danh tính giả để nhiều người cùng sử dụng.
-Trong ba bước trên, cảm biến là nơi dễ bị tấn công nhất vì ai cũng có thể tiếp xúc trực tiếp với nó. Kẻ tấn công
-không cần can thiệp vào phần mềm phía sau (\tn{extractor} hay \tn{matcher}), mà chỉ cần đưa trước
-cảm biến một thứ trông giống bộ phận thật, ví dụ như ngón tay làm bằng gelatin hay silicone, kính
-áp tròng in sẵn hoa văn mống mắt, hoặc một tấm ảnh in khuôn mặt (Hình~\ref{fig:spoof-examples}).
-Những vật giả này gọi là \tn{spoof}, còn việc phân biệt mẫu của người sống với mẫu của vật giả gọi
-là \tn{spoof detection}.
+Kẻ tấn công có thể muốn che giấu danh tính, mạo danh người khác, hoặc tạo danh tính giả dùng chung. Cảm biến là
+điểm dễ tấn công nhất vì ai cũng tiếp xúc được: chỉ cần đưa trước nó một vật trông giống bộ phận thật, như ngón tay
+gelatin, kính áp tròng in hoa văn mống mắt hay ảnh in khuôn mặt (Hình~\ref{fig:spoof-examples}). Vật giả gọi là
+\tn{spoof}; phân biệt mẫu người sống với vật giả gọi là \tn{spoof detection}.
 
 \begin{marginfigure}
 	\centering
@@ -50,38 +44,32 @@ là \tn{spoof detection}.
 	\label{fig:iris-fourier}
 \end{marginfigure}
 
-\begin{marginfigure}
-	\includegraphics[width=\marginparwidth]{fig-msi-skin.png}
-	\caption{Ánh sáng xuyên vào da theo bước sóng (trái) và khoảng cách đầu thu (phải). Nguồn: Hình 1 của \cite{kim2018}.}
-	\label{fig:msi-sensor}
-\end{marginfigure}
 
 Chương 20 (\tn{Spoof Detection Schemes}, Nixon, Aimale và Rowe) \cite{nixon2008} gồm bốn phần: tổng
 quan về các điểm bị tấn công và cách đo mức kháng giả mạo (20.1), khảo sát lịch sử với vân tay, mống
-mắt và khuôn mặt (20.2), phân tích sâu một cảm biến vân tay (20.3) và kết luận (20.4). Tại thời điểm
-xuất bản (2008), các cách chống giả mạo trong chương đều do con người tự thiết kế.
+mắt và khuôn mặt (20.2), phân tích sâu một cảm biến vân tay (20.3) và kết luận (20.4). Kỹ thuật nhóm
+chọn là cảm biến đa phổ ở mục 20.3 (tr.~413--419), phần duy nhất được chương phân tích sâu. Tại thời điểm
+xuất bản (2008), dấu hiệu chống giả mạo đều do con người chọn dựa trên hiểu biết vật lý; dữ liệu chỉ dùng
+để huấn luyện một bộ phân loại tuyến tính.
 Với mống mắt, ảnh in có cấu trúc mịn khác với mống mắt thật, và khác biệt này lộ rõ khi chuyển
-ảnh sang miền tần số bằng biến đổi Fourier (Hình~\ref{fig:iris-fourier}). Với vân tay, cảm biến đa phổ (\tn{multispectral imaging}, MSI) của Lumidigm chụp ngón tay
+ảnh sang miền tần số bằng biến đổi Fourier (Hình~\ref{fig:iris-fourier}); mục 20.2.3 nêu rằng phân tích
+Fourier cũng phân biệt được mặt thật với một số loại vật giả nhờ cấu trúc mịn của khuôn mặt \cite{li2004}. Với vân tay, cảm biến đa phổ (\tn{multispectral imaging}, MSI) của Lumidigm chụp ngón tay
 dưới nhiều bước sóng ánh sáng để thu cả đặc điểm của lớp da bên dưới bề mặt (Hình~\ref{fig:msi-sensor}),
 thứ mà vật giả rất khó bắt chước. Với khuôn mặt, người ta theo dõi các
-chuyển động nhỏ, nháy mắt, hoặc yêu cầu người dùng làm một động tác. Những cách này hiệu quả với
-các kiểu tấn công đã biết, nhưng phần kết của chương cũng nhắc tới một câu hỏi còn bỏ ngỏ: các
-cách này có còn hiệu quả khi gặp một kiểu tấn công hoàn toàn mới hay không.
+chuyển động nhỏ, nháy mắt, hoặc yêu cầu người dùng làm một động tác. Phần kết của chương để ngỏ một
+câu hỏi: các cách này có còn hiệu quả khi gặp một kiểu tấn công hoàn toàn mới hay không.
 
-Mức kháng giả mạo của một hệ thống được các tác giả đo theo cách quen thuộc của xác thực sinh
-trắc. Hệ thống đặt một ngưỡng để quyết định mẫu là thật hay giả, và ở mỗi ngưỡng có
-thể mắc hai kiểu sai: nhận nhầm mẫu giả là thật (\tn{false accept}), hoặc từ chối nhầm mẫu thật vì
+Mức kháng giả mạo được đo như trong xác thực sinh trắc: ở mỗi ngưỡng quyết định, hệ thống có thể mắc hai kiểu sai: nhận nhầm mẫu giả là thật (\tn{false accept}), hoặc từ chối nhầm mẫu thật vì
 tưởng là giả (\tn{false reject}). Vẽ hai xác suất này theo nhau qua nhiều ngưỡng sẽ được đường ROC
-(\tn{Receiver Operator Characteristic}), giúp chọn ngưỡng hoạt động và so sánh các phương pháp với
-nhau. Tuy vậy, các tác giả cũng chỉ ra rằng chỉ nhìn vào đường ROC thì chưa đủ để kết luận hệ
-thống tốt hay xấu, vì ROC gộp mọi loại vật giả vào chung một nhóm. Chẳng hạn, nếu chỉ riêng vật
-giả bằng gelatin qua mặt được cảm biến, trong khi phần lớn mẫu thử là các vật liệu khác, thì số
-lượng mẫu của từng vật liệu sẽ làm đường ROC bị lệch và che đi việc vẫn còn một cách đủ sức đánh
-lừa hệ thống, nên thang đo có thể không phản ánh đúng mức an toàn thật sự.
+(\tn{Receiver Operator Characteristic}). Tuy vậy, các tác giả lưu ý ROC gộp mọi loại vật giả vào chung
+một nhóm: nếu chỉ riêng gelatin qua mặt được cảm biến mà phần lớn mẫu thử là vật liệu khác, đường ROC vẫn
+trông tốt và che đi một cách đủ sức đánh lừa hệ thống.
 
-Việc kiểm tra khả năng tổng quát hóa của hệ thống trước các kiểu tấn công và điều kiện thu mẫu
-chưa từng gặp về sau trở thành bài toán trung tâm của lĩnh vực chống giả mạo \cite{shao2019}, khi
-các bộ dữ liệu công khai và học sâu dần thay thế các quy tắc thủ công (Hình~\ref{fig:eras}). Bài báo nhóm chọn \cite{cao2025} thuộc hướng này.
+Khả năng tổng quát hóa trước kiểu tấn công và điều kiện thu mẫu chưa từng gặp về sau trở thành bài toán
+trung tâm của lĩnh vực \cite{shao2019}, khi bộ dữ liệu công khai và học sâu dần thay thế quy tắc thủ công
+(Hình~\ref{fig:eras}); bài báo nhóm chọn \cite{cao2025} thuộc hướng này. Ba khái niệm nền trên (dấu hiệu
+ở miền tần số, đường ROC gộp nhiều loại vật giả, tổng quát hóa trước điều kiện mới) là trục so sánh ở
+Chương~\ref{ch:comparison}.
 
 \begin{figure*}[!b]
 	\centering
@@ -90,7 +78,7 @@ các bộ dữ liệu công khai và học sâu dần thay thế các quy tắc 
 		lab/.style={text width=4.4cm,align=center,inner sep=1pt},
 		pill/.style={text=white,rounded corners=2pt,minimum width=4.4cm,minimum height=0.5cm,font=\small\bfseries}]
 		\def\dx{4.95}
-		\foreach \i/\c/\yr/\t in {0/eraA/2008/{Dấu hiệu thủ công},1/eraB/2012/{Bộ dữ liệu công khai đầu tiên},2/eraD/2019/{Học sâu, tổng quát hóa},3/hilite/2025/{Phân tích tần số của mô hình}}{
+		\foreach \i/\c/\yr/\t in {0/eraA/2008/{Dấu hiệu thủ công},1/eraB/2012/{Bộ dữ liệu công khai (CASIA-FASD)},2/eraD/2019/{Học sâu, tổng quát hóa},3/hilite/2025/{Phân tích tần số của mô hình}}{
 			\node[pill,fill=\c] at (\i*\dx,1.35) {\yr};
 			\node[lab] at (\i*\dx,-1.4) {\t};
 		}
@@ -100,6 +88,6 @@ các bộ dữ liệu công khai và học sâu dần thay thế các quy tắc 
 		\node at (3*\dx,0) {\figslot[2.3cm]{era-2025-freq.png}{3.6cm}{}};
 		\foreach \i in {0,1,2}{\draw[arr] ({\i*\dx+2.25},0) -- ({(\i+1)*\dx-2.25},0);}
 	\end{tikzpicture}
-	\caption{Sự phát triển của lĩnh vực chống giả mạo từ thời điểm chương sách xuất bản (2008) đến bài báo (2025). Nguồn ảnh: 2008 \cite{nixon2008}, 2012 \cite{yang2014}, 2019 \cite{shao2019}, 2025 \cite{cao2025}.}
+	\caption{Sự phát triển của lĩnh vực chống giả mạo từ thời điểm chương sách xuất bản (2008) đến bài báo (2025). Nguồn ảnh: 2008 \cite{nixon2008}, 2012 (ảnh mẫu CASIA-FASD, Hình 3 của \cite{yang2014}), 2019 \cite{shao2019}, 2025 \cite{cao2025}.}
 	\label{fig:eras}
 \end{figure*}

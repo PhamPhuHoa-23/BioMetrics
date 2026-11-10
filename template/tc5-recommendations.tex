@@ -4,38 +4,37 @@
 
 Về hiệu quả, nhóm đánh giá đóng góp thuyết phục nhất của bài báo là cách đo đường tắt, hơn là con số
 đứng đầu bảng. Mức hơn trên OCIM nhỏ (HTER trung bình 7,40\% so với 7,83\% của SA-FAS) và không kèm độ
-lệch chuẩn, nên riêng Bảng~\ref{tab:benchmark} chưa đủ để khẳng định phương pháp tốt hơn. Ngược lại, ba
-bằng chứng độc lập cùng chỉ một hướng: tỷ lệ tần số trội tăng từ mức 4\% đến 26\% lên 30\% đến 36\%
-(Hình~\ref{fig:cao-shortcut}), tỷ số ICC đảo chiều giữa miền nguồn và miền đích, và HTER giảm dần khi
-thêm từng thành phần (Bảng~\ref{tab:ablation}). Vì vậy nhóm tin vào cơ chế hơn là tin vào thứ hạng.
+lệch chuẩn, nên riêng Bảng~\ref{tab:benchmark} chưa đủ để khẳng định phương pháp tốt hơn. Bù lại, ba phép đo
+khác nhau cùng chiều: tỷ lệ tần số trội tăng lên 30\% đến 36\% (Hình~\ref{fig:cao-shortcut}), tỷ số ICC đảo chiều
+giữa miền nguồn và miền đích, và HTER giảm dần khi thêm từng thành phần (Bảng~\ref{tab:ablation}). Cả ba đến từ
+cùng một bài và mới là tương quan, nhưng đủ để nhóm tin vào hướng đi hơn là tin vào thứ hạng.
 
-Về tính thực tiễn, phương pháp phù hợp với bài toán mở khóa bằng khuôn mặt trên điện thoại: chỉ cần
-camera RGB thông thường, chỉ cần nhãn thật/giả, và bộ mã hóa chỉ gồm ba lớp đầu của ResNet-18. DFM
-chỉ chạy khi huấn luyện, nhưng theo công thức của SIM, đặc trưng của bộ giải mã vẫn cần khi suy luận,
-nên chi phí suy luận cao hơn mạng phân loại thuần; nhóm sẽ kiểm tra điểm này trên mã nguồn ở Seminar 2.
-So với cảm biến MSI ở chương 20, cách tiếp cận này rẻ hơn nhiều nhưng mất đi dấu hiệu vật lý: MSI đo
-trực tiếp tính chất quang học của da dưới bề mặt, còn bài báo chỉ dựa vào các chi tiết mịn trong ảnh,
-vốn dễ thay đổi khi camera nén ảnh hoặc đổi độ phân giải. Với hệ thống cần mức an toàn cao (cửa kiểm
-soát ra vào, thanh toán), nhóm cho rằng phương pháp nên đi kèm một tín hiệu phần cứng chứ không thay
-thế hoàn toàn.
+Về tính thực tiễn, phương pháp hợp với mở khóa bằng khuôn mặt trên điện thoại: chỉ cần camera RGB, chỉ cần
+nhãn thật/giả, bộ mã hóa chỉ gồm ba lớp đầu của ResNet-18. Chi phí suy luận cao hơn mạng phân loại thuần vì bộ
+giải mã vẫn chạy cho SIM (mục~\ref{sec:paper-method}). So với cảm biến MSI ở chương 20, cách này rẻ hơn nhiều nhưng
+mất dấu hiệu vật lý: MSI đo tính chất quang học của da dưới bề mặt, còn bài báo dựa vào chi tiết mịn trong ảnh,
+vốn dễ đổi khi camera nén ảnh hoặc đổi độ phân giải. Với hệ thống cần an toàn cao (kiểm soát ra vào, thanh toán),
+nhóm cho rằng phương pháp nên đi kèm một tín hiệu phần cứng chứ không thay thế hoàn toàn.
 
 \section{Đề xuất cải tiến hoặc ứng dụng}
 \label{sec:rec-proposals}
 
-\marginnote{\footnotesize\textbf{Vì sao HQ-WMCA?} Bộ dữ liệu này có sẵn nhiều kênh thu (màu, độ sâu, hồng ngoại gần, nhiệt) cho cùng một mẫu, nên thử được đề xuất mà không cần thu dữ liệu mới.}
-\textbf{Đề xuất chính: che phổ động trên dữ liệu đa phổ.} Ý tưởng kết hợp hai tài liệu: cảm biến MSI
-của chương 20 có nhiều bước sóng bổ sung cho nhau, và DFM của bài báo che dải mà mô hình đang dựa vào
-nhiều nhất. Nhóm đề xuất mở rộng DFM từ dải tần không gian sang cả kênh phổ. Với đầu vào nhiều kênh
-(ví dụ màu và hồng ngoại gần), ở mỗi bước huấn luyện ta thử che lần lượt $K$ cặp (kênh, dải tần), giữ
-lại mặt nạ làm mất mát tăng nhiều nhất, giống hệt cách chọn $\mathcal{M}'$ trong DFM. Lập luận kỹ thuật
-là: nếu mô hình chỉ dựa vào một kênh (chẳng hạn vân Moiré trong kênh màu), mặt nạ đó sẽ thường xuyên
-bị che, buộc mô hình học thêm dấu hiệu ở kênh khác. Khi đó, giống như với MSI, vật giả phải bắt chước
-đúng ở mọi kênh cùng lúc mới qua mặt được hệ thống. Thử nghiệm kiểm chứng có thể làm trên HQ-WMCA với
-giao thức bỏ một kiểu tấn công, so sánh với DFM chỉ trên ảnh màu.
+\marginnote{\footnotesize\textbf{Vì sao HQ-WMCA?} Mỗi mẫu có sẵn ảnh màu, độ sâu, nhiệt, và ảnh hồng ngoại gần cùng hồng ngoại sóng ngắn (SWIR) ở nhiều bước sóng \cite{mostaani2020}, gần nhất với dữ liệu đa phổ của chương 20, nên thử được mà không cần thu dữ liệu mới.}
+\textbf{Đề xuất chính: che phổ động trên dữ liệu đa phổ.} Đề xuất ghép hai ý của hai tài liệu: MSI dùng nhiều bước
+sóng bổ sung cho nhau, còn DFM che dải mà mô hình đang dựa vào nhiều nhất. Nhóm mở rộng mặt nạ của DFM từ dải tần
+không gian sang cặp (kênh phổ $c$, dải tần $\mathcal{B}_i$). Ở mỗi bước, với từng mẫu, chọn ngẫu nhiên $K$ cặp, che
+cặp đó trên đặc trưng của kênh $c$, và giữ mặt nạ làm $\mathcal{L}_{\mathrm{CE}}$ lớn nhất, đúng như cách chọn
+$\mathcal{M}'$. Chi phí huấn luyện vẫn là $K$ lần chạy phần sau của mạng mỗi mẫu, không tăng theo số kênh.
 
-\textbf{Đề xuất phụ: đánh giá theo từng kiểu tấn công và theo độ phân giải.} Để trả lời hạn chế ở
-mục~\ref{sec:eval-limits}, nhóm đề xuất báo cáo HTER riêng cho từng kiểu tấn công (ảnh in, video phát
-lại) trên OCIM, đúng như lời khuyên của chương 20 về việc không gộp mọi vật giả vào một đường ROC, và
-thử lại mô hình khi ảnh đầu vào bị thu nhỏ hoặc nén JPEG ở nhiều mức. Nếu tỷ lệ tần số trội và AUC
-giảm mạnh khi đổi độ phân giải, có thể chia dải tần trong DFM theo tần số chuẩn hóa thay vì theo chỉ
-số điểm ảnh, và thêm phép đổi cỡ ngẫu nhiên khi huấn luyện.
+\emph{Lập luận.} Nếu mô hình chỉ dựa vào một kênh (chẳng hạn vân Moiré trong ảnh màu), mặt nạ trên kênh đó sẽ liên tục
+được chọn, buộc mô hình học thêm dấu hiệu ở kênh khác. Khi đó, giống MSI, vật giả phải đúng ở mọi kênh cùng lúc mới
+qua mặt được hệ thống. \emph{Giả thuyết kiểm chứng được:} trên giao thức bỏ một kiểu tấn công của HQ-WMCA, ACER trung
+bình giảm và độ lệch chuẩn giữa các kiểu tấn công (hiện $\pm10{,}2$ điểm) thu hẹp so với hai mốc so sánh: DFM chỉ trên
+ảnh màu, và mạng hai nhánh màu và độ sâu dùng hàm mất mát tập trung xuyên kênh của George và Marcel \cite{george2021}. Kết quả báo
+cáo trung bình và độ lệch chuẩn qua ít nhất ba lần huấn luyện, vì HQ-WMCA nhỏ và dao động lớn. \emph{Rủi ro:} che đúng
+kênh mang tín hiệu thật (ví dụ hồng ngoại với mặt nạ 3D) có thể làm mô hình yếu đi; khi đó giới hạn mỗi bước chỉ che
+một kênh và giữ lại kênh màu làm gốc.
+
+\textbf{Đề xuất phụ: đánh giá theo kiểu tấn công và độ phân giải.} Báo cáo HTER riêng cho ảnh in và video phát lại trên
+OCIM, đúng lời khuyên của chương 20 về việc không gộp mọi vật giả vào một đường ROC, và thử mô hình khi ảnh bị thu nhỏ
+hoặc nén JPEG; nếu AUC giảm mạnh, chia dải tần của DFM theo tần số chuẩn hóa thay vì theo chỉ số điểm ảnh.

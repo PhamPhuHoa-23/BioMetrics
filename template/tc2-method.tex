@@ -2,9 +2,7 @@
 \section{Động lực và các nghiên cứu liên quan}
 \label{sec:paper-why}
 
-Nhận diện khuôn mặt đã trở thành cách xác thực danh tính quen thuộc, và cùng với đó là các tấn công trình diễn (\tn{presentation attack}, hay tấn công giả mạo) làm đánh lừa hệ thống bằng ảnh in, video phát lại hoặc mặt nạ. Các phương pháp chống giả mạo khuôn mặt (\tn{face anti-spoofing}, FAS) đi từ đặc trưng thủ công như LBP và HoG đến học sâu \cite{cao2025}. Những công trình đầu tiên giả định dữ liệu huấn luyện và kiểm tra độc lập, cùng phân bố, tức thiết bị thu và môi trường giống nhau. Ngoài đời, giả định này không đúng: ảnh khuôn mặt được thu với nhiều tư thế, cảnh nền và chủng tộc khác nhau, nên mô hình thường kém đi khi gặp miền dữ liệu mới.
-
-Để giảm khoảng cách giữa các miền, theo bài báo, các nghiên cứu về tổng quát hóa đi theo hai hướng. Về dữ liệu, các kỹ thuật tăng cường dữ liệu làm đa dạng đặc trưng khi huấn luyện, chẳng hạn IADG tạo ra nhiều đặc trưng phong cách để huấn luyện bộ phân loại ít nhạy với phong cách. Về tối ưu, học meta, mất mát đối kháng miền và học tương phản được dùng để tìm một không gian đặc trưng bất biến theo miền, chẳng hạn AMEL kết hợp học meta với hỗn hợp các chuyên gia, còn UDG-FAS dùng học tương phản. Nhiều phương pháp căn chỉnh đặc trưng trong nhóm này cần nhãn miền định nghĩa trước \cite{cao2025}.
+Chống giả mạo khuôn mặt (\tn{face anti-spoofing}, FAS) phát hiện tấn công trình diễn (\tn{presentation attack}) bằng ảnh in, video phát lại hoặc mặt nạ, và đã đi từ đặc trưng thủ công như LBP, HoG đến học sâu \cite{cao2025}. Các công trình đầu giả định dữ liệu huấn luyện và kiểm tra cùng phân bố; ngoài đời thiết bị, tư thế, cảnh nền khác nhau nên mô hình kém đi trên miền mới. Theo bài báo, nghiên cứu tổng quát hóa đi theo hai hướng: tăng cường dữ liệu (như IADG) và tối ưu để tìm đặc trưng bất biến theo miền bằng học meta, đối kháng miền hay học tương phản (như AMEL, UDG-FAS); nhiều phương pháp căn chỉnh đặc trưng cần nhãn miền định nghĩa trước.
 
 Bài báo chỉ ra điểm các hướng trên bỏ qua: mạng nơ-ron có xu hướng học biểu diễn dễ nhất để giảm mất mát \tn{cross-entropy} nhị phân, nên chỉ nắm được một phần về tấn công. Những biểu diễn đơn giản như vậy gọi là đường tắt (\tn{shortcut}), và theo các nghiên cứu được bài báo dẫn, mô hình lớn hơn hay tăng cường dữ liệu không dễ khắc phục được. Với FAS, sự khác biệt giữa mặt thật và mặt giả chủ yếu là nhiễu mịn thể hiện rõ ở miền tần số, và các nghiên cứu về đường tắt đã chỉ ra mạng thường dựa vào một dải tần hạn chế. Theo các tác giả, chưa có công trình nào xét tổng quát hóa của FAS từ góc nhìn đường tắt tần số. Hình~\ref{fig:cao-why} là minh họa của họ: SSDG giữ được khoảng 90\% AUC trên miền nguồn chỉ với 10\% số tần số trội, tức mô hình dựa vào một dải hẹp, trong khi phương pháp của bài báo dùng dải tần rộng hơn và đạt AUC cao hơn trên miền đích.
 
@@ -29,8 +27,8 @@ và mặt giả chủ yếu là các chi tiết nhiễu mịn như vân Moiré. 
 từng tần số khỏi ảnh bằng biến đổi Fourier và ghi lại mức tăng của hàm mất mát \tn{cross-entropy}
 (Thuật toán 1 của bài báo). Tần số nào làm mất mát tăng nhiều nhất thì mô hình phụ thuộc vào nó
 nhiều nhất. Giữ lại các tần số theo thứ tự đó cho đến khi AUC trên miền nguồn đạt 90\% thì được tập
-tần số trội. Theo bài báo, SSDG, SSAN và SA-FAS chỉ cần khoảng 5\% đến 15\%
-số tần số để đạt 90\% AUC trên miền nguồn, nhưng AUC trên miền đích thấp hơn nhiều, và dải tần được
+tần số trội. Theo bài báo, SSDG, SSAN và SA-FAS phần lớn chỉ cần khoảng 5\% đến 15\%
+số tần số (giá trị trên Hình~\ref{fig:cao-shortcut} nằm trong khoảng 4\% đến 26\%) để đạt 90\% AUC trên miền nguồn, nhưng AUC trên miền đích thấp hơn nhiều, và dải tần được
 chọn còn thay đổi theo từng mô hình và dữ liệu huấn luyện (Hình~\ref{fig:cao-shortcut}).
 
 \sidefig{fig:cao-shortcut}{Tần số trội của các phương pháp trước và của bài báo}{Tần số trội mà từng phương pháp học được trên bốn giao thức OCIM. R là tỷ lệ tần số trội trên tổng số tần số, A là AUC trên miền đích khi chỉ giữ các tần số trội. Nguồn: Hình 3 của \cite{cao2025}.}
@@ -112,11 +110,13 @@ kênh. Sau khi chiếu đặc trưng trung gian của hai bên vào cùng một 
 	\boldsymbol{F}''=\mathcal{F}^{-1}\bigl(\mathcal{F}(\boldsymbol{F}')\odot\tilde{\boldsymbol{r}}\bigr)+\boldsymbol{F}',
 \]
 Kênh nào có nhiều phong cách thì $\boldsymbol{r}$ lớn, trọng số $\tilde{\boldsymbol{r}}$ nhỏ, nên kênh đó bị
-giảm trọng số. Đặc trưng $\boldsymbol{F}''$ được đưa vào bộ phân loại nhị phân.
+giảm trọng số. Đặc trưng $\boldsymbol{F}''$ được đưa vào bộ phân loại nhị phân. Khi suy luận, DFM tắt nên
+$\boldsymbol{F}'=\boldsymbol{F}$; còn SIM vẫn cần $\boldsymbol{E}_{\mathrm{dec}}$, nên theo công thức thì bộ giải mã vẫn phải chạy
+(bài báo không nói rõ điểm này; nhóm sẽ kiểm trên mã nguồn ở Seminar 2).
 
 \subsection*{Hàm mất mát và cài đặt}
 
-\marginnote{\footnotesize\textbf{Cài đặt.} Ảnh được chuẩn hóa về $[-1,1]$, cắt ngẫu nhiên, đổi cỡ $256\times256$ và lật ngang ngẫu nhiên. Bộ tối ưu là AdamW, tốc độ học cố định $10^{-4}$, giảm trọng số $5\times10^{-5}$.}
+\marginnote{\footnotesize\textbf{Cài đặt.} Ảnh được chuẩn hóa về $[-1,1]$, cắt ngẫu nhiên, đổi cỡ $256\times256$ và lật ngang ngẫu nhiên. Bộ tối ưu là AdamW, tốc độ học cố định $10^{-4}$, giảm trọng số $5\times10^{-5}$. Theo phụ lục, $P=16$, $K=4$, huấn luyện trên một GPU RTX 2080 Ti \cite{cao2025supp}.}
 Mất mát tổng kết hợp ba thành phần,
 $\mathcal{L}_{\mathrm{Total}}=\mathcal{L}_{\mathrm{CE}}+\lambda_1\mathcal{L}_{\mathrm{FR}}+\lambda_2\mathcal{L}_{\mathrm{ST}}$
 với $\lambda_1=1{,}0$ và $\lambda_2=0{,}1$.
@@ -135,7 +135,7 @@ báo nêu giảm 0,75 điểm HTER và tăng 0,56 điểm AUC, và theo bài bá
 	\refstepcounter{table}
 	\addcontentsline{lot}{table}{\protect\numberline{\thetable}Kết quả trên giao thức OCIM}
 	\label{tab:benchmark}
-	\textbf{Bảng \thetable. HTER (\%) và AUC (\%) trên giao thức OCIM; ô tô màu và in đậm là kết quả tốt nhất trong cột. Trích từ Bảng 1 của \cite{cao2025}.}\par\medskip
+	\textbf{Bảng \thetable. HTER (\%) và AUC (\%) trên giao thức OCIM; ô tô màu và in đậm là kết quả tốt nhất trong cột. Trích từ Bảng 1 của \cite{cao2025}; số tham khảo của bài gốc đã được lược bỏ.}\par\medskip
 	\footnotesize
 	\setlength{\tabcolsep}{4pt}
 	
@@ -145,21 +145,21 @@ báo nêu giảm 0,75 điểm HTER và tăng 0,56 điểm AUC, và theo bài bá
 		\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}
 		Phương pháp & Hội nghị & HTER & AUC & HTER & AUC & HTER & AUC & HTER & AUC & HTER & AUC\\
 		\midrule
-		MADDG [64] & CVPR'19 & 17,69 & 88,06 & 24,50 & 84,51 & 22,19 & 84,99 & 27,98 & 80,02 & 23,09 & 84,40\\
-		DR-MD-Net [71] & CVPR'20 & 17,02 & 90,10 & 19,68 & 87,43 & 20,87 & 86,72 & 25,02 & 81,47 & 20,65 & 86,43\\
-		SSDG [27] & CVPR'20 & 7,38 & 97,17 & 10,44 & 95,94 & 11,71 & 96,59 & 15,61 & 91,54 & 11,29 & 95,31\\
-		RFM [65] & AAAI'20 & 13,89 & 93,98 & 20,27 & 88,16 & 17,30 & 90,48 & 16,45 & 91,16 & 16,98 & 90,95\\
-		NAS-FAS [87] & TPAMI'20 & 19,53 & 88,63 & 16,54 & 90,18 & 14,51 & 93,84 & 13,80 & 93,43 & 16,10 & 91,52\\
-		D2AM [10] & AAAI'21 & 12,70 & 95,66 & 20,98 & 85,58 & 15,43 & 91,22 & 15,27 & 90,87 & 16,10 & 90,83\\
-		ANRL [45] & ACMMM'21 & 10,83 & 96,75 & 17,83 & 89,26 & 16,03 & 91,04 & 15,67 & 91,90 & 15,09 & 92,24\\
-		AMEL [95] & ACMMM'22 & 10,23 & 96,62 & 11,88 & 94,39 & 18,60 & 88,79 & 11,31 & 93,96 & 13,00 & 93,44\\
-		LMFD-PAD [16] & WACV'22 & 10,48 & 94,55 & 12,50 & 94,17 & 18,49 & 84,72 & 12,41 & 94,95 & 13,47 & 92,10\\
-		SSAN [76] & CVPR'22 & 6,67 & 98,75 & 10,00 & 96,67 & 8,88 & 96,79 & 13,72 & 93,63 & 9,82 & 96,46\\
-		PatchNet [70] & CVPR'22 & 7,10 & 98,46 & 11,33 & 94,58 & 14,60 & 92,51 & 11,82 & 95,07 & 11,21 & 95,16\\
-		SA-FAS [68] & CVPR'23 & 5,95 & 96,55 & 8,78 & 95,37 & 6,58 & 97,54 & 10,00 & 96,23 & 7,83 & 96,42\\
-		UDG-FAS [46] & ICCV'23 & 5,95 & 98,47 & 9,82 & 96,76 & 5,86 & 98,62 & 10,97 & 95,36 & 8,15 & 97,30\\
-		CF-PAD [15] & WACV'24 & 8,11 & 96,43 & 11,78 & 95,64 & 16,50 & 91,50 & \cellcolor{bestcell}\textbf{9,87} & 95,13 & 11,57 & 94,68\\
-		HPDR [25] & CVPR'24 & \cellcolor{bestcell}\textbf{2,50} & \cellcolor{bestcell}\textbf{98,82} & 10,18 & 95,03 & 6,87 & 96,63 & 17,91 & 90,72 & 9,37 & 95,30\\
+		MADDG & CVPR'19 & 17,69 & 88,06 & 24,50 & 84,51 & 22,19 & 84,99 & 27,98 & 80,02 & 23,09 & 84,40\\
+		DR-MD-Net & CVPR'20 & 17,02 & 90,10 & 19,68 & 87,43 & 20,87 & 86,72 & 25,02 & 81,47 & 20,65 & 86,43\\
+		SSDG & CVPR'20 & 7,38 & 97,17 & 10,44 & 95,94 & 11,71 & 96,59 & 15,61 & 91,54 & 11,29 & 95,31\\
+		RFM & AAAI'20 & 13,89 & 93,98 & 20,27 & 88,16 & 17,30 & 90,48 & 16,45 & 91,16 & 16,98 & 90,95\\
+		NAS-FAS & TPAMI'20 & 19,53 & 88,63 & 16,54 & 90,18 & 14,51 & 93,84 & 13,80 & 93,43 & 16,10 & 91,52\\
+		D2AM & AAAI'21 & 12,70 & 95,66 & 20,98 & 85,58 & 15,43 & 91,22 & 15,27 & 90,87 & 16,10 & 90,83\\
+		ANRL & ACMMM'21 & 10,83 & 96,75 & 17,83 & 89,26 & 16,03 & 91,04 & 15,67 & 91,90 & 15,09 & 92,24\\
+		AMEL & ACMMM'22 & 10,23 & 96,62 & 11,88 & 94,39 & 18,60 & 88,79 & 11,31 & 93,96 & 13,00 & 93,44\\
+		LMFD-PAD & WACV'22 & 10,48 & 94,55 & 12,50 & 94,17 & 18,49 & 84,72 & 12,41 & 94,95 & 13,47 & 92,10\\
+		SSAN & CVPR'22 & 6,67 & 98,75 & 10,00 & 96,67 & 8,88 & 96,79 & 13,72 & 93,63 & 9,82 & 96,46\\
+		PatchNet & CVPR'22 & 7,10 & 98,46 & 11,33 & 94,58 & 14,60 & 92,51 & 11,82 & 95,07 & 11,21 & 95,16\\
+		SA-FAS & CVPR'23 & 5,95 & 96,55 & 8,78 & 95,37 & 6,58 & 97,54 & 10,00 & 96,23 & 7,83 & 96,42\\
+		UDG-FAS & ICCV'23 & 5,95 & 98,47 & 9,82 & 96,76 & 5,86 & 98,62 & 10,97 & 95,36 & 8,15 & 97,30\\
+		CF-PAD & WACV'24 & 8,11 & 96,43 & 11,78 & 95,64 & 16,50 & 91,50 & \cellcolor{bestcell}\textbf{9,87} & 95,13 & 11,57 & 94,68\\
+		HPDR & CVPR'24 & \cellcolor{bestcell}\textbf{2,50} & \cellcolor{bestcell}\textbf{98,82} & 10,18 & 95,03 & 6,87 & 96,63 & 17,91 & 90,72 & 9,37 & 95,30\\
 		\midrule
 		\cellcolor{ourrow}Bài báo (Cao \& Ma) & \cellcolor{ourrow}WACV'25 & \cellcolor{ourrow}5,95 & \cellcolor{ourrow}98,52 & \cellcolor{bestcell}\textbf{7,33} & \cellcolor{bestcell}\textbf{97,86} & \cellcolor{bestcell}\textbf{5,45} & \cellcolor{bestcell}\textbf{98,77} & \cellcolor{ourrow}10,88 & \cellcolor{bestcell}\textbf{96,29} & \cellcolor{bestcell}\textbf{7,40} & \cellcolor{bestcell}\textbf{97,86}\\
 		\bottomrule
@@ -195,7 +195,7 @@ các đường tắt thay đổi trong lúc huấn luyện, và việc chọn m�
 \end{margintable}
 
 Bằng chứng trực tiếp cho tác động lên đường tắt nằm ở Hình~\ref{fig:cao-shortcut}: tỷ lệ tần số trội
-của bài báo là 30\% đến 36\% ở bốn giao thức, trong khi các phương pháp trước chủ yếu ở mức 4\% đến
+của bài báo là 30\% đến 36\% ở bốn giao thức, trong khi các phương pháp trước chỉ từ 4\% đến
 26\%. Nói cách khác, mô hình dựa vào dải tần rộng hơn, và AUC trên miền đích khi chỉ giữ các tần số
 trội cũng cao hơn ở cả bốn giao thức.
 

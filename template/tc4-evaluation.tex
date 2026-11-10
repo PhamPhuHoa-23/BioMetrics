@@ -4,12 +4,15 @@
 
 Điểm mạnh đầu tiên là lập luận của bài báo có phép đo đi kèm, chứ không dừng ở giả thuyết. Việc mô hình
 dựa vào một dải tần hẹp được đo bằng Thuật toán 1, và phương pháp mới cho tỷ lệ tần số trội 30\% đến
-36\% ở bốn giao thức, trong khi các phương pháp trước chủ yếu ở mức 4\% đến 26\% (Hình~\ref{fig:cao-shortcut}).
+36\% ở bốn giao thức, trong khi các phương pháp trước chỉ từ 4\% đến 26\% (Hình~\ref{fig:cao-shortcut}).
 Phân tích \tn{intra-class correlation} (ICC) bổ sung một góc nhìn khác: so với SSDG, đặc trưng của
 phương pháp mới kém tách lớp hơn trên miền nguồn nhưng tách lớp tốt hơn trên miền đích ở cả bốn giao thức.
 Ở giao thức O\&M\&I $\to$ C, tỷ số ICC của SSDG so với phương pháp mới là hơn 4,0 trên miền nguồn nhưng chỉ
-còn khoảng 0,5 trên miền đích \cite{cao2025}. Hiện tượng này khớp với cách các tác giả giải thích: SSDG dựa
-vào đường tắt nên tách tốt dữ liệu đã thấy nhưng không mang sang miền mới.
+còn khoảng 0,5 trên miền đích \cite{cao2025}. Phụ lục bổ sung góc nhìn theo thời gian: trong 8.000 vòng lặp đầu, độ
+lệch chuẩn mật độ phổ gradient giữa các dải tần của phương pháp giảm dần, còn của SSDG đứng ở mức cao \cite{cao2025supp}.
+Các phép đo này cùng chiều với giải thích của tác giả: SSDG dựa vào đường tắt nên tách tốt dữ liệu đã thấy nhưng không
+mang sang miền mới. Tuy vậy đây vẫn là tương quan; chính bài báo viết SSDG ``có lẽ'' dựa vào đường tắt, và không có thí
+nghiệm bỏ riêng DFM rồi đo lại tỷ lệ tần số trội.
 
 \marginnote{\footnotesize\textbf{Chi phí.} Thuật toán 1 cần một lần chạy mạng cho mỗi tần số của mỗi mẫu. DFM chỉ chọn ngẫu nhiên $K$ mặt nạ ở mỗi bước và chỉ chạy khi huấn luyện \cite{cao2025}.}
 Điểm mạnh thứ hai là phương pháp chỉ cần nhãn thật/giả. Nhiều phương pháp căn chỉnh đặc trưng cần định
@@ -18,10 +21,8 @@ dụng cho dữ liệu thu từ nhiều nguồn chưa được gán nhãn miền
 Thuật toán 1 bằng một phép chọn trong số $K$ mặt nạ và chỉ hoạt động khi huấn luyện, còn bộ mã hóa vẫn
 chỉ là ba lớp đầu của ResNet-18.
 
-Điểm mạnh thứ ba là mỗi thành phần đều có đóng góp riêng và có biến thể thay thế được thử để loại trừ.
-Qua bảng cắt bỏ (Bảng~\ref{tab:ablation}), HTER trung bình giảm dần từ 14,95\% xuống 12,00\%, 9,32\% rồi
-7,40\% khi thêm lần lượt tái tạo tần số, DFM và SIM. Các thiết kế thay thế (tái tạo ảnh RGB, mặt nạ cố định,
-mặt nạ ngẫu nhiên) đều có AUC thấp hơn bản đầy đủ, nghĩa là lựa chọn ảnh xám và lựa chọn mặt nạ theo mất mát
+Điểm mạnh thứ ba là mỗi thành phần có đóng góp riêng (Bảng~\ref{tab:ablation}), và các thiết kế thay thế (tái tạo
+ảnh RGB, mặt nạ cố định, mặt nạ ngẫu nhiên) đều kém bản đầy đủ, nên lựa chọn ảnh xám và chọn mặt nạ theo mất mát
 đều có tác dụng.
 
 Cuối cùng, hướng đi được kiểm chứng trên nhiều tình huống, không chỉ OCIM. Trên HQ-WMCA, với các kiểu tấn
@@ -78,11 +79,11 @@ xấp xỉ nhau; cách chia khác có thể cho kết quả khác, và phần ch
 
 \subsection*{Vấn đề còn bỏ ngỏ}
 
-Bài báo không có mục riêng về hạn chế; phần kết chỉ tóm lại đóng góp. Từ những gì đã trình bày, ít nhất
-còn ba câu hỏi chưa được trả lời. Một là chi phí: mỗi mẫu huấn luyện phải lọc đặc trưng và tính mất mát
-cho $K$ mặt nạ, và bài báo không nêu thời gian huấn luyện hay ảnh hưởng của $K$ trong phần chính. Hai là
-độ bền khi điều kiện thu thay đổi theo hướng khác phong cách: ảnh đầu vào bị đổi cỡ về $256\times256$ và cắt ngẫu nhiên, trong khi dấu vết ở tần số cao như
-vân Moiré có thể thay đổi theo kích thước ảnh, và phần chính của bài báo không thử các độ phân giải khác. Ba là phạm vi áp
-dụng: thử nghiệm chỉ gồm các bộ dữ liệu công khai (OCIM và HQ-WMCA), chưa có thử nghiệm triển khai
-trên thiết bị hay quy trình thật, nên mức tin cậy khi gặp kiểu tấn công thực sự mới vẫn là câu hỏi mở,
-giống như câu hỏi mà chương 20 nêu ra ở phần kết.
+Phụ lục của bài báo tự nêu hai hạn chế: phương pháp có thể không tổng quát hóa khi khác biệt thật/giả ở miền đích
+khác hẳn những gì có trong dữ liệu nguồn, và vẫn dễ bị tấn công đối kháng như các bộ phân loại ảnh khác
+\cite{cao2025supp}. Nhóm thấy còn ba câu hỏi nữa. Một là chi phí: mỗi mẫu huấn luyện phải lọc đặc trưng và tính mất
+mát cho $K$ mặt nạ; phụ lục chỉ cho $K=4$, không có thời gian huấn luyện hay khảo sát theo $K$. Hai là độ bền khi điều
+kiện thu thay đổi theo hướng khác phong cách: ảnh bị đổi cỡ về $256\times256$, trong khi dấu vết tần số cao như vân Moiré
+thay đổi theo kích thước ảnh, và cả bài lẫn phụ lục không thử độ phân giải hay mức nén khác. Ba là phạm vi áp dụng:
+thử nghiệm chỉ gồm bộ dữ liệu công khai, chưa có thử nghiệm triển khai trên thiết bị thật, nên mức tin cậy trước kiểu
+tấn công thực sự mới vẫn là câu hỏi mở, giống câu hỏi chương 20 nêu ở phần kết.

@@ -9,6 +9,12 @@ sóng khác nhau xuyên vào da ở những độ sâu khác nhau (Hình~\ref{fi
 được cả thông tin ở lớp da bên dưới, và cảm biến dùng thông tin đó để phân biệt da người với vật
 liệu giả.
 
+\begin{marginfigure}
+	\includegraphics[width=\marginparwidth]{fig-msi-skin.png}
+	\caption{Ánh sáng xuyên vào da theo bước sóng (trái) và khoảng cách đầu thu (phải). Nguồn: Hình 1 của \cite{kim2018}.}
+	\label{fig:msi-sensor}
+\end{marginfigure}
+
 \subsection*{Cấu trúc bên dưới lớp da}
 
 \begin{marginfigure}
@@ -24,9 +30,9 @@ khác, bên dưới da còn có một vân tay bên trong, cùng dạng với v�
 cứu cho thấy ở bước sóng 850 nm có một vùng phản xạ mạnh nằm khoảng 500~$\mu$m dưới mỗi gờ vân,
 và hoa văn này vẫn còn khi bề mặt bị ép biến dạng hoặc bị nếp nhăn che mất. Vì cảm biến đo được
 tính chất quang học của lớp da bên dưới, các tác giả cho rằng nó phân biệt tốt giữa da người sống
-và vật giả.
+và vật giả (Hình~\ref{fig:skin-layers}).
 
-\sidefig{fig:skin-layers}{Vân tay bên ngoài và bên trong của da}{Da có một vân tay bên ngoài và một vân tay bên trong, mỗi lớp cho một loại thông tin riêng. Nguồn: \cite{hid2022}.}
+\sidefig[4.2cm]{fig:skin-layers}{Vân tay bên ngoài và bên trong của da}{Da có một vân tay bên ngoài và một vân tay bên trong, mỗi lớp cho một loại thông tin riêng. Nguồn: \cite{hid2022}.}
 \medskip
 \noindent\includegraphics[width=\textwidth]{fig-hid-skin-full.png}
 \medskip
@@ -156,7 +162,12 @@ liệu thô, vừa phân tích chính dữ liệu đó để kết luận mẫu 
 
 Dữ liệu đa phổ mang hai loại thông tin giúp phân biệt vật giả. Về phổ, màu da người nằm trong một khoảng hẹp và khác nhiều vật liệu, đồng thời hemoglobin hấp thụ ánh sáng khác nhau theo bước sóng, nên có thể nhận ra mẫu có máu hay không. Về kết cấu, vật giả mỏng và trong suốt đặt lên ngón tay thật tạo ra hoa văn chồng chéo bất thường \cite{rowe2008}.
 
-Phần phát hiện vật giả gồm các bước sau. Chương 20 chỉ nói mỗi ảnh được xử lý bằng \tn{wavelet} để lấy đặc trưng về phổ và kết cấu; chi tiết nằm trong bài của cùng nhóm tác giả \cite{rowe2008}. Mỗi bộ ảnh thô được biến đổi bằng wavelet phức hai cây (\tn{dual-tree complex wavelet}), độ lớn các hệ số được cộng theo cả sáu hướng phân rã, rồi gom thành histogram cho từng ảnh thô ở từng mức phân rã, và mỗi histogram được tóm tắt bằng hai phân vị (30 và 70). Toàn bộ các giá trị này tạo thành một vector biến dùng để phân loại. Một biến thể của phân biệt tuyến tính Fisher (\tn{Fisher's linear discriminant}), huấn luyện trên một tập dữ liệu huấn luyện, tạo ra tám đặc trưng dùng để phân loại. Khi kiểm tra, chương dùng hiệu giữa bình phương khoảng cách Euclid tới trung bình của lớp vật giả và tới trung bình của lớp người thật.
+Phần phát hiện vật giả gồm các bước sau. Chương 20 chỉ nói mỗi ảnh được xử lý bằng \tn{wavelet} để lấy đặc trưng về phổ và kết cấu; chi tiết nằm trong bài của cùng nhóm tác giả \cite{rowe2008}. Mỗi bộ ảnh thô được biến đổi bằng wavelet phức hai cây (\tn{dual-tree complex wavelet}), độ lớn các hệ số được cộng theo cả sáu hướng phân rã, rồi gom thành histogram cho từng ảnh thô ở từng mức phân rã, và mỗi histogram được tóm tắt bằng hai phân vị (30 và 70). Toàn bộ các giá trị này tạo thành vector $\boldsymbol{v}$. Một biến thể của phân biệt tuyến tính Fisher (\tn{Fisher's linear discriminant}), huấn luyện trên tập huấn luyện, chiếu $\boldsymbol{v}$ thành tám đặc trưng $\boldsymbol{z}=\boldsymbol{W}^{\top}\boldsymbol{v}\in\mathbb{R}^{8}$, với $\boldsymbol{W}$ chọn sao cho hai lớp tách nhau nhất. Khi kiểm tra, chương dùng hiệu giữa bình phương khoảng cách Euclid tới trung bình lớp vật giả $\boldsymbol{\mu}_s$ và lớp người thật $\boldsymbol{\mu}_p$; nhóm viết lại mô tả bằng lời của chương thành
+\[
+	s(\boldsymbol{v})=\lVert\boldsymbol{z}-\boldsymbol{\mu}_s\rVert_2^2-\lVert\boldsymbol{z}-\boldsymbol{\mu}_p\rVert_2^2,
+	\qquad \text{mẫu được nhận là thật nếu } s(\boldsymbol{v})>\tau .
+\]
+Điểm $s$ càng lớn thì mẫu càng gần lớp người thật; thay đổi ngưỡng $\tau$ cho ra từng điểm trên đường ROC. Toàn bộ quy trình gồm ba tầng: chiếu sáng đa phổ (Hình~\ref{fig:msi-light}), đặc trưng wavelet, rồi bộ phân loại tuyến tính.
 
 Chương dùng hiệu này để tính sự đánh đổi giữa hai tỷ lệ. \tn{TAR} là tỷ lệ mẫu của người thật được
 nhận đúng, đại diện cho sự thuận tiện của người dùng. \tn{FAR} là tỷ lệ vật giả bị nhận nhầm là thật,
@@ -169,4 +180,4 @@ TAR cao hơn thì phải đánh đổi bằng khả năng phát hiện vật gi�
 vật giả (latex, silicone, Play-Doh, đất sét, cao su, keo, nhựa, gelatin, băng dính và các ngón tay giả
 (\tn{prosthetic})), thu về 17\,454 ảnh ngón tay thật và 27\,486 ảnh vật giả. Ở điểm vận hành có TAR là 99,5\%
 thì FAR tổng thể chỉ khoảng 0,9\%, và không loại vật giả nào có FAR vượt quá 15\%. Từ đó các tác giả
-kết luận MSI có thể phát hiện giả mạo rất mạnh mà ít ảnh hưởng đến người dùng thật.
+kết luận MSI có thể phát hiện giả mạo rất mạnh mà ít ảnh hưởng đến người dùng thật. Hình~\ref{fig:spoof-msu} là một vật giả thuộc loại được dùng để thử các máy quét như vậy.

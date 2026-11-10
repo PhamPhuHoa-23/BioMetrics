@@ -3,18 +3,21 @@
 \label{sec:relation-inherit}
 
 Hai tài liệu cùng giải một bài toán: phân biệt mẫu đến từ người thật với mẫu đến từ vật giả. Bài báo
-\cite{cao2025} không trích dẫn chương 20 \cite{nixon2008}, và hai bên xử lý hai loại dữ liệu khác nhau (vân tay
-và mống mắt trong chương, ảnh khuôn mặt trong bài báo), nên không thể nói bài báo thừa kế kỹ thuật MSI. Mối
-liên hệ nằm ở ý tưởng chung và ở chuỗi nghiên cứu nối hai bên.
+\cite{cao2025} không trích dẫn chương 20 \cite{nixon2008} và không dùng phần cứng đa phổ, nên bài báo không kế thừa
+chính cảm biến MSI. Điều được kế thừa là ý tưởng phát hiện vật giả trong miền tần số, và ý tưởng này nối hai bên bằng
+một tài liệu mà cả hai cùng trích.
 
-Ý tưởng chung là thông tin phân biệt thật/giả nằm ở các chi tiết mịn mà vật giả khó tái tạo, và miền tần số là nơi
-chi tiết đó lộ ra. Chương 20 minh họa bằng mống mắt: ảnh in có cấu trúc mịn khác mống mắt thật và khác biệt
-hiện rõ trong phổ Fourier (Hình~\ref{fig:iris-fourier}). Với khuôn mặt, chuỗi ý tưởng này được tiếp nối: Li và cộng sự
-(2004) dùng tỷ lệ năng lượng tần số cao trong phổ Fourier để nhận ra ảnh khuôn mặt in \cite{li2004}, Patel và cộng sự
-(2016) phân tích vân Moiré và các méo ảnh khi thu lại từ màn hình \cite{patel2016}. Cả hai đều có trong danh sách tham khảo của bài báo \cite{cao2025}, nơi các tác giả mô tả
-sự khác biệt giữa mặt thật và mặt giả là nhiễu mịn như vân Moiré, rõ nhất ở miền tần số. Bài báo
-phát triển điểm này theo một hướng mới: thay vì hỏi tần số nào phân biệt được thật và giả, họ hỏi mô hình đã học
-đang dựa vào những tần số nào, và những tần số đó có còn đúng ở miền dữ liệu khác hay không.
+\textbf{Cầu nối trực tiếp: phân tích Fourier.} Chương 20 dùng phổ Fourier để lộ cấu trúc chấm in trên mống mắt giả
+(Hình~\ref{fig:iris-fourier}), và ở mục 20.2.3 nêu rằng phân tích Fourier phân biệt được mặt thật với một số loại vật giả
+nhờ cấu trúc mịn của khuôn mặt, dẫn Li và cộng sự (2004) \cite{li2004}. Công trình này dùng tỷ lệ năng lượng tần số cao
+để nhận ra ảnh khuôn mặt in. Bài báo trích lại đúng công trình đó (mục [35] trong danh sách của bài) làm căn cứ cho tiền
+đề rằng khác biệt thật/giả là nhiễu mịn rõ nhất ở miền tần số, và gắn vân Moiré với công trình của Patel và cộng sự
+\cite{patel2015}. Như vậy chuỗi ý tưởng đi từ chương sách, qua Li 2004, tới bài báo.
+
+\textbf{Phát triển: đảo ngược câu hỏi.} Ở chương và ở Li 2004, con người chọn trước tần số nào phân biệt thật và giả, rồi
+dùng nó làm quy tắc cố định. Bài báo hỏi ngược lại: mô hình đã học đang dựa vào những tần số nào, và những tần số đó có
+còn đúng ở miền dữ liệu khác không. Theo nhóm, một quy tắc tần số chọn tay chính là một đường tắt được cài sẵn; bài báo
+đo đường tắt đó (Thuật toán 1) rồi buộc mô hình bỏ nó (DFM).
 
 Ở mức ý tưởng, còn một điểm tương đồng nhỏ. Cảm biến MSI chụp nhiều ảnh dưới nhiều bước sóng, mỗi ảnh bổ
 sung thông tin cho nhau, vì vậy vật giả phải bắt chước được tất cả cùng lúc. Bài báo cũng muốn mô hình dùng nhiều dải
@@ -22,8 +25,9 @@ tần thay vì một dải, và che dải đang bị lạm dụng để buộc m
 về sự tương đồng, không phải liên hệ mà các tác giả nêu.
 
 Cuối cùng, bài báo trả lời một phần câu hỏi mà chương 20 để ngỏ ở phần kết: các cách chống giả mạo có còn hiệu quả khi
-điều kiện hoặc kiểu tấn công thay đổi hay không. Bài báo đo điều đó bằng giao thức OCIM, trong đó mô hình
-được thử trên bộ dữ liệu chưa gặp.
+điều kiện hoặc kiểu tấn công thay đổi hay không. Giao thức OCIM trả lời phần điều kiện thu (thiết bị, ánh sáng, bộ dữ
+liệu) với cùng loại tấn công in và phát lại; giao thức bỏ một kiểu tấn công trên HQ-WMCA và giao thức vừa khác bộ dữ
+liệu vừa khác kiểu tấn công mới gần với phần kiểu tấn công chưa gặp.
 
 \section{So sánh cách tiếp cận}
 \label{sec:relation-compare}
@@ -40,7 +44,8 @@ Cuối cùng, bài báo trả lời một phần câu hỏi mà chương 20 đ�
 		& Chương 20 (MSI) & Bài báo (Cao \& Ma)\\
 		\midrule
 		Đối tượng & Vân tay (mục 20.3), mống mắt, khuôn mặt (mục 20.2) & Khuôn mặt\\
-		Nguồn dấu hiệu & Thiết kế thủ công, dựa trên tính chất vật lý của da và ảnh in & Học từ dữ liệu, kiểm tra thêm bằng phân tích tần số\\
+		Nguồn dấu hiệu & Đặc trưng chọn tay theo vật lý của da và ảnh in; chỉ bộ phân loại tuyến tính được huấn luyện & Học cả đặc trưng lẫn bộ phân loại từ dữ liệu; phân tích tần số để kiểm tra\\
+		Mô hình đe dọa & Vật giả phải bắt chước tính chất quang học của da ở nhiều bước sóng & Vật giả chỉ cần giống mặt thật dưới ánh sáng nhìn thấy\\
 		Đầu vào & Nhiều ảnh thô dưới các bước sóng và phân cực khác nhau từ cảm biến chuyên dụng & Ảnh khuôn mặt thông thường\\
 		Tìm đặc trưng & Wavelet, phân vị, phân biệt tuyến tính Fisher & Mạng nơ-ron với bộ tự mã hóa, DFM, SIM\\
 		Cách đo & Đường ROC, TAR tại một giá trị FAR cố định & HTER, AUC, ACER trên giao thức OCIM, HQ-WMCA\\
@@ -49,10 +54,12 @@ Cuối cùng, bài báo trả lời một phần câu hỏi mà chương 20 đ�
 	\end{tabular}
 \end{table}
 
-Khác biệt đầu tiên là dấu hiệu đến từ đâu. Chương 20 chọn trước dấu hiệu dựa trên hiểu biết về vật lý (ánh sáng xuyên vào
+Bảng~\ref{tab:compare} tóm tắt các khác biệt. Khác biệt đầu tiên là dấu hiệu đến từ đâu. Chương 20 chọn trước dấu hiệu dựa trên hiểu biết về vật lý (ánh sáng xuyên vào
 da ở các độ sâu khác nhau) và dùng phần cứng để thu dấu hiệu đó. Bài báo dùng ảnh thông thường, để mạng tự tìm dấu hiệu, rồi
 mới phân tích xem mạng đã học gì. Vì vậy dấu hiệu của chương có ý nghĩa vật lý rõ ràng, còn dấu hiệu của bài báo
-chỉ được mô tả gián tiếp qua các dải tần.
+chỉ được mô tả gián tiếp qua các dải tần. Hệ quả là mô hình đe dọa cũng khác: với MSI, kẻ tấn công phải làm vật giả
+có tính chất quang học giống da ở nhiều bước sóng; với bài báo, chỉ cần vật giả trông giống mặt thật trước camera RGB,
+đổi lại hệ thống chạy được trên thiết bị phổ thông không cần phần cứng riêng.
 
 Khác biệt thứ hai là rủi ro mà mỗi bên lo. Chương lo vật giả mới đánh lừa được cảm biến, và chỉ ra rằng đường
 ROC gộp mọi loại vật giả có thể che đi điều đó. Bài báo lo mô hình học một quy tắc đúng ở dữ liệu huấn luyện nhưng sai ở nơi khác,
