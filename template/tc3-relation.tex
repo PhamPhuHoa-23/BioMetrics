@@ -19,16 +19,16 @@ dựa vào tần số nào và tần số đó có còn đúng ở miền khác 
 
 \textbf{Tương đồng ở kỹ thuật cốt lõi: đặc trưng theo dải tần.} Bộ phát hiện vật giả của MSI (Hình~\ref{fig:msi-pipeline})
 tóm tắt mỗi ảnh bằng độ lớn hệ số wavelet ở từng mức phân rã. Mỗi mức wavelet ứng với một dải tần, nên $\boldsymbol{v}$
-thực chất là thống kê độ lớn hệ số theo từng dải, và phép chiếu Fisher học trọng số cho từng dải. Bài báo cũng làm việc trên dải tần: Thuật toán 1 đo mô hình dựa vào dải nào, DFM chia phổ
+thực chất là thống kê độ lớn hệ số theo từng dải, và phép chiếu Fisher học trọng số cho từng dải. Bài báo cũng làm việc trên dải tần, nhưng là phổ của bản đồ đặc trưng chứ không phải của ảnh, nên đây là tương đồng về ý tưởng chứ không cùng đại lượng: Thuật toán 1 đo mô hình dựa vào dải nào, DFM chia phổ
 thành các dải $\mathcal{B}_i$. Khác biệt nằm ở vai trò của dải: ở MSI, bộ phân loại được tự do dồn trọng số vào dải
 phân biệt tốt nhất trên dữ liệu huấn luyện; ở bài báo, chính việc dồn trọng số đó bị coi là đường tắt nên dải bị dựa
 vào nhiều nhất bị che đi. Theo nhóm, nếu trọng số Fisher của MSI dồn vào vài mức wavelet, MSI cũng có thể gặp đường tắt
 kiểu này trước vật liệu giả mới; chương không công bố trọng số nên chưa kiểm được.
 
-Cuối cùng, bài báo trả lời một phần câu hỏi mà chương 20 để ngỏ ở phần kết: các cách chống giả mạo có còn hiệu quả khi
+Cuối cùng, bài báo chỉ chạm tới câu hỏi mà chương 20 để ngỏ ở phần kết: các cách chống giả mạo có còn hiệu quả khi
 điều kiện hoặc kiểu tấn công thay đổi hay không. Giao thức OCIM trả lời phần điều kiện thu (thiết bị, ánh sáng, bộ dữ
 liệu) với cùng loại tấn công in và phát lại; giao thức bỏ một kiểu tấn công trên HQ-WMCA và giao thức vừa khác bộ dữ
-liệu vừa khác kiểu tấn công mới gần với phần kiểu tấn công chưa gặp.
+liệu vừa khác kiểu tấn công mới gần với phần kiểu tấn công chưa gặp, dù các kiểu này vẫn nằm trong bộ dữ liệu công khai.
 
 \section{So sánh cách tiếp cận}
 \label{sec:relation-compare}

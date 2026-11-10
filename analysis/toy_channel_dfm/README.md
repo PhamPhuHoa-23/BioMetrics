@@ -14,3 +14,12 @@ Note: on macOS (NumPy 2.x with Accelerate) matmul can emit spurious divide/overf
 RuntimeWarnings. The script asserts all weights are finite and silences these warnings;
 outputs are identical with and without the warnings (checked by rerunning and comparing
 toy_result.json byte for byte).
+
+## Sensitivity sweep
+
+    python3 sweep.py > sweep_result.json
+
+Shortcut amplitude {0.8, 1.2, 1.6} x stable-cue amplitude {0.25, 0.35, 0.5}, 5 seeds each.
+Shortcut in the infrared channel: proposed best in 9/9 configs; colour-only DFM below plain
+training in 9/9. Shortcut in the colour channel: colour-only DFM above proposed in 9/9;
+proposed above plain training in 8/9.
