@@ -20,3 +20,7 @@ Trên TeX Live/TinyTeX cần `\usepackage[english,vietnamese]{babel}` và không
 ## Còn mở (chỉ nhóm làm được)
 - Bảng phân công: ghi cụ thể ai phụ trách chương nào (vấn đáp hỏi theo phần mình phụ trách).
 - Hình quy trình MSI trong core-technique.tex đang tắt (\iffalse) vì bật lên sẽ quá 10 trang.
+- 2026-11-10: vòng 3 chấm giả lập khoảng 9,35/10; sau đó đọc mã UniDefense (commit 6213c4e, model/fsl.py): bộ giải mã chạy khi suy luận; cấu hình OCIM đặt K=3 (phụ lục ghi 4); DFM áp dụng với xác suất 0,5 mỗi lô; không có trọng số đã huấn luyện. Đã đưa vào TC2, TC4, TC5. Bảng phân công ghi theo chương (Minh chọn).
+
+## Việc cho Seminar 2
+- Mã nguồn: docs/UniDefense (submodule). Cấu hình mô hình: config_template/ocim/model_fsl.yml, engine OCIM. Cần dữ liệu OCIM (phải xin giấy phép) và trọng số ResNet18 ImageNet.

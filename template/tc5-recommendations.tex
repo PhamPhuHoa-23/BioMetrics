@@ -11,10 +11,9 @@ cùng một bài và mới là tương quan, nhưng đủ để nhóm tin vào h
 
 Về tính thực tiễn, phương pháp hợp với mở khóa bằng khuôn mặt trên điện thoại: chỉ cần camera RGB, chỉ cần
 nhãn thật/giả, bộ mã hóa chỉ gồm ba lớp đầu của ResNet-18. Chi phí suy luận cao hơn mạng phân loại thuần vì bộ
-giải mã vẫn chạy cho SIM (mục~\ref{sec:paper-method}). So với cảm biến MSI ở chương 20, cách này rẻ hơn nhiều nhưng
+giải mã vẫn chạy cho SIM (nhóm đã xác nhận trên mã nguồn, mục~\ref{sec:paper-method}). So với cảm biến MSI ở chương 20, cách này rẻ hơn nhiều nhưng
 mất dấu hiệu vật lý: MSI đo tính chất quang học của da dưới bề mặt, còn bài báo dựa vào chi tiết mịn trong ảnh,
-vốn dễ đổi khi camera nén ảnh hoặc đổi độ phân giải. Với hệ thống cần an toàn cao (kiểm soát ra vào, thanh toán),
-nhóm cho rằng phương pháp nên đi kèm một tín hiệu phần cứng chứ không thay thế hoàn toàn.
+vốn dễ đổi khi camera nén ảnh hoặc đổi độ phân giải. Với hệ thống cần an toàn cao, nhóm cho rằng phương pháp nên đi kèm một tín hiệu phần cứng chứ không thay thế hoàn toàn.
 
 \section{Đề xuất cải tiến hoặc ứng dụng}
 \label{sec:rec-proposals}
@@ -24,7 +23,7 @@ nhóm cho rằng phương pháp nên đi kèm một tín hiệu phần cứng ch
 sóng bổ sung cho nhau, còn DFM che dải mà mô hình đang dựa vào nhiều nhất. Nhóm mở rộng mặt nạ của DFM từ dải tần
 không gian sang cặp (kênh phổ $c$, dải tần $\mathcal{B}_i$). Ở mỗi bước, với từng mẫu, chọn ngẫu nhiên $K$ cặp, che
 cặp đó trên đặc trưng của kênh $c$, và giữ mặt nạ làm $\mathcal{L}_{\mathrm{CE}}$ lớn nhất, đúng như cách chọn
-$\mathcal{M}'$. Mỗi mẫu vẫn chỉ chạy phần sau của mạng $K$ lần như DFM; phần thêm là một phép FFT trên mỗi kênh được chọn, nhỏ so với một lần chạy mạng. Đề xuất cần các kênh của HQ-WMCA được căn chỉnh theo từng mẫu, điều bộ dữ liệu đã cung cấp nhưng cần kiểm khi dùng.
+$\mathcal{M}'$. Mỗi mẫu vẫn chỉ chạy phần sau của mạng $K$ lần như DFM; phần thêm là một phép FFT trên mỗi kênh được chọn, nhỏ so với một lần chạy mạng. Các kênh phải được căn chỉnh theo từng mẫu.
 
 \emph{Lập luận.} Nếu mô hình chỉ dựa vào một kênh (chẳng hạn vân Moiré trong ảnh màu), mặt nạ trên kênh đó sẽ liên tục
 được chọn, buộc mô hình học thêm dấu hiệu ở kênh khác. Khi đó, giống MSI, vật giả phải đúng ở mọi kênh cùng lúc mới
