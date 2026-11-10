@@ -9,10 +9,32 @@ bằng chứng độc lập cùng chỉ một hướng: tỷ lệ tần số tr�
 (Hình~\ref{fig:cao-shortcut}), tỷ số ICC đảo chiều giữa miền nguồn và miền đích, và HTER giảm dần khi
 thêm từng thành phần (Bảng~\ref{tab:ablation}). Vì vậy nhóm tin vào cơ chế hơn là tin vào thứ hạng.
 
+\begin{margintable}
+	\footnotesize
+	\caption{Chi phí suy luận của mô hình chính thức với ảnh $256\times256$, nhóm tự đo (FLOPs không tính FFT).}
+	\label{tab:cost}
+	\setlength{\tabcolsep}{3pt}
+	\begin{tabular}{@{}lrr@{}}
+		\toprule
+		Thành phần & Tham số & GFLOPs\\
+		\midrule
+		Bộ mã hóa & 2,78\,M & 3,66\\
+		Khối giải mã 1 (SIM) & 0,59\,M & 0,53\\
+		Khối giải mã 2--3 & 0,19\,M & 1,07\\
+		Khối nhúng, phân loại & 8,40\,M & 1,12\\
+		\midrule
+		Tổng (mã gốc) & 12,02\,M & 6,42\\
+		Bỏ khối giải mã 2--3 & 11,83\,M & \textbf{5,35}\\
+		\bottomrule
+	\end{tabular}
+\end{margintable}
 Về tính thực tiễn, phương pháp phù hợp với bài toán mở khóa bằng khuôn mặt trên điện thoại: chỉ cần
-camera RGB thông thường, chỉ cần nhãn thật/giả, và bộ mã hóa chỉ gồm ba lớp đầu của ResNet-18. DFM
-chỉ chạy khi huấn luyện, nhưng theo công thức của SIM, đặc trưng của bộ giải mã vẫn cần khi suy luận,
-nên chi phí suy luận cao hơn mạng phân loại thuần; nhóm sẽ kiểm tra điểm này trên mã nguồn ở Seminar 2.
+camera RGB thông thường và chỉ cần nhãn thật/giả. Để kiểm tra chi phí, nhóm dựng mô hình từ mã nguồn
+chính thức và đo (Bảng~\ref{tab:cost}). Dù bộ mã hóa chỉ là ba lớp đầu của ResNet-18, toàn mô hình có
+12,0 triệu tham số, ngang ResNet-18 đầy đủ, vì hai khối nhúng 512 kênh sau SIM chiếm 8,4 triệu. Khi suy
+luận, mã gốc vẫn chạy cả ba khối giải mã, dù chỉ khối thứ nhất cần cho SIM. Bỏ hai khối còn lại giảm
+FLOPs 17\% (6,42 xuống 5,35 G) và thời gian trên CPU laptop từ khoảng 122 xuống 89~ms/ảnh, còn đầu ra
+không đổi (logit trùng khớp hoàn toàn). Đây là bước nên làm trước khi đưa mô hình lên thiết bị.
 So với cảm biến MSI ở chương 20, cách tiếp cận này rẻ hơn nhiều nhưng mất đi dấu hiệu vật lý: MSI đo
 trực tiếp tính chất quang học của da dưới bề mặt, còn bài báo chỉ dựa vào các chi tiết mịn trong ảnh,
 vốn dễ thay đổi khi camera nén ảnh hoặc đổi độ phân giải. Với hệ thống cần mức an toàn cao (cửa kiểm
@@ -33,9 +55,16 @@ bị che, buộc mô hình học thêm dấu hiệu ở kênh khác. Khi đó, g
 đúng ở mọi kênh cùng lúc mới qua mặt được hệ thống. Thử nghiệm kiểm chứng có thể làm trên HQ-WMCA với
 giao thức bỏ một kiểu tấn công, so sánh với DFM chỉ trên ảnh màu.
 
-\textbf{Đề xuất phụ: đánh giá theo từng kiểu tấn công và theo độ phân giải.} Để trả lời hạn chế ở
-mục~\ref{sec:eval-limits}, nhóm đề xuất báo cáo HTER riêng cho từng kiểu tấn công (ảnh in, video phát
-lại) trên OCIM, đúng như lời khuyên của chương 20 về việc không gộp mọi vật giả vào một đường ROC, và
+\textbf{Đề xuất phụ 1: phủ toàn bộ phổ trong DFM.} Như đã đối chiếu ở mục~\ref{sec:eval-limits}, tám vòng
+của DFM bỏ qua 113 vị trí tần số cao nhất của đặc trưng. Bài báo cho rằng dấu vết giả mạo chủ yếu là
+nhiễu mịn, nên không có lý do để mặc định vùng này không chứa đường tắt. Nhóm đề xuất gom các vòng $\ell_1=9,\dots,16$ thành vài dải có năng lượng xấp xỉ nhau
+và thêm vào tập mặt nạ. Thay đổi chỉ vài dòng trong hàm tạo mặt nạ, không đổi chi phí mỗi bước vì $K$
+giữ nguyên, và có thể kiểm chứng bằng chính Thuật toán 1: nếu tỷ lệ tần số trội tăng và AUC miền đích
+không giảm, việc mở rộng là có ích.
+
+\textbf{Đề xuất phụ 2: đánh giá theo từng kiểu tấn công và theo độ phân giải.} Để trả lời hạn chế ở
+mục~\ref{sec:eval-limits}, nhóm đề xuất báo cáo APCER riêng cho từng kiểu tấn công (ảnh in, video phát
+lại) và BPCER trên OCIM theo ISO/IEC 30107-3 \cite{iso30107}, đúng như lời khuyên của chương 20 về việc không gộp mọi vật giả vào một đường ROC, và
 thử lại mô hình khi ảnh đầu vào bị thu nhỏ hoặc nén JPEG ở nhiều mức. Nếu tỷ lệ tần số trội và AUC
 giảm mạnh khi đổi độ phân giải, có thể chia dải tần trong DFM theo tần số chuẩn hóa thay vì theo chỉ
 số điểm ảnh, và thêm phép đổi cỡ ngẫu nhiên khi huấn luyện.

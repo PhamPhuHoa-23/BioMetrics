@@ -28,7 +28,7 @@ và vật giả.
 
 \sidefig{fig:skin-layers}{Vân tay bên ngoài và bên trong của da}{Da có một vân tay bên ngoài và một vân tay bên trong, mỗi lớp cho một loại thông tin riêng. Nguồn: \cite{hid2022}.}
 \medskip
-\noindent\includegraphics[width=\textwidth]{fig-hid-skin-full.png}
+\centerline{\includegraphics[width=0.66\textwidth]{fig-hid-skin-full.png}}
 \medskip
 
 \begin{marginfigure}
@@ -70,23 +70,6 @@ các ảnh chiếu trực tiếp khi ảnh TIR bị suy giảm hoặc thiếu.
 
 \subsection*{Quy trình phát hiện vật giả}
 
-\begin{marginfigure}
-	\includegraphics[width=\marginparwidth]{fig-hid-msi-light.png}
-	\caption{Chiếu sáng nhiều màu, nhiều góc và phân cực cho ảnh bề mặt, ảnh dưới da và thông tin về sự sống. Nguồn: \cite{hid2022}.}
-	\label{fig:msi-light}
-\end{marginfigure}
-
-\begin{marginfigure}
-	\includegraphics[width=\marginparwidth]{fig-msi-roc.png}
-	\caption{Đường ROC của việc phát hiện giả mạo bằng MSI. Nguồn: Hình 20.6 của \cite{nixon2008}.}
-	\label{fig:msi-roc}
-\end{marginfigure}
-
-\begin{marginfigure}
-	\includegraphics[width=\marginparwidth]{fig-hid-spoof.png}
-	\caption{Một vân tay giả do Michigan State University chế tạo để thử máy quét. Nguồn: \cite{hid2022}.}
-	\label{fig:spoof-msu}
-\end{marginfigure}
 
 Cảm biến J110 có bốn dải bước sóng chiếu trực tiếp (430, 530, 630~nm và ánh sáng trắng), mỗi dải
 ở cả dạng có phân cực và không phân cực. Khi đặt ngón tay lên kính, cảm biến chụp 8 ảnh chiếu trực
@@ -154,25 +137,40 @@ liệu thô, vừa phân tích chính dữ liệu đó để kết luận mẫu 
 \fi
 \medskip
 
+\begin{marginfigure}
+	\includegraphics[width=\marginparwidth]{fig-hid-msi-light.png}
+	\caption{Chiếu sáng nhiều màu, nhiều góc và phân cực cho ảnh bề mặt, ảnh dưới da và thông tin về sự sống. Nguồn: \cite{hid2022}.}
+	\label{fig:msi-light}
+\end{marginfigure}
+
+\begin{marginfigure}
+	\includegraphics[width=\marginparwidth]{fig-msi-roc.png}
+	\caption{Đường ROC của việc phát hiện giả mạo bằng MSI. Nguồn: Hình 20.6 của \cite{nixon2008}.}
+	\label{fig:msi-roc}
+\end{marginfigure}
+
+\begin{marginfigure}
+	\includegraphics[width=\marginparwidth]{fig-hid-spoof.png}
+	\caption{Một vân tay giả do Michigan State University chế tạo để thử máy quét. Nguồn: \cite{hid2022}.}
+	\label{fig:spoof-msu}
+\end{marginfigure}
+
 Dữ liệu đa phổ mang hai loại thông tin giúp phân biệt vật giả. Về phổ, màu da người nằm trong một khoảng hẹp và khác nhiều vật liệu, đồng thời hemoglobin hấp thụ ánh sáng khác nhau theo bước sóng, nên có thể nhận ra mẫu có máu hay không. Về kết cấu, vật giả mỏng và trong suốt đặt lên ngón tay thật tạo ra hoa văn chồng chéo bất thường \cite{rowe2008}.
 
 \subsection*{Mô hình toán của bộ phát hiện}
 
 \marginnote{\footnotesize\textbf{Vì sao tám đặc trưng?} Với hai lớp (thật, giả), $\boldsymbol{S}_B$ có hạng 1 nên phân biệt Fisher dạng chuẩn chỉ cho một hướng chiếu. Việc thu được tám đặc trưng cho thấy biến thể được dùng khác dạng chuẩn, chẳng hạn coi mỗi loại vật giả là một lớp con. Chương 20 và \cite{rowe2008} không nêu chi tiết; đây là suy luận của nhóm.}
-Chương 20 chỉ nói mỗi ảnh được xử lý bằng \tn{wavelet} để lấy đặc trưng về phổ và kết cấu; chi tiết nằm
-trong bài của cùng nhóm tác giả \cite{rowe2008}. Nhóm viết lại quy trình đó thành bốn bước dưới đây.
+Chương 20 chỉ nói ảnh được xử lý bằng \tn{wavelet}; nhóm viết lại chi tiết trong \cite{rowe2008} thành bốn bước.
 
 \textbf{(1) Biến đổi wavelet.} Mỗi ảnh thô $I_k$ ($k=1,\dots,N$) được phân rã bằng wavelet phức hai cây
 (\tn{dual-tree complex wavelet}) thành $L$ mức, mỗi mức có sáu hướng. Tại mỗi vị trí $u$, độ lớn hệ số
 được cộng theo cả sáu hướng: $c_{k,\ell}(u)=\sum_{o=1}^{6}\lvert w_{k,\ell,o}(u)\rvert$.
 
 \textbf{(2) Tóm tắt thống kê.} Histogram của $c_{k,\ell}$ cho từng ảnh thô và từng mức được tóm tắt bằng hai
-phân vị 30 và 70, rồi ghép lại thành vector biến
-\[
-	\boldsymbol{x}=\bigl[\,Q_{30}(c_{k,\ell}),\;Q_{70}(c_{k,\ell})\,\bigr]_{k=1..N,\;\ell=1..L}\in\mathbb{R}^{2NL}.
-\]
-Theo nhóm, phân vị ít nhạy với vài điểm ảnh bất thường hơn giá trị lớn nhất, và cặp phân vị cho biết cả mức
-năng lượng lẫn độ trải của kết cấu ở từng bước sóng và từng tỷ lệ.
+phân vị 30 và 70, ghép lại thành vector biến
+$\boldsymbol{x}=\bigl[Q_{30}(c_{k,\ell}),Q_{70}(c_{k,\ell})\bigr]_{k\le N,\,\ell\le L}\in\mathbb{R}^{2NL}$.
+Theo nhóm, cặp phân vị ít nhạy với điểm ảnh bất thường và cho biết cả mức năng lượng lẫn độ trải của
+kết cấu ở từng bước sóng, từng tỷ lệ.
 
 \textbf{(3) Chiếu Fisher.} Một biến thể của phân biệt tuyến tính Fisher (\tn{Fisher's linear discriminant})
 học trên tập huấn luyện một ma trận chiếu $\boldsymbol{W}\in\mathbb{R}^{2NL\times 8}$, cho tám đặc trưng

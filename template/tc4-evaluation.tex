@@ -15,8 +15,7 @@ vào đường tắt nên tách tốt dữ liệu đã thấy nhưng không mang
 Điểm mạnh thứ hai là phương pháp chỉ cần nhãn thật/giả. Nhiều phương pháp căn chỉnh đặc trưng cần định
 nghĩa nhãn miền trước, trong khi ranh giới giữa các miền vốn không rõ ràng; bỏ yêu cầu này giúp dễ áp
 dụng cho dữ liệu thu từ nhiều nguồn chưa được gán nhãn miền. Về thiết kế, DFM thay phép đo đắt đỏ của
-Thuật toán 1 bằng một phép chọn trong số $K$ mặt nạ và chỉ hoạt động khi huấn luyện, còn bộ mã hóa vẫn
-chỉ là ba lớp đầu của ResNet-18.
+Thuật toán 1 bằng một phép chọn trong số $K$ mặt nạ và chỉ hoạt động khi huấn luyện.
 
 Điểm mạnh thứ ba là mỗi thành phần đều có đóng góp riêng và có biến thể thay thế được thử để loại trừ.
 Qua bảng cắt bỏ (Bảng~\ref{tab:ablation}), HTER trung bình giảm dần từ 14,95\% xuống 12,00\%, 9,32\% rồi
@@ -61,9 +60,10 @@ Ngược lại, trên HQ-WMCA độ lệch chuẩn lên tới $\pm 10{,}2$ đi�
 thấy kết quả thay đổi nhiều giữa các kiểu tấn công.
 
 Một điểm nữa liên quan trực tiếp đến chương sách: các tác giả chương 20 lưu ý rằng gộp mọi loại vật giả
-vào một đường ROC có thể che đi một kiểu tấn công vẫn qua mặt được hệ thống. Ở giao thức OCIM, bài báo cũng
-chỉ báo cáo HTER và AUC gộp chung, không tách theo kiểu tấn công; phân tích theo từng kiểu chỉ có ở
-HQ-WMCA.
+vào một đường ROC có thể che đi một kiểu tấn công vẫn qua mặt được hệ thống. Lời khuyên này về sau được
+chuẩn hóa trong ISO/IEC 30107-3: tỷ lệ chấp nhận nhầm tấn công (APCER) phải tính riêng cho từng loại vật
+giả và báo cáo giá trị xấu nhất \cite{iso30107}. Ở giao thức OCIM, bài báo vẫn chỉ báo cáo HTER và AUC gộp
+chung, không tách theo kiểu tấn công; phân tích theo từng kiểu chỉ có ở HQ-WMCA.
 
 \subsection*{Giả định của phương pháp}
 
@@ -76,11 +76,23 @@ phong cách; chính bài báo chỉ nói rằng phép so sánh này đánh giá 
 Thứ ba, các dải tần trong DFM được chia theo khoảng cách $\ell_1$ tới tần số thấp nhất và có năng lượng
 xấp xỉ nhau; cách chia khác có thể cho kết quả khác, và phần chính của bài báo không so sánh các cách chia.
 
+\subsection*{Đối chiếu với mã nguồn}
+
+\marginnote{\footnotesize\textbf{Nguồn.} Tệp \texttt{model/fsl.py} và \texttt{config\_template/ocim/model\_fsl.yml} của kho mã chính thức (commit \texttt{6213c4e}); ghi chú và mã kiểm tra của nhóm nằm trong thư mục \texttt{analysis/} của kho báo cáo.}
+Nhóm đọc mã nguồn chính thức để kiểm tra những chi tiết mà phần chính của bài báo không nêu. Đặc trưng
+$\boldsymbol{F}$ có kích thước $16\times16$, và tám mặt nạ của DFM là tám vòng rộng một điểm ảnh có khoảng
+cách $\ell_1=1,\dots,8$ tới tâm phổ, với $K=3$. Tám vòng này chỉ phủ 142 trong 256 vị trí: thành phần
+một chiều và 113 vị trí có $\ell_1>8$, tức các tần số cao nhất của đặc trưng, không bao giờ bị che. Nếu
+đường tắt nằm ở đúng vùng này, DFM không loại được nó. Ngoài ra, DFM chỉ chạy ở khoảng một nửa số bước
+huấn luyện (điều kiện ngẫu nhiên với xác suất 0,5), và trọng số của $\mathcal{L}_{\mathrm{FR}}$ được cài
+đặt dưới dạng $(1+\hat{\boldsymbol{W}})$ với $\hat{\boldsymbol{W}}$ chuẩn hóa về $[0,1]$, hơi khác công thức
+trong bài. Các chi tiết này không làm sai kết luận của bài báo, nhưng cần biết khi tái hiện ở Seminar 2.
+
 \subsection*{Vấn đề còn bỏ ngỏ}
 
 Bài báo không có mục riêng về hạn chế; phần kết chỉ tóm lại đóng góp. Từ những gì đã trình bày, ít nhất
-còn ba câu hỏi chưa được trả lời. Một là chi phí: mỗi mẫu huấn luyện phải lọc đặc trưng và tính mất mát
-cho $K$ mặt nạ, và bài báo không nêu thời gian huấn luyện hay ảnh hưởng của $K$ trong phần chính. Hai là
+còn ba câu hỏi chưa được trả lời. Một là chi phí: mỗi mẫu huấn luyện phải lọc đặc trưng và chạy thêm $K$ lượt qua phần mạng phía sau,
+và bài báo không nêu thời gian huấn luyện hay ảnh hưởng của $K$ trong phần chính. Hai là
 độ bền khi điều kiện thu thay đổi theo hướng khác phong cách: ảnh đầu vào bị đổi cỡ về $256\times256$ và cắt ngẫu nhiên, trong khi dấu vết ở tần số cao như
 vân Moiré có thể thay đổi theo kích thước ảnh, và phần chính của bài báo không thử các độ phân giải khác. Ba là phạm vi áp
 dụng: thử nghiệm chỉ gồm các bộ dữ liệu công khai (OCIM và HQ-WMCA), chưa có thử nghiệm triển khai

@@ -2,9 +2,9 @@
 \section{Động lực và các nghiên cứu liên quan}
 \label{sec:paper-why}
 
-Nhận diện khuôn mặt đã trở thành cách xác thực danh tính quen thuộc, và cùng với đó là các tấn công trình diễn (\tn{presentation attack}, hay tấn công giả mạo) làm đánh lừa hệ thống bằng ảnh in, video phát lại hoặc mặt nạ. Các phương pháp chống giả mạo khuôn mặt (\tn{face anti-spoofing}, FAS) đi từ đặc trưng thủ công như LBP và HoG đến học sâu \cite{cao2025}. Những công trình đầu tiên giả định dữ liệu huấn luyện và kiểm tra độc lập, cùng phân bố, tức thiết bị thu và môi trường giống nhau. Ngoài đời, giả định này không đúng: ảnh khuôn mặt được thu với nhiều tư thế, cảnh nền và chủng tộc khác nhau, nên mô hình thường kém đi khi gặp miền dữ liệu mới.
+Tấn công trình diễn (\tn{presentation attack}) đánh lừa hệ thống nhận diện khuôn mặt bằng ảnh in, video phát lại hoặc mặt nạ. Các phương pháp chống giả mạo khuôn mặt (\tn{face anti-spoofing}, FAS) đi từ đặc trưng thủ công như LBP, HoG đến học sâu, và ban đầu giả định dữ liệu huấn luyện và kiểm tra cùng phân bố. Ngoài đời, ảnh được thu với nhiều thiết bị, tư thế, cảnh nền khác nhau, nên mô hình thường kém đi khi gặp miền dữ liệu mới \cite{cao2025}.
 
-Để giảm khoảng cách giữa các miền, theo bài báo, các nghiên cứu về tổng quát hóa đi theo hai hướng. Về dữ liệu, các kỹ thuật tăng cường dữ liệu làm đa dạng đặc trưng khi huấn luyện, chẳng hạn IADG tạo ra nhiều đặc trưng phong cách để huấn luyện bộ phân loại ít nhạy với phong cách. Về tối ưu, học meta, mất mát đối kháng miền và học tương phản được dùng để tìm một không gian đặc trưng bất biến theo miền, chẳng hạn AMEL kết hợp học meta với hỗn hợp các chuyên gia, còn UDG-FAS dùng học tương phản. Nhiều phương pháp căn chỉnh đặc trưng trong nhóm này cần nhãn miền định nghĩa trước \cite{cao2025}.
+Theo bài báo, các nghiên cứu về tổng quát hóa đi theo hai hướng: tăng cường dữ liệu để đa dạng hóa đặc trưng (ví dụ IADG tạo nhiều đặc trưng phong cách), và tối ưu bằng học meta, đối kháng miền hay học tương phản để tìm không gian đặc trưng bất biến theo miền (ví dụ AMEL, UDG-FAS). Nhiều phương pháp căn chỉnh đặc trưng trong nhóm này cần nhãn miền định nghĩa trước \cite{cao2025}.
 
 Bài báo chỉ ra điểm các hướng trên bỏ qua: mạng nơ-ron có xu hướng học biểu diễn dễ nhất để giảm mất mát \tn{cross-entropy} nhị phân, nên chỉ nắm được một phần về tấn công. Những biểu diễn đơn giản như vậy gọi là đường tắt (\tn{shortcut}), và theo các nghiên cứu được bài báo dẫn, mô hình lớn hơn hay tăng cường dữ liệu không dễ khắc phục được. Với FAS, sự khác biệt giữa mặt thật và mặt giả chủ yếu là nhiễu mịn thể hiện rõ ở miền tần số, và các nghiên cứu về đường tắt đã chỉ ra mạng thường dựa vào một dải tần hạn chế. Theo các tác giả, chưa có công trình nào xét tổng quát hóa của FAS từ góc nhìn đường tắt tần số. Hình~\ref{fig:cao-why} là minh họa của họ: SSDG giữ được khoảng 90\% AUC trên miền nguồn chỉ với 10\% số tần số trội, tức mô hình dựa vào một dải hẹp, trong khi phương pháp của bài báo dùng dải tần rộng hơn và đạt AUC cao hơn trên miền đích.
 
@@ -56,7 +56,7 @@ là ba lớp đầu của ResNet-18, đầu ra $\boldsymbol{F}$ vừa đi vào b
 
 \sidefig{fig:cao-dfm}{Chọn mặt nạ trong DFM}{Chọn mặt nạ trong DFM: mỗi dải tần có một mặt nạ, và mặt nạ làm mất mát lớn nhất được loại bỏ. Nguồn: Hình 4 của \cite{cao2025}.}
 \medskip
-\noindent\includegraphics[page=5,trim=308.4bp 592.8bp 18.4bp 63.4bp,clip,width=\textwidth]{../docs/Cao_Towards_Generalized_Face_Anti-Spoofing_from_a_Frequency_Shortcut_View_WACV_2025_paper.pdf}
+\noindent\includegraphics[page=5,trim=308.4bp 592.8bp 18.4bp 63.4bp,clip,width=0.8\textwidth]{../docs/Cao_Towards_Generalized_Face_Anti-Spoofing_from_a_Frequency_Shortcut_View_WACV_2025_paper.pdf}
 \medskip
 
 \subsection*{Bộ tự mã hóa nhận biết tần số}
@@ -205,5 +205,5 @@ miền nguồn lẫn miền đích.
 
 \sidefig[1.4cm]{fig:cao-tsne}{Biểu đồ t-SNE của đặc trưng}{Biểu đồ t-SNE của đặc trưng: SSDG (a) và bài báo (b). Vòng tròn là mẫu thật, dấu nhân là mẫu giả; O là miền đích. Nguồn: Hình 5 của \cite{cao2025}.}
 \medskip
-\noindent\includegraphics[page=7,trim=306.0bp 326.7bp 52.3bp 383.6bp,clip,width=\textwidth]{../docs/Cao_Towards_Generalized_Face_Anti-Spoofing_from_a_Frequency_Shortcut_View_WACV_2025_paper.pdf}
+\noindent\includegraphics[page=7,trim=306.0bp 326.7bp 52.3bp 383.6bp,clip,width=0.8\textwidth]{../docs/Cao_Towards_Generalized_Face_Anti-Spoofing_from_a_Frequency_Shortcut_View_WACV_2025_paper.pdf}
 \medskip
