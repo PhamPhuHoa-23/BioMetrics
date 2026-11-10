@@ -17,4 +17,3 @@ Trên TeX Live/TinyTeX cần `\usepackage[english,vietnamese]{babel}` và không
 
 ## Decisions ledger
 - 2026-11-10: giữ khổ B4 (không đổi A4); đóng góp chia đều 20%; số nhóm để XX cho nhóm tự điền.
-- 2026-11-10: phụ lục B khai báo thêm phần Claude Code hỗ trợ ở phiên cải tiến (bản cũ đã có mục khai báo).
