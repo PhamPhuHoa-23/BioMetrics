@@ -5,7 +5,7 @@ Báo cáo Seminar 1 hoàn chỉnh: `template/main.tex` (kaobook, khổ B4), nộ
 File nộp: `submission/NhomXX_..._Seminar1.pdf`. Đề bài: `docs/seminar1.txt`.
 
 ## Build
-    cd template && pdflatex main && pdflatex main
+    cd template && pdflatex main && pdflatex main && pdflatex main   # 3 lượt: bản build sạch cần lượt thứ 3 để số trang mục lục ổn định
 Trên TeX Live/TinyTeX cần `\usepackage[english,vietnamese]{babel}` và không nạp `kaotheorems` (đã sửa).
 
 ## Manual steps for the user
@@ -33,3 +33,5 @@ Trên TeX Live/TinyTeX cần `\usepackage[english,vietnamese]{babel}` và không
 - 2026-11-10: hai người chấm mới, độc lập. Vòng 1: TA 9,5, giảng viên 9,3. Vòng 2: TA 9,9, giảng viên 9,6. Đã sửa lỗi vòng 2 và chạy khảo sát độ nhạy cho thí nghiệm tổng hợp (sweep.py, 9 cấu hình, quy luật giữ ở 9/9).
 - 2026-11-10: vòng chấm cuối: TA 10,0/10, giảng viên 9,75/10 ("đủ tốt để nộp"). Bản chốt. Trang 10 đã kín: sửa thêm chữ ở chương 4 hoặc 5 sẽ tràn sang 11 trang, nếu cần thì cắt "Đề xuất phụ" trước.
 - 2026-11-10 (Kiệt): ghép phần còn thiếu từ nhánh `kiet/seminar1-polish` vào main, phụ lục B giữ nguyên văn. Gồm: bỏ `kaorefs` (hết 2 lỗi `\openbox`, `\thmname`); cột "Nơi công bố" ở Bảng 2.1; Bảng 3.1 rộng bằng khổ chữ; TC1 khai triển điểm số thành siêu phẳng + ghi chú lề "Vì sao tám đặc trưng"; TC4 thêm ISO/IEC 30107-3 và độ phủ của DFM trong mã (8 vòng l1=1..8, 142/256 vị trí, 113 vị trí tần số cao không bao giờ bị che); TC5 thêm số đo chi phí (12,0 M tham số, 6,42 GFLOPs; bỏ khối giải mã 2-3 còn 5,35 GFLOPs, logit không đổi; `analysis/fsl_cost.py`) và đề xuất phủ vòng l1=9..16. Bố cục: khoảng trống đầu chương 1,2 cm xuống 0,4 cm, thu nhỏ 3 hình; nội dung vẫn 10 trang.
+- 2026-11-10: kiểm chứng cuối: build sạch từ git archive không lỗi (cần 3 lượt pdflatex); 17 trích dẫn khớp 17 tài liệu; 66 số liệu dò lại với chương sách, Rowe 2008, bài báo, phụ lục và mã nguồn đều khớp; thí nghiệm chạy lại trùng từng byte. Sửa "[35]" thành "tài liệu số 35" để không lẫn với trích dẫn của báo cáo.
+- 2026-11-10 (Minh, sau khi gộp bản của Kiệt): kiểm lại các bổ sung của Kiệt: khai triển siêu phẳng đúng đại số; lập luận Fisher hạng 1 đúng; 142/256 vị trí và 113 vị trí l1>8 khớp generate_disc; bảng chi phí trong analysis/README.md nhất quán (12,02 M; 6,42 và 5,35 GFLOPs; 17%). Chưa chạy lại fsl_cost.py trên Mac (quy định không chạy model trên Mac). Bản gộp build 3 lượt sạch, nội dung vẫn 10 trang.
