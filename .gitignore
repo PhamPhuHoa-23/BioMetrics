@@ -1,0 +1,14 @@
+*.aux
+*.log
+*.toc
+*.lof
+*.lot
+*.out
+*.mw
+*.idx
+*.ilg
+*.ind
+*.bbl
+*.blg
+*.synctex.gz
+.DS_Store
