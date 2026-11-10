@@ -17,7 +17,7 @@ nhưng mất dấu hiệu vật lý dưới da và dựa vào chi tiết mịn d
 \marginnote{\footnotesize\textbf{Vì sao HQ-WMCA?} Mỗi mẫu có sẵn ảnh màu, độ sâu, nhiệt, hồng ngoại gần và hồng ngoại sóng ngắn (SWIR) ở nhiều bước sóng \cite{mostaani2020}, gần nhất với dữ liệu đa phổ của chương 20. Trên bộ này, mô hình dùng hiệu ảnh SWIR đã vượt mô hình dùng ảnh màu hay tổ hợp các kênh khác \cite{heusch2020}, nên thông tin đa phổ đáng được khai thác.}
 \begin{margintable}
 	\footnotesize
-	\caption{Minh họa cơ chế (không phải thực nghiệm trên ảnh thật). Ảnh tổng hợp $32\times32$ hai kênh; đặc trưng là năng lượng 8 dải tần mỗi kênh; hồi quy logistic; 3.000 mẫu huấn luyện, 2.000 mẫu miền đích, $K=4$. Dấu hiệu thật ở một kênh, đường tắt ở kênh kia đổi dải tần ở miền đích. AUC miền đích, trung bình $\pm$ độ lệch chuẩn qua 10 lần chạy. Khảo sát thêm 9 cấu hình biên độ: khi đường tắt ở hồng ngoại, đề xuất tốt nhất ở cả 9; khi ở màu, DFM chỉ màu luôn nhỉnh hơn.}
+	\caption{Minh họa cơ chế (không phải thực nghiệm trên ảnh thật). Ảnh tổng hợp $32\times32$ hai kênh; đặc trưng là năng lượng 8 dải tần mỗi kênh; hồi quy logistic; 3.000 mẫu huấn luyện, 2.000 mẫu miền đích, $K=4$. Dấu hiệu thật ở một kênh, đường tắt ở kênh kia đổi dải tần ở miền đích. AUC miền đích, trung bình $\pm$ độ lệch chuẩn qua 10 lần chạy. Khảo sát thêm 9 cấu hình biên độ (cùng cách dựng dữ liệu): khi đường tắt ở hồng ngoại, đề xuất tốt nhất ở cả 9; khi ở màu, DFM chỉ màu luôn nhỉnh hơn.}
 	\label{tab:toy}
 	\setlength{\tabcolsep}{2pt}
 	\begin{tabular}{@{}lcc@{}}

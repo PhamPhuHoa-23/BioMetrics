@@ -31,3 +31,4 @@ Trên TeX Live/TinyTeX cần `\usepackage[english,vietnamese]{babel}` và không
 2. Mỗi bạn đọc phần mình được ghi trong Bảng A.1; ai phụ trách chương 5 chạy lại `python3 analysis/toy_channel_dfm/toy_dfm.py` (phụ lục B ghi nhóm đã chạy lại).
 3. Ai dùng công cụ AI khác thì bổ sung vào phụ lục B.
 - 2026-11-10: hai người chấm mới, độc lập. Vòng 1: TA 9,5, giảng viên 9,3. Vòng 2: TA 9,9, giảng viên 9,6. Đã sửa lỗi vòng 2 và chạy khảo sát độ nhạy cho thí nghiệm tổng hợp (sweep.py, 9 cấu hình, quy luật giữ ở 9/9).
+- 2026-11-10: vòng chấm cuối: TA 10,0/10, giảng viên 9,75/10 ("đủ tốt để nộp"). Bản chốt. Trang 10 đã kín: sửa thêm chữ ở chương 4 hoặc 5 sẽ tràn sang 11 trang, nếu cần thì cắt "Đề xuất phụ" trước.
