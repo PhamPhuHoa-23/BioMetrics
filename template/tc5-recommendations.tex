@@ -24,7 +24,7 @@ nhóm cho rằng phương pháp nên đi kèm một tín hiệu phần cứng ch
 sóng bổ sung cho nhau, còn DFM che dải mà mô hình đang dựa vào nhiều nhất. Nhóm mở rộng mặt nạ của DFM từ dải tần
 không gian sang cặp (kênh phổ $c$, dải tần $\mathcal{B}_i$). Ở mỗi bước, với từng mẫu, chọn ngẫu nhiên $K$ cặp, che
 cặp đó trên đặc trưng của kênh $c$, và giữ mặt nạ làm $\mathcal{L}_{\mathrm{CE}}$ lớn nhất, đúng như cách chọn
-$\mathcal{M}'$. Chi phí huấn luyện vẫn là $K$ lần chạy phần sau của mạng mỗi mẫu, không tăng theo số kênh.
+$\mathcal{M}'$. Mỗi mẫu vẫn chỉ chạy phần sau của mạng $K$ lần như DFM; phần thêm là một phép FFT trên mỗi kênh được chọn, nhỏ so với một lần chạy mạng. Đề xuất cần các kênh của HQ-WMCA được căn chỉnh theo từng mẫu, điều bộ dữ liệu đã cung cấp nhưng cần kiểm khi dùng.
 
 \emph{Lập luận.} Nếu mô hình chỉ dựa vào một kênh (chẳng hạn vân Moiré trong ảnh màu), mặt nạ trên kênh đó sẽ liên tục
 được chọn, buộc mô hình học thêm dấu hiệu ở kênh khác. Khi đó, giống MSI, vật giả phải đúng ở mọi kênh cùng lúc mới

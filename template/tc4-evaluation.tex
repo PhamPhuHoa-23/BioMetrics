@@ -8,7 +8,7 @@ dựa vào một dải tần hẹp được đo bằng Thuật toán 1, và phư
 Phân tích \tn{intra-class correlation} (ICC) bổ sung một góc nhìn khác: so với SSDG, đặc trưng của
 phương pháp mới kém tách lớp hơn trên miền nguồn nhưng tách lớp tốt hơn trên miền đích ở cả bốn giao thức.
 Ở giao thức O\&M\&I $\to$ C, tỷ số ICC của SSDG so với phương pháp mới là hơn 4,0 trên miền nguồn nhưng chỉ
-còn khoảng 0,5 trên miền đích \cite{cao2025}. Phụ lục bổ sung góc nhìn theo thời gian: trong 8.000 vòng lặp đầu, độ
+còn khoảng 0,5 trên miền đích \cite{cao2025}. Phụ lục bổ sung góc nhìn theo thời gian: ở giao thức I\&C\&M $\to$ O, trong 8.000 vòng lặp đầu, độ
 lệch chuẩn mật độ phổ gradient giữa các dải tần của phương pháp giảm dần, còn của SSDG đứng ở mức cao \cite{cao2025supp}.
 Các phép đo này cùng chiều với giải thích của tác giả: SSDG dựa vào đường tắt nên tách tốt dữ liệu đã thấy nhưng không
 mang sang miền mới. Tuy vậy đây vẫn là tương quan; chính bài báo viết SSDG ``có lẽ'' dựa vào đường tắt, và không có thí
@@ -25,10 +25,8 @@ chỉ là ba lớp đầu của ResNet-18.
 ảnh RGB, mặt nạ cố định, mặt nạ ngẫu nhiên) đều kém bản đầy đủ, nên lựa chọn ảnh xám và chọn mặt nạ theo mất mát
 đều có tác dụng.
 
-Cuối cùng, hướng đi được kiểm chứng trên nhiều tình huống, không chỉ OCIM. Trên HQ-WMCA, với các kiểu tấn
-công mới như mặt nạ 3D, ACER trung bình là $7{,}9\%$ so với $11{,}7\%$ của phương pháp tốt nhất tiếp theo, và
-trên giao thức vừa khác miền vừa khác kiểu tấn công, AUC trung bình cao hơn UDG-FAS 1,65 điểm
-\cite{cao2025}. Đây là các tình huống gần với câu hỏi còn bỏ ngỏ ở cuối chương sách: hệ thống phản ứng thế nào khi gặp kiểu tấn công chưa từng thấy.
+Cuối cùng, phương pháp vẫn tốt hơn ngoài OCIM: ACER trung bình $7{,}9\%$ so với $11{,}7\%$ trên HQ-WMCA (có mặt nạ 3D), và
+AUC cao hơn UDG-FAS 1,65 điểm khi vừa khác miền vừa khác kiểu tấn công \cite{cao2025}, gần với câu hỏi cuối chương sách.
 
 \section{Hạn chế, giả định và vấn đề còn bỏ ngỏ}
 \label{sec:eval-limits}

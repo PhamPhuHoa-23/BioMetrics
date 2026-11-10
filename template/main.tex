@@ -93,7 +93,10 @@
 \begingroup
 \etocstandarddisplaystyle
 \etocstandardlines
+\let\origaddcontentsline\addcontentsline
+\renewcommand{\addcontentsline}[3]{}
 \tableofcontents
+\let\addcontentsline\origaddcontentsline
 \endgroup
 
 \begingroup
