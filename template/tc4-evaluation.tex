@@ -61,8 +61,9 @@ Ngược lại, trên HQ-WMCA độ lệch chuẩn lên tới $\pm 10{,}2$ đi�
 thấy kết quả thay đổi nhiều giữa các kiểu tấn công.
 
 Một điểm nữa liên quan trực tiếp đến chương sách: các tác giả chương 20 lưu ý rằng gộp mọi loại vật giả
-vào một đường ROC có thể che đi một kiểu tấn công vẫn qua mặt được hệ thống. Ở giao thức OCIM, bài báo cũng
-chỉ báo cáo HTER và AUC gộp chung, không tách theo kiểu tấn công; phân tích theo từng kiểu chỉ có ở
+vào một đường ROC có thể che đi một kiểu tấn công vẫn qua mặt được hệ thống. Lời khuyên này về sau được chuẩn hóa
+trong ISO/IEC 30107-3: APCER phải tính riêng cho từng loại vật giả và báo cáo giá trị xấu nhất \cite{iso30107}. Ở giao
+thức OCIM, bài báo vẫn chỉ báo cáo HTER và AUC gộp chung, không tách theo kiểu tấn công; phân tích theo từng kiểu chỉ có ở
 HQ-WMCA.
 
 \subsection*{Giả định của phương pháp}
@@ -74,7 +75,10 @@ buộc mô hình tìm sang dải khác. Thứ hai, thông tin phong cách (\tn{s
 màu sắc, độ bão hòa và ánh sáng, nên phần mất đi khi bộ giải mã tái tạo ảnh xám được dùng làm thước đo
 phong cách; chính bài báo chỉ nói rằng phép so sánh này đánh giá phong cách ``ở một mức độ nhất định''.
 Thứ ba, các dải tần trong DFM được chia theo khoảng cách $\ell_1$ tới tần số thấp nhất và có năng lượng
-xấp xỉ nhau; cách chia khác có thể cho kết quả khác, và phần chính của bài báo không so sánh các cách chia.
+xấp xỉ nhau; cách chia khác có thể cho kết quả khác, và phần chính của bài báo không so sánh các cách chia. Trong
+mã công khai, tám mặt nạ là tám vòng $\ell_1=1,\dots,8$ trên phổ $16\times16$ của đặc trưng, chỉ phủ 142/256 vị trí:
+thành phần một chiều và 113 vị trí có $\ell_1>8$, tức tần số cao nhất, không bao giờ bị che \cite{unidefense}; nếu đường
+tắt nằm ở đó, DFM không loại được.
 
 \subsection*{Vấn đề còn bỏ ngỏ}
 

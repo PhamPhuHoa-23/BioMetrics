@@ -34,7 +34,7 @@ và vật giả (Hình~\ref{fig:skin-layers}).
 
 \sidefig[4.2cm]{fig:skin-layers}{Vân tay bên ngoài và bên trong của da}{Da có một vân tay bên ngoài và một vân tay bên trong, mỗi lớp cho một loại thông tin riêng. Nguồn: \cite{hid2022}.}
 \medskip
-\noindent\includegraphics[width=\textwidth]{fig-hid-skin-full.png}
+\centerline{\includegraphics[width=0.66\textwidth]{fig-hid-skin-full.png}}
 \medskip
 
 \begin{marginfigure}
@@ -158,10 +158,13 @@ Dữ liệu đa phổ mang hai loại thông tin: về phổ, màu da người n
 	s(\boldsymbol{v})=\lVert\boldsymbol{z}-\boldsymbol{\mu}_s\rVert_2^2-\lVert\boldsymbol{z}-\boldsymbol{\mu}_p\rVert_2^2,
 	\qquad \text{mẫu được nhận là thật nếu } s(\boldsymbol{v})>\tau .
 \]
-Điểm $s$ càng lớn thì mẫu càng gần lớp người thật. Ở mỗi ngưỡng $\tau$, \tn{TAR} (người thật được nhận đúng, đại diện sự thuận tiện) và \tn{FAR} (vật giả bị nhận
+Điểm $s$ càng lớn thì mẫu càng gần lớp người thật. Khai triển
+$s=2\boldsymbol{z}^{\top}(\boldsymbol{\mu}_p-\boldsymbol{\mu}_s)+\lVert\boldsymbol{\mu}_s\rVert_2^2-\lVert\boldsymbol{\mu}_p\rVert_2^2$
+cho thấy $s$ tuyến tính theo $\boldsymbol{v}$: cả bộ phân loại chỉ là một siêu phẳng, nên sức phân biệt của MSI đến chủ yếu từ dữ liệu cảm biến. Ở mỗi ngưỡng $\tau$, \tn{TAR} (người thật được nhận đúng, đại diện sự thuận tiện) và \tn{FAR} (vật giả bị nhận
 nhầm, đại diện mức an toàn) cho một điểm trên đường ROC ở Hình~\ref{fig:msi-roc}; tăng TAR thì FAR cũng tăng.
 
 \subsection*{Kết quả đánh giá}
+\marginnote{\footnotesize\textbf{Vì sao tám đặc trưng?} Với hai lớp, ma trận phân tán giữa lớp có hạng 1 nên Fisher dạng chuẩn chỉ cho một hướng chiếu. Có tám đặc trưng nghĩa là biến thể được dùng khác dạng chuẩn, chẳng hạn coi mỗi loại vật giả là một lớp con; chương và \cite{rowe2008} không nêu chi tiết, đây là suy luận của nhóm.}
 
 Để kiểm tra, nhóm tác giả dùng ba cảm biến J110 với 118 tình nguyện viên trong ba tuần và 49 loại
 vật giả (latex, silicone, Play-Doh, đất sét, cao su, keo, nhựa, gelatin, băng dính và các ngón tay giả

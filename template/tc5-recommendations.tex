@@ -8,8 +8,11 @@ với 7,83\% của SA-FAS) và không kèm độ lệch chuẩn. Bù lại, ba p
 (Bảng~\ref{tab:ablation}). Cả ba mới là tương quan trong cùng một bài, nhưng đủ để nhóm tin vào hướng đi.
 
 Về tính thực tiễn, phương pháp hợp với mở khóa khuôn mặt trên điện thoại: chỉ cần camera RGB, nhãn thật/giả và ba lớp
-đầu của ResNet-18, dù bộ giải mã vẫn chạy khi suy luận (đã xác nhận trên mã nguồn). So với MSI, cách này rẻ hơn nhiều
-nhưng mất dấu hiệu vật lý dưới da và dựa vào chi tiết mịn dễ đổi khi camera nén ảnh hoặc đổi độ phân giải. Với hệ thống cần an toàn cao, nhóm cho rằng phương pháp nên đi kèm một tín hiệu phần cứng; đề xuất dưới đây nhắm vào loại hệ thống đó (cửa kiểm soát có cảm biến đa phổ riêng), không phải điện thoại.
+đầu của ResNet-18. Nhóm dựng mô hình từ mã nguồn và đo: toàn mô hình có 12,0 triệu tham số (ngang ResNet-18 đầy đủ,
+vì hai khối 512 kênh sau SIM chiếm 8,4 triệu) và 6,42 GFLOPs với ảnh $256\times256$. Khi suy luận, mã vẫn chạy cả ba khối
+giải mã dù SIM chỉ cần khối đầu; bỏ hai khối sau giảm FLOPs 17\% (còn 5,35 G) mà logit không đổi (mã:
+\texttt{analysis/fsl\_cost.py}). So với MSI, cách này rẻ hơn nhiều
+nhưng mất dấu hiệu vật lý dưới da và dựa vào chi tiết mịn dễ đổi khi camera nén ảnh hoặc đổi độ phân giải. Với hệ thống cần an toàn cao, nhóm cho rằng phương pháp nên đi kèm một tín hiệu phần cứng chứ không thay thế hoàn toàn.
 
 \section{Đề xuất cải tiến hoặc ứng dụng}
 \label{sec:rec-proposals}
@@ -43,4 +46,4 @@ màu nhỉnh hơn đề xuất; khi đường tắt ở hồng ngoại, DFM ch�
 \emph{Giả thuyết trên dữ liệu thật} (bước đầu dùng ba kênh màu, hồng ngoại gần và SWIR): trên giao thức bỏ một kiểu tấn công của HQ-WMCA, ACER trung
 bình giảm và độ lệch chuẩn giữa các kiểu tấn công (hiện $\pm10{,}2$ điểm) thu hẹp so với DFM chỉ trên ảnh màu và mạng
 màu, độ sâu của George và Marcel \cite{george2021}, qua ít nhất ba lần chạy. \emph{Rủi ro:} che đúng kênh mang tín hiệu thật (như hồng ngoại với mặt nạ
-3D) có thể làm mô hình yếu đi; khi đó mỗi bước chỉ che một kênh và luôn giữ kênh màu. \textbf{Đề xuất phụ:} báo cáo HTER riêng cho ảnh in và video phát lại, theo lời khuyên về ROC của chương 20.
+3D) có thể làm mô hình yếu đi; khi đó mỗi bước chỉ che một kênh và luôn giữ kênh màu. \textbf{Đề xuất phụ:} báo cáo APCER riêng cho ảnh in và video phát lại theo ISO/IEC 30107-3 \cite{iso30107}, đúng lời khuyên về ROC của chương 20; và gom các vòng $\ell_1=9,\dots,16$ thành dải mới để DFM che được vùng tần số cao đang bị bỏ qua ($K$ giữ nguyên nên chi phí không đổi).
