@@ -49,21 +49,21 @@ Chương 20 (\tn{Spoof Detection Schemes}, Nixon, Aimale và Rowe) \cite{nixon20
 quan về các điểm bị tấn công và cách đo mức kháng giả mạo (20.1), khảo sát lịch sử với vân tay, mống
 mắt và khuôn mặt (20.2), phân tích sâu một cảm biến vân tay (20.3) và kết luận (20.4). Kỹ thuật nhóm
 chọn là cảm biến đa phổ ở mục 20.3 (tr.~413--419), phần duy nhất được chương phân tích sâu. Tại thời điểm
-xuất bản (2008), dấu hiệu chống giả mạo đều do con người chọn dựa trên hiểu biết vật lý; dữ liệu chỉ dùng
+xuất bản (2008), dấu hiệu chống giả mạo phần lớn do con người chọn dựa trên hiểu biết vật lý; dữ liệu chỉ dùng
 để huấn luyện một bộ phân loại tuyến tính.
 Với mống mắt, ảnh in có cấu trúc mịn khác với mống mắt thật, và khác biệt này lộ rõ khi chuyển
 ảnh sang miền tần số bằng biến đổi Fourier (Hình~\ref{fig:iris-fourier}); mục 20.2.3 nêu rằng phân tích
 Fourier cũng phân biệt được mặt thật với một số loại vật giả nhờ cấu trúc mịn của khuôn mặt \cite{li2004}. Với vân tay, cảm biến đa phổ (\tn{multispectral imaging}, MSI) của Lumidigm chụp ngón tay
 dưới nhiều bước sóng ánh sáng để thu cả đặc điểm của lớp da bên dưới bề mặt (Hình~\ref{fig:msi-sensor}),
 thứ mà vật giả rất khó bắt chước. Với khuôn mặt, người ta theo dõi các
-chuyển động nhỏ, nháy mắt, hoặc yêu cầu người dùng làm một động tác. Phần kết của chương để ngỏ một
-câu hỏi: các cách này có còn hiệu quả khi gặp một kiểu tấn công hoàn toàn mới hay không.
+chuyển động nhỏ, nháy mắt, hoặc yêu cầu người dùng làm một động tác. Phần kết của chương cho rằng MSI
+hứa hẹn cả trước vật giả chưa biết, nhưng vẫn để ngỏ câu hỏi các cách này có chống được kiểu tấn công hoàn toàn mới không.
 
 Mức kháng giả mạo được đo như trong xác thực sinh trắc: ở mỗi ngưỡng quyết định, hệ thống có thể mắc hai kiểu sai: nhận nhầm mẫu giả là thật (\tn{false accept}), hoặc từ chối nhầm mẫu thật vì
 tưởng là giả (\tn{false reject}). Vẽ hai xác suất này theo nhau qua nhiều ngưỡng sẽ được đường ROC
 (\tn{Receiver Operator Characteristic}). Tuy vậy, các tác giả lưu ý ROC gộp mọi loại vật giả vào chung
 một nhóm: nếu chỉ riêng gelatin qua mặt được cảm biến mà phần lớn mẫu thử là vật liệu khác, đường ROC vẫn
-trông tốt và che đi một cách đủ sức đánh lừa hệ thống.
+trông tốt và che đi một loại vật giả vẫn đánh lừa được hệ thống.
 
 Khả năng tổng quát hóa (\tn{domain generalization}) trước kiểu tấn công và điều kiện thu mẫu chưa từng gặp về sau trở thành bài toán
 trung tâm của lĩnh vực \cite{shao2019}, khi bộ dữ liệu công khai và học sâu dần thay thế quy tắc thủ công
@@ -88,6 +88,6 @@ Chương~\ref{ch:comparison}.
 		\node at (3*\dx,0) {\figslot[2.3cm]{era-2025-freq.png}{3.6cm}{}};
 		\foreach \i in {0,1,2}{\draw[arr] ({\i*\dx+2.25},0) -- ({(\i+1)*\dx-2.25},0);}
 	\end{tikzpicture}
-	\caption{Sự phát triển của lĩnh vực chống giả mạo từ thời điểm chương sách xuất bản (2008) đến bài báo (2025). Nguồn ảnh: 2008 \cite{nixon2008}, 2012 (ảnh mẫu CASIA-FASD, Hình 3 của \cite{yang2014}), 2019 \cite{shao2019}, 2025 \cite{cao2025}.}
+	\caption{Sự phát triển của lĩnh vực chống giả mạo từ thời điểm chương sách xuất bản (2008) đến bài báo (2025). Nguồn ảnh: 2008 \cite{nixon2008}, 2012 (ảnh mẫu CASIA-FASD \cite{zhang2012}, Hình 3 của \cite{yang2014}), 2019 \cite{shao2019}, 2025 \cite{cao2025}.}
 	\label{fig:eras}
 \end{figure*}

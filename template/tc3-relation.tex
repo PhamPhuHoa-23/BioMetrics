@@ -40,14 +40,14 @@ liệu vừa khác kiểu tấn công mới gần với phần kiểu tấn côn
 	\label{tab:compare}
 	\textbf{Bảng \thetable. So sánh cách tiếp cận của chương 20 \cite{nixon2008} và bài báo \cite{cao2025}.}\par\medskip
 	\small
-	\begin{tabular}{@{}p{2.6cm}p{3.5cm}p{3.5cm}@{}}
+	\begin{tabular}{@{}p{2.6cm}p{5.2cm}p{5.2cm}@{}}
 		\toprule
 		& Chương 20 (MSI) & Bài báo (Cao \& Ma)\\
 		\midrule
 		Đối tượng & Vân tay (mục 20.3), mống mắt, khuôn mặt (mục 20.2) & Khuôn mặt\\
 		Nguồn dấu hiệu & Đặc trưng chọn tay theo vật lý của da và ảnh in; chỉ bộ phân loại tuyến tính được huấn luyện & Học cả đặc trưng lẫn bộ phân loại từ dữ liệu; phân tích tần số để kiểm tra\\
-		Mô hình đe dọa & Vật giả phải bắt chước tính chất quang học của da ở nhiều bước sóng & Vật giả chỉ cần giống mặt thật dưới ánh sáng nhìn thấy\\
-		Đầu vào & Nhiều ảnh thô dưới các bước sóng và phân cực khác nhau từ cảm biến chuyên dụng & Ảnh khuôn mặt thông thường\\
+		Mô hình đe dọa & Vật giả phải bắt chước tính chất quang học của da ở nhiều bước sóng & Trên OCIM, vật giả chỉ cần giống mặt thật trước camera RGB (bài không nêu kênh dùng ở HQ-WMCA)\\
+		Đầu vào & Nhiều ảnh thô dưới các bước sóng và phân cực khác nhau từ cảm biến chuyên dụng & Ảnh khuôn mặt RGB thông thường\\
 		Tìm đặc trưng & Wavelet, phân vị, phân biệt tuyến tính Fisher & Mạng nơ-ron với bộ tự mã hóa, DFM, SIM\\
 		Vai trò dải tần & Đặc trưng cố định theo mức wavelet & Dải bị dựa nhiều nhất bị che động\\
 		Cách đo & Đường ROC, TAR tại một giá trị FAR cố định & HTER, AUC, ACER trên giao thức OCIM, HQ-WMCA\\

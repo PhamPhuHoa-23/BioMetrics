@@ -4,7 +4,7 @@
 
 Chống giả mạo khuôn mặt (\tn{face anti-spoofing}, FAS) phát hiện tấn công trình diễn (\tn{presentation attack}) bằng ảnh in, video phát lại hoặc mặt nạ, và đã đi từ đặc trưng thủ công như LBP, HoG đến học sâu \cite{cao2025}. Các công trình đầu giả định dữ liệu huấn luyện và kiểm tra cùng phân bố; ngoài đời thiết bị, tư thế, cảnh nền khác nhau nên mô hình kém đi trên miền mới. Theo bài báo, nghiên cứu tổng quát hóa đi theo hai hướng: tăng cường dữ liệu (như IADG) và tối ưu để tìm đặc trưng bất biến theo miền bằng học meta, đối kháng miền hay học tương phản (như AMEL, UDG-FAS); nhiều phương pháp căn chỉnh đặc trưng cần nhãn miền định nghĩa trước.
 
-Bài báo chỉ ra điểm các hướng trên bỏ qua: mạng nơ-ron có xu hướng học biểu diễn dễ nhất để giảm mất mát \tn{cross-entropy} nhị phân, nên chỉ nắm được một phần về tấn công. Những biểu diễn đơn giản như vậy gọi là đường tắt (\tn{shortcut}), và theo các nghiên cứu được bài báo dẫn, mô hình lớn hơn hay tăng cường dữ liệu không dễ khắc phục được. Với FAS, sự khác biệt giữa mặt thật và mặt giả chủ yếu là nhiễu mịn thể hiện rõ ở miền tần số, và các nghiên cứu về đường tắt đã chỉ ra mạng thường dựa vào một dải tần hạn chế. Theo các tác giả, chưa có công trình nào xét tổng quát hóa của FAS từ góc nhìn đường tắt tần số. Hình~\ref{fig:cao-why} là minh họa của họ: SSDG giữ được khoảng 90\% AUC trên miền nguồn chỉ với 10\% số tần số trội, tức mô hình dựa vào một dải hẹp, trong khi phương pháp của bài báo dùng dải tần rộng hơn và đạt AUC cao hơn trên miền đích.
+Bài báo chỉ ra điểm các hướng trên bỏ qua: mạng nơ-ron có xu hướng học dấu hiệu dễ nhất để giảm mất mát \tn{cross-entropy}, chưa chắc là dấu hiệu chung cho mọi miền (đường tắt, định nghĩa ở mục~\ref{sec:paper-problem}); theo các nghiên cứu được bài báo dẫn, mô hình lớn hơn hay tăng cường dữ liệu không dễ khắc phục điều này. Với FAS, sự khác biệt giữa mặt thật và mặt giả chủ yếu là nhiễu mịn thể hiện rõ ở miền tần số, và các nghiên cứu về đường tắt đã chỉ ra mạng thường dựa vào một dải tần hạn chế. Theo các tác giả, chưa có công trình nào xét tổng quát hóa của FAS từ góc nhìn đường tắt tần số. Hình~\ref{fig:cao-why} là minh họa của họ: SSDG giữ được khoảng 90\% AUC trên miền nguồn chỉ với 10\% số tần số trội, tức mô hình dựa vào một dải hẹp, trong khi phương pháp của bài báo dùng dải tần rộng hơn và đạt AUC cao hơn trên miền đích.
 
 \sidefig{fig:cao-why}{Phân tích tổng quát hóa từ góc nhìn đường tắt tần số}{Trái: AUC khi chỉ giữ một tỷ lệ tần số trội; đường liền là miền nguồn, đường đứt là miền đích. Phải: bản đồ tần số trội của SSDG và của bài báo. Nguồn: Hình 1 của \cite{cao2025}.}
 \medskip
@@ -27,8 +27,8 @@ và mặt giả chủ yếu là các chi tiết nhiễu mịn như vân Moiré. 
 từng tần số khỏi ảnh bằng biến đổi Fourier và ghi lại mức tăng của hàm mất mát \tn{cross-entropy}
 (Thuật toán 1 của bài báo). Tần số nào làm mất mát tăng nhiều nhất thì mô hình phụ thuộc vào nó
 nhiều nhất. Giữ lại các tần số theo thứ tự đó cho đến khi AUC trên miền nguồn đạt 90\% thì được tập
-tần số trội. Theo bài báo, SSDG, SSAN và SA-FAS phần lớn chỉ cần khoảng 5\% đến 15\%
-số tần số (giá trị trên Hình~\ref{fig:cao-shortcut} nằm trong khoảng 4\% đến 26\%) để đạt 90\% AUC trên miền nguồn, nhưng AUC trên miền đích thấp hơn nhiều, và dải tần được
+tần số trội. Theo bài báo, SSDG, SSAN và SA-FAS chỉ cần từ 4\% đến 26\%
+số tần số (Hình~\ref{fig:cao-shortcut}) để đạt 90\% AUC trên miền nguồn, nhưng AUC trên miền đích thấp hơn nhiều, và dải tần được
 chọn còn thay đổi theo từng mô hình và dữ liệu huấn luyện (Hình~\ref{fig:cao-shortcut}).
 
 \sidefig{fig:cao-shortcut}{Tần số trội của các phương pháp trước và của bài báo}{Tần số trội mà từng phương pháp học được trên bốn giao thức OCIM. R là tỷ lệ tần số trội trên tổng số tần số, A là AUC trên miền đích khi chỉ giữ các tần số trội. Nguồn: Hình 3 của \cite{cao2025}.}
@@ -107,7 +107,7 @@ kênh. Sau khi chiếu đặc trưng trung gian của hai bên vào cùng một 
 	\quad
 	\tilde{\boldsymbol{r}}=1-\sigma(\boldsymbol{r}),
 	\quad
-	\boldsymbol{F}''=\mathcal{F}^{-1}\bigl(\mathcal{F}(\boldsymbol{F}')\odot\tilde{\boldsymbol{r}}\bigr)+\boldsymbol{F}',
+	\boldsymbol{F}''=\mathcal{F}^{-1}\bigl(\mathcal{F}(\boldsymbol{F}')\odot\tilde{\boldsymbol{r}}\bigr)+\boldsymbol{F}'.
 \]
 Kênh nào có nhiều phong cách thì $\boldsymbol{r}$ lớn, trọng số $\tilde{\boldsymbol{r}}$ nhỏ, nên kênh đó bị
 giảm trọng số. Đặc trưng $\boldsymbol{F}''$ được đưa vào bộ phân loại nhị phân. Khi suy luận, DFM tắt nên
@@ -128,7 +128,7 @@ với $\lambda_1=1{,}0$ và $\lambda_2=0{,}1$.
 Trên giao thức OCIM (Bảng~\ref{tab:benchmark}), phương pháp của bài báo đạt HTER trung bình
 7,40\% và AUC trung bình 97,86\%, tốt nhất trong các phương pháp được so sánh. So với UDG-FAS, bài
 báo nêu giảm 0,75 điểm HTER và tăng 0,56 điểm AUC, và theo bài báo, khác với các phương pháp căn chỉnh đặc trưng, phương pháp này không cần nhãn miền
-\cite{cao2025}. Bài báo còn đánh giá trên hai giao thức khác và đều cho kết quả tốt hơn (ghi chú bên lề).
+\cite{cao2025}. Bài báo còn đánh giá trên hai giao thức khác và đều cho kết quả tốt hơn; ở phụ lục, trên OULU-NPU giao thức 1 và 2 phương pháp chỉ ngang hoặc kém PatchNet (ghi chú bên lề).
 
 \begin{table*}[htbp]
 	\centering
@@ -172,7 +172,7 @@ Phần đóng góp của từng thành phần được kiểm tra bằng cách t
 giảm xuống 9,32\% và SIM xuống 7,40\%. Các biến thể thay đổi thiết kế đều kém hơn bản đầy đủ: tái tạo
 tần số của ảnh RGB thay vì ảnh xám cho AUC 96,22\%, che bằng mặt nạ cố định tính từ một mô hình đã
 huấn luyện trước cho 96,86\%, và chọn mặt nạ ngẫu nhiên không qua bước chọn mất mát lớn nhất cho
-96,27\%. Điều này ủng hộ các lý do ở trên: ảnh xám bỏ thông tin miền, mặt nạ cố định không theo kịp việc
+96,27\%. Điều này ủng hộ các lý do ở trên: ảnh xám bỏ thông tin miền (dù biến thể RGB cũng vô hiệu SIM nên chưa tách riêng được), mặt nạ cố định không theo kịp việc
 các đường tắt thay đổi trong lúc huấn luyện, và việc chọn mặt nạ theo mất mát mới nhắm đúng dải mô hình
 đang dựa vào.
 

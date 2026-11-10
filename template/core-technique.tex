@@ -63,7 +63,7 @@ cực ở phía camera được đặt vuông góc với trục của bộ phân
 trên bề mặt da bị giảm mạnh, còn ánh sáng đã xuyên vào da và tán xạ nhiều lần được nhấn mạnh. Với
 đèn không phân cực, ánh sáng phản xạ bề mặt và ánh sáng xuyên sâu đi qua bộ phân cực của camera
 như nhau, nên ảnh chịu ảnh hưởng mạnh của các đặc điểm bề mặt. Toàn bộ hệ chiếu sáng trực tiếp
-được bố trí để tránh hiện tượng góc tới hạn tại mặt tiếp xúc giữa kính và không khí, nhờ đó ngón
+được bố trí sao cho ánh sáng không bị phản xạ toàn phần tại mặt tiếp xúc giữa kính và không khí, nhờ đó ngón
 tay luôn được chiếu sáng và chụp được, dù da khô hay bẩn. Đây là điểm khác biệt so với đa số công
 nghệ lấy vân tay thông thường.
 
@@ -153,7 +153,7 @@ liệu thô, vừa phân tích chính dữ liệu đó để kết luận mẫu 
 \end{marginfigure}
 \medskip
 
-Dữ liệu đa phổ mang hai loại thông tin: về phổ, màu da người nằm trong một khoảng hẹp và hemoglobin hấp thụ ánh sáng khác nhau theo bước sóng; về kết cấu, vật giả mỏng đặt lên ngón tay thật tạo hoa văn chồng chéo bất thường \cite{rowe2008}. Hình~\ref{fig:msi-pipeline} tóm tắt bốn bước xử lý. Chương 20 chỉ nói mỗi ảnh được xử lý bằng \tn{wavelet}; theo bài của cùng nhóm tác giả \cite{rowe2008}, đó là wavelet phức hai cây (\tn{dual-tree complex wavelet}), độ lớn hệ số cộng theo sáu hướng, gom thành histogram cho từng ảnh thô ở từng mức, mỗi histogram tóm tắt bằng phân vị 30 và 70. Toàn bộ các giá trị này tạo thành vector $\boldsymbol{v}$. Một biến thể của phân biệt tuyến tính Fisher (\tn{Fisher's linear discriminant}), huấn luyện trên tập huấn luyện, chiếu $\boldsymbol{v}$ thành tám đặc trưng $\boldsymbol{z}=\boldsymbol{W}^{\top}\boldsymbol{v}\in\mathbb{R}^{8}$, với $\boldsymbol{W}$ chọn sao cho hai lớp tách nhau nhất. Khi kiểm tra, chương dùng hiệu giữa bình phương khoảng cách Euclid tới trung bình lớp vật giả $\boldsymbol{\mu}_s$ và lớp người thật $\boldsymbol{\mu}_p$; nhóm viết lại mô tả bằng lời của chương thành
+Dữ liệu đa phổ mang hai loại thông tin: về phổ, màu da người nằm trong một khoảng hẹp và hemoglobin hấp thụ ánh sáng khác nhau theo bước sóng; về kết cấu, vật giả mỏng đặt lên ngón tay thật tạo hoa văn chồng chéo bất thường \cite{rowe2008}. Hình~\ref{fig:msi-pipeline} tóm tắt bốn bước xử lý. Chương 20 chỉ nói mỗi ảnh được xử lý bằng \tn{wavelet}; theo bài của cùng nhóm tác giả \cite{rowe2008}, đó là wavelet phức hai cây (\tn{dual-tree complex wavelet}), độ lớn hệ số cộng theo sáu hướng, gom thành histogram cho từng ảnh thô ở từng mức, mỗi histogram tóm tắt bằng phân vị 30 và 70. Toàn bộ các giá trị này tạo thành vector $\boldsymbol{v}$. Một biến thể của phân biệt tuyến tính Fisher (\tn{Fisher's linear discriminant}), huấn luyện trên tập huấn luyện, chiếu $\boldsymbol{v}$ thành tám đặc trưng $\boldsymbol{z}=\boldsymbol{W}^{\top}\boldsymbol{v}\in\mathbb{R}^{8}$, với $\boldsymbol{W}$ chọn sao cho hai lớp tách nhau nhất. Khi kiểm tra, chương dùng hiệu giữa bình phương khoảng cách Euclid tới trung bình lớp vật giả $\boldsymbol{\mu}_s$ và lớp người thật $\boldsymbol{\mu}_p$; nhóm viết lại mô tả bằng lời của chương thành (giả định khoảng cách tính trong không gian $\boldsymbol{z}$)
 \[
 	s(\boldsymbol{v})=\lVert\boldsymbol{z}-\boldsymbol{\mu}_s\rVert_2^2-\lVert\boldsymbol{z}-\boldsymbol{\mu}_p\rVert_2^2,
 	\qquad \text{mẫu được nhận là thật nếu } s(\boldsymbol{v})>\tau .
@@ -167,4 +167,4 @@ nhầm, đại diện mức an toàn) cho một điểm trên đường ROC ở 
 vật giả (latex, silicone, Play-Doh, đất sét, cao su, keo, nhựa, gelatin, băng dính và các ngón tay giả
 (\tn{prosthetic})), thu về 17\,454 ảnh ngón tay thật và 27\,486 ảnh vật giả. Ở điểm vận hành có TAR là 99,5\%
 thì FAR tổng thể chỉ khoảng 0,9\%, và không loại vật giả nào có FAR vượt quá 15\%. Từ đó các tác giả
-kết luận MSI có thể phát hiện giả mạo rất mạnh mà ít ảnh hưởng đến người dùng thật. Hình~\ref{fig:spoof-msu} chỉ minh họa một vân tay giả (nguồn HID), không phải mẫu của nghiên cứu ở chương 20.
+(hai trong ba người làm việc tại Lumidigm, hãng sản xuất J110) kết luận MSI phát hiện giả mạo rất mạnh mà ít ảnh hưởng đến người dùng thật; đây là đánh giá của chính nhà sản xuất. Hình~\ref{fig:spoof-msu} chỉ minh họa một vân tay giả (nguồn HID), không phải mẫu của nghiên cứu ở chương 20.

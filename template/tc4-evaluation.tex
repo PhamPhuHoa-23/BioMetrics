@@ -45,6 +45,7 @@ AUC cao hơn UDG-FAS 1,65 điểm khi vừa khác miền vừa khác kiểu tấ
 		\midrule
 		HTER, $\to$M & HPDR & 2,50 & 5,95\\
 		AUC, $\to$M & HPDR & 98,82 & 98,52\\
+		AUC, $\to$M & SSAN & 98,75 & 98,52\\
 		HTER, $\to$O & CF-PAD & 9,87 & 10,88\\
 		\bottomrule
 	\end{tabular}}
@@ -52,8 +53,8 @@ AUC cao hơn UDG-FAS 1,65 điểm khi vừa khác miền vừa khác kiểu tấ
 
 Phương pháp không dẫn đầu ở mọi cột. Trên Bảng~\ref{tab:benchmark}, HPDR có HTER thấp hơn rõ rệt ở giao
 thức đích M (2,50\% so với 5,95\%), CF-PAD thấp hơn ở giao thức đích O (9,87\% so với 10,88\%), và AUC ở
-giao thức đích M cũng thấp hơn HPDR và SSAN (Bảng~\ref{tab:not-best}). Ưu thế của phương pháp nằm ở
-giá trị trung bình, và mức hơn cũng không lớn: HTER trung bình 7,40\% so với 7,83\% của SA-FAS và 8,15\%
+giao thức đích M cũng thấp hơn HPDR và SSAN (Bảng~\ref{tab:not-best}). Trên OULU-NPU (phụ lục), ACER ở giao thức 1 và 2 là 0,6\% và
+1,5\%, so với 0,0\% và 1,2\% của PatchNet \cite{cao2025supp}. Ưu thế của phương pháp nằm ở giá trị trung bình, và mức hơn cũng không lớn: HTER trung bình 7,40\% so với 7,83\% của SA-FAS và 8,15\%
 của UDG-FAS. Bảng 1 của bài báo ghi một số duy nhất cho mỗi giao thức, không kèm độ lệch chuẩn hay số
 lần chạy, nên khó nói chênh lệch dưới một điểm HTER có nằm ngoài dao động giữa các lần huấn luyện hay không.
 Ngược lại, trên HQ-WMCA độ lệch chuẩn lên tới $\pm 10{,}2$ điểm quanh giá trị trung bình $7{,}9\%$, cho

@@ -42,7 +42,7 @@
 \date{TP. Hồ Chí Minh, \today}
 
 \usepackage{needspace}
-\newcommand{\chapternobreak}[2]{\Needspace{5cm}\vspace{1.2cm}\begingroup\let\clearpage\relax\let\cleardoublepage\relax\let\newpage\relax\chapter{#1}\label{#2}\endgroup}
+\newcommand{\chapternobreak}[2]{\Needspace{5cm}\vspace{0.6cm}\begingroup\let\clearpage\relax\let\cleardoublepage\relax\let\newpage\relax\chapter{#1}\label{#2}\endgroup}
 \begin{document}
 
 \frontmatter
@@ -69,7 +69,7 @@
 	\vspace{0.8cm}
 	\begin{tabular}{@{}rp{12.5cm}@{}}
 		\textbf{Nhóm:} & XX\\[0.2cm]
-		\textbf{Chương sách được phân công:} & Chapter 20 -- \textit{Spoof Detection Schemes}, Kristin Adair Nixon, Valerio Aimale, and Robert K. Rowe\\[0.2cm]
+		\textbf{Chương sách được phân công:} & Chapter 20 -- \textit{Spoof Detection Schemes}, Kristin Adair Nixon, Valerio Aimale, and Robert K. Rowe, trong \textit{Handbook of Biometrics} (Springer, 2008)\\[0.2cm]
 		\textbf{Bài báo được chọn:} & J. Cao and C. Ma, ``Towards generalized face anti-spoofing from a frequency shortcut view,'' \textit{Proc. IEEE/CVF WACV}, 2025, pp. 1005--1015.\\
 		& DOI: \url{https://doi.org/10.1109/WACV61041.2025.00107}\\[0.2cm]
 		\textbf{Mã nguồn bài báo:} & \url{https://github.com/VISION-SJTU/UniDefense}
@@ -139,6 +139,11 @@ HTER & Trung bình của tỷ lệ chấp nhận nhầm vật giả và tỷ l�
 AUC & Diện tích dưới đường ROC; càng cao càng tốt.\\
 OCIM & Giao thức gồm OULU-NPU, CASIA-MFSD, Replay-Attack, MSU-MFSD; lần lượt bỏ một bộ làm miền đích.\\
 ROC & Đường vẽ xác suất \tn{false accept} theo \tn{false reject} qua các ngưỡng quyết định; dùng để chọn ngưỡng và so sánh các phương pháp.\\
+ACER & Trung bình của tỷ lệ nhận nhầm vật giả (APCER) và tỷ lệ từ chối nhầm người thật (BPCER); càng thấp càng tốt.\\
+HQ-WMCA & Bộ dữ liệu khuôn mặt nhiều kênh (màu, độ sâu, nhiệt, hồng ngoại gần, hồng ngoại sóng ngắn) với nhiều kiểu tấn công như mặt nạ 3D, trang điểm.\\
+LBP, HoG & Hai đặc trưng thủ công kinh điển mô tả kết cấu và hướng biên của ảnh.\\
+Vân Moiré & Hoa văn gợn sóng xuất hiện khi chụp lại một màn hình hoặc ảnh in; là dấu vết tần số cao của vật giả.\\
+t-SNE & Phương pháp chiếu đặc trưng nhiều chiều xuống hai chiều để quan sát các cụm dữ liệu.\\
 \bottomrule
 \end{longtable}
 \end{addmargin}
@@ -193,7 +198,7 @@ ROC & Đường vẽ xác suất \tn{false accept} theo \tn{false reject} qua c�
 	\refstepcounter{table}
 	\addcontentsline{lot}{table}{\protect\numberline{\thetable}Phân công và tỷ lệ đóng góp}
 	\label{tab:contributions}
-	{\raggedright\textbf{Bảng \thetable. Phân công và tỷ lệ đóng góp; mỗi phần được một thành viên khác đọc chéo.}\par}\medskip
+	{\raggedright\textbf{Bảng \thetable. Phân công và tỷ lệ đóng góp của các thành viên.}\par}\medskip
 	\begin{tabular}{l l p{8.2cm} c}
 		\toprule
 		Thành viên & MSSV & Công việc & Tỷ lệ\\
