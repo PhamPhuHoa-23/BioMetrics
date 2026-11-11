@@ -51,5 +51,24 @@ lấy lại bằng `kaggle_pool.py output hnhhctiliu/biometrics-s2-nuaa <dir>`):
 
     python seminar2/demo/infer.py --repo docs/UniDefense --ckpt seminar2/results/nuaa_20261111/fsl_nuaa_best_s2022.bin --webcam 0
 
-Ngưỡng 0,5 trong demo chỉ là mặc định. Kernel `demo_check_main.py` báo cả ngưỡng 0,5 lẫn ngưỡng EER trên tập train;
-lưu ý dữ liệu train gần như đã bị học thuộc nên ngưỡng train có thể suy biến.
+## Kiểm demo (2026-11-12, kernel `daosyduyminh/biometrics-s2-democheck-cpu`, CPU)
+
+Chạy đúng mã demo (`seminar2/demo/infer.py`) với checkpoint trên, chấm toàn bộ 12.614 ảnh NUAA. Kết quả ở
+`../democheck_20261112/demo_check.json`.
+
+| Ngưỡng quyết định | APCER (giả bị nhận là thật) | BPCER (thật bị từ chối) | HTER |
+|---|---|---|---|
+| 0,5 (mặc định của demo) | 26,58% | 0,00% | 13,29% |
+| 0,057, chọn tại điểm EER trên tập **train** | 15,93% | 0,00% | **7,97%** |
+| chọn tại điểm EER trên tập test (lạc quan, như mã gốc) | 7,79% | 7,76% | 7,78% |
+
+AUC trên test: 97,34%, khớp lần đánh giá chọn checkpoint lúc huấn luyện (97,0%). Trên tập train mô hình gần như
+không sai (HTER 0,03%, AUC 1,0), tức đã học thuộc, nên ngưỡng train rất thấp (0,057). Ở mọi ngưỡng, lỗi chủ yếu là
+**để lọt ảnh giả**, không phải từ chối người thật: đúng loại lỗi chương 20 cảnh báo là nguy hiểm cho an ninh.
+Lưu ý: checkpoint này vẫn được chọn bằng tập test (quy tắc của mã gốc), nên cả ba dòng đều hơi lạc quan.
+
+Lệnh demo trên hai ảnh test chạy đúng: ảnh thật cho xác suất giả 0,000 (LIVE), ảnh giả 0,996 (SPOOF). Ảnh minh họa
+12 khuôn mặt (`demo_grid.jpg`, đoán đúng cả 12 ở ngưỡng train) không đưa vào git vì điều khoản NUAA cấm phát tán dữ liệu;
+lấy lại bằng `kaggle_pool.py output daosyduyminh/biometrics-s2-democheck-cpu <dir>`. Dùng demo với ngưỡng train:
+
+    python seminar2/demo/infer.py --repo docs/UniDefense --ckpt <fsl_nuaa_best_s2022.bin> --threshold 0.057 --webcam 0

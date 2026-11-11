@@ -15,7 +15,7 @@ Mã gốc: https://github.com/VISION-SJTU/UniDefense, cố định ở commit `6
 | Tái lập Bảng 1 (HTER, AUC trên 4 giao thức) | Chờ dữ liệu |
 | Dữ liệu mở thay thế | **NUAA: đã chạy** (3 seed). Chọn checkpoint theo quy tắc của mã (nhìn tập test): FSL HTER 7,06% so với ResNet-18 12,84%; ở bước cuối hai mô hình ngang nhau (18,09% so với 17,59%); với 3 seed chưa đủ bằng chứng FSL tốt hơn. Cần chạy lại sau khi sửa seed và bộ tối ưu (14/11). Chi tiết `results/nuaa_20261111/RESULTS.md` |
 | Thư xin dữ liệu | Soạn sẵn từng bộ trong `data/emails/` (tin nhắn cho giảng viên, TA và 5 thư tiếng Anh) |
-| Demo | Có `demo/infer.py` (ảnh hoặc webcam); có checkpoint FSL huấn luyện trên NUAA (xem RESULTS.md), chưa chạy thử demo |
+| Demo | **Chạy được.** Đã kiểm trên Kaggle với checkpoint FSL huấn luyện trên NUAA: AUC test 97,34%; ở ngưỡng chọn trên tập train HTER 7,97% (lỗi chủ yếu là để lọt ảnh giả). Lệnh demo cho ảnh thật 0,000 và ảnh giả 0,996. Xem `results/nuaa_20261111/RESULTS.md` |
 
 Không số nào từ dữ liệu tổng hợp là kết quả tái lập. Dữ liệu tổng hợp chỉ để chứng minh quy trình chạy từ đầu tới cuối.
 

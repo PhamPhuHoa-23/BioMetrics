@@ -1,0 +1,44 @@
+{
+ "gpu": "/bin/sh: 1: nvidia-smi: not found",
+ "ckpt": [
+  "/kaggle/input/datasets/daosyduyminh/biometrics-s2-fsl-nuaa-ckpt/fsl_nuaa_best_s2022.bin"
+ ],
+ "device": "cpu",
+ "threshold_from_train_eer": 0.057484809309244156,
+ "train_at_train_thr": {
+  "apcer": 0.0005720823798627002,
+  "bpcer": 0.0,
+  "hter": 0.0002860411899313501,
+  "auc": 1.0
+ },
+ "test_at_train_thr": {
+  "apcer": 0.15934733553202568,
+  "bpcer": 0.0,
+  "hter": 0.07967366776601284,
+  "auc": 0.9734443824766443
+ },
+ "test_at_0.5": {
+  "apcer": 0.26575247352890125,
+  "bpcer": 0.0,
+  "hter": 0.13287623676445062,
+  "auc": 0.9734443824766443
+ },
+ "test_at_test_eer_thr_(optimistic)": {
+  "apcer": 0.07793785801076202,
+  "bpcer": 0.07763236168947055,
+  "hter": 0.07778510985011627,
+  "auc": 0.9734443824766443
+ },
+ "cli_live": {
+  "rc": 0,
+  "out": [
+   "spoof probability 0.000 -> LIVE"
+  ]
+ },
+ "cli_spoof": {
+  "rc": 0,
+  "out": [
+   "spoof probability 0.996 -> SPOOF"
+  ]
+ }
+}
