@@ -16,7 +16,10 @@ FILES = {
     "prepare_nuaa.py": ROOT / "seminar2/data/prepare_nuaa.py",
     "erm_resnet18.py": ROOT / "seminar2/baseline/erm_resnet18.py",
     "infer.py": ROOT / "seminar2/demo/infer.py",
-    "app.py": ROOT / "seminar2/demo/app.py",
+    "web__server.py": ROOT / "seminar2/demo/web/server.py",
+    "web__static__index.html": ROOT / "seminar2/demo/web/static/index.html",
+    "web__static__style.css": ROOT / "seminar2/demo/web/static/style.css",
+    "web__static__app.js": ROOT / "seminar2/demo/web/static/app.js",
 }
 
 ap = argparse.ArgumentParser()
@@ -26,7 +29,7 @@ ap.add_argument("--slug", default="biometrics-s2-smoke")
 ap.add_argument("--nuaa", action="store_true", help="open-data track on NUAA; reads the Drive id from seminar2/data/.nuaa_drive_id (gitignored)")
 ap.add_argument("--ckpt-dataset", help="private dataset owner/slug holding fsl_nuaa_best_s2022.bin (instead of the kernel output)")
 ap.add_argument("--cpu", action="store_true", help="CPU kernel (no GPU quota)")
-ap.add_argument("--webapp-check", action="store_true", help="end-to-end check of the Gradio web demo (needs --ckpt-dataset)")
+ap.add_argument("--webui-check", action="store_true", help="end-to-end check of the custom web demo (needs --ckpt-dataset)")
 ap.add_argument("--demo-check", help="owner/slug of the NUAA kernel whose checkpoint is checked")
 ap.add_argument("--protocol", choices=["M", "C", "I", "O"], help="full run on real data for this target domain")
 ap.add_argument("--seed", type=int, default=2022)
@@ -36,9 +39,9 @@ a = ap.parse_args()
 out = Path(a.out)
 out.mkdir(parents=True, exist_ok=True)
 bundle = {k: v.read_text() for k, v in FILES.items()}
-if a.webapp_check:
+if a.webui_check:
     nid = (ROOT / "seminar2/data/.nuaa_drive_id").read_text().strip()
-    body = (Path(__file__).parent / "webapp_check_main.py").read_text()
+    body = (Path(__file__).parent / "webui_check_main.py").read_text()
     head = f"NUAA_ID = {nid!r}\n"
 elif a.demo_check:
     nid = (ROOT / "seminar2/data/.nuaa_drive_id").read_text().strip()

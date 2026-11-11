@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LiveCheck · FSL Face Anti-Spoofing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 17l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <div>
+        <div class="brand-name">LiveCheck</div>
+        <div class="brand-sub">Chống giả mạo khuôn mặt · FSL, WACV 2025</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="status" class="status"><span class="dot"></span><span id="status-text">Đang kết nối</span></span>
+      <button id="theme" class="icon-btn" title="Đổi giao diện sáng/tối" aria-label="Đổi giao diện sáng/tối">
+        <svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card input-card">
+      <div class="card-head">
+        <h2>Đầu vào</h2>
+        <div class="segmented" role="tablist">
+          <button class="seg active" data-mode="upload" role="tab">Tải ảnh</button>
+          <button class="seg" data-mode="webcam" role="tab">Webcam trực tiếp</button>
+        </div>
+      </div>
+
+      <div id="upload-pane" class="pane">
+        <label id="drop" class="dropzone">
+          <input id="file" type="file" accept="image/*" hidden>
+          <div class="drop-empty">
+            <svg viewBox="0 0 24 24" class="drop-icon"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div class="drop-title">Kéo thả ảnh vào đây</div>
+            <div class="drop-hint">hoặc bấm để chọn file · JPG, PNG</div>
+          </div>
+          <div class="stage" hidden>
+            <img id="preview" alt="Ảnh đã chọn">
+            <div id="box" class="facebox" hidden></div>
+          </div>
+        </label>
+      </div>
+
+      <div id="webcam-pane" class="pane" hidden>
+        <div class="stage video-stage">
+          <video id="video" autoplay playsinline muted></video>
+          <div id="vbox" class="facebox" hidden></div>
+          <div id="cam-msg" class="cam-msg">Bấm "Bật webcam" để bắt đầu</div>
+        </div>
+        <div class="cam-actions">
+          <button id="cam-toggle" class="btn primary">Bật webcam</button>
+          <span class="muted small">Gửi một khung hình mỗi 0,8 giây</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="control">
+          <div class="control-row">
+            <label for="thr">Ngưỡng quyết định</label>
+            <span class="mono" id="thr-val">0.057</span>
+          </div>
+          <input id="thr" type="range" min="0" max="1" step="0.001" value="0.057">
+          <div class="muted small">Xác suất giả ≥ ngưỡng thì kết luận <b>SPOOF</b>. Mặc định 0,057 chọn tại điểm EER trên tập huấn luyện.</div>
+        </div>
+        <label class="check">
+          <input id="cropped" type="checkbox">
+          <span>Ảnh đã cắt sẵn khuôn mặt (bỏ bước dò mặt)</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card result-card">
+      <div class="card-head"><h2>Kết quả</h2><span id="latency" class="pill mono" hidden></span></div>
+
+      <div id="empty" class="result-empty">
+        <svg viewBox="0 0 64 64" class="empty-icon"><rect x="10" y="10" width="44" height="44" rx="12" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5"/><circle cx="32" cy="28" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 46c3-6 8-8 12-8s9 2 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <p>Chọn một ảnh hoặc bật webcam để kiểm tra.</p>
+      </div>
+
+      <div id="result" hidden>
+        <div id="verdict" class="verdict">
+          <div class="verdict-icon" id="verdict-icon"></div>
+          <div>
+            <div class="verdict-label" id="verdict-label">LIVE</div>
+            <div class="verdict-sub" id="verdict-sub">Người thật</div>
+          </div>
+        </div>
+
+        <div class="gauge-wrap">
+          <svg viewBox="0 0 220 128" class="gauge" aria-label="Xác suất giả">
+            <defs>
+              <linearGradient id="g" x1="0" x2="1">
+                <stop offset="0" stop-color="var(--live)"/><stop offset="1" stop-color="var(--spoof)"/>
+              </linearGradient>
+            </defs>
+            <path d="M20 110 A90 90 0 0 1 200 110" class="gauge-track"/>
+            <path id="gauge-fill" d="M20 110 A90 90 0 0 1 200 110" class="gauge-fill"/>
+            <line id="thr-tick" x1="110" y1="12" x2="110" y2="34" class="thr-tick"/>
+            <text x="20" y="126" class="gauge-end">0</text><text x="200" y="126" class="gauge-end" text-anchor="end">1</text>
+          </svg>
+          <div class="gauge-center">
+            <div class="gauge-value mono" id="prob">0.000</div>
+            <div class="muted small">xác suất giả</div>
+          </div>
+        </div>
+
+        <div class="face-row">
+          <img id="face" class="face" alt="Khuôn mặt đã cắt">
+          <div class="facts">
+            <div><span class="muted">Đầu vào mô hình</span><b>khuôn mặt 1,3×, 256×256</b></div>
+            <div><span class="muted">Ngưỡng</span><b class="mono" id="r-thr">0.057</b></div>
+            <div><span class="muted">Kích thước ảnh</span><b class="mono" id="r-size">-</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="nofaceMsg" class="notice" hidden>Không tìm thấy khuôn mặt. Thử ảnh rõ mặt hơn, hoặc tick "Ảnh đã cắt sẵn khuôn mặt".</div>
+
+      <div class="history">
+        <div class="history-head"><span>Lịch sử</span><button id="clear" class="link">Xoá</button></div>
+        <div id="history" class="history-strip"><span class="muted small">Chưa có lần kiểm tra nào.</span></div>
+      </div>
+    </section>
+
+    <section class="card about-card">
+      <div class="card-head"><h2>Về mô hình</h2></div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p><b>FSL</b> (Cao &amp; Ma, WACV 2025) chống giả mạo khuôn mặt bằng cách buộc mạng không dựa vào một dải tần số hẹp (đường tắt tần số): bộ tự mã hóa tái tạo phổ ảnh xám, che dải tần động (DFM) và ức chế thông tin phong cách (SIM).</p>
+          <p class="muted">Mô hình nhóm 01 huấn luyện lại từ mã nguồn chính thức trên bộ NUAA. Kết quả trên tập test NUAA:</p>
+          <div class="stats">
+            <div class="stat"><div class="stat-v mono" id="s-auc">97.34%</div><div class="stat-k">AUC</div></div>
+            <div class="stat"><div class="stat-v mono" id="s-hter">7.97%</div><div class="stat-k">HTER ở ngưỡng mặc định</div></div>
+            <div class="stat"><div class="stat-v mono" id="s-apcer">15.93%</div><div class="stat-k">Ảnh giả lọt qua</div></div>
+            <div class="stat"><div class="stat-v mono" id="s-bpcer">0.00%</div><div class="stat-k">Người thật bị chặn</div></div>
+          </div>
+        </div>
+        <div class="limits">
+          <div class="limits-title">Giới hạn cần biết</div>
+          <ul id="limits">
+            <li>Chỉ học tấn công bằng ảnh in; chưa từng thấy tấn công qua màn hình hay mặt nạ.</li>
+            <li>Học từ 9 người và một camera; camera, ánh sáng khác có thể làm lệch điểm.</li>
+            <li>Lỗi chủ yếu là để lọt ảnh giả, loại lỗi nguy hiểm cho an ninh.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">Nhóm 01 · Môn Sinh trắc học · ĐH Khoa học Tự nhiên, ĐHQG-HCM · Ảnh chỉ xử lý trên máy chủ demo, không lưu lại</footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

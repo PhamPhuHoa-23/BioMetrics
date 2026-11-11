@@ -3,4 +3,6 @@ torchvision
 timm==0.9.16
 opencv-python-headless
 numpy
-gradio>=4.0
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart

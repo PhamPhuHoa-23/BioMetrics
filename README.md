@@ -31,14 +31,20 @@ Ba lượt là để số trang mục lục ổn định. Trên TeX Live cần `
   bằng chứng chạy trên Kaggle (`seminar2/results/smoke_20261111/`).
 - Bốn bộ dữ liệu OCIM cần giảng viên ký thỏa thuận; thư soạn sẵn trong `seminar2/data/emails/`.
 - Trong lúc chờ, nhánh dữ liệu mở NUAA đã chạy: FSL so với ResNet-18, 3 seed (`seminar2/results/nuaa_20261111/RESULTS.md`).
-- Demo: dòng lệnh (`seminar2/demo/infer.py`) và web (`seminar2/demo/app.py`, Gradio).
+- Demo: web LiveCheck (`seminar2/demo/web/`) và dòng lệnh (`seminar2/demo/infer.py`).
 
-### Chạy web demo
+### Chạy web demo (LiveCheck)
+
+Giao diện tự thiết kế (HTML, CSS, JavaScript) với backend FastAPI: tải ảnh hoặc kéo thả, webcam trực tiếp có khung mặt,
+đồng hồ xác suất, thanh kéo ngưỡng, lịch sử, chế độ sáng và tối, dùng được trên điện thoại.
 
     git submodule update --init
-    pip install -r seminar2/demo/requirements_demo.txt
-    python seminar2/demo/app.py --repo docs/UniDefense --ckpt <fsl_nuaa_best_s2022.bin>
-    # mở http://127.0.0.1:7860 ; thêm --share để có link công khai tạm thời
+    pip install -r seminar2/demo/web/requirements.txt
+    python seminar2/demo/web/server.py --repo docs/UniDefense --ckpt <fsl_nuaa_best_s2022.bin>
+    # mở http://127.0.0.1:8000  (webcam chỉ chạy trên localhost hoặc HTTPS)
+
+Xem giao diện không cần mô hình: `python3 -m http.server 8765 --directory seminar2/demo/web` rồi mở
+`http://127.0.0.1:8765/static/index.html?mock=1` (kết quả ngẫu nhiên, chỉ để xem giao diện).
 
 Checkpoint (48 MB) không nằm trong git; lấy từ dataset Kaggle riêng tư `daosyduyminh/biometrics-s2-fsl-nuaa-ckpt`
 hoặc output của kernel `hnhhctiliu/biometrics-s2-nuaa`.

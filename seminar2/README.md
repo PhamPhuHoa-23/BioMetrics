@@ -15,7 +15,7 @@ Mã gốc: https://github.com/VISION-SJTU/UniDefense, cố định ở commit `6
 | Tái lập Bảng 1 (HTER, AUC trên 4 giao thức) | Chờ dữ liệu |
 | Dữ liệu mở thay thế | **NUAA: đã chạy** (3 seed). Chọn checkpoint theo quy tắc của mã (nhìn tập test): FSL HTER 7,06% so với ResNet-18 12,84%; ở bước cuối hai mô hình ngang nhau (18,09% so với 17,59%); với 3 seed chưa đủ bằng chứng FSL tốt hơn. Cần chạy lại sau khi sửa seed và bộ tối ưu (14/11). Chi tiết `results/nuaa_20261111/RESULTS.md` |
 | Thư xin dữ liệu | Soạn sẵn từng bộ trong `data/emails/` (tin nhắn cho giảng viên, TA và 5 thư tiếng Anh) |
-| Demo | **Chạy được.** Đã kiểm trên Kaggle với checkpoint FSL huấn luyện trên NUAA: AUC test 97,34%; ở ngưỡng chọn trên tập train HTER 7,97% (lỗi chủ yếu là để lọt ảnh giả). Lệnh demo cho ảnh thật 0,000 và ảnh giả 0,996. Xem `results/nuaa_20261111/RESULTS.md` **Web demo (Gradio)** `demo/app.py`: tải ảnh hoặc chụp webcam, chỉnh ngưỡng; đã kiểm trên Kaggle qua API: 20/20 ảnh test đúng, kết quả trùng khít gọi model trực tiếp (`results/webapp_check_20261112/`) |
+| Demo | **Web demo LiveCheck** (`demo/web/`, FastAPI + HTML/CSS/JS; tải ảnh, webcam trực tiếp, đồng hồ xác suất, ngưỡng, lịch sử, sáng/tối). Đã kiểm trên Kaggle với model thật: trang và file tĩnh trả 200, 20/20 ảnh test đúng, kết quả API trùng gọi trực tiếp, khoảng 70–110 ms mỗi ảnh trên CPU, chụp màn hình bằng Chromium headless khớp (`results/webui_check_20261112/`). Kiểm dòng lệnh: `results/democheck_20261112/` |
 
 Không số nào từ dữ liệu tổng hợp là kết quả tái lập. Dữ liệu tổng hợp chỉ để chứng minh quy trình chạy từ đầu tới cuối.
 
@@ -68,7 +68,7 @@ Seed: mã gốc cố định seed ở hai chỗ: `seed=2022` trong bộ đọc d
 | `kaggle/smoke_main.py` | Kernel smoke: mã gốc nguyên bản, mã đã vá, huấn luyện ngắn, test, đo chi phí |
 | `kaggle/full_main.py` | Kernel chạy thật một giao thức (8000 bước), xuất `result_<P>.json` và checkpoint |
 | `demo/infer.py` | Demo dòng lệnh thật/giả trên ảnh hoặc webcam |
-| `demo/app.py` | Web demo Gradio (tải ảnh, webcam, thanh kéo ngưỡng); `demo/requirements_demo.txt` |
+| `demo/web/` | Web demo LiveCheck: `server.py` (FastAPI), `static/` (HTML, CSS, JS), `requirements.txt` |
 | `results/smoke_20261111/` | Kết quả smoke tải về từ Kaggle: báo cáo JSON, log từng bước |
 
 ## Chạy
@@ -101,10 +101,10 @@ Chạy thật, sau khi có dữ liệu và đã tạo Kaggle dataset **riêng t�
 So sánh với Bảng 1 của bài báo (HTER, AUC %): M 5,95 / 98,52; C 7,33 / 97,86; I 5,45 / 98,77; O 10,88 / 96,29;
 trung bình 7,40 / 97,86. Bài báo báo cáo một lần chạy; nhóm chạy ít nhất 3 seed để có độ lệch chuẩn.
 
-Web demo (mở http://127.0.0.1:7860; `--share` cho link công khai tạm thời):
+Web demo (mở http://127.0.0.1:8000):
 
-    pip install -r seminar2/demo/requirements_demo.txt
-    python seminar2/demo/app.py --repo docs/UniDefense --ckpt <fsl_nuaa_best_s2022.bin>
+    pip install -r seminar2/demo/web/requirements.txt
+    python seminar2/demo/web/server.py --repo docs/UniDefense --ckpt <fsl_nuaa_best_s2022.bin>
 
 Demo dòng lệnh:
 
