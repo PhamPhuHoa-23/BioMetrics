@@ -13,6 +13,8 @@ Mã gốc: https://github.com/VISION-SJTU/UniDefense, cố định ở commit `6
 | Số đo chi phí (tham số, FLOPs) | Đã chạy lại độc lập trên Kaggle T4: 6,42 GFLOPs; bỏ khối giải mã 2-3 còn 5,35, logit trùng khớp |
 | Dữ liệu OCIM thật | **Chưa có.** Cần giảng viên ký giấy phép, xem `data/DATA_REQUESTS.md` |
 | Tái lập Bảng 1 (HTER, AUC trên 4 giao thức) | Chờ dữ liệu |
+| Dữ liệu mở thay thế | **NUAA** (mở, không cần ký): đang chạy FSL so với ResNet-18 trên Kaggle, 3 seed (`kaggle/nuaa_main.py`). Xem `data/PUBLIC_ALTERNATIVES.md` |
+| Thư xin dữ liệu | Soạn sẵn từng bộ trong `data/emails/` (tin nhắn cho giảng viên, TA và 5 thư tiếng Anh) |
 | Demo | Có `demo/infer.py` (ảnh hoặc webcam); cần checkpoint từ lần chạy thật |
 
 Không số nào từ dữ liệu tổng hợp là kết quả tái lập. Dữ liệu tổng hợp chỉ để chứng minh quy trình chạy từ đầu tới cuối.
@@ -56,6 +58,11 @@ thật đổi giá trị đó theo `--seed` để các lần chạy khác seed t
 | `data/make_synthetic_ocim.py` | Dữ liệu tổng hợp đúng định dạng LMDB của mã gốc |
 | `data/prepare_ocim.py` | Chuyển video OCIM thật thành định dạng trên (MTCNN, phóng khung mặt 1,3 lần như phụ lục) |
 | `data/DATA_REQUESTS.md` | Cách xin 5 bộ dữ liệu và mẫu thư cho giảng viên |
+| `data/emails/` | Tin nhắn tiếng Việt cho giảng viên, TA; thư tiếng Anh đã điền sẵn cho từng bộ |
+| `data/PUBLIC_ALTERNATIVES.md` | Bộ dữ liệu công khai chính thức và vì sao chọn NUAA |
+| `data/prepare_nuaa.py` | Chuyển NUAA sang định dạng của mã gốc (mỗi ảnh là một "video" để chỉ số tính theo ảnh) |
+| `baseline/erm_resnet18.py` | Mốc so sánh: ResNet-18 thường, cùng dữ liệu, cùng cài đặt, cùng cách chấm |
+| `kaggle/nuaa_main.py` | Kernel nhánh dữ liệu mở: NUAA, FSL và ResNet-18, 3 seed |
 | `kaggle/build_kernel.py` | Đóng gói kernel Kaggle tự chứa (smoke hoặc chạy thật theo giao thức) |
 | `kaggle/smoke_main.py` | Kernel smoke: mã gốc nguyên bản, mã đã vá, huấn luyện ngắn, test, đo chi phí |
 | `kaggle/full_main.py` | Kernel chạy thật một giao thức (8000 bước), xuất `result_<P>.json` và checkpoint |
@@ -63,6 +70,16 @@ thật đổi giá trị đó theo `--seed` để các lần chạy khác seed t
 | `results/smoke_20261111/` | Kết quả smoke tải về từ Kaggle: báo cáo JSON, log từng bước |
 
 ## Chạy
+
+Nhánh dữ liệu mở NUAA (cần file cục bộ `seminar2/data/.nuaa_drive_id` chứa ID file Drive của bản
+Detectedface lấy từ trang tải NUAA; file này gitignore vì điều khoản NUAA cấm chia sẻ link):
+
+    python seminar2/kaggle/build_kernel.py seminar2/kaggle/stage_nuaa --nuaa --slug biometrics-s2-nuaa
+    python3 ~/PhD_Farming/infra/kaggle_for_research/scripts/kaggle_pool.py push seminar2/kaggle/stage_nuaa \
+      --accelerator NvidiaTeslaT4 --exclude tntduong,nvviet05,nguyendinhhaduong
+
+Lưu ý khi đọc kết quả: engine gốc chọn checkpoint tốt nhất bằng chính tập test (quy tắc AUC trừ HTER ở mỗi lần
+đánh giá), nên nhóm báo cáo cả "tốt nhất theo quy tắc của mã" lẫn "bước cuối cùng".
 
 Smoke (không cần dữ liệu thật):
 

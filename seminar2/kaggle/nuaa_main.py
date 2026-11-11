@@ -1,0 +1,113 @@
+"""Open-data track on Kaggle: FSL (official code, patched) vs a plain ResNet-18 on
+the NUAA Photograph Imposter Database, official train/test split, several seeds.
+
+The builder injects BUNDLE (helper files) and NUAA_ID (Google Drive file id of the
+official Detectedface archive; kept out of the repository because the NUAA terms
+forbid redistributing the link).
+Output: /kaggle/working/nuaa_results.json, logs, and the FSL checkpoint of the
+first seed for the demo.
+"""
+import glob
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+
+W = "/kaggle/working"
+REPO = "/kaggle/tmp/UniDefense"
+COMMIT = "6213c4e"
+DATA = "/kaggle/tmp/nuaa_ocim"
+SEEDS = [2022, 2023, 2024]
+STEPS, VAL = 3000, 250
+t0 = time.time()
+R = {"protocol": "NUAA official split (train: client+imposter train lists, test: client+imposter test lists), per-image metrics",
+     "steps": STEPS, "val_every": VAL, "seeds": SEEDS, "fsl": [], "erm": []}
+
+
+def sh(cmd, log=None, cwd=None, env=None, timeout=None):
+    p = subprocess.run(cmd, shell=True, capture_output=True, text=True, cwd=cwd, timeout=timeout,
+                       env={**os.environ, **(env or {})})
+    if log:
+        open(f"{W}/{log}", "w").write(p.stdout + p.stderr)
+    return p.returncode, p.stdout + p.stderr
+
+
+def save():
+    R["wall_h"] = round((time.time() - t0) / 3600, 2)
+    json.dump(R, open(f"{W}/nuaa_results.json", "w"), indent=1)
+
+
+os.makedirs("/kaggle/tmp", exist_ok=True)
+for n, b in BUNDLE.items():  # noqa: F821
+    open(f"/kaggle/tmp/{n}", "w").write(b)
+R["gpu"] = sh("nvidia-smi -L")[1].strip()
+if "GPU" not in R["gpu"]:
+    R["abort"] = "no GPU"; save(); sys.exit(42)
+R["pip"] = sh("pip install -q albumentations==1.4.2 lmdb==1.4.1 timm==0.9.16 gdown 2>&1 | tail -2")[0]
+sh(f"git clone -q https://github.com/VISION-SJTU/UniDefense {REPO} && cd {REPO} && git checkout -q {COMMIT}")
+R["commit"] = sh(f"cd {REPO} && git log -1 --format=%H")[1].strip()
+R["patch"] = sh(f"python /kaggle/tmp/apply_compat.py {REPO}")[1].strip().splitlines()
+os.makedirs(f"{REPO}/ckpt", exist_ok=True)
+sh(f"wget -q -O {REPO}/ckpt/resnet18-5c106cde.pth https://download.pytorch.org/models/resnet18-5c106cde.pth")
+
+rc, out = sh(f"cd /kaggle/tmp && python -c \"import gdown; gdown.download(id='{NUAA_ID}', output='nuaa_det.zip', quiet=True)\" && unzip -q -o nuaa_det.zip && ls", log="nuaa_download.log")  # noqa: F821
+src = glob.glob("/kaggle/tmp/**/client_train_face.txt", recursive=True)
+if rc != 0 or not src:
+    R["abort"] = "NUAA download failed"; save(); sys.exit(1)
+rc, out = sh(f"python /kaggle/tmp/prepare_nuaa.py --src {os.path.dirname(src[0])} --root {DATA}", log="nuaa_prepare.log")
+R["data"] = out.strip().splitlines()
+save()
+
+os.makedirs(f"{REPO}/config/ocim", exist_ok=True)
+d = open(f"{REPO}/config_template/ocim/data_m.yml").read().replace("root: /path/to/data", f"root: {DATA}")
+d = re.sub(r"train_dataset: \[.*?\]", "train_dataset: [O]", d)
+d = re.sub(r"num_steps: \d+", f"num_steps: {STEPS}", d)
+d = re.sub(r"val_steps: \d+", f"val_steps: {VAL}", d)
+d = re.sub(r"log_steps: \d+", "log_steps: 50", d)
+open(f"{REPO}/config/ocim/data_nuaa.yml", "w").write(d)
+R["config_data"] = d
+ENV = {"WANDB_MODE": "offline", "WANDB_SILENT": "true", "TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD": "1"}
+
+for seed in SEEDS:
+    sh(f"sed -i 's/seed=[0-9]\\+/seed={seed}/' {REPO}/dataset/ocim.py {REPO}/dataset/abstract_dataset.py")
+    m = open(f"{REPO}/config_template/ocim/model_fsl.yml").read()
+    m = re.sub(r'file: ".*?"', f'file: "{REPO}/config/ocim/data_nuaa.yml"', m)
+    m = re.sub(r"id: \S+", f"id: NUAA_s{seed}", m)
+    open(f"{REPO}/config/ocim/model_nuaa.yml", "w").write(m)
+    t = time.time()
+    rc, out = sh("torchrun --nproc_per_node=1 --master_port 10020 main.py --config config/ocim/model_nuaa.yml --engine OCIM --offline",
+                 log=f"fsl_train_s{seed}.log", cwd=REPO, env={**ENV, "PYTHONHASHSEED": str(seed)}, timeout=4 * 3600)
+    rec = f"{REPO}/runs/FSL/NUAA_s{seed}/records.txt"
+    txt = out + (open(rec).read() if os.path.exists(rec) else "")
+    ev = [dict(step=int(s), hter=float(h), auc=float(a)) for s, h, a in
+          re.findall(r"Eval Step (\d+), EER [\d.]+, HTER ([\d.]+), TPR5% [\d.]+, AUC ([\d.]+)", txt)]
+    f = {"seed": seed, "rc": rc, "train_min": round((time.time() - t) / 60, 1), "evals": ev}
+    if ev:
+        f["best_by_code_rule"] = max(ev, key=lambda e: e["auc"] - e["hter"])
+        f["final"] = ev[-1]
+    R["fsl"].append(f); save()
+    if seed == SEEDS[0]:
+        sh(f"cp {REPO}/runs/FSL/NUAA_s{seed}/best_model.bin {W}/fsl_nuaa_best_s{seed}.bin")
+    t = time.time()
+    rc, out = sh(f"python /kaggle/tmp/erm_resnet18.py --repo {REPO} --data-cfg {REPO}/config/ocim/data_nuaa.yml "
+                 f"--steps {STEPS} --val {VAL} --seed {seed} --out {W}/erm_s{seed}.json", log=f"erm_s{seed}.log", timeout=3 * 3600)
+    e = json.load(open(f"{W}/erm_s{seed}.json")) if os.path.exists(f"{W}/erm_s{seed}.json") else {"rc": rc}
+    e["train_min"] = round((time.time() - t) / 60, 1)
+    R["erm"].append(e); save()
+
+
+def agg(rows, key):
+    import statistics as st
+    v = [r[key] for r in rows if key in r]
+    out = {}
+    for metric in ("auc", "hter"):
+        xs = [x[metric] * 100 for x in v]
+        if xs:
+            out[metric] = (round(st.mean(xs), 2), round(st.pstdev(xs), 2), len(xs))
+    return out
+
+
+R["summary"] = {m: {k: agg(R[m], k) for k in ("best_by_code_rule", "final")} for m in ("fsl", "erm")}
+save()

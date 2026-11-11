@@ -47,3 +47,4 @@ Trên TeX Live/TinyTeX cần `\usepackage[english,vietnamese]{babel}` và không
 - HTER của mã gốc chọn ngưỡng EER trên chính tập test miền đích (lạc quan); ghi trong README.
 - Chặn bởi dữ liệu: cả 5 bộ cần giảng viên biên chế ký giấy phép, gửi từ email trường (seminar2/data/DATA_REQUESTS.md).
 - Bước tay cho nhóm: nhờ giảng viên ký và gửi 4 đơn OCIM (OULU-NPU, CASIA-FASD, Replay-Attack, MSU-MFSD); khi có dữ liệu chạy prepare_ocim.py, tạo Kaggle dataset riêng tư, rồi chạy vòng lặp trong README.
+- 2026-11-11 chiều: soạn thư xin dữ liệu từng bộ (`seminar2/data/emails/`); tra dữ liệu công khai chính thức: chỉ NUAA và CelebA-Spoof mở (`PUBLIC_ALTERNATIVES.md`). Chạy nhánh dữ liệu mở NUAA trên Kaggle (hnhhctiliu/biometrics-s2-nuaa): FSL so với ResNet-18 ERM, 3 seed, 3000 bước. ID Drive của NUAA chỉ nằm ở `seminar2/data/.nuaa_drive_id` (gitignore, điều khoản cấm chia sẻ link). Engine gốc gộp điểm theo video và chọn checkpoint trên tập test; đã xử lý/ghi rõ.

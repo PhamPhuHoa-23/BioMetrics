@@ -13,12 +13,15 @@ FILES = {
     "apply_compat.py": ROOT / "seminar2/patches/apply_compat.py",
     "make_synthetic_ocim.py": ROOT / "seminar2/data/make_synthetic_ocim.py",
     "fsl_cost.py": ROOT / "analysis/fsl_cost.py",
+    "prepare_nuaa.py": ROOT / "seminar2/data/prepare_nuaa.py",
+    "erm_resnet18.py": ROOT / "seminar2/baseline/erm_resnet18.py",
 }
 
 ap = argparse.ArgumentParser()
 ap.add_argument("out")
 ap.add_argument("--owner", default="daosyduyminh")
 ap.add_argument("--slug", default="biometrics-s2-smoke")
+ap.add_argument("--nuaa", action="store_true", help="open-data track on NUAA; reads the Drive id from seminar2/data/.nuaa_drive_id (gitignored)")
 ap.add_argument("--protocol", choices=["M", "C", "I", "O"], help="full run on real data for this target domain")
 ap.add_argument("--seed", type=int, default=2022)
 ap.add_argument("--mc-steps", type=int, help="override K (mc_steps); the released config uses 3, the supplementary says 4")
@@ -27,7 +30,11 @@ a = ap.parse_args()
 out = Path(a.out)
 out.mkdir(parents=True, exist_ok=True)
 bundle = {k: v.read_text() for k, v in FILES.items()}
-if a.protocol:
+if a.nuaa:
+    nid = (ROOT / "seminar2/data/.nuaa_drive_id").read_text().strip()
+    body = (Path(__file__).parent / "nuaa_main.py").read_text()
+    head = f"NUAA_ID = {nid!r}\n"
+elif a.protocol:
     assert a.data, "--data is required with --protocol"
     body = (Path(__file__).parent / "full_main.py").read_text()
     head = f"PROTOCOL = {a.protocol!r}\nDATA_SLUG = {a.data!r}\nMC_STEPS = {a.mc_steps!r}\nSEED_OVERRIDE = {a.seed!r}\n"
