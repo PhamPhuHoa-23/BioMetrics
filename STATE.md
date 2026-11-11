@@ -54,3 +54,5 @@ Trên TeX Live/TinyTeX cần `\usepackage[english,vietnamese]{babel}` và không
 1. Đẩy kernel demo-check (lệnh trên, rồi `kaggle_pool.py push seminar2/kaggle/stage_democheck --prefer hnhhctiliu ...`, phải là hnhhctiliu vì checkpoint riêng tư), tải `demo_check.json`, `demo_grid.jpg` về `seminar2/results/`.
 2. Nhóm gửi tin nhắn TA/giảng viên (`seminar2/data/emails/00_...`) để xin OCIM; có dữ liệu thì chạy 4 giao thức × 3 seed theo README.
 3. Tuỳ chọn: thư LivDet (`emails/06_`) cho thí nghiệm phụ vân tay theo từng vật liệu.
+- 2026-11-12: agent rà lỗi gói Seminar 2; đã sửa: LMDB lock=False (mount chỉ đọc), glob dataset theo cả hai kiểu mount, seed fixed_randomness(42) của engine (FSL 3 seed trước đây chỉ khác khởi tạo), bộ tối ưu ERM khớp FSL (amsgrad, không weight decay tham số 1 chiều), regex nhận nan, prepare_ocim đếm video và assert hai lớp, demo_check dùng >=. RESULTS.md bỏ câu "FSL nhìn chung tốt hơn", thêm bảng theo seed. Kiểm demo chạy CPU trên daosyduyminh (checkpoint ở dataset riêng tư daosyduyminh/biometrics-s2-fsl-nuaa-ckpt). Cả pool hết quota GPU tới 2026-11-14.
+- Next: 14/11 chạy lại NUAA (build_kernel --nuaa) với seed và optimizer đã sửa.

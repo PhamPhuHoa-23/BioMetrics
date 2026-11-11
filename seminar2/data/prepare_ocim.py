@@ -62,6 +62,7 @@ def main(a):
     env = lmdb.open(os.path.join(a.root, "lmdb", xroot), map_size=2 ** 40)
     lists = {0: [], 1: []}
     skipped = 0
+    n_videos, unlabeled = {0: 0, 1: 0}, []
     with env.begin(write=True) as txn:
         for dirpath, _, files in os.walk(a.src):
             for fn in sorted(files):
@@ -70,7 +71,9 @@ def main(a):
                 rel = os.path.relpath(os.path.join(dirpath, fn), a.src)
                 lab = label_of(a.dataset, rel)
                 if lab is None:
+                    unlabeled.append(rel)
                     continue
+                n_videos[lab] += 1
                 cap = cv2.VideoCapture(os.path.join(dirpath, fn))
                 k = 0
                 while True:
@@ -90,6 +93,10 @@ def main(a):
                     k += 1
                 cap.release()
     env.close()
+    print(f"videos: real {n_videos[0]}, attack {n_videos[1]}, skipped by label rules {len(unlabeled)}")
+    if unlabeled:
+        print("first skipped:", unlabeled[:10])
+    assert n_videos[0] and n_videos[1], "a class has no video: check the label rules against this dataset's file names"
     torch.save(lists[0], os.path.join(a.root, xroot, "lists", "real_5points.pickle"))
     torch.save(lists[1], os.path.join(a.root, xroot, "lists", "fake_5points.pickle"))
     print(f"{xroot}: real frames {len(lists[0])}, spoof frames {len(lists[1])}, frames without a face {skipped}")

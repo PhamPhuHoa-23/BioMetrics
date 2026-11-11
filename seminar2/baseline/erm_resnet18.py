@@ -1,5 +1,7 @@
 """Plain ResNet-18 binary classifier (ERM) on the same prepared data as FSL.
 
+Scope: written for the NUAA track (one source domain, one image per "video"). For OCIM it would need
+three source domains, 10 live + 10 spoof per domain, and per-video score averaging.
 Matches the FSL run where it matters: ImageNet ResNet-18 weights, the OCIM
 train/test transforms, AdamW lr 1e-4 / weight decay 5e-5, 20 images per step
 (10 live + 10 spoof), the same number of steps and validation interval, and the
@@ -56,7 +58,11 @@ def main(a):
     net.load_state_dict(torch.load(f"{a.repo}/ckpt/resnet18-5c106cde.pth", weights_only=False))
     net.fc = nn.Linear(512, 2)
     net = net.to(dev)
-    opt = torch.optim.AdamW(net.parameters(), lr=1e-4, weight_decay=5e-5)
+    # same optimiser as the FSL config: AdamW, amsgrad, weight decay only on >1-D parameters
+    decay = [p for p in net.parameters() if p.ndim > 1]
+    no_decay = [p for p in net.parameters() if p.ndim <= 1]
+    opt = torch.optim.AdamW([{"params": decay, "weight_decay": 5e-5}, {"params": no_decay, "weight_decay": 0.0}],
+                            lr=1e-4, betas=(0.9, 0.999), amsgrad=True)
     ce = nn.CrossEntropyLoss()
 
     @torch.no_grad()

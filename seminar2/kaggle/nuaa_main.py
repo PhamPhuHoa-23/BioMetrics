@@ -72,6 +72,9 @@ ENV = {"WANDB_MODE": "offline", "WANDB_SILENT": "true", "TORCH_FORCE_NO_WEIGHTS_
 
 for seed in SEEDS:
     sh(f"sed -i 's/seed=[0-9]\\+/seed={seed}/' {REPO}/dataset/ocim.py {REPO}/dataset/abstract_dataset.py")
+    # the engine re-seeds with fixed_randomness(seed=42) after building data and model, which would make
+    # sampling, augmentation and DFM masks identical across seeds; make that seed follow the run seed too
+    sh(f"sed -i 's/def fixed_randomness(seed=[0-9]*)/def fixed_randomness(seed={seed})/' {REPO}/engine/abstract_engine.py")
     m = open(f"{REPO}/config_template/ocim/model_fsl.yml").read()
     m = re.sub(r'file: ".*?"', f'file: "{REPO}/config/ocim/data_nuaa.yml"', m)
     m = re.sub(r"id: \S+", f"id: NUAA_s{seed}", m)
@@ -82,7 +85,7 @@ for seed in SEEDS:
     rec = f"{REPO}/runs/FSL/NUAA_s{seed}/records.txt"
     txt = out + (open(rec).read() if os.path.exists(rec) else "")
     ev = {int(s): dict(step=int(s), hter=float(h), auc=float(a)) for s, h, a in
-          re.findall(r"Eval Step (\d+), EER [\d.]+, HTER ([\d.]+), TPR5% [\d.]+, AUC ([\d.]+)", txt)}
+          re.findall(r"Eval Step (\d+), EER \S+, HTER (\S+), TPR5% \S+, AUC (\S+),", txt)}
     ev = [ev[k] for k in sorted(ev)]  # the same lines appear in stdout and records.txt
     f = {"seed": seed, "rc": rc, "train_min": round((time.time() - t) / 60, 1), "evals": ev}
     if ev:

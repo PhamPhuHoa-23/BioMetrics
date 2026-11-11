@@ -27,12 +27,19 @@ PATCHES = [
     ("main.py",
      "                        default=0,\n                        help=\"Specified the node rank",
      "                        default=int(os.environ.get(\"LOCAL_RANK\", 0)),\n                        help=\"Specified the node rank"),
+    # 4. Kaggle mounts datasets read-only; lmdb.open without lock=False tries to create a lock file there.
+    #    Two identical calls in the file, both patched.
+    ("dataset/abstract_dataset.py",
+     "readonly=True, max_readers=512)",
+     "readonly=True, lock=False, max_readers=512)", 2),
 ]
 
 
 def main(repo, only=None):
     repo = Path(repo)
-    for i, (rel, old, new) in enumerate(PATCHES, 1):
+    for i, entry in enumerate(PATCHES, 1):
+        rel, old, new = entry[:3]
+        want = entry[3] if len(entry) > 3 else 1
         if only and i not in only:
             continue
         p = repo / rel
@@ -41,8 +48,8 @@ def main(repo, only=None):
             print(f"already patched: {rel}: {new[:60]}")
             continue
         n = s.count(old)
-        if n != 1:
-            sys.exit(f"PATCH FAILED {rel}: expected 1 match, found {n}: {old[:60]!r}")
+        if n != want:
+            sys.exit(f"PATCH FAILED {rel}: expected {want} match(es), found {n}: {old[:60]!r}")
         p.write_text(s.replace(old, new))
         print(f"patched: {rel}: {old[:60]!r}")
 

@@ -51,11 +51,17 @@ res["patch"] = sh(f"python /kaggle/tmp/apply_compat.py {REPO}")[1].strip().split
 # numpy/torch before the model is built; change that default to vary the run.
 if SEED != 2022:
     sh(f"sed -i 's/seed=2022/seed={SEED}/' {REPO}/dataset/ocim.py {REPO}/dataset/abstract_dataset.py")
+sh(f"sed -i 's/def fixed_randomness(seed=[0-9]*)/def fixed_randomness(seed={SEED})/' {REPO}/engine/abstract_engine.py")
 res["seed_lines"] = sh(f"grep -n 'seed=' {REPO}/dataset/ocim.py")[1].strip().splitlines()
 os.makedirs(f"{REPO}/ckpt", exist_ok=True)
 sh(f"wget -q -O {REPO}/ckpt/resnet18-5c106cde.pth https://download.pytorch.org/models/resnet18-5c106cde.pth")
 
-data_root = os.path.dirname(glob.glob(f"/kaggle/input/{DATA_SLUG.split('/')[-1]}/**/lmdb", recursive=True)[0])  # noqa: F821
+# Kaggle mounts datasets under /kaggle/input/<slug>/ or /kaggle/input/datasets/<owner>/<slug>/; search both
+cands = [p for p in glob.glob("/kaggle/input/**/lmdb", recursive=True) if DATA_SLUG.split("/")[-1] in p]  # noqa: F821
+res["lmdb_candidates"] = cands
+if not cands:
+    res["abort"] = "prepared OCIM dataset (folder with lmdb/) not found under /kaggle/input"; save(); sys.exit(1)
+data_root = os.path.dirname(cands[0])
 os.makedirs(f"{REPO}/config/ocim", exist_ok=True)
 d = open(f"{REPO}/config_template/ocim/data_{PROTOCOL.lower()}.yml").read().replace("root: /path/to/data", f"root: {data_root}")  # noqa: F821
 open(f"{REPO}/config/ocim/data.yml", "w").write(d)
@@ -74,7 +80,7 @@ rc, out = sh("torchrun --nproc_per_node=1 --master_port 10010 main.py --config c
              log=f"train_{PROTOCOL}.log", cwd=REPO, env=ENV, timeout=11 * 3600)  # noqa: F821
 res["train_rc"] = rc
 res["evals"] = [dict(step=int(s), hter=float(h), auc=float(a)) for s, h, a in
-                re.findall(r"Eval Step (\d+), EER [\d.]+, HTER ([\d.]+), TPR5% [\d.]+, AUC ([\d.]+)", out)]
+                re.findall(r"Eval Step (\d+), EER \S+, HTER (\S+), TPR5% \S+, AUC (\S+),", out)]
 save()
 rc, out = sh("python main.py --config config/ocim/model.yml --engine OCIM --test -r 0", log=f"test_{PROTOCOL}.log", cwd=REPO, env=ENV)
 t = re.findall(r"Test \| EER ([\d.]+), HTER ([\d.]+), TPR 5% ([\d.]+), AUC ([\d.]+)", out)

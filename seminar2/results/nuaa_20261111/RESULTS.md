@@ -17,13 +17,32 @@ test**, đúng như engine gốc làm; cách này nhìn vào tập test nên l�
 
 ## Đọc kết quả
 
-- FSL học được trên mặt người thật và nhìn chung tốt hơn ResNet-18 thường: trung bình qua mọi lần đánh giá HTER thấp
-  hơn khoảng 5 điểm (14,26% so với 19,22%), và đỉnh tốt nhất cao hơn ở cả 3 seed.
-- Nhưng ở bước cuối, hai mô hình **ngang nhau** (18,09% so với 17,59%, chênh lệch nhỏ hơn độ lệch chuẩn). Lợi thế
-  của FSL ở cột "quy tắc của mã" một phần đến từ việc chọn checkpoint bằng tập test.
-- Cả hai dao động mạnh giữa các lần đánh giá (FSL seed 2022: HTER từ 8,2% lên 40,8% chỉ sau 250 bước), dấu hiệu quá
-  khớp trên tập huấn luyện nhỏ (9 người). Đây là thêm một lý do để báo cáo nhiều seed và không tin một con số đơn lẻ.
+- Cột "chọn theo quy tắc của mã": FSL tốt hơn ở cả 3 seed. Nhưng quy tắc này chọn checkpoint bằng tập test.
+- Bước cuối (không nhìn tập test): hai mô hình **ngang nhau** (18,09% so với 17,59%; chênh lệch nhỏ hơn độ lệch chuẩn).
+- Trung bình qua 12 lần đánh giá, theo từng seed (HTER %):
+
+  | Seed | FSL | ResNet-18 |
+  |---|---|---|
+  | 2022 | 15,96 | 17,73 |
+  | 2023 | 14,49 | 13,72 |
+  | 2024 | 12,33 | 26,22 |
+
+  Khoảng cách 5 điểm ở cột cuối bảng trên chủ yếu do seed 2024 của ResNet-18 không ổn định (có lúc HTER 46,8%);
+  ở seed 2023 ResNet-18 còn tốt hơn. Với 3 seed, **chưa đủ bằng chứng nói FSL tốt hơn** trên NUAA.
+- Cả hai dao động mạnh giữa các lần đánh giá (FSL seed 2022: HTER từ 8,2% lên 40,8% sau 250 bước), dấu hiệu quá khớp
+  trên tập huấn luyện nhỏ (danh sách train chính thức chỉ gồm người 0001 đến 0009).
 - Đây **không phải** tái lập Bảng 1 của bài báo: NUAA chỉ có tấn công ảnh in, train và test cùng một bộ dữ liệu.
+
+## Hạn chế của lần chạy này (đã sửa trong mã, cần chạy lại khi có quota GPU, 14/11)
+
+- **Seed của FSL chưa thật sự khác nhau.** Engine gốc gọi `fixed_randomness(seed=42)` sau khi dựng dữ liệu và mô hình,
+  nên ở 3 lần chạy FSL, thứ tự lấy mẫu, tăng cường dữ liệu và mặt nạ DFM giống hệt nhau; chỉ khởi tạo phần đầu mô hình
+  khác. Độ lệch chuẩn của FSL vì vậy bị đánh giá thấp so với ResNet-18 (vốn đổi seed toàn bộ). Kernel đã được sửa để
+  đổi cả seed này (`nuaa_main.py`).
+- **Bộ tối ưu của ResNet-18 chưa khớp FSL:** FSL dùng AdamW có `amsgrad` và không phạt weight decay lên tham số một
+  chiều; baseline dùng AdamW thường. Đã sửa (`erm_resnet18.py`).
+- Dấu ± là độ lệch chuẩn tổng thể (chia cho n = 3). Độ lệch chuẩn mẫu (chia cho n − 1) lớn hơn khoảng 22%: HTER bước
+  chọn theo quy tắc của mã là 2,07 (FSL) và 3,44 (ResNet-18).
 
 ## Để demo
 
@@ -32,4 +51,5 @@ lấy lại bằng `kaggle_pool.py output hnhhctiliu/biometrics-s2-nuaa <dir>`):
 
     python seminar2/demo/infer.py --repo docs/UniDefense --ckpt seminar2/results/nuaa_20261111/fsl_nuaa_best_s2022.bin --webcam 0
 
-Ngưỡng 0,5 trong demo chỉ là mặc định; với checkpoint này nên chọn ngưỡng trên tập train của NUAA.
+Ngưỡng 0,5 trong demo chỉ là mặc định. Kernel `demo_check_main.py` báo cả ngưỡng 0,5 lẫn ngưỡng EER trên tập train;
+lưu ý dữ liệu train gần như đã bị học thuộc nên ngưỡng train có thể suy biến.

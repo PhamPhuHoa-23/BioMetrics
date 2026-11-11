@@ -3,7 +3,8 @@
 Uses the FSL checkpoint from the NUAA kernel (kernel_sources), the demo code
 (demo/infer.py), and NUAA Detectedface (NUAA_ID injected by the builder).
 1. score every NUAA train and test image with demo.infer.spoof_prob
-2. threshold = EER point on the TRAIN split (no test data used)
+2. threshold = EER point on the TRAIN split (the threshold uses no test data; note the checkpoint itself
+   was selected on the test split by the official engine, and training data are close to memorised)
 3. report test HTER / APCER / BPCER at that fixed threshold, plus AUC
 4. run the demo CLI on one live and one spoof test image
 5. save a grid of test faces with the demo's label for the report
@@ -19,7 +20,7 @@ sh("pip install -q timm==0.9.16 gdown")
 sh(f"git clone -q https://github.com/VISION-SJTU/UniDefense {REPO} && cd {REPO} && git checkout -q 6213c4e")
 sh(f"cd /kaggle/tmp && python -c \"import gdown; gdown.download(id='{NUAA_ID}', output='d.zip', quiet=True)\" && unzip -q -o d.zip")  # noqa: F821
 src = os.path.dirname(glob.glob("/kaggle/tmp/**/client_train_face.txt", recursive=True)[0])
-ck = glob.glob("/kaggle/input/**/fsl_nuaa_best_s2022.bin", recursive=True)
+ck = glob.glob("/kaggle/input/**/fsl_nuaa_best_s2022.bin", recursive=True)  # from kernel output or private dataset
 R["ckpt"] = ck
 if not ck:
     json.dump(R, open(f"{W}/demo_check.json", "w"), indent=1); sys.exit(1)
@@ -27,7 +28,8 @@ sys.path.insert(0, "/kaggle/tmp")
 import cv2, numpy as np, torch  # noqa: E402
 import infer  # noqa: E402
 from sklearn.metrics import roc_auc_score, roc_curve  # noqa: E402
-dev = "cuda"
+dev = "cuda" if torch.cuda.is_available() else "cpu"
+R["device"] = dev
 model = infer.load(REPO, ck[0], dev)
 def scores(split):
     out = []
@@ -42,7 +44,7 @@ def eer_thr(rows):
     y = np.array([r[1] for r in rows]); s = np.array([r[2] for r in rows])
     fpr, tpr, thr = roc_curve(y, s); i = np.argmin(np.abs((1 - tpr) - fpr)); return float(thr[i])
 def at(rows, t):
-    y = np.array([r[1] for r in rows]); s = np.array([r[2] for r in rows]); pred = (s > t).astype(int)
+    y = np.array([r[1] for r in rows]); s = np.array([r[2] for r in rows]); pred = (s >= t).astype(int)  # roc_curve thresholds use >=
     apcer = float(((pred == 0) & (y == 1)).sum() / (y == 1).sum()); bpcer = float(((pred == 1) & (y == 0)).sum() / (y == 0).sum())
     return {"apcer": apcer, "bpcer": bpcer, "hter": (apcer + bpcer) / 2, "auc": float(roc_auc_score(y, s))}
 t_train = eer_thr(tr)

@@ -13,7 +13,7 @@ Mã gốc: https://github.com/VISION-SJTU/UniDefense, cố định ở commit `6
 | Số đo chi phí (tham số, FLOPs) | Đã chạy lại độc lập trên Kaggle T4: 6,42 GFLOPs; bỏ khối giải mã 2-3 còn 5,35, logit trùng khớp |
 | Dữ liệu OCIM thật | **Chưa có.** Cần giảng viên ký giấy phép, xem `data/DATA_REQUESTS.md` |
 | Tái lập Bảng 1 (HTER, AUC trên 4 giao thức) | Chờ dữ liệu |
-| Dữ liệu mở thay thế | **NUAA: đã chạy xong** (3 seed). Chọn checkpoint theo quy tắc của mã: FSL HTER 7,06 ± 1,69% so với ResNet-18 12,84 ± 2,81%; ở bước cuối hai mô hình ngang nhau (18,09% so với 17,59%). Chi tiết `results/nuaa_20261111/RESULTS.md`; dữ liệu công khai khác: `data/PUBLIC_ALTERNATIVES.md` |
+| Dữ liệu mở thay thế | **NUAA: đã chạy** (3 seed). Chọn checkpoint theo quy tắc của mã (nhìn tập test): FSL HTER 7,06% so với ResNet-18 12,84%; ở bước cuối hai mô hình ngang nhau (18,09% so với 17,59%); với 3 seed chưa đủ bằng chứng FSL tốt hơn. Cần chạy lại sau khi sửa seed và bộ tối ưu (14/11). Chi tiết `results/nuaa_20261111/RESULTS.md` |
 | Thư xin dữ liệu | Soạn sẵn từng bộ trong `data/emails/` (tin nhắn cho giảng viên, TA và 5 thư tiếng Anh) |
 | Demo | Có `demo/infer.py` (ảnh hoặc webcam); có checkpoint FSL huấn luyện trên NUAA (xem RESULTS.md), chưa chạy thử demo |
 
@@ -47,8 +47,9 @@ gặp đúng trường hợp này (AUC 1,0, HTER 0,5), nên con số smoke khôn
 Khác biệt cấu hình đã ghi trong báo cáo Seminar 1: mã đặt `mc_steps: 3` (phụ lục bài báo ghi K = 4), DFM chỉ
 áp dụng với xác suất 0,5 mỗi lô, mã không kèm trọng số đã huấn luyện. Lần chạy chính dùng đúng cấu hình
 của mã (`model_fsl.yml`); một lần chạy phụ với K = 4 (`--mc-steps 4`) để xem khác biệt.
-Seed: mã gốc cố định `seed=2022` trong bộ đọc dữ liệu, và seed này cũng quyết định khởi tạo mô hình; kernel chạy
-thật đổi giá trị đó theo `--seed` để các lần chạy khác seed thật sự khác nhau.
+Seed: mã gốc cố định seed ở hai chỗ: `seed=2022` trong bộ đọc dữ liệu (quyết định khởi tạo mô hình) và
+`fixed_randomness(seed=42)` gọi sau khi dựng mô hình (quyết định lấy mẫu, tăng cường dữ liệu, mặt nạ DFM). Kernel
+đổi cả hai theo `--seed`. Lần chạy NUAA ngày 11/11 mới đổi chỗ đầu (xem `results/nuaa_20261111/RESULTS.md`).
 
 ## Thư mục
 
