@@ -13,9 +13,9 @@ Mã gốc: https://github.com/VISION-SJTU/UniDefense, cố định ở commit `6
 | Số đo chi phí (tham số, FLOPs) | Đã chạy lại độc lập trên Kaggle T4: 6,42 GFLOPs; bỏ khối giải mã 2-3 còn 5,35, logit trùng khớp |
 | Dữ liệu OCIM thật | **Chưa có.** Cần giảng viên ký giấy phép, xem `data/DATA_REQUESTS.md` |
 | Tái lập Bảng 1 (HTER, AUC trên 4 giao thức) | Chờ dữ liệu |
-| Dữ liệu mở thay thế | **NUAA** (mở, không cần ký): đang chạy FSL so với ResNet-18 trên Kaggle, 3 seed (`kaggle/nuaa_main.py`). Xem `data/PUBLIC_ALTERNATIVES.md` |
+| Dữ liệu mở thay thế | **NUAA: đã chạy xong** (3 seed). Chọn checkpoint theo quy tắc của mã: FSL HTER 7,06 ± 1,69% so với ResNet-18 12,84 ± 2,81%; ở bước cuối hai mô hình ngang nhau (18,09% so với 17,59%). Chi tiết `results/nuaa_20261111/RESULTS.md`; dữ liệu công khai khác: `data/PUBLIC_ALTERNATIVES.md` |
 | Thư xin dữ liệu | Soạn sẵn từng bộ trong `data/emails/` (tin nhắn cho giảng viên, TA và 5 thư tiếng Anh) |
-| Demo | Có `demo/infer.py` (ảnh hoặc webcam); cần checkpoint từ lần chạy thật |
+| Demo | Có `demo/infer.py` (ảnh hoặc webcam); có checkpoint FSL huấn luyện trên NUAA (xem RESULTS.md), chưa chạy thử demo |
 
 Không số nào từ dữ liệu tổng hợp là kết quả tái lập. Dữ liệu tổng hợp chỉ để chứng minh quy trình chạy từ đầu tới cuối.
 

@@ -81,8 +81,9 @@ for seed in SEEDS:
                  log=f"fsl_train_s{seed}.log", cwd=REPO, env={**ENV, "PYTHONHASHSEED": str(seed)}, timeout=4 * 3600)
     rec = f"{REPO}/runs/FSL/NUAA_s{seed}/records.txt"
     txt = out + (open(rec).read() if os.path.exists(rec) else "")
-    ev = [dict(step=int(s), hter=float(h), auc=float(a)) for s, h, a in
-          re.findall(r"Eval Step (\d+), EER [\d.]+, HTER ([\d.]+), TPR5% [\d.]+, AUC ([\d.]+)", txt)]
+    ev = {int(s): dict(step=int(s), hter=float(h), auc=float(a)) for s, h, a in
+          re.findall(r"Eval Step (\d+), EER [\d.]+, HTER ([\d.]+), TPR5% [\d.]+, AUC ([\d.]+)", txt)}
+    ev = [ev[k] for k in sorted(ev)]  # the same lines appear in stdout and records.txt
     f = {"seed": seed, "rc": rc, "train_min": round((time.time() - t) / 60, 1), "evals": ev}
     if ev:
         f["best_by_code_rule"] = max(ev, key=lambda e: e["auc"] - e["hter"])
