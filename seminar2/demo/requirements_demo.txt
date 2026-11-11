@@ -1,0 +1,6 @@
+torch>=2.0
+torchvision
+timm==0.9.16
+opencv-python-headless
+numpy
+gradio>=4.0
