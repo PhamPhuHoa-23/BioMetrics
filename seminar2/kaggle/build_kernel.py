@@ -15,6 +15,7 @@ FILES = {
     "fsl_cost.py": ROOT / "analysis/fsl_cost.py",
     "prepare_nuaa.py": ROOT / "seminar2/data/prepare_nuaa.py",
     "erm_resnet18.py": ROOT / "seminar2/baseline/erm_resnet18.py",
+    "infer.py": ROOT / "seminar2/demo/infer.py",
 }
 
 ap = argparse.ArgumentParser()
@@ -22,6 +23,7 @@ ap.add_argument("out")
 ap.add_argument("--owner", default="daosyduyminh")
 ap.add_argument("--slug", default="biometrics-s2-smoke")
 ap.add_argument("--nuaa", action="store_true", help="open-data track on NUAA; reads the Drive id from seminar2/data/.nuaa_drive_id (gitignored)")
+ap.add_argument("--demo-check", help="owner/slug of the NUAA kernel whose checkpoint is checked")
 ap.add_argument("--protocol", choices=["M", "C", "I", "O"], help="full run on real data for this target domain")
 ap.add_argument("--seed", type=int, default=2022)
 ap.add_argument("--mc-steps", type=int, help="override K (mc_steps); the released config uses 3, the supplementary says 4")
@@ -30,7 +32,11 @@ a = ap.parse_args()
 out = Path(a.out)
 out.mkdir(parents=True, exist_ok=True)
 bundle = {k: v.read_text() for k, v in FILES.items()}
-if a.nuaa:
+if a.demo_check:
+    nid = (ROOT / "seminar2/data/.nuaa_drive_id").read_text().strip()
+    body = (Path(__file__).parent / "demo_check_main.py").read_text()
+    head = f"NUAA_ID = {nid!r}\n"
+elif a.nuaa:
     nid = (ROOT / "seminar2/data/.nuaa_drive_id").read_text().strip()
     body = (Path(__file__).parent / "nuaa_main.py").read_text()
     head = f"NUAA_ID = {nid!r}\n"
@@ -44,6 +50,6 @@ else:
 (out / "kernel.py").write_text(head + "BUNDLE = " + json.dumps(bundle) + "\n\n" + body)
 meta = {"id": f"{a.owner}/{a.slug}", "title": a.slug, "code_file": "kernel.py", "language": "python",
         "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
-        "dataset_sources": [a.data] if a.protocol else [], "competition_sources": [], "kernel_sources": []}
+        "dataset_sources": [a.data] if a.protocol else [], "competition_sources": [], "kernel_sources": [a.demo_check] if a.demo_check else []}
 (out / "kernel-metadata.json").write_text(json.dumps(meta))
 print("built", out / "kernel.py", len((out / "kernel.py").read_text()), "bytes")

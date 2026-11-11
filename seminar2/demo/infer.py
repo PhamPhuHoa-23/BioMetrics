@@ -52,12 +52,14 @@ def main():
     ap.add_argument("--ckpt")
     ap.add_argument("--image")
     ap.add_argument("--webcam", type=int)
+    ap.add_argument("--no-detect", action="store_true", help="input is already a face crop (e.g. NUAA Detectedface)")
     ap.add_argument("--threshold", type=float, default=0.5, help="use the threshold chosen on the dev set")
     a = ap.parse_args()
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     model, det = load(a.repo, a.ckpt, dev), cv2.CascadeClassifier(HAAR)
     if a.image:
-        face, _ = crop(cv2.imread(a.image), det)
+        img = cv2.imread(a.image)
+        face = img if a.no_detect else crop(img, det)[0]
         if face is None:
             print("no face found")
             return
