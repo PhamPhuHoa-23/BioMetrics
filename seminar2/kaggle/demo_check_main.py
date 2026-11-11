@@ -10,6 +10,7 @@ Uses the FSL checkpoint from the NUAA kernel (kernel_sources), the demo code
 """
 import glob, json, os, subprocess, sys
 W = "/kaggle/working"; REPO = "/kaggle/tmp/UniDefense"
+os.makedirs("/kaggle/tmp", exist_ok=True)
 for n, b in BUNDLE.items():  # noqa: F821
     open(f"/kaggle/tmp/{n}", "w").write(b)
 def sh(c): p = subprocess.run(c, shell=True, capture_output=True, text=True); return p.returncode, p.stdout + p.stderr
