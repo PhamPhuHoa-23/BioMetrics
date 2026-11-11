@@ -1,0 +1,42 @@
+"""Assemble the self-contained Kaggle kernel for the smoke run.
+
+Embeds the patch, the synthetic-data generator and the cost script, so the
+kernel needs no dataset upload. Usage:
+  python build_kernel.py OUT_DIR [--owner daosyduyminh] [--slug biometrics-s2-smoke]
+"""
+import argparse
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+FILES = {
+    "apply_compat.py": ROOT / "seminar2/patches/apply_compat.py",
+    "make_synthetic_ocim.py": ROOT / "seminar2/data/make_synthetic_ocim.py",
+    "fsl_cost.py": ROOT / "analysis/fsl_cost.py",
+}
+
+ap = argparse.ArgumentParser()
+ap.add_argument("out")
+ap.add_argument("--owner", default="daosyduyminh")
+ap.add_argument("--slug", default="biometrics-s2-smoke")
+ap.add_argument("--protocol", choices=["M", "C", "I", "O"], help="full run on real data for this target domain")
+ap.add_argument("--seed", type=int, default=2022)
+ap.add_argument("--mc-steps", type=int, help="override K (mc_steps); the released config uses 3, the supplementary says 4")
+ap.add_argument("--data", help="private Kaggle dataset owner/slug with the prepared OCIM root")
+a = ap.parse_args()
+out = Path(a.out)
+out.mkdir(parents=True, exist_ok=True)
+bundle = {k: v.read_text() for k, v in FILES.items()}
+if a.protocol:
+    assert a.data, "--data is required with --protocol"
+    body = (Path(__file__).parent / "full_main.py").read_text()
+    head = f"PROTOCOL = {a.protocol!r}\nDATA_SLUG = {a.data!r}\nMC_STEPS = {a.mc_steps!r}\nSEED_OVERRIDE = {a.seed!r}\n"
+else:
+    body = (Path(__file__).parent / "smoke_main.py").read_text()
+    head = ""
+(out / "kernel.py").write_text(head + "BUNDLE = " + json.dumps(bundle) + "\n\n" + body)
+meta = {"id": f"{a.owner}/{a.slug}", "title": a.slug, "code_file": "kernel.py", "language": "python",
+        "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
+        "dataset_sources": [a.data] if a.protocol else [], "competition_sources": [], "kernel_sources": []}
+(out / "kernel-metadata.json").write_text(json.dumps(meta))
+print("built", out / "kernel.py", len((out / "kernel.py").read_text()), "bytes")

@@ -1,0 +1,96 @@
+# Seminar 2: tái lập Cao & Ma (WACV 2025) trên giao thức OCIM
+
+Bài báo: J. Cao and C. Ma, "Towards generalized face anti-spoofing from a frequency shortcut view," WACV 2025.
+Mã gốc: https://github.com/VISION-SJTU/UniDefense, cố định ở commit `6213c4e` (submodule `docs/UniDefense`).
+
+## Tình trạng (cập nhật 2026-11-11)
+
+| Hạng mục | Trạng thái |
+|---|---|
+| Mã gốc tải và đọc | Xong. Mô hình nằm ở `model/fsl.py`, engine ở `engine/ocim_engine.py` |
+| Mã gốc chạy được như phát hành | **Không.** Xem "Lỗi của mã gốc" bên dưới; đã có bản vá |
+| Quy trình huấn luyện, đánh giá chạy trên Kaggle | **Chạy được** với mã đã vá, trên Kaggle T4 (PyTorch 2.11, CUDA 13): huấn luyện 300 bước, đánh giá, test đều xong (`results/smoke_20261111`). 0,71 giây/bước, nên 8000 bước khoảng 1,6 giờ một giao thức |
+| Số đo chi phí (tham số, FLOPs) | Đã chạy lại độc lập trên Kaggle T4: 6,42 GFLOPs; bỏ khối giải mã 2-3 còn 5,35, logit trùng khớp |
+| Dữ liệu OCIM thật | **Chưa có.** Cần giảng viên ký giấy phép, xem `data/DATA_REQUESTS.md` |
+| Tái lập Bảng 1 (HTER, AUC trên 4 giao thức) | Chờ dữ liệu |
+| Demo | Có `demo/infer.py` (ảnh hoặc webcam); cần checkpoint từ lần chạy thật |
+
+Không số nào từ dữ liệu tổng hợp là kết quả tái lập. Dữ liệu tổng hợp chỉ để chứng minh quy trình chạy từ đầu tới cuối.
+
+## Lỗi của mã gốc và bản vá
+
+`patches/apply_compat.py` sửa đúng ba chỗ, mỗi chỗ phải khớp đúng một lần trong mã gốc:
+
+1. **Engine OCIM không gọi hàm huấn luyện của FSL.** `engine/ocim_engine.py` luôn gọi `train_unidefense_model`.
+   Hàm này đòi khóa `factorization` trong đầu ra mô hình (FSL không có) và gọi mô hình mà không truyền
+   `sum_real`, `sum_fake` (FSL cần để tạo nhãn cho DFM). Hàm đúng, `train_fsl_model`, có sẵn trong
+   `engine/abstract_engine.py` nhưng không nơi nào gọi. Bản vá định tuyến mô hình tên `FSL` sang hàm này.
+2. `iterator.next()` không còn trong PyTorch mới, thay bằng `next(iterator)`.
+3. `torch.distributed.launch` đã bỏ; `main.py` đọc rank từ biến môi trường `LOCAL_RANK` để chạy bằng `torchrun`.
+
+Bằng chứng chạy thật (Kaggle T4, 2026-11-11, `results/smoke_20261111/smoke_report.json`):
+- Mã gốc nguyên bản: dừng ngay bước đầu với `AttributeError: '_MultiProcessingDataLoaderIter' object has no attribute 'next'`.
+- Chỉ sửa chỗ 2 và 3: vẫn dừng với `TypeError: can't multiply sequence by non-int of type 'NoneType'`, vì engine gọi
+  FSL mà không truyền `sum_real`. Đây là lỗi định tuyến ở chỗ 1, không phải lỗi môi trường.
+- Đủ ba chỗ: huấn luyện, đánh giá, test chạy hết, không lỗi.
+
+## Cách mã gốc tính HTER (cần nói rõ khi so với bài báo)
+
+`utils/statistic.py`, hàm `cal_metrics(..., threshold="auto")`: ngưỡng quyết định được chọn **trên chính tập test của
+miền đích**, tại điểm EER, rồi mới tính HTER. Như vậy HTER không dùng ngưỡng cố định chọn từ miền nguồn, nên lạc quan
+hơn tình huống triển khai thật. Nhóm báo cáo cả HTER theo cách của mã (để so với Bảng 1) và ghi chú điều này.
+Khi dữ liệu tách hoàn hảo (EER = 0), ngưỡng nội suy thành `nan` và HTER suy biến về 0,5; dữ liệu tổng hợp của smoke
+gặp đúng trường hợp này (AUC 1,0, HTER 0,5), nên con số smoke không có ý nghĩa.
+
+Khác biệt cấu hình đã ghi trong báo cáo Seminar 1: mã đặt `mc_steps: 3` (phụ lục bài báo ghi K = 4), DFM chỉ
+áp dụng với xác suất 0,5 mỗi lô, mã không kèm trọng số đã huấn luyện. Lần chạy chính dùng đúng cấu hình
+của mã (`model_fsl.yml`); một lần chạy phụ với K = 4 (`--mc-steps 4`) để xem khác biệt.
+Seed: mã gốc cố định `seed=2022` trong bộ đọc dữ liệu, và seed này cũng quyết định khởi tạo mô hình; kernel chạy
+thật đổi giá trị đó theo `--seed` để các lần chạy khác seed thật sự khác nhau.
+
+## Thư mục
+
+| Đường dẫn | Nội dung |
+|---|---|
+| `patches/apply_compat.py` | Bản vá ba chỗ, chạy lại không đổi gì |
+| `data/make_synthetic_ocim.py` | Dữ liệu tổng hợp đúng định dạng LMDB của mã gốc |
+| `data/prepare_ocim.py` | Chuyển video OCIM thật thành định dạng trên (MTCNN, phóng khung mặt 1,3 lần như phụ lục) |
+| `data/DATA_REQUESTS.md` | Cách xin 5 bộ dữ liệu và mẫu thư cho giảng viên |
+| `kaggle/build_kernel.py` | Đóng gói kernel Kaggle tự chứa (smoke hoặc chạy thật theo giao thức) |
+| `kaggle/smoke_main.py` | Kernel smoke: mã gốc nguyên bản, mã đã vá, huấn luyện ngắn, test, đo chi phí |
+| `kaggle/full_main.py` | Kernel chạy thật một giao thức (8000 bước), xuất `result_<P>.json` và checkpoint |
+| `demo/infer.py` | Demo nhận diện thật/giả trên ảnh hoặc webcam |
+| `results/smoke_20261111/` | Kết quả smoke tải về từ Kaggle: báo cáo JSON, log từng bước |
+
+## Chạy
+
+Smoke (không cần dữ liệu thật):
+
+    python seminar2/kaggle/build_kernel.py seminar2/kaggle/stage_smoke
+    python3 ~/PhD_Farming/infra/kaggle_for_research/scripts/kaggle_pool.py push seminar2/kaggle/stage_smoke \
+      --accelerator NvidiaTeslaT4 --exclude tntduong,nvviet05,nguyendinhhaduong
+
+Chạy thật, sau khi có dữ liệu và đã tạo Kaggle dataset **riêng tư** `<owner>/<slug>`, mỗi giao thức một kernel:
+
+    for P in M C I O; do
+      python seminar2/kaggle/build_kernel.py seminar2/kaggle/stage_full_$P --protocol $P --data <owner>/<slug> \
+        --slug biometrics-s2-full-$(echo $P | tr A-Z a-z) --seed 2022   # lặp lại với 2023, 2024
+      python3 ~/PhD_Farming/infra/kaggle_for_research/scripts/kaggle_pool.py push seminar2/kaggle/stage_full_$P \
+        --accelerator NvidiaTeslaT4 --exclude tntduong,nvviet05,nguyendinhhaduong --require-dataset <owner>/<slug>
+    done
+
+So sánh với Bảng 1 của bài báo (HTER, AUC %): M 5,95 / 98,52; C 7,33 / 97,86; I 5,45 / 98,77; O 10,88 / 96,29;
+trung bình 7,40 / 97,86. Bài báo báo cáo một lần chạy; nhóm chạy ít nhất 3 seed để có độ lệch chuẩn.
+
+Demo:
+
+    python seminar2/demo/infer.py --repo docs/UniDefense --ckpt best_model_M.bin --webcam 0
+
+## Lưu ý tài nguyên
+
+BioMetrics không có trong bảng ưu tiên GPU của workspace (`~/PhD_Farming/CLAUDE.md` mục 2), nên chạy như
+bậc thấp nhất: chỉ T4, tránh ba tài khoản RTX, tối đa 2 kernel cùng lúc.
+
+Ước lượng GPU theo smoke (0,71 giây/bước trên T4): 4 giao thức × 3 seed × 1,6 giờ ≈ 19 giờ, thêm 4 lần K = 4 ≈ 6,5 giờ,
+tổng khoảng 26 giờ T4, tức chưa tới một tài khoản Kaggle mỗi tuần (30 giờ). Với giới hạn 2 kernel cùng lúc, chạy hết
+mất khoảng 13 giờ đồng hồ. Ngày 2026-11-11 phần lớn tài khoản trong pool đã hết quota tuần; quota làm mới thứ Bảy.

@@ -12,3 +12,4 @@
 *.blg
 *.synctex.gz
 .DS_Store
+seminar2/kaggle/stage_*/

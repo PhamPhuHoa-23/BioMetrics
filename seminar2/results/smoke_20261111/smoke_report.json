@@ -1,0 +1,132 @@
+{
+ "stages": {
+  "hardware": {
+   "nvidia_smi": "GPU 0: Tesla T4 (UUID: GPU-2fd08d29-2a58-7e7b-3f61-5ebd2c13d140)\nGPU 1: Tesla T4 (UUID: GPU-a470bc3e-56b4-7a5d-7e6a-46687ab6670b)",
+   "python": "3.13.16"
+  },
+  "versions": {
+   "pip_rc": 0,
+   "pip_s": 15.2,
+   "torch": "2.11.0+cu130",
+   "cuda": "13.0",
+   "gpus": [
+    "Tesla T4",
+    "Tesla T4"
+   ]
+  },
+  "clone": {
+   "rc": 0,
+   "commit": "6213c4e7cf932c2bedd27711bac0df6a0fa08afb",
+   "s": 1.0
+  },
+  "resnet18_imagenet": {
+   "rc": 0,
+   "sha256": "5c106cde386e87d4033832f2996f5493238eda96ccf559d1d62760c4de0613f8",
+   "s": 0.5
+  },
+  "synthetic_data": {
+   "rc": 0,
+   "s": 22.5,
+   "log_tail": [
+    "O Oulu_NPU: 20 videos x 10 frames per class",
+    "C CASIA_database: 20 videos x 10 frames per class",
+    "I replayattack: 20 videos x 10 frames per class",
+    "M MSU-MFSD: 20 videos x 10 frames per class"
+   ]
+  },
+  "unpatched_released_code": {
+   "rc": 1,
+   "s": 22.4,
+   "error_lines": [
+    "AttributeError: '_MultiProcessingDataLoaderIter' object has no attribute 'next'",
+    "[rank0]: Traceback (most recent call last):",
+    "[rank0]: AttributeError: '_MultiProcessingDataLoaderIter' object has no attribute 'next'",
+    "Traceback (most recent call last):",
+    "    raise ChildFailedError(",
+    "torch.distributed.elastic.multiprocessing.errors.ChildFailedError: "
+   ]
+  },
+  "released_code_with_runtime_fixes_only": {
+   "rc": 1,
+   "s": 22.7,
+   "error_lines": [
+    "TypeError: can't multiply sequence by non-int of type 'NoneType'",
+    "[rank0]: Traceback (most recent call last):",
+    "[rank0]: TypeError: can't multiply sequence by non-int of type 'NoneType'",
+    "Traceback (most recent call last):",
+    "    raise ChildFailedError(",
+    "torch.distributed.elastic.multiprocessing.errors.ChildFailedError: "
+   ]
+  },
+  "patch": {
+   "rc": 0,
+   "out": [
+    "patched: engine/ocim_engine.py: 'out_dict = self.train_unidefense_model('",
+    "patched: engine/ocim_engine.py: 'path, tgt = self.train_iters[domain_idx].next()'",
+    "patched: main.py: '                        default=0,\\n                        h'"
+   ]
+  },
+  "patched_train": {
+   "rc": 0,
+   "s": 212.2,
+   "steps": 300,
+   "sec_per_step": 0.707,
+   "evals": [
+    {
+     "step": 100,
+     "eer": 0.0,
+     "hter": 0.5,
+     "auc": 1.0
+    },
+    {
+     "step": 200,
+     "eer": 0.0,
+     "hter": 0.5,
+     "auc": 1.0
+    },
+    {
+     "step": 300,
+     "eer": 0.0,
+     "hter": 0.5,
+     "auc": 1.0
+    }
+   ],
+   "error_lines": [],
+   "note": "synthetic data, protocol O&C&I -> M; not a reproduction number"
+  },
+  "patched_test": {
+   "rc": 0,
+   "s": 15.5,
+   "result": [
+    "0.0000",
+    "0.5000",
+    "1.0000"
+   ],
+   "error_lines": []
+  },
+  "fsl_cost": {
+   "rc": 0,
+   "s": 9.6,
+   "out": [
+    "  embedding blocks + classifier              8.40 M",
+    "FLOPs full forward : 6.42 GFLOPs",
+    "FLOPs pruned       : 5.35 GFLOPs",
+    "  FSL.extractor          3.66 GFLOPs",
+    "  FSL.dec_block1         0.53 GFLOPs",
+    "  FSL.dec_block2         0.53 GFLOPs",
+    "  FSL.dec_block3         0.54 GFLOPs",
+    "  FSL.theta              0.02 GFLOPs",
+    "  FSL.phi                0.02 GFLOPs",
+    "  FSL.emb_block1         0.52 GFLOPs",
+    "  FSL.emb_block2         0.60 GFLOPs",
+    "  FSL.classifier         0.00 GFLOPs",
+    "max |diff| logits full vs pruned: 0.0",
+    "CPU latency full: 62.7 ms/image",
+    "CPU latency pruned: 47.8 ms/image"
+   ]
+  },
+  "done": {}
+ },
+ "wall_s": 330.2,
+ "estimate_full_8000_steps_h": 1.57
+}

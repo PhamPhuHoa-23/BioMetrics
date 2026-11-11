@@ -40,3 +40,10 @@ Trên TeX Live/TinyTeX cần `\usepackage[english,vietnamese]{babel}` và không
 - 2026-11-10: điền Nhóm 01 (bìa, metadata PDF); file nộp đổi tên thành submission/Nhom01_23122030_23122039_23122041_23122044_23122048_Seminar1.pdf. Bước tay còn lại: trưởng nhóm nộp file này lên Moodle, mục Seminar 1.
 - 2026-11-10: TA mới chấm file nộp 9,35 và tìm ra chú thích Hình 1.7 bị Hình 1.8 đè (do hình bị thu nhỏ). Đã sửa: chú thích đặt cạnh hình, nhãn hình/bảng thống nhất dạng 'Hình 1.8.', chú thích ngắn cho Bảng 5.1 trong danh sách bảng, bỏ đường dẫn analysis/ khỏi bài, bảng phân công ghi phần chương 4-5 của Kiệt. Vẫn 10 trang.
 - 2026-11-10: TA chấm lại file nộp: khoảng 9,45/10, 'nộp được'. Căn trái bảng phụ lục B. Bản nộp cuối.
+
+## Seminar 2 (bắt đầu 2026-11-11)
+- Gói ở `seminar2/` (README là nguồn chính). Smoke trên Kaggle T4 (hnhhctiliu/biometrics-s2-smoke, 3 lần đẩy): quy trình chạy hết với bản vá; mã gốc nguyên bản hỏng ở `.next()`, chỉ sửa lỗi môi trường thì hỏng ở engine (TypeError sum_real) -> lỗi định tuyến engine được xác nhận bằng chạy thật. 0,71 s/bước, ước 1,6 h một giao thức.
+- Đo chi phí của Kiệt chạy lại độc lập trên Kaggle: 6,42 và 5,35 GFLOPs, logit trùng.
+- HTER của mã gốc chọn ngưỡng EER trên chính tập test miền đích (lạc quan); ghi trong README.
+- Chặn bởi dữ liệu: cả 5 bộ cần giảng viên biên chế ký giấy phép, gửi từ email trường (seminar2/data/DATA_REQUESTS.md).
+- Bước tay cho nhóm: nhờ giảng viên ký và gửi 4 đơn OCIM (OULU-NPU, CASIA-FASD, Replay-Attack, MSU-MFSD); khi có dữ liệu chạy prepare_ocim.py, tạo Kaggle dataset riêng tư, rồi chạy vòng lặp trong README.
