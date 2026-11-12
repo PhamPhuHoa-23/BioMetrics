@@ -9,10 +9,10 @@ ghi trùng mỗi bước hai lần do đọc cả log lẫn records.txt; đã b�
 
 | Mô hình | HTER (%) chọn theo quy tắc của mã | AUC (%) chọn theo quy tắc của mã | HTER (%) bước cuối | AUC (%) bước cuối | HTER (%) trung bình 12 lần đánh giá |
 |---|---|---|---|---|---|
-| FSL (Cao & Ma) | **7,06 ± 1,69** | **96,89 ± 0,33** | 18,09 ± 3,53 | 89,84 ± 2,59 | **14,26** |
-| ResNet-18 thường | 12,84 ± 2,81 | 94,65 ± 2,20 | 17,59 ± 3,74 | 90,51 ± 2,40 | 19,22 |
+| FSL (Cao & Ma) | **7,06 ± 2,07** | **96,89 ± 0,40** | 18,09 ± 4,33 | 89,84 ± 3,17 | **14,26** |
+| ResNet-18 thường | 12,84 ± 3,44 | 94,65 ± 2,69 | 17,59 ± 4,58 | 90,51 ± 2,94 | 19,22 |
 
-Trung bình ± độ lệch chuẩn qua 3 seed. "Quy tắc của mã": giữ lần đánh giá có AUC trừ HTER lớn nhất **trên chính tập
+Trung bình ± độ lệch chuẩn mẫu (chia n−1) qua 3 seed. "Quy tắc của mã": giữ lần đánh giá có AUC trừ HTER lớn nhất **trên chính tập
 test**, đúng như engine gốc làm; cách này nhìn vào tập test nên lạc quan. "Bước cuối": không nhìn tập test.
 
 ## Đọc kết quả
@@ -41,8 +41,8 @@ test**, đúng như engine gốc làm; cách này nhìn vào tập test nên l�
   đổi cả seed này (`nuaa_main.py`).
 - **Bộ tối ưu của ResNet-18 chưa khớp FSL:** FSL dùng AdamW có `amsgrad` và không phạt weight decay lên tham số một
   chiều; baseline dùng AdamW thường. Đã sửa (`erm_resnet18.py`).
-- Dấu ± là độ lệch chuẩn tổng thể (chia cho n = 3). Độ lệch chuẩn mẫu (chia cho n − 1) lớn hơn khoảng 22%: HTER bước
-  chọn theo quy tắc của mã là 2,07 (FSL) và 3,44 (ResNet-18).
+- Dấu ± là độ lệch chuẩn mẫu (chia cho n − 1 = 2), thống nhất với slide (`slides/make_numbers.py`). Bản đầu của
+  file này dùng độ lệch chuẩn tổng thể (chia cho 3), nhỏ hơn khoảng 18%.
 
 ## Để demo
 

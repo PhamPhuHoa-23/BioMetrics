@@ -61,7 +61,7 @@
 
 \title{Tái lập FSL: chống giả mạo khuôn mặt từ góc nhìn đường tắt tần số}
 \subtitle{Seminar 2, môn Sinh trắc học \quad\gray{Cao và Ma, WACV 2025 \cite{cao2025}; chương 20 \cite{nixon2008}}}
-\author{Nhóm 01: Phạm Phú Hòa, Huỳnh Trung Kiệt, Đào Sỹ Duy Minh, Trần Chí Nguyên, Nguyễn Lâm Phú Quý}
+\author{Nhóm 01: Phạm Phú Hòa 23122030, Huỳnh Trung Kiệt 23122039, Đào Sỹ Duy Minh 23122041, Trần Chí Nguyên 23122044, Nguyễn Lâm Phú Quý 23122048\\\gray{Bài báo: doi.org/10.1109/WACV61041.2025.00107 \quad Mã gốc: github.com/VISION-SJTU/UniDefense}}
 \date{\gray{Khoa Công nghệ Thông tin, Trường ĐH Khoa học Tự nhiên, ĐHQG-HCM}}
 
 \begin{document}
@@ -134,7 +134,7 @@
 \secframe{2}{Phương pháp FSL}{dấu hiệu do người chọn; hai cảnh báo}{Mô hình học sâu năm 2025 tự học dấu hiệu: nó học được gì?}
 
 \begin{frame}{Đường tắt tần số}
-  \takeaway[Đường tắt (shortcut) \cite{geirhos2020}: quy tắc dễ học, đúng trên dữ liệu huấn luyện, sai ở nơi khác. Số 4\% đến 26\%: Cao và Ma \cite{cao2025}. Hình minh họa.]{Mô hình cũ chỉ cần \F{4\% đến 26\%} số tần số để đạt 90\% AUC; FSL buộc nhìn rộng hơn.}
+  \takeaway[Đường tắt (shortcut) \cite{geirhos2020}: quy tắc dễ học, đúng trên dữ liệu huấn luyện, sai ở nơi khác. Bài báo viết 5\% đến 15\% \cite{cao2025}; khoảng 4\% đến 26\% là cột R của ba phương pháp cũ trong Hình 3. Hình minh họa.]{Mô hình cũ chỉ cần \F{khoảng 5\% đến 15\%} số tần số để đạt 90\% AUC; FSL buộc nhìn rộng hơn.}
   \dia{\begin{tikzpicture}
     \ringgrid{3}{foil}{1.9mm}
     \node[align=center] at (15.2mm,-35mm) {mô hình cũ: một dải tần hẹp};
@@ -152,7 +152,7 @@
 \end{frame}
 
 \begin{frame}{Bằng chứng gốc}
-  \takeaway[Hình 3 trong Cao và Ma \cite{cao2025}. Mỗi hàng một phương pháp; ô sáng: tần số mô hình dựa vào. R: tỷ lệ tần số trội; A: AUC miền chưa gặp.]{Dải tần càng hẹp (R nhỏ), AUC trên \F{miền chưa gặp} (A) càng thấp.}
+  \takeaway[Hình 3 trong Cao và Ma \cite{cao2025}. Mỗi hàng một phương pháp; ô sáng: tần số mô hình dựa vào. R: tỷ lệ tần số trội; A: AUC miền chưa gặp.]{Xu hướng, không phải quy luật: dải tần hẹp (R nhỏ) thường đi với AUC \F{miền chưa gặp} (A) thấp.}
   \fig[page=4,trim=306.0bp 609.2bp 47.4bp 66.6bp,clip]{\paperpdf}
   \showtakeaway
 \end{frame}
@@ -400,7 +400,7 @@
   \dia{\begin{tikzpicture}[node distance=7mm]
     \node[box] (b) {trình duyệt:\\ảnh, webcam};
     \node[box,right=of b] (api) {FastAPI\\\texttt{/api/predict}};
-    \node[box,right=of api] (m) {MTCNN \cite{mtcnn}\\cắt 1,3 lần};
+    \node[box,right=of api] (m) {dò mặt Haar\\cắt 1,3 lần};
     \node[hit,right=of m] (f) {FSL\\học trên NUAA};
     \node[box,right=of f] (o) {xác suất giả,\\ngưỡng, khung mặt};
     \draw[arr] (b) -- (api); \draw[arr] (api) -- (m); \draw[arr] (m) -- (f); \draw[arr] (f) -- (o);
@@ -412,7 +412,7 @@
 \secframe{5}{Bài học}{FSL trông thắng trên NUAA, nhưng sụp khi sang camera và vật liệu mới}{Điều này nói gì về chương 20 và về cách đọc một bài báo?}
 
 \begin{frame}{Nối lại chương 20}
-  \takeaway[Cảnh báo: chương 20 \cite{nixon2008}. Bằng chứng: FSL tái lập trên dữ liệu mở, thử trên mẫu Unidata và Axon.]{Hai cảnh báo năm 2008 \K{vẫn đúng} với một mô hình học sâu năm 2025.}
+  \takeaway[Cảnh báo: chương 20 \cite{nixon2008}. Bằng chứng: FSL tái lập trên dữ liệu mở, thử trên mẫu Unidata và Axon.]{Trong thử nghiệm này, hai lo ngại năm 2008 \K{vẫn đúng} với một mô hình học sâu năm 2025.}
   \dia{\begin{tikzpicture}[node distance=6mm and 16mm]
     \node[box,text width=48mm,minimum height=15mm] (w1) {\textbf{Cảnh báo 1}: tấn công\\hoàn toàn mới thì sao?};
     \node[box,text width=48mm,minimum height=15mm,below=of w1] (w2) {\textbf{Cảnh báo 2}: ROC gộp\\che một vật liệu};
@@ -497,5 +497,24 @@
 \bibitem{axondisp} Axon Labs, ``Liveness detection: real and display attacks (sample),'' Kaggle, CC BY-NC 4.0. [Online]. Available: \url{https://www.kaggle.com/datasets/axondata/liveness-detection-real-and-display-attacks-5k}
 \bibitem{axonman} Axon Labs, ``3D mannequin dataset for liveness detection (sample),'' Kaggle, CC BY-NC 4.0. [Online]. Available: \url{https://www.kaggle.com/datasets/axondata/3d-mannequin-dataset-for-liveness-detection}
 \end{thebibliography}
+\end{frame}
+
+\begin{frame}{Phân công và khai báo AI}
+  \takeaway[Phân công: bản đề xuất theo phần thuyết trình, nhóm xác nhận trước khi nộp. Chi tiết: seminar2/README.md.]{Nhóm dùng \K{Claude Code}; mọi số liệu sinh từ log Kaggle, nhóm chịu trách nhiệm toàn bộ nội dung.}
+  \makebox[\textwidth]{\slidetable
+  \begin{tabular}{@{}lll@{}}
+    \toprule\headrow
+    Thành viên & Phần phụ trách & Tỷ lệ \\
+    \midrule
+    Phạm Phú Hòa & phần 3: chạy lại mã, 4 bản vá, kernel Kaggle & 20\% \\
+    Huỳnh Trung Kiệt & phần 1: bài toán, chương 20, chi phí mô hình & 20\% \\
+    Đào Sỹ Duy Minh & phần 2: phương pháp FSL, đối chiếu mã & 20\% \\
+    Trần Chí Nguyên & phần 4: kết quả NUAA, thử khác bộ, demo & 20\% \\
+    Nguyễn Lâm Phú Quý & phần 5: bài học; khung slide, tài liệu tham khảo & 20\% \\
+    \midrule
+    AI: Claude Code & bản vá, kernel, phân tích, demo, slide, tra DOI & kiểm bằng chạy thật \\
+    \bottomrule
+  \end{tabular}}
+  \showtakeaway
 \end{frame}
 \end{document}

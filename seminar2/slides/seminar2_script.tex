@@ -47,12 +47,12 @@ Phần thứ hai chuyển sang năm 2025: mô hình học sâu tự học dấu 
 \slide{Slide 8. Đường tắt tần số}
 Năm 2025, mô hình học dấu hiệu từ dữ liệu, nhưng lại gặp vấn đề ``đường tắt'': mạng nơ-ron hay chọn quy tắc dễ nhất để phân
 loại. Hình bên trái minh họa phổ tần số: mô hình cũ chỉ dựa vào một vòng tần số hẹp, tô cam. Bài báo đo được các phương pháp cũ
-chỉ cần từ 4 đến 26 phần trăm số tần số đã đạt 90 phần trăm AUC trên dữ liệu huấn luyện. Ý tưởng của FSL, hình bên phải, là buộc
+chỉ cần khoảng 5 đến 15 phần trăm số tần số đã đạt 90 phần trăm AUC trên dữ liệu huấn luyện. Ý tưởng của FSL, hình bên phải, là buộc
 mô hình nhìn nhiều dải tần, với giả thuyết nhìn rộng hơn thì tổng quát hóa tốt hơn.
 
 \slide{Slide 9. Bằng chứng gốc}
 Đây là hình gốc của bài báo. Mỗi hàng là một phương pháp, ô sáng là tần số mô hình dựa vào. R là tỷ lệ tần số trội, A là
-AUC trên miền chưa gặp. Phương pháp có R nhỏ, tức nhìn hẹp, thường có A thấp. Đó là bằng chứng cho giả thuyết đường tắt.
+AUC trên miền chưa gặp. Phương pháp có R nhỏ, tức nhìn hẹp, thường có A thấp; đây là xu hướng, không phải quy luật, vì vẫn có ngoại lệ trong hình. Đó là bằng chứng cho giả thuyết đường tắt.
 
 \slide{Slide 10. Kiến trúc FSL}
 Nhóm vẽ lại kiến trúc theo mã chính thức. Ảnh đi qua bộ mã hóa ResNet-18 thành đặc trưng 16 nhân 16. Ba khối viền xanh là phần
@@ -135,8 +135,8 @@ khác được.
 
 \slide{Slide 25. Từng mẫu một}
 Slide này cho thấy vì sao. Mỗi chấm là một ảnh hoặc video, trục ngang là điểm ``giả'' theo thang log, đường đứt là ngưỡng.
-Cả \cdMannequinN{} ảnh ma-nơ-canh dồn về bên trái, điểm dưới 0,002, còn thấp hơn đa số người thật: mô hình chưa từng thấy mặt
-nhựa và coi nó là người thật. Người thật thì trải rộng, một phần vượt ngưỡng nên bị chặn nhầm.
+Cả \cdMannequinN{} ảnh ma-nơ-canh dồn về bên trái, điểm dưới 0,002, còn thấp hơn đa số người thật: có thể vì mô hình chưa từng thấy mặt
+nhựa, nhưng ảnh ma-nơ-canh còn chụp ở bối cảnh studio khác hẳn, nên nhóm chưa tách được hai nguyên nhân. Người thật thì trải rộng, một phần vượt ngưỡng nên bị chặn nhầm.
 
 \slide{Slide 26. Theo từng vật liệu}
 Bảng này tách theo từng loại vật giả. Nếu chỉ nhìn dòng gộp, \cdAllApcer{} phần trăm mẫu giả lọt qua, ta không thấy có một

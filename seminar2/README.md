@@ -3,7 +3,7 @@
 Bài báo: J. Cao and C. Ma, "Towards generalized face anti-spoofing from a frequency shortcut view," WACV 2025.
 Mã gốc: https://github.com/VISION-SJTU/UniDefense, cố định ở commit `6213c4e` (submodule `docs/UniDefense`).
 
-## Tình trạng (cập nhật 2026-11-11)
+## Tình trạng (cập nhật 2026-11-12)
 
 | Hạng mục | Trạng thái |
 |---|---|
@@ -17,13 +17,13 @@ Mã gốc: https://github.com/VISION-SJTU/UniDefense, cố định ở commit `6
 | Kiểm tra khác bộ dữ liệu | **Xong** trên mẫu Unidata và Axon (giấy phép phi thương mại, chủ sở hữu tự đăng): FSL học trên NUAA còn AUC 0,49 khi gộp mọi tấn công; ảnh in A4 0,90, phát lại 0,62, ma-nơ-canh 3D lọt qua 100%. Đúng cảnh báo "ROC gộp che một vật liệu" của chương 20. `results/crossdata_20261112/RESULTS.md` |
 | Thư xin dữ liệu | Soạn sẵn từng bộ trong `data/emails/` (tin nhắn cho giảng viên, TA và 5 thư tiếng Anh) |
 | Slide thuyết trình | **Xong:** `slides/seminar2_slides.pdf` (33 slide + 4 trang tài liệu tham khảo, theo khung make-slides của Quý: mỗi slide một kết luận và một bằng chứng, hình TikZ, kiểm tràn tự động) và kịch bản `slides/seminar2_script.pdf`. Build: `cd slides && python3 make_numbers.py && ./checkslides.sh seminar2_slides.tex` (lualatex) |
-| Demo | **Web demo LiveCheck** (`demo/web/`, FastAPI + HTML/CSS/JS; tải ảnh, webcam trực tiếp, đồng hồ xác suất, ngưỡng, lịch sử, sáng/tối). Đã kiểm trên Kaggle với model thật: trang và file tĩnh trả 200, 20/20 ảnh test đúng, kết quả API trùng gọi trực tiếp, khoảng 70–110 ms mỗi ảnh trên CPU, chụp màn hình bằng Chromium headless khớp (`results/webui_check_20261112/`). Kiểm dòng lệnh: `results/democheck_20261112/` |
+| Demo | **Web demo LiveCheck** (`demo/web/`, FastAPI + HTML/CSS/JS; tải ảnh, webcam trực tiếp, đồng hồ xác suất, ngưỡng, lịch sử, sáng/tối). Đã kiểm trên Kaggle với model thật: trang và file tĩnh trả 200, 20/20 ảnh test đúng, kết quả API trùng gọi trực tiếp, khoảng 70–110 ms mỗi ảnh trên CPU, chụp màn hình bằng Chromium headless khớp (`results/webui_check_20261112/`). Kiểm dòng lệnh: `results/democheck_20261112/`. **Giới hạn đã đo:** bộ dò mặt Haar (OpenCV) bỏ sót 3/6 ảnh NUAA đã cắt sát mặt (162 đến 203 px, `detection_path` trong `webui_check.json`); khi đó trang báo không thấy mặt và gợi ý bật chế độ ảnh đã cắt. Webcam mới kiểm ở chế độ xem thử, chưa kiểm với camera thật cùng mô hình |
 
 Không số nào từ dữ liệu tổng hợp là kết quả tái lập. Dữ liệu tổng hợp chỉ để chứng minh quy trình chạy từ đầu tới cuối.
 
 ## Lỗi của mã gốc và bản vá
 
-`patches/apply_compat.py` sửa đúng ba chỗ, mỗi chỗ phải khớp đúng một lần trong mã gốc:
+`patches/apply_compat.py` sửa đúng bốn chỗ, mỗi chỗ phải khớp đúng số lần dự kiến trong mã gốc:
 
 1. **Engine OCIM không gọi hàm huấn luyện của FSL.** `engine/ocim_engine.py` luôn gọi `train_unidefense_model`.
    Hàm này đòi khóa `factorization` trong đầu ra mô hình (FSL không có) và gọi mô hình mà không truyền
@@ -31,12 +31,14 @@ Không số nào từ dữ liệu tổng hợp là kết quả tái lập. Dữ 
    `engine/abstract_engine.py` nhưng không nơi nào gọi. Bản vá định tuyến mô hình tên `FSL` sang hàm này.
 2. `iterator.next()` không còn trong PyTorch mới, thay bằng `next(iterator)`.
 3. `torch.distributed.launch` đã bỏ; `main.py` đọc rank từ biến môi trường `LOCAL_RANK` để chạy bằng `torchrun`.
+4. Bộ đọc LMDB mở với `lock=False` (2 chỗ) để đọc được dataset Kaggle gắn chế độ chỉ đọc. Thêm sau lần smoke, khi
+   chạy dữ liệu thật trên Kaggle.
 
 Bằng chứng chạy thật (Kaggle T4, 2026-11-11, `results/smoke_20261111/smoke_report.json`):
 - Mã gốc nguyên bản: dừng ngay bước đầu với `AttributeError: '_MultiProcessingDataLoaderIter' object has no attribute 'next'`.
 - Chỉ sửa chỗ 2 và 3: vẫn dừng với `TypeError: can't multiply sequence by non-int of type 'NoneType'`, vì engine gọi
   FSL mà không truyền `sum_real`. Đây là lỗi định tuyến ở chỗ 1, không phải lỗi môi trường.
-- Đủ ba chỗ: huấn luyện, đánh giá, test chạy hết, không lỗi.
+- Đủ ba chỗ đầu: huấn luyện, đánh giá, test chạy hết, không lỗi (chỗ 4 chỉ cần khi dữ liệu nằm trên ổ chỉ đọc).
 
 ## Cách mã gốc tính HTER (cần nói rõ khi so với bài báo)
 
@@ -48,16 +50,44 @@ gặp đúng trường hợp này (AUC 1,0, HTER 0,5), nên con số smoke khôn
 
 Khác biệt cấu hình đã ghi trong báo cáo Seminar 1: mã đặt `mc_steps: 3` (phụ lục bài báo ghi K = 4), DFM chỉ
 áp dụng với xác suất 0,5 mỗi lô, mã không kèm trọng số đã huấn luyện. Lần chạy chính dùng đúng cấu hình
-của mã (`model_fsl.yml`); một lần chạy phụ với K = 4 (`--mc-steps 4`) để xem khác biệt.
+của mã (`model_fsl.yml`). Kernel có sẵn tùy chọn `--mc-steps 4` để chạy K = 4 khi có OCIM; **chưa chạy**.
 Seed: mã gốc cố định seed ở hai chỗ: `seed=2022` trong bộ đọc dữ liệu (quyết định khởi tạo mô hình) và
 `fixed_randomness(seed=42)` gọi sau khi dựng mô hình (quyết định lấy mẫu, tăng cường dữ liệu, mặt nạ DFM). Kernel
 đổi cả hai theo `--seed`. Lần chạy NUAA ngày 11/11 mới đổi chỗ đầu (xem `results/nuaa_20261111/RESULTS.md`).
+
+## Chạy lại từ đầu (người ngoài nhóm)
+
+1. Lấy đường dẫn tải NUAA Photograph Imposter từ trang chính thức của tác giả (Tan và cộng sự, ECCV 2010), đồng ý
+   điều khoản nghiên cứu phi thương mại. Điều khoản cấm chia sẻ lại đường dẫn, nên repo không chứa nó: ghi ID Google
+   Drive của bạn vào `data/.nuaa_drive_id` (file này đã gitignore).
+2. `python3 kaggle/build_kernel.py <thư mục kernel> --nuaa --owner <tài khoản Kaggle của bạn>`: kernel tự tải NUAA,
+   chạy `data/prepare_nuaa.py`, huấn luyện FSL và ResNet-18 3 seed (Kaggle T4, khoảng 1,5 giờ).
+3. Checkpoint của nhóm để riêng tư vì nhóm chưa chắc điều khoản NUAA cho phép phát tán mô hình học từ dữ liệu này;
+   bước 2 tạo lại được.
+4. Không cần dữ liệu: `python3 patches/apply_compat.py <đường dẫn UniDefense>`, và kernel smoke chạy trên dữ liệu tổng hợp.
+
+## Phân công Seminar 2 và khai báo AI
+
+Bảng phân công dưới đây là **bản đề xuất theo phần thuyết trình, nhóm xác nhận hoặc sửa trước khi nộp**; tỷ lệ chia đều
+như Seminar 1. Mỗi người phải trả lời được câu hỏi vấn đáp về phần mình.
+
+| Thành viên | MSSV | Phần phụ trách (slide) | Tỷ lệ |
+|---|---|---|---|
+| Phạm Phú Hòa | 23122030 | Phần 3: chạy lại mã UniDefense, 4 bản vá, kernel Kaggle, kho mã | 20% |
+| Huỳnh Trung Kiệt | 23122039 | Phần 1: bài toán, chương 20 (phổ Fourier, cảm biến đa phổ), đo chi phí mô hình | 20% |
+| Đào Sỹ Duy Minh | 23122041 | Phần 2: phương pháp FSL (tái tạo phổ, DFM, SIM), đối chiếu mã với bài báo | 20% |
+| Trần Chí Nguyên | 23122044 | Phần 4: kết quả NUAA và thử khác bộ dữ liệu, demo LiveCheck | 20% |
+| Nguyễn Lâm Phú Quý | 23122048 | Phần 5: bài học, hạn chế; khung slide (make-slides), tài liệu tham khảo | 20% |
+
+| Công cụ | Dùng cho phần nào | Cách kiểm chứng |
+|---|---|---|
+| Claude (Anthropic), qua Claude Code | Đọc mã UniDefense và tìm lỗi; viết bản vá, kernel Kaggle, baseline ResNet-18, script chuẩn bị dữ liệu; phân tích kết quả và viết bản nháp các file RESULTS.md; viết web demo LiveCheck; dựng slide, hình TikZ và kịch bản; tìm DOI qua Crossref; đóng vai người chấm | Mọi con số lấy từ log và JSON do kernel Kaggle sinh ra (thư mục `results/`), slide sinh số tự động từ JSON (`slides/make_numbers.py`); lỗi mã gốc được xác nhận bằng chạy thật từng bước; demo được kiểm trên Kaggle với mô hình thật; DOI kiểm qua Crossref; nhóm đọc lại toàn bộ và chịu trách nhiệm về nội dung |
 
 ## Thư mục
 
 | Đường dẫn | Nội dung |
 |---|---|
-| `patches/apply_compat.py` | Bản vá ba chỗ, chạy lại không đổi gì |
+| `patches/apply_compat.py` | Bản vá bốn chỗ, chạy lại không đổi gì |
 | `data/make_synthetic_ocim.py` | Dữ liệu tổng hợp đúng định dạng LMDB của mã gốc |
 | `data/prepare_ocim.py` | Chuyển video OCIM thật thành định dạng trên (MTCNN, phóng khung mặt 1,3 lần như phụ lục) |
 | `data/DATA_REQUESTS.md` | Cách xin 5 bộ dữ liệu và mẫu thư cho giảng viên |

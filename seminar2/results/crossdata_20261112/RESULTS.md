@@ -33,6 +33,10 @@ Ngưỡng 0,057 là điểm EER trên tập train NUAA; 0,5 là mặc định.
 
 ## Giới hạn
 
+- AUC gộp 0,494 lẫn hai thay đổi cùng lúc: camera và bối cảnh khác (điện thoại thay cho webcam NUAA) và loại tấn công
+  mới (phát lại, ma-nơ-canh). Thí nghiệm này không tách được hai nguyên nhân; riêng ảnh in A4 (cùng loại tấn công, khác
+  camera) còn AUC 0,90, gợi ý phần lớn sụt giảm đến từ loại tấn công mới.
+
 - Mẫu nhỏ: 9 video mỗi loại ảnh in, 24 video phát lại, 20 ảnh ma-nơ-canh. Con số mang tính chỉ dẫn; khoảng tin cậy rộng.
 - Ma-nơ-canh là ảnh tĩnh, chụp khác bối cảnh với ảnh người thật (studio, nền trơn), nên một phần chênh lệch có thể do bối cảnh.
 - Chỉ một checkpoint (seed 2022), chọn bằng tập test NUAA theo quy tắc của mã gốc.
