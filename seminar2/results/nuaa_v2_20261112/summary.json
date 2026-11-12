@@ -3,9 +3,37 @@
  "models": {
   "fsl": {
    "seeds": [
+    2022,
+    2023,
     2024
    ],
    "per_seed": {
+    "2022": {
+     "best": {
+      "step": 1250,
+      "hter": 0.0951,
+      "auc": 0.9535
+     },
+     "final": {
+      "step": 3000,
+      "hter": 0.1227,
+      "auc": 0.9313
+     },
+     "mean_hter_all_evals": 14.59
+    },
+    "2023": {
+     "best": {
+      "step": 2500,
+      "hter": 0.1079,
+      "auc": 0.949
+     },
+     "final": {
+      "step": 3000,
+      "hter": 0.1367,
+      "auc": 0.9316
+     },
+     "mean_hter_all_evals": 17.14
+    },
     "2024": {
      "best": {
       "step": 1250,
@@ -21,22 +49,22 @@
     }
    },
    "best_hter": [
-    6.18,
-    null
+    8.83,
+    2.38
    ],
    "best_auc": [
-    97.93,
-    null
+    96.06,
+    1.64
    ],
    "final_hter": [
-    12.98,
-    null
+    12.97,
+    0.7
    ],
    "final_auc": [
-    92.56,
-    null
+    92.95,
+    0.34
    ],
-   "all_evals_hter": 10.13
+   "all_evals_hter": 13.95
   },
   "erm": {
    "seeds": [
