@@ -1,0 +1,306 @@
+{
+ "pip": 0,
+ "pages": {
+  "/": 200,
+  "/static/style.css": 200,
+  "/static/app.js": 200
+ },
+ "info": {
+  "model": "FSL (Cao & Ma, WACV 2025), official code, reproduced by Nhom 01",
+  "checkpoint": "fsl_nuaa_best_s2022.bin",
+  "train_data": "NUAA Photograph Imposter (printed-photo attacks, train split: subjects 0001-0009)",
+  "default_threshold": 0.057,
+  "threshold_note": "EER point on the NUAA training split",
+  "results": {
+   "test_auc": 97.34,
+   "test_hter_at_default": 7.97,
+   "test_apcer_at_default": 15.93,
+   "test_bpcer_at_default": 0.0
+  },
+  "limits": [
+   "Trained only on printed-photo attacks: replay (screen) and mask attacks were never seen.",
+   "Trained on 9 people and one camera: other cameras and lighting can shift the scores.",
+   "Most errors are spoofs that get through (APCER), the security-critical error type."
+  ],
+  "detector": "MTCNN"
+ },
+ "cropped_cases": [
+  {
+   "img": "0010_01_05_03_115.jpg",
+   "label": 0,
+   "p_api": 0.0001,
+   "api_label": "live",
+   "p_direct": 0.0001,
+   "ms": 683.7
+  },
+  {
+   "img": "0007_01_05_03_246.jpg",
+   "label": 0,
+   "p_api": 0.0002,
+   "api_label": "live",
+   "p_direct": 0.0002,
+   "ms": 92.6
+  },
+  {
+   "img": "0014_01_06_03_146.jpg",
+   "label": 0,
+   "p_api": 0.0004,
+   "api_label": "live",
+   "p_direct": 0.0004,
+   "ms": 93.4
+  },
+  {
+   "img": "0014_01_06_03_458.jpg",
+   "label": 0,
+   "p_api": 0.0003,
+   "api_label": "live",
+   "p_direct": 0.0003,
+   "ms": 97.7
+  },
+  {
+   "img": "0004_01_06_03_348.jpg",
+   "label": 0,
+   "p_api": 0.0002,
+   "api_label": "live",
+   "p_direct": 0.0002,
+   "ms": 93.3
+  },
+  {
+   "img": "0006_00_06_03_217.jpg",
+   "label": 0,
+   "p_api": 0.0001,
+   "api_label": "live",
+   "p_direct": 0.0001,
+   "ms": 93.7
+  },
+  {
+   "img": "0006_00_06_03_72.jpg",
+   "label": 0,
+   "p_api": 0.0001,
+   "api_label": "live",
+   "p_direct": 0.0001,
+   "ms": 91.6
+  },
+  {
+   "img": "0013_01_07_03_381.jpg",
+   "label": 0,
+   "p_api": 0.0001,
+   "api_label": "live",
+   "p_direct": 0.0001,
+   "ms": 95.9
+  },
+  {
+   "img": "0012_01_07_03_257.jpg",
+   "label": 0,
+   "p_api": 0.0002,
+   "api_label": "live",
+   "p_direct": 0.0002,
+   "ms": 93.2
+  },
+  {
+   "img": "0011_01_07_03_168.jpg",
+   "label": 0,
+   "p_api": 0.0001,
+   "api_label": "live",
+   "p_direct": 0.0001,
+   "ms": 91.7
+  },
+  {
+   "img": "0001_00_03_03_0.jpg",
+   "label": 1,
+   "p_api": 0.996,
+   "api_label": "spoof",
+   "p_direct": 0.996,
+   "ms": 97.2
+  },
+  {
+   "img": "0002_01_01_03_12.jpg",
+   "label": 1,
+   "p_api": 0.9994,
+   "api_label": "spoof",
+   "p_direct": 0.9994,
+   "ms": 91.6
+  },
+  {
+   "img": "0003_01_08_03_147.jpg",
+   "label": 1,
+   "p_api": 0.6141,
+   "api_label": "spoof",
+   "p_direct": 0.6141,
+   "ms": 91.7
+  },
+  {
+   "img": "0005_00_04_03_169.jpg",
+   "label": 1,
+   "p_api": 0.9991,
+   "api_label": "spoof",
+   "p_direct": 0.9991,
+   "ms": 92.0
+  },
+  {
+   "img": "0006_00_08_03_462.jpg",
+   "label": 1,
+   "p_api": 0.9639,
+   "api_label": "spoof",
+   "p_direct": 0.9639,
+   "ms": 94.7
+  },
+  {
+   "img": "0009_01_04_03_499.jpg",
+   "label": 1,
+   "p_api": 0.9986,
+   "api_label": "spoof",
+   "p_direct": 0.9986,
+   "ms": 94.4
+  },
+  {
+   "img": "0008_00_02_03_45.jpg",
+   "label": 1,
+   "p_api": 0.9982,
+   "api_label": "spoof",
+   "p_direct": 0.9982,
+   "ms": 95.2
+  },
+  {
+   "img": "0016_01_03_03_319.jpg",
+   "label": 1,
+   "p_api": 0.8977,
+   "api_label": "spoof",
+   "p_direct": 0.8977,
+   "ms": 91.7
+  },
+  {
+   "img": "0010_01_08_03_107.jpg",
+   "label": 1,
+   "p_api": 0.9967,
+   "api_label": "spoof",
+   "p_direct": 0.9967,
+   "ms": 93.3
+  },
+  {
+   "img": "0012_01_04_03_172.jpg",
+   "label": 1,
+   "p_api": 0.5281,
+   "api_label": "spoof",
+   "p_direct": 0.5281,
+   "ms": 102.0
+  }
+ ],
+ "max_abs_diff_api_vs_direct": 0.0,
+ "accuracy_at_0.057": 1.0,
+ "detection_path": [
+  {
+   "found": true,
+   "spoof_prob": 0.0001,
+   "threshold": 0.057,
+   "label": "live",
+   "box": [
+    0,
+    0,
+    252,
+    250
+   ],
+   "size": [
+    252,
+    252
+   ],
+   "latency_ms": 257.6
+  },
+  {
+   "found": true,
+   "spoof_prob": 0.0002,
+   "threshold": 0.057,
+   "label": "live",
+   "box": [
+    0,
+    0,
+    162,
+    162
+   ],
+   "size": [
+    162,
+    162
+   ],
+   "latency_ms": 140.5
+  },
+  {
+   "found": true,
+   "spoof_prob": 0.0004,
+   "threshold": 0.057,
+   "label": "live",
+   "box": [
+    0,
+    0,
+    162,
+    162
+   ],
+   "size": [
+    162,
+    162
+   ],
+   "latency_ms": 130.9
+  },
+  {
+   "found": true,
+   "spoof_prob": 0.996,
+   "threshold": 0.057,
+   "label": "spoof",
+   "box": [
+    0,
+    0,
+    203,
+    203
+   ],
+   "size": [
+    203,
+    203
+   ],
+   "latency_ms": 142.8
+  },
+  {
+   "found": true,
+   "spoof_prob": 0.9994,
+   "threshold": 0.057,
+   "label": "spoof",
+   "box": [
+    0,
+    0,
+    162,
+    162
+   ],
+   "size": [
+    162,
+    162
+   ],
+   "latency_ms": 130.7
+  },
+  {
+   "found": true,
+   "spoof_prob": 0.6141,
+   "threshold": 0.057,
+   "label": "spoof",
+   "box": [
+    0,
+    0,
+    203,
+    203
+   ],
+   "size": [
+    203,
+    203
+   ],
+   "latency_ms": 172.9
+  }
+ ],
+ "playwright_install": 0,
+ "ui_spoof": {
+  "verdict": "SPOOF",
+  "prob": "0.999",
+  "status": "Mô hình sẵn sàng"
+ },
+ "ui_live": {
+  "verdict": "LIVE",
+  "prob": "0.000",
+  "status": "Mô hình sẵn sàng"
+ }
+}

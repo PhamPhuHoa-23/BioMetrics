@@ -373,11 +373,11 @@
 \end{frame}
 
 \begin{frame}{Đường đi một ảnh}
-  \takeaway[Kiểm trên Kaggle CPU: kết quả API trùng gọi mô hình trực tiếp; \webMs{} ms mỗi ảnh. Mã: seminar2/demo/web.]{Năm bước, chạy trên CPU; thẻ giới hạn trên trang nói rõ \F{mô hình chỉ học ảnh in}.}
+  \takeaway[Kiểm trên Kaggle CPU: kết quả API trùng gọi mô hình trực tiếp; \webMs{} ms mỗi ảnh. Bộ dò MTCNN thấy mặt ở 6/6 ảnh cắt sát (Haar bản đầu: 3/6). Mã: seminar2/demo/web.]{Năm bước, chạy trên CPU; thẻ giới hạn trên trang nói rõ \F{mô hình chỉ học ảnh in}.}
   \dia{\begin{tikzpicture}[node distance=7mm]
     \node[box] (b) {trình duyệt:\\ảnh, webcam};
     \node[box,right=of b] (api) {FastAPI\\\texttt{/api/predict}};
-    \node[box,right=of api] (m) {dò mặt Haar\\cắt 1,3 lần};
+    \node[box,right=of api] (m) {MTCNN \cite{mtcnn}\\cắt 1,3 lần};
     \node[hit,right=of m] (f) {FSL\\học trên NUAA};
     \node[box,right=of f] (o) {xác suất giả,\\ngưỡng, khung mặt};
     \draw[arr] (b) -- (api); \draw[arr] (api) -- (m); \draw[arr] (m) -- (f); \draw[arr] (f) -- (o);

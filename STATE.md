@@ -72,5 +72,5 @@ Trên TeX Live/TinyTeX cần `\usepackage[english,vietnamese]{babel}` và không
 
 ## Running jobs (2026-11-12 ~06:40 UTC)
 - NUAA v2 trên Kaggle **CPU** (không tốn quota GPU; engine gốc chạy CPU bằng 5 chỗ sửa chỉ trong kernel: bỏ SyncBN, cuda->cpu, nccl->gloo): trngbotrn/biometrics-s2-nuaa-cpu-fsl-2022, kakagotto/...-fsl-2023, minh2duy/...-fsl-2024, trngthtnhi/...-erm-2022, tonngohan/...-erm-2023, chunaiu/...-erm-2024. Seed 2022 lưu checkpoint best + final cho cả FSL và ResNet-18. Lấy kết quả: `kaggle_pool.py output <kernel> <dir>`. Nếu xong trước 14/11 thì hủy tác vụ hẹn giờ biometrics-nuaa-v2-rerun.
-- daosyduyminh/biometrics-s2-webui-check-v2 (CPU): kiểm web demo với bộ dò MTCNN mới (fallback Haar).
+- XONG 06:46 UTC: webui-check-v2, MTCNN dò 6/6 ảnh cắt sát (Haar 3/6), 20/20, API trùng trực tiếp (`seminar2/results/webui_check_20261112_mtcnn/`).
 - Sau khi NUAA v2 xong: tạo dataset riêng tư chứa 4 checkpoint seed 2022, chạy `build_kernel.py --crossdata --cpu --ckpt-dataset <đó>` (crossdata_main giờ chấm FSL và ResNet-18, bản chọn theo mã và bản bước cuối).
