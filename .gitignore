@@ -19,3 +19,4 @@ seminar2/results/**/*.jpg
 seminar2/results/**/*.png
 *.nav
 *.snm
+_ref/
