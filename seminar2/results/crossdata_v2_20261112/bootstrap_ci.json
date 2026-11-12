@@ -1,0 +1,155 @@
+{
+ "B": 2000,
+ "seed": 0,
+ "note": "AUC of spoof vs live; resample live and spoof sets separately; paired = same resample for both models",
+ "models": {
+  "fsl_nuaa_best_s2022": {
+   "print_a4": {
+    "auc": 0.893,
+    "ci95": [
+     0.807,
+     0.961
+    ]
+   },
+   "print_cutout": {
+    "auc": 0.593,
+    "ci95": [
+     0.382,
+     0.781
+    ]
+   },
+   "replay_screen": {
+    "auc": 0.611,
+    "ci95": [
+     0.459,
+     0.754
+    ]
+   },
+   "mask_3d_mannequin": {
+    "auc": 0.126,
+    "ci95": [
+     0.064,
+     0.199
+    ]
+   },
+   "all_attacks": {
+    "auc": 0.493,
+    "ci95": [
+     0.391,
+     0.596
+    ]
+   }
+  },
+  "fsl_nuaa_final_s2022": {
+   "print_a4": {
+    "auc": 0.858,
+    "ci95": [
+     0.714,
+     0.969
+    ]
+   },
+   "print_cutout": {
+    "auc": 0.56,
+    "ci95": [
+     0.323,
+     0.787
+    ]
+   },
+   "replay_screen": {
+    "auc": 0.637,
+    "ci95": [
+     0.481,
+     0.786
+    ]
+   },
+   "mask_3d_mannequin": {
+    "auc": 0.059,
+    "ci95": [
+     0.02,
+     0.112
+    ]
+   },
+   "all_attacks": {
+    "auc": 0.472,
+    "ci95": [
+     0.362,
+     0.578
+    ]
+   }
+  },
+  "erm_nuaa_best_s2022": {
+   "print_a4": {
+    "auc": 0.936,
+    "ci95": [
+     0.864,
+     0.988
+    ]
+   },
+   "print_cutout": {
+    "auc": 0.541,
+    "ci95": [
+     0.333,
+     0.736
+    ]
+   },
+   "replay_screen": {
+    "auc": 0.671,
+    "ci95": [
+     0.521,
+     0.804
+    ]
+   },
+   "mask_3d_mannequin": {
+    "auc": 0.108,
+    "ci95": [
+     0.05,
+     0.184
+    ]
+   },
+   "all_attacks": {
+    "auc": 0.509,
+    "ci95": [
+     0.408,
+     0.613
+    ]
+   }
+  }
+ },
+ "paired_fsl_best_minus_erm": {
+  "print_a4": {
+   "diff": -0.043,
+   "ci95": [
+    -0.098,
+    0.004
+   ]
+  },
+  "print_cutout": {
+   "diff": 0.052,
+   "ci95": [
+    -0.025,
+    0.136
+   ]
+  },
+  "replay_screen": {
+   "diff": -0.06,
+   "ci95": [
+    -0.137,
+    0.012
+   ]
+  },
+  "mask_3d_mannequin": {
+   "diff": 0.018,
+   "ci95": [
+    -0.072,
+    0.104
+   ]
+  },
+  "all_attacks": {
+   "diff": -0.016,
+   "ci95": [
+    -0.07,
+    0.037
+   ]
+  }
+ }
+}

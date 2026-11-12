@@ -1,0 +1,2101 @@
+{
+ "frames_per_video": 8,
+ "pip": 0,
+ "models": [
+  "fsl_nuaa_best_s2022",
+  "fsl_nuaa_final_s2022",
+  "erm_nuaa_best_s2022",
+  "erm_nuaa_final_s2022"
+ ],
+ "items": [
+  {
+   "file": "datasets/tapakah68/anti-spoofing/cut-out printouts/0001e96803--6228928cb608822f9f53589e.mp4",
+   "type": "print_cutout",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--6228928cb608822f9f53589e",
+   "n_faces": 8,
+   "score": 0.15764754102565348,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.15764754102565348,
+    "fsl_nuaa_final_s2022": 0.2286933035356924,
+    "erm_nuaa_best_s2022": 0.03996213462960441,
+    "erm_nuaa_final_s2022": 0.03996213462960441
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/cut-out printouts/0001e96803--62294efac72a824e5bb369f3.mp4",
+   "type": "print_cutout",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--62294efac72a824e5bb369f3",
+   "n_faces": 8,
+   "score": 0.002378223158302717,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.002378223158302717,
+    "fsl_nuaa_final_s2022": 9.313945452049666e-05,
+    "erm_nuaa_best_s2022": 0.005878654970729258,
+    "erm_nuaa_final_s2022": 0.005878654970729258
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/cut-out printouts/0001e96803--623955e76e1ee5175569a12b.mp4",
+   "type": "print_cutout",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--623955e76e1ee5175569a12b",
+   "n_faces": 6,
+   "score": 0.025701311727364857,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.025701311727364857,
+    "fsl_nuaa_final_s2022": 0.03318544093053788,
+    "erm_nuaa_best_s2022": 0.004049166474336137,
+    "erm_nuaa_final_s2022": 0.004049166474336137
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/cut-out printouts/0001e96803--6239bb2420237d576aade0ea.mp4",
+   "type": "print_cutout",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--6239bb2420237d576aade0ea",
+   "n_faces": 8,
+   "score": 0.07017129969608504,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.07017129969608504,
+    "fsl_nuaa_final_s2022": 0.013800525179249234,
+    "erm_nuaa_best_s2022": 0.0976002402640006,
+    "erm_nuaa_final_s2022": 0.0976002402640006
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/cut-out printouts/0001e96803--6239cf6720237d576aafbe45.mp4",
+   "type": "print_cutout",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--6239cf6720237d576aafbe45",
+   "n_faces": 8,
+   "score": 0.0004802428484254051,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0004802428484254051,
+    "fsl_nuaa_final_s2022": 0.000170181738667452,
+    "erm_nuaa_best_s2022": 0.0001779501344501,
+    "erm_nuaa_final_s2022": 0.0001779501344501
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/cut-out printouts/0001e96803--624508e961974a65884d9fd3.mp4",
+   "type": "print_cutout",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--624508e961974a65884d9fd3",
+   "n_faces": 7,
+   "score": 0.08607046439179353,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.08607046439179353,
+    "fsl_nuaa_final_s2022": 0.008656182973936666,
+    "erm_nuaa_best_s2022": 0.02424673400985609,
+    "erm_nuaa_final_s2022": 0.02424673400985609
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/cut-out printouts/0001e96803--62457bc94ff454214e8af551.mp4",
+   "type": "print_cutout",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--62457bc94ff454214e8af551",
+   "n_faces": 8,
+   "score": 0.0016909014848351944,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0016909014848351944,
+    "fsl_nuaa_final_s2022": 0.00019955464040322113,
+    "erm_nuaa_best_s2022": 0.0018502272714613355,
+    "erm_nuaa_final_s2022": 0.0018502272714613355
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/cut-out printouts/0001e96803--625473b64949293a58c89e41.mp4",
+   "type": "print_cutout",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--625473b64949293a58c89e41",
+   "n_faces": 8,
+   "score": 0.3158587316283956,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.3158587316283956,
+    "fsl_nuaa_final_s2022": 0.1363118349108845,
+    "erm_nuaa_best_s2022": 0.1335975146794226,
+    "erm_nuaa_final_s2022": 0.1335975146794226
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/cut-out printouts/0001e96803--62663cf6d21d14509973bcb4.mp4",
+   "type": "print_cutout",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--62663cf6d21d14509973bcb4",
+   "n_faces": 8,
+   "score": 0.0005257334305497352,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0005257334305497352,
+    "fsl_nuaa_final_s2022": 0.00013305330867297016,
+    "erm_nuaa_best_s2022": 1.319826871792884e-05,
+    "erm_nuaa_final_s2022": 1.319826871792884e-05
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/live_selfie/0001e96803--6228928cb608822f9f53589e__Xiaomi redmi note 9 pro.jpg",
+   "type": "live",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--6228928cb608822f9f53589e_selfie",
+   "n_faces": 1,
+   "score": 0.03056236542761326,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.03056236542761326,
+    "fsl_nuaa_final_s2022": 0.006415534298866987,
+    "erm_nuaa_best_s2022": 0.011815563775599003,
+    "erm_nuaa_final_s2022": 0.011815563775599003
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/live_selfie/0001e96803--62294efac72a824e5bb369f3__Xiaomi note 10s.jpg",
+   "type": "live",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--62294efac72a824e5bb369f3_selfie",
+   "n_faces": 1,
+   "score": 0.8860994577407837,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.8860994577407837,
+    "fsl_nuaa_final_s2022": 0.3024521470069885,
+    "erm_nuaa_best_s2022": 0.2933337986469269,
+    "erm_nuaa_final_s2022": 0.2933337986469269
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/live_selfie/0001e96803--623955e76e1ee5175569a12b__HONOR 10I .jpg",
+   "type": "live",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--623955e76e1ee5175569a12b_selfie",
+   "n_faces": 1,
+   "score": 0.0008233543485403061,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0008233543485403061,
+    "fsl_nuaa_final_s2022": 0.0005095337983220816,
+    "erm_nuaa_best_s2022": 0.0037742566782981157,
+    "erm_nuaa_final_s2022": 0.0037742566782981157
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/live_selfie/0001e96803--6239bb2420237d576aade0ea__Moto G30.jpg",
+   "type": "live",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--6239bb2420237d576aade0ea_selfie",
+   "n_faces": 1,
+   "score": 0.01349934283643961,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.01349934283643961,
+    "fsl_nuaa_final_s2022": 0.0011088917963206768,
+    "erm_nuaa_best_s2022": 0.012495588511228561,
+    "erm_nuaa_final_s2022": 0.012495588511228561
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/live_selfie/0001e96803--6239cf6720237d576aafbe45__Samsung Galaxy a22.jpg",
+   "type": "live",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--6239cf6720237d576aafbe45_selfie",
+   "n_faces": 1,
+   "score": 0.00034326306194998324,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.00034326306194998324,
+    "fsl_nuaa_final_s2022": 5.945256634731777e-05,
+    "erm_nuaa_best_s2022": 0.008281190879642963,
+    "erm_nuaa_final_s2022": 0.008281190879642963
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/live_selfie/0001e96803--624508e961974a65884d9fd3__Redmi note 9.jpg",
+   "type": "live",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--624508e961974a65884d9fd3_selfie",
+   "n_faces": 1,
+   "score": 0.13546063005924225,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.13546063005924225,
+    "fsl_nuaa_final_s2022": 0.03233408182859421,
+    "erm_nuaa_best_s2022": 0.17466679215431213,
+    "erm_nuaa_final_s2022": 0.17466679215431213
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/live_selfie/0001e96803--62457bc94ff454214e8af551__Infinix note 11.jpg",
+   "type": "live",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--62457bc94ff454214e8af551_selfie",
+   "n_faces": 1,
+   "score": 0.00047504465328529477,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.00047504465328529477,
+    "fsl_nuaa_final_s2022": 9.552534902468324e-05,
+    "erm_nuaa_best_s2022": 9.759086424310226e-06,
+    "erm_nuaa_final_s2022": 9.759086424310226e-06
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/live_selfie/0001e96803--625473b64949293a58c89e41__Oppo a5s.jpg",
+   "type": "live",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--625473b64949293a58c89e41_selfie",
+   "n_faces": 1,
+   "score": 0.00043790112249553204,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.00043790112249553204,
+    "fsl_nuaa_final_s2022": 1.7549005860928446e-05,
+    "erm_nuaa_best_s2022": 0.013525936752557755,
+    "erm_nuaa_final_s2022": 0.013525936752557755
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/live_selfie/0001e96803--62663cf6d21d14509973bcb4__Poco x3.jpg",
+   "type": "live",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--62663cf6d21d14509973bcb4_selfie",
+   "n_faces": 1,
+   "score": 0.000715638801921159,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.000715638801921159,
+    "fsl_nuaa_final_s2022": 0.00018908445781562477,
+    "erm_nuaa_best_s2022": 8.518355571141e-06,
+    "erm_nuaa_final_s2022": 8.518355571141e-06
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/live_video/0001e96803--6228928cb608822f9f53589e__Xiaomi redmi note 9 pro.mp4",
+   "type": "live",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--6228928cb608822f9f53589e_video",
+   "n_faces": 8,
+   "score": 0.008038496074732393,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.008038496074732393,
+    "fsl_nuaa_final_s2022": 0.006939430852071382,
+    "erm_nuaa_best_s2022": 0.00859650323400274,
+    "erm_nuaa_final_s2022": 0.00859650323400274
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/live_video/0001e96803--62294efac72a824e5bb369f3__Xiaomi note 10s.mp4",
+   "type": "live",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--62294efac72a824e5bb369f3_video",
+   "n_faces": 8,
+   "score": 0.9615242630243301,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.9615242630243301,
+    "fsl_nuaa_final_s2022": 0.7552830222994089,
+    "erm_nuaa_best_s2022": 0.25415097968652844,
+    "erm_nuaa_final_s2022": 0.25415097968652844
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/live_video/0001e96803--623955e76e1ee5175569a12b__HONOR 10I .mp4",
+   "type": "live",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--623955e76e1ee5175569a12b_video",
+   "n_faces": 8,
+   "score": 0.0018856124588637613,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0018856124588637613,
+    "fsl_nuaa_final_s2022": 0.0017295316865784116,
+    "erm_nuaa_best_s2022": 0.001974450224224711,
+    "erm_nuaa_final_s2022": 0.001974450224224711
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/live_video/0001e96803--6239bb2420237d576aade0ea__Moto G30.mp4",
+   "type": "live",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--6239bb2420237d576aade0ea_video",
+   "n_faces": 8,
+   "score": 0.004729549225885421,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.004729549225885421,
+    "fsl_nuaa_final_s2022": 0.0009561327387928031,
+    "erm_nuaa_best_s2022": 0.007880157434556168,
+    "erm_nuaa_final_s2022": 0.007880157434556168
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/live_video/0001e96803--6239cf6720237d576aafbe45__Samsung Galaxy a22.mp4",
+   "type": "live",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--6239cf6720237d576aafbe45_video",
+   "n_faces": 6,
+   "score": 0.00040929594736856717,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.00040929594736856717,
+    "fsl_nuaa_final_s2022": 4.229090215327839e-05,
+    "erm_nuaa_best_s2022": 0.0003945563221350312,
+    "erm_nuaa_final_s2022": 0.0003945563221350312
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/live_video/0001e96803--624508e961974a65884d9fd3__Redmi note 9.mp4",
+   "type": "live",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--624508e961974a65884d9fd3_video",
+   "n_faces": 8,
+   "score": 0.5442176548167481,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.5442176548167481,
+    "fsl_nuaa_final_s2022": 0.5913821323920274,
+    "erm_nuaa_best_s2022": 0.7078841999173164,
+    "erm_nuaa_final_s2022": 0.7078841999173164
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/live_video/0001e96803--62457bc94ff454214e8af551__Infinix note 11.mp4",
+   "type": "live",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--62457bc94ff454214e8af551_video",
+   "n_faces": 8,
+   "score": 0.0005814152173115872,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0005814152173115872,
+    "fsl_nuaa_final_s2022": 0.00013508829306374537,
+    "erm_nuaa_best_s2022": 0.00015892890507984703,
+    "erm_nuaa_final_s2022": 0.00015892890507984703
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/live_video/0001e96803--625473b64949293a58c89e41__Oppo a5s.mp4",
+   "type": "live",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--625473b64949293a58c89e41_video",
+   "n_faces": 8,
+   "score": 0.0011276652221567929,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0011276652221567929,
+    "fsl_nuaa_final_s2022": 0.000626039757662511,
+    "erm_nuaa_best_s2022": 0.004886828864982817,
+    "erm_nuaa_final_s2022": 0.004886828864982817
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/live_video/0001e96803--62663cf6d21d14509973bcb4__Poco x3.mp4",
+   "type": "live",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--62663cf6d21d14509973bcb4_video",
+   "n_faces": 8,
+   "score": 0.0006471921042248141,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0006471921042248141,
+    "fsl_nuaa_final_s2022": 0.0001801435637389659,
+    "erm_nuaa_best_s2022": 2.238473257420992e-06,
+    "erm_nuaa_final_s2022": 2.238473257420992e-06
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/printouts/0001e96803--6228928cb608822f9f53589e.mp4",
+   "type": "print_a4",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--6228928cb608822f9f53589e",
+   "n_faces": 8,
+   "score": 0.998004361987114,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.998004361987114,
+    "fsl_nuaa_final_s2022": 0.9971840307116508,
+    "erm_nuaa_best_s2022": 0.9848165512084961,
+    "erm_nuaa_final_s2022": 0.9848165512084961
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/printouts/0001e96803--62294efac72a824e5bb369f3.mp4",
+   "type": "print_a4",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--62294efac72a824e5bb369f3",
+   "n_faces": 7,
+   "score": 0.7890134538922992,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.7890134538922992,
+    "fsl_nuaa_final_s2022": 0.4362465515732765,
+    "erm_nuaa_best_s2022": 0.5547970065048763,
+    "erm_nuaa_final_s2022": 0.5547970065048763
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/printouts/0001e96803--623955e76e1ee5175569a12b.mp4",
+   "type": "print_a4",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--623955e76e1ee5175569a12b",
+   "n_faces": 5,
+   "score": 0.48562149293720724,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.48562149293720724,
+    "fsl_nuaa_final_s2022": 0.4120560850948095,
+    "erm_nuaa_best_s2022": 0.4440981686115265,
+    "erm_nuaa_final_s2022": 0.4440981686115265
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/printouts/0001e96803--6239bb2420237d576aade0ea.mp4",
+   "type": "print_a4",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--6239bb2420237d576aade0ea",
+   "n_faces": 8,
+   "score": 0.7569213057868183,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.7569213057868183,
+    "fsl_nuaa_final_s2022": 0.6097776663373224,
+    "erm_nuaa_best_s2022": 0.7467323479941115,
+    "erm_nuaa_final_s2022": 0.7467323479941115
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/printouts/0001e96803--6239cf6720237d576aafbe45.mp4",
+   "type": "print_a4",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--6239cf6720237d576aafbe45",
+   "n_faces": 3,
+   "score": 0.1885713424611216,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.1885713424611216,
+    "fsl_nuaa_final_s2022": 0.0006056103835968921,
+    "erm_nuaa_best_s2022": 0.6551976874470711,
+    "erm_nuaa_final_s2022": 0.6551976874470711
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/printouts/0001e96803--624508e961974a65884d9fd3.mp4",
+   "type": "print_a4",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--624508e961974a65884d9fd3",
+   "n_faces": 8,
+   "score": 0.8564189287717454,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.8564189287717454,
+    "fsl_nuaa_final_s2022": 0.7563672947580926,
+    "erm_nuaa_best_s2022": 0.46113470918498933,
+    "erm_nuaa_final_s2022": 0.46113470918498933
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/printouts/0001e96803--62457bc94ff454214e8af551.mp4",
+   "type": "print_a4",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--62457bc94ff454214e8af551",
+   "n_faces": 8,
+   "score": 0.03799033525137929,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.03799033525137929,
+    "fsl_nuaa_final_s2022": 0.003450666554272175,
+    "erm_nuaa_best_s2022": 0.1244099123578053,
+    "erm_nuaa_final_s2022": 0.1244099123578053
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/printouts/0001e96803--625473b64949293a58c89e41.mp4",
+   "type": "print_a4",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--625473b64949293a58c89e41",
+   "n_faces": 8,
+   "score": 0.9262605011463165,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.9262605011463165,
+    "fsl_nuaa_final_s2022": 0.5272728952113539,
+    "erm_nuaa_best_s2022": 0.3893093899823725,
+    "erm_nuaa_final_s2022": 0.3893093899823725
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/printouts/0001e96803--62663cf6d21d14509973bcb4.mp4",
+   "type": "print_a4",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--62663cf6d21d14509973bcb4",
+   "n_faces": 8,
+   "score": 0.021956721146125346,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.021956721146125346,
+    "fsl_nuaa_final_s2022": 0.016690314943843987,
+    "erm_nuaa_best_s2022": 0.02569331365521066,
+    "erm_nuaa_final_s2022": 0.02569331365521066
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/replay/0001ffba3c--62880080572a894c5df8f427__Samsung Galaxy J2 Core __Samsung Galaxy A22.mp4",
+   "type": "replay_screen",
+   "source": "unidata_antispoofing",
+   "id": "0001ffba3c--62880080572a894c5df8f427",
+   "n_faces": 8,
+   "score": 0.8462137654423714,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.8462137654423714,
+    "fsl_nuaa_final_s2022": 0.8619271218776703,
+    "erm_nuaa_best_s2022": 0.9257630929350853,
+    "erm_nuaa_final_s2022": 0.9257630929350853
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/replay/0001ffba3c--6289196875a5cf63cd0cb302__Samsung galaxy s20 __IPhone 6s plus.mp4",
+   "type": "replay_screen",
+   "source": "unidata_antispoofing",
+   "id": "0001ffba3c--6289196875a5cf63cd0cb302",
+   "n_faces": 5,
+   "score": 0.00046634851023554804,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.00046634851023554804,
+    "fsl_nuaa_final_s2022": 0.0003745677691767924,
+    "erm_nuaa_best_s2022": 0.00015924241706670726,
+    "erm_nuaa_final_s2022": 0.00015924241706670726
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/replay/0001ffba3c--628a68b5180bc205cf8704d2__Vivo y10__Honor 10 lite.mp4",
+   "type": "replay_screen",
+   "source": "unidata_antispoofing",
+   "id": "0001ffba3c--628a68b5180bc205cf8704d2",
+   "n_faces": 8,
+   "score": 0.3508316517545609,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.3508316517545609,
+    "fsl_nuaa_final_s2022": 0.35997150286857504,
+    "erm_nuaa_best_s2022": 0.3893294425215572,
+    "erm_nuaa_final_s2022": 0.3893294425215572
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/replay/0001ffba3c--628c9dbb2579312f1ac7ee6f__-  20__- 22.mp4",
+   "type": "replay_screen",
+   "source": "unidata_antispoofing",
+   "id": "0001ffba3c--628c9dbb2579312f1ac7ee6f",
+   "n_faces": 8,
+   "score": 0.3616879363253247,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.3616879363253247,
+    "fsl_nuaa_final_s2022": 0.14255638545000693,
+    "erm_nuaa_best_s2022": 0.12507494585588574,
+    "erm_nuaa_final_s2022": 0.12507494585588574
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/replay/0001ffba3c--628e621c6789b1401e3cb184__Honor 50__Samsung note 9.mp4",
+   "type": "replay_screen",
+   "source": "unidata_antispoofing",
+   "id": "0001ffba3c--628e621c6789b1401e3cb184",
+   "n_faces": 7,
+   "score": 0.00047532288174677106,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.00047532288174677106,
+    "fsl_nuaa_final_s2022": 6.532151538911941e-05,
+    "erm_nuaa_best_s2022": 1.6073716519063703e-05,
+    "erm_nuaa_final_s2022": 1.6073716519063703e-05
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/replay/0001ffba3c--628f8595ab45cb7cba7116fd__iPhone 12 PRO__iPhone X.MOV",
+   "type": "replay_screen",
+   "source": "unidata_antispoofing",
+   "id": "0001ffba3c--628f8595ab45cb7cba7116fd",
+   "n_faces": 8,
+   "score": 0.0003048671533179004,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0003048671533179004,
+    "fsl_nuaa_final_s2022": 0.00012456517742975848,
+    "erm_nuaa_best_s2022": 0.000179128587831201,
+    "erm_nuaa_final_s2022": 0.000179128587831201
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/replay/0001ffba3c--629066494796d7421dad66b7__iPhone xr __iPhone 6s.MOV",
+   "type": "replay_screen",
+   "source": "unidata_antispoofing",
+   "id": "0001ffba3c--629066494796d7421dad66b7",
+   "n_faces": 6,
+   "score": 0.00034142328271021444,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.00034142328271021444,
+    "fsl_nuaa_final_s2022": 4.375557576471086e-05,
+    "erm_nuaa_best_s2022": 0.007008915825281292,
+    "erm_nuaa_final_s2022": 0.007008915825281292
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/replay/0001ffba3c--6295ba1f8753764e91dcf5df__Poco X3 Pro__Tecno Pouvoir 4.mp4",
+   "type": "replay_screen",
+   "source": "unidata_antispoofing",
+   "id": "0001ffba3c--6295ba1f8753764e91dcf5df",
+   "n_faces": 8,
+   "score": 0.6126663050381467,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.6126663050381467,
+    "fsl_nuaa_final_s2022": 0.25626170987379737,
+    "erm_nuaa_best_s2022": 0.7165210554376245,
+    "erm_nuaa_final_s2022": 0.7165210554376245
+   }
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/replay/0001ffba3c--62960f430bd50b2755f74916__Galaxy M31__M2003J15SG.mp4",
+   "type": "replay_screen",
+   "source": "unidata_antispoofing",
+   "id": "0001ffba3c--62960f430bd50b2755f74916",
+   "n_faces": 8,
+   "score": 0.95680171251297,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.95680171251297,
+    "fsl_nuaa_final_s2022": 0.8574888557195663,
+    "erm_nuaa_best_s2022": 0.8967502489686012,
+    "erm_nuaa_final_s2022": 0.8967502489686012
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621ea6adb419e86592d408c5/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621ea6adb419e86592d408c5_selfie",
+   "n_faces": 1,
+   "score": 0.01561981625854969,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.01561981625854969,
+    "fsl_nuaa_final_s2022": 0.0025706379674375057,
+    "erm_nuaa_best_s2022": 0.011343211866915226,
+    "erm_nuaa_final_s2022": 0.011343211866915226
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621ea6adb419e86592d408c5/live_video.mp4",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621ea6adb419e86592d408c5_video",
+   "n_faces": 8,
+   "score": 0.013918964570621029,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.013918964570621029,
+    "fsl_nuaa_final_s2022": 0.004671759277698584,
+    "erm_nuaa_best_s2022": 0.013017501747526694,
+    "erm_nuaa_final_s2022": 0.013017501747526694
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621ea6b1e2c5d221d5131267/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621ea6b1e2c5d221d5131267_selfie",
+   "n_faces": 1,
+   "score": 0.0009461219306103885,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0009461219306103885,
+    "fsl_nuaa_final_s2022": 0.0001323369360761717,
+    "erm_nuaa_best_s2022": 0.01742035336792469,
+    "erm_nuaa_final_s2022": 0.01742035336792469
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621ea6b1e2c5d221d5131267/live_video.MOV",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621ea6b1e2c5d221d5131267_video",
+   "n_faces": 8,
+   "score": 0.0005180622720217798,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0005180622720217798,
+    "fsl_nuaa_final_s2022": 0.00011413350421207724,
+    "erm_nuaa_best_s2022": 0.0006947824592771212,
+    "erm_nuaa_final_s2022": 0.0006947824592771212
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621ea6ba1185323cad2532b0/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621ea6ba1185323cad2532b0_selfie",
+   "n_faces": 1,
+   "score": 0.0023098390083760023,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0023098390083760023,
+    "fsl_nuaa_final_s2022": 0.0018019687850028276,
+    "erm_nuaa_best_s2022": 0.03189704194664955,
+    "erm_nuaa_final_s2022": 0.03189704194664955
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621ea6ba1185323cad2532b0/live_video.mp4",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621ea6ba1185323cad2532b0_video",
+   "n_faces": 7,
+   "score": 0.004246508037405354,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.004246508037405354,
+    "fsl_nuaa_final_s2022": 0.003930506425344252,
+    "erm_nuaa_best_s2022": 0.0043286328312076095,
+    "erm_nuaa_final_s2022": 0.0043286328312076095
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621ea6c1b99da7739f2be705/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621ea6c1b99da7739f2be705_selfie",
+   "n_faces": 1,
+   "score": 0.06083232909440994,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.06083232909440994,
+    "fsl_nuaa_final_s2022": 0.005709814839065075,
+    "erm_nuaa_best_s2022": 0.0356568768620491,
+    "erm_nuaa_final_s2022": 0.0356568768620491
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621ea6c1b99da7739f2be705/live_video.MOV",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621ea6c1b99da7739f2be705_video",
+   "n_faces": 8,
+   "score": 0.00486860414093826,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.00486860414093826,
+    "fsl_nuaa_final_s2022": 0.0023037586215650663,
+    "erm_nuaa_best_s2022": 0.00011784655271185329,
+    "erm_nuaa_final_s2022": 0.00011784655271185329
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621ea6f51185323cad2533b8/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621ea6f51185323cad2533b8_selfie",
+   "n_faces": 1,
+   "score": 0.7322891354560852,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.7322891354560852,
+    "fsl_nuaa_final_s2022": 0.26352259516716003,
+    "erm_nuaa_best_s2022": 0.07480303198099136,
+    "erm_nuaa_final_s2022": 0.07480303198099136
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621ea6f51185323cad2533b8/live_video.mp4",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621ea6f51185323cad2533b8_video",
+   "n_faces": 8,
+   "score": 0.9620622768998146,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.9620622768998146,
+    "fsl_nuaa_final_s2022": 0.999471589922905,
+    "erm_nuaa_best_s2022": 0.5623487047851086,
+    "erm_nuaa_final_s2022": 0.5623487047851086
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621f73fc7c3ae23005b89f74/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621f73fc7c3ae23005b89f74_selfie",
+   "n_faces": 1,
+   "score": 0.012544467113912106,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.012544467113912106,
+    "fsl_nuaa_final_s2022": 0.0015382496640086174,
+    "erm_nuaa_best_s2022": 0.015112384222447872,
+    "erm_nuaa_final_s2022": 0.015112384222447872
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621f73fc7c3ae23005b89f74/live_video.MOV",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621f73fc7c3ae23005b89f74_video",
+   "n_faces": 8,
+   "score": 0.0021727657585870475,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0021727657585870475,
+    "fsl_nuaa_final_s2022": 0.0013262087741168216,
+    "erm_nuaa_best_s2022": 0.00315846976445755,
+    "erm_nuaa_final_s2022": 0.00315846976445755
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621f74a85af9d379642ce38f/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621f74a85af9d379642ce38f_selfie",
+   "n_faces": 1,
+   "score": 0.0002971151261590421,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0002971151261590421,
+    "fsl_nuaa_final_s2022": 4.843743226956576e-05,
+    "erm_nuaa_best_s2022": 1.4671330973214936e-05,
+    "erm_nuaa_final_s2022": 1.4671330973214936e-05
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621f74a85af9d379642ce38f/live_video.MOV",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621f74a85af9d379642ce38f_video",
+   "n_faces": 8,
+   "score": 0.0003908566868631169,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0003908566868631169,
+    "fsl_nuaa_final_s2022": 0.00011080280319220037,
+    "erm_nuaa_best_s2022": 0.0001154312155193793,
+    "erm_nuaa_final_s2022": 0.0001154312155193793
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621f74f67610eb59dffc6431/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621f74f67610eb59dffc6431_selfie",
+   "n_faces": 1,
+   "score": 0.013367374427616596,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.013367374427616596,
+    "fsl_nuaa_final_s2022": 0.003170906798914075,
+    "erm_nuaa_best_s2022": 0.006531514693051577,
+    "erm_nuaa_final_s2022": 0.006531514693051577
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621f74f67610eb59dffc6431/live_video.MOV",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621f74f67610eb59dffc6431_video",
+   "n_faces": 8,
+   "score": 0.000626680255663814,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.000626680255663814,
+    "fsl_nuaa_final_s2022": 0.0003276761835877551,
+    "erm_nuaa_best_s2022": 4.07399778623585e-05,
+    "erm_nuaa_final_s2022": 4.07399778623585e-05
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621f75430eecea22af1df23e/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621f75430eecea22af1df23e_selfie",
+   "n_faces": 1,
+   "score": 0.0004815372813027352,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0004815372813027352,
+    "fsl_nuaa_final_s2022": 7.84133662818931e-05,
+    "erm_nuaa_best_s2022": 3.913692125934176e-05,
+    "erm_nuaa_final_s2022": 3.913692125934176e-05
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621f75430eecea22af1df23e/live_video.mp4",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621f75430eecea22af1df23e_video",
+   "n_faces": 8,
+   "score": 0.0037221515012788586,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0037221515012788586,
+    "fsl_nuaa_final_s2022": 0.0007513701166317333,
+    "erm_nuaa_best_s2022": 0.00015119145086828212,
+    "erm_nuaa_final_s2022": 0.00015119145086828212
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621f75587c3ae23005b8adf1/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621f75587c3ae23005b8adf1_selfie",
+   "n_faces": 1,
+   "score": 0.0005248676752671599,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0005248676752671599,
+    "fsl_nuaa_final_s2022": 0.000148813211126253,
+    "erm_nuaa_best_s2022": 2.3504871933255345e-05,
+    "erm_nuaa_final_s2022": 2.3504871933255345e-05
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621f75587c3ae23005b8adf1/live_video.mp4",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621f75587c3ae23005b8adf1_video",
+   "n_faces": 8,
+   "score": 0.02062095011206111,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.02062095011206111,
+    "fsl_nuaa_final_s2022": 0.002041980802459875,
+    "erm_nuaa_best_s2022": 0.008722873116539631,
+    "erm_nuaa_final_s2022": 0.008722873116539631
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621f755e459d001ed834cbb5/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621f755e459d001ed834cbb5_selfie",
+   "n_faces": 1,
+   "score": 0.001956540159881115,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.001956540159881115,
+    "fsl_nuaa_final_s2022": 0.00015807255113031715,
+    "erm_nuaa_best_s2022": 0.00035335117718204856,
+    "erm_nuaa_final_s2022": 0.00035335117718204856
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621f755e459d001ed834cbb5/live_video.mp4",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621f755e459d001ed834cbb5_video",
+   "n_faces": 8,
+   "score": 0.03555967679130845,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.03555967679130845,
+    "fsl_nuaa_final_s2022": 0.0006098936564740143,
+    "erm_nuaa_best_s2022": 1.4680753906759492e-05,
+    "erm_nuaa_final_s2022": 1.4680753906759492e-05
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621f75c97610eb59dffc7030/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621f75c97610eb59dffc7030_selfie",
+   "n_faces": 1,
+   "score": 0.0029065189883112907,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0029065189883112907,
+    "fsl_nuaa_final_s2022": 0.0012272566091269255,
+    "erm_nuaa_best_s2022": 0.0007504326058551669,
+    "erm_nuaa_final_s2022": 0.0007504326058551669
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621f75c97610eb59dffc7030/live_video.mp4",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621f75c97610eb59dffc7030_video",
+   "n_faces": 7,
+   "score": 0.00818855979845726,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.00818855979845726,
+    "fsl_nuaa_final_s2022": 0.00633005886006036,
+    "erm_nuaa_best_s2022": 0.00033100493107797647,
+    "erm_nuaa_final_s2022": 0.00033100493107797647
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621f762b779c5d6618c34920/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621f762b779c5d6618c34920_selfie",
+   "n_faces": 1,
+   "score": 0.9587202072143555,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.9587202072143555,
+    "fsl_nuaa_final_s2022": 0.06069853529334068,
+    "erm_nuaa_best_s2022": 0.3382231593132019,
+    "erm_nuaa_final_s2022": 0.3382231593132019
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621f762b779c5d6618c34920/live_video.mp4",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621f762b779c5d6618c34920_video",
+   "n_faces": 8,
+   "score": 0.70347860455513,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.70347860455513,
+    "fsl_nuaa_final_s2022": 0.21964453186956234,
+    "erm_nuaa_best_s2022": 0.03434277756605297,
+    "erm_nuaa_final_s2022": 0.03434277756605297
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621f7640ae84134bae50c875/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621f7640ae84134bae50c875_selfie",
+   "n_faces": 1,
+   "score": 0.00017664776532910764,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.00017664776532910764,
+    "fsl_nuaa_final_s2022": 9.707855497254059e-05,
+    "erm_nuaa_best_s2022": 0.0004546243872027844,
+    "erm_nuaa_final_s2022": 0.0004546243872027844
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621f7640ae84134bae50c875/live_video.mp4",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621f7640ae84134bae50c875_video",
+   "n_faces": 8,
+   "score": 0.00014682540131616406,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.00014682540131616406,
+    "fsl_nuaa_final_s2022": 6.726958463332267e-05,
+    "erm_nuaa_best_s2022": 0.00021332531969164847,
+    "erm_nuaa_final_s2022": 0.00021332531969164847
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621f7647009671488f39cca2/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621f7647009671488f39cca2_selfie",
+   "n_faces": 1,
+   "score": 0.03507791832089424,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.03507791832089424,
+    "fsl_nuaa_final_s2022": 0.0010991576127707958,
+    "erm_nuaa_best_s2022": 0.0026119928807020187,
+    "erm_nuaa_final_s2022": 0.0026119928807020187
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621f7647009671488f39cca2/live_video.mp4",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621f7647009671488f39cca2_video",
+   "n_faces": 8,
+   "score": 0.001414173108059913,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.001414173108059913,
+    "fsl_nuaa_final_s2022": 0.0003531342626956757,
+    "erm_nuaa_best_s2022": 4.7786164714125334e-05,
+    "erm_nuaa_final_s2022": 4.7786164714125334e-05
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--62209b0f1e149a2c4be3130c/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--62209b0f1e149a2c4be3130c_selfie",
+   "n_faces": 1,
+   "score": 0.004979537799954414,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.004979537799954414,
+    "fsl_nuaa_final_s2022": 0.00038019215571694076,
+    "erm_nuaa_best_s2022": 0.03271395340561867,
+    "erm_nuaa_final_s2022": 0.03271395340561867
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--62209b0f1e149a2c4be3130c/live_video.mp4",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--62209b0f1e149a2c4be3130c_video",
+   "n_faces": 8,
+   "score": 0.0020019082076032646,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0020019082076032646,
+    "fsl_nuaa_final_s2022": 0.0034934393916046247,
+    "erm_nuaa_best_s2022": 0.0027312149431963917,
+    "erm_nuaa_final_s2022": 0.0027312149431963917
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--6221e1a899d6fe4e24ba05ec/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--6221e1a899d6fe4e24ba05ec_selfie",
+   "n_faces": 1,
+   "score": 0.007945312187075615,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.007945312187075615,
+    "fsl_nuaa_final_s2022": 0.003276881529018283,
+    "erm_nuaa_best_s2022": 0.23875640332698822,
+    "erm_nuaa_final_s2022": 0.23875640332698822
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--6221e1a899d6fe4e24ba05ec/live_video.3gp",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--6221e1a899d6fe4e24ba05ec_video",
+   "n_faces": 7,
+   "score": 0.009347580331710301,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.009347580331710301,
+    "fsl_nuaa_final_s2022": 0.0051192161138585235,
+    "erm_nuaa_best_s2022": 0.03267446710586747,
+    "erm_nuaa_final_s2022": 0.03267446710586747
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--62294d1373a36d72fbbb4548/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--62294d1373a36d72fbbb4548_selfie",
+   "n_faces": 1,
+   "score": 0.0016541460063308477,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0016541460063308477,
+    "fsl_nuaa_final_s2022": 0.0005375043256208301,
+    "erm_nuaa_best_s2022": 0.001740019302815199,
+    "erm_nuaa_final_s2022": 0.001740019302815199
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--62294d1373a36d72fbbb4548/live_video.mp4",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--62294d1373a36d72fbbb4548_video",
+   "n_faces": 8,
+   "score": 0.002295138383487938,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.002295138383487938,
+    "fsl_nuaa_final_s2022": 0.0008794985187705606,
+    "erm_nuaa_best_s2022": 0.013083206227747723,
+    "erm_nuaa_final_s2022": 0.013083206227747723
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--622e5d6b21965b1ff1380c0e/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--622e5d6b21965b1ff1380c0e_selfie",
+   "n_faces": 1,
+   "score": 0.6210408210754395,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.6210408210754395,
+    "fsl_nuaa_final_s2022": 0.12863785028457642,
+    "erm_nuaa_best_s2022": 0.35482221841812134,
+    "erm_nuaa_final_s2022": 0.35482221841812134
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--622e5d6b21965b1ff1380c0e/live_video.mp4",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--622e5d6b21965b1ff1380c0e_video",
+   "n_faces": 8,
+   "score": 0.5098123632196803,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.5098123632196803,
+    "fsl_nuaa_final_s2022": 0.437829909787979,
+    "erm_nuaa_best_s2022": 0.25758136219519656,
+    "erm_nuaa_final_s2022": 0.25758136219519656
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--6238f1fa0478c01e4272b19c/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--6238f1fa0478c01e4272b19c_selfie",
+   "n_faces": 1,
+   "score": 0.2250482589006424,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.2250482589006424,
+    "fsl_nuaa_final_s2022": 0.007810188923031092,
+    "erm_nuaa_best_s2022": 0.6349960565567017,
+    "erm_nuaa_final_s2022": 0.6349960565567017
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--6238f1fa0478c01e4272b19c/live_video.MOV",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--6238f1fa0478c01e4272b19c_video",
+   "n_faces": 8,
+   "score": 0.3001691992394626,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.3001691992394626,
+    "fsl_nuaa_final_s2022": 0.37298837245907634,
+    "erm_nuaa_best_s2022": 0.07499693317367928,
+    "erm_nuaa_final_s2022": 0.07499693317367928
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--623a074bb0675269bc1442ae/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--623a074bb0675269bc1442ae_selfie",
+   "n_faces": 1,
+   "score": 0.0014849075814709067,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0014849075814709067,
+    "fsl_nuaa_final_s2022": 0.0003219459322281182,
+    "erm_nuaa_best_s2022": 0.001272750087082386,
+    "erm_nuaa_final_s2022": 0.001272750087082386
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--623a074bb0675269bc1442ae/live_video.mp4",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--623a074bb0675269bc1442ae_video",
+   "n_faces": 7,
+   "score": 0.0012940499914943107,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0012940499914943107,
+    "fsl_nuaa_final_s2022": 0.00037562998269485045,
+    "erm_nuaa_best_s2022": 0.0006892584507503281,
+    "erm_nuaa_final_s2022": 0.0006892584507503281
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--62421a6b74c10315675b9eb3/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--62421a6b74c10315675b9eb3_selfie",
+   "n_faces": 1,
+   "score": 0.000826636387500912,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.000826636387500912,
+    "fsl_nuaa_final_s2022": 0.00012997901649214327,
+    "erm_nuaa_best_s2022": 0.021413367241621017,
+    "erm_nuaa_final_s2022": 0.021413367241621017
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--62421a6b74c10315675b9eb3/live_video.MOV",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--62421a6b74c10315675b9eb3_video",
+   "n_faces": 8,
+   "score": 0.0009453390484850388,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0009453390484850388,
+    "fsl_nuaa_final_s2022": 0.00022503272703033872,
+    "erm_nuaa_best_s2022": 0.0007355706811722484,
+    "erm_nuaa_final_s2022": 0.0007355706811722484
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--62429a307e1d23128a3b43cd/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--62429a307e1d23128a3b43cd_selfie",
+   "n_faces": 1,
+   "score": 0.38796699047088623,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.38796699047088623,
+    "fsl_nuaa_final_s2022": 0.004213210195302963,
+    "erm_nuaa_best_s2022": 0.005317282397300005,
+    "erm_nuaa_final_s2022": 0.005317282397300005
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--62429a307e1d23128a3b43cd/live_video.mp4",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--62429a307e1d23128a3b43cd_video",
+   "n_faces": 7,
+   "score": 0.0011044381036689238,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0011044381036689238,
+    "fsl_nuaa_final_s2022": 0.0012018618893177649,
+    "erm_nuaa_best_s2022": 0.0019998381508880164,
+    "erm_nuaa_final_s2022": 0.0019998381508880164
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--624324023caf6971024bd220/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--624324023caf6971024bd220_selfie",
+   "n_faces": 1,
+   "score": 0.0010129458969458938,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0010129458969458938,
+    "fsl_nuaa_final_s2022": 0.00021184940123930573,
+    "erm_nuaa_best_s2022": 0.001628263620659709,
+    "erm_nuaa_final_s2022": 0.001628263620659709
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--624324023caf6971024bd220/live_video.mp4",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--624324023caf6971024bd220_video",
+   "n_faces": 7,
+   "score": 0.000988290782385905,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.000988290782385905,
+    "fsl_nuaa_final_s2022": 0.0005112764359052692,
+    "erm_nuaa_best_s2022": 0.006168213743616694,
+    "erm_nuaa_final_s2022": 0.006168213743616694
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--624c537a6c319c28fbd30808/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--624c537a6c319c28fbd30808_selfie",
+   "n_faces": 1,
+   "score": 0.05190182477235794,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.05190182477235794,
+    "fsl_nuaa_final_s2022": 0.004787574987858534,
+    "erm_nuaa_best_s2022": 0.19360479712486267,
+    "erm_nuaa_final_s2022": 0.19360479712486267
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--624c537a6c319c28fbd30808/live_video.mp4",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--624c537a6c319c28fbd30808_video",
+   "n_faces": 8,
+   "score": 0.05799718503840268,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.05799718503840268,
+    "fsl_nuaa_final_s2022": 0.040366302127949893,
+    "erm_nuaa_best_s2022": 0.07098574913106859,
+    "erm_nuaa_final_s2022": 0.07098574913106859
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--6266a9012065600057a7394e/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--6266a9012065600057a7394e_selfie",
+   "n_faces": 1,
+   "score": 0.0009777200175449252,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0009777200175449252,
+    "fsl_nuaa_final_s2022": 0.0013804967748001218,
+    "erm_nuaa_best_s2022": 0.0001168007729575038,
+    "erm_nuaa_final_s2022": 0.0001168007729575038
+   }
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--6266a9012065600057a7394e/live_video.mp4",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--6266a9012065600057a7394e_video",
+   "n_faces": 7,
+   "score": 0.0013488517558601285,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0013488517558601285,
+    "fsl_nuaa_final_s2022": 0.0022655078168359716,
+    "erm_nuaa_best_s2022": 0.00019739966215378705,
+    "erm_nuaa_final_s2022": 0.00019739966215378705
+   }
+  },
+  {
+   "file": "datasets/tapakah68/monitors-replay-attacks-dataset/attacks/0.mp4",
+   "type": "replay_screen",
+   "source": "unidata_monitors",
+   "id": "0.mp4",
+   "n_faces": 8,
+   "score": 0.18593405466526747,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.18593405466526747,
+    "fsl_nuaa_final_s2022": 0.4047721184324473,
+    "erm_nuaa_best_s2022": 0.3895323548349552,
+    "erm_nuaa_final_s2022": 0.3895323548349552
+   }
+  },
+  {
+   "file": "datasets/tapakah68/monitors-replay-attacks-dataset/attacks/1.mp4",
+   "type": "replay_screen",
+   "source": "unidata_monitors",
+   "id": "1.mp4",
+   "n_faces": 6,
+   "score": 0.6138930544257164,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.6138930544257164,
+    "fsl_nuaa_final_s2022": 0.5174124042193095,
+    "erm_nuaa_best_s2022": 0.8871010343233744,
+    "erm_nuaa_final_s2022": 0.8871010343233744
+   }
+  },
+  {
+   "file": "datasets/tapakah68/monitors-replay-attacks-dataset/attacks/2.MOV",
+   "type": "replay_screen",
+   "source": "unidata_monitors",
+   "id": "2.MOV",
+   "n_faces": 8,
+   "score": 0.9591803848743439,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.9591803848743439,
+    "fsl_nuaa_final_s2022": 0.8441961575299501,
+    "erm_nuaa_best_s2022": 0.9173691608011723,
+    "erm_nuaa_final_s2022": 0.9173691608011723
+   }
+  },
+  {
+   "file": "datasets/tapakah68/monitors-replay-attacks-dataset/attacks/3.mp4",
+   "type": "replay_screen",
+   "source": "unidata_monitors",
+   "id": "3.mp4",
+   "n_faces": 7,
+   "score": 0.062001659468348534,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.062001659468348534,
+    "fsl_nuaa_final_s2022": 0.10503448877716437,
+    "erm_nuaa_best_s2022": 0.14799482747912407,
+    "erm_nuaa_final_s2022": 0.14799482747912407
+   }
+  },
+  {
+   "file": "datasets/tapakah68/monitors-replay-attacks-dataset/attacks/4.mp4",
+   "type": "replay_screen",
+   "source": "unidata_monitors",
+   "id": "4.mp4",
+   "n_faces": 3,
+   "score": 0.993390679359436,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.993390679359436,
+    "fsl_nuaa_final_s2022": 0.7818395296732584,
+    "erm_nuaa_best_s2022": 0.8079073429107666,
+    "erm_nuaa_final_s2022": 0.8079073429107666
+   }
+  },
+  {
+   "file": "datasets/tapakah68/monitors-replay-attacks-dataset/attacks/5.MOV",
+   "type": "replay_screen",
+   "source": "unidata_monitors",
+   "id": "5.MOV",
+   "n_faces": 7,
+   "score": 0.0007412942151339459,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0007412942151339459,
+    "fsl_nuaa_final_s2022": 0.00026019068172900006,
+    "erm_nuaa_best_s2022": 0.0002820598662245694,
+    "erm_nuaa_final_s2022": 0.0002820598662245694
+   }
+  },
+  {
+   "file": "datasets/tapakah68/monitors-replay-attacks-dataset/attacks/6.mp4",
+   "type": "replay_screen",
+   "source": "unidata_monitors",
+   "id": "6.mp4",
+   "n_faces": 8,
+   "score": 0.0871261016727658,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0871261016727658,
+    "fsl_nuaa_final_s2022": 0.1398479705749196,
+    "erm_nuaa_best_s2022": 0.0071584770557819866,
+    "erm_nuaa_final_s2022": 0.0071584770557819866
+   }
+  },
+  {
+   "file": "datasets/tapakah68/monitors-replay-attacks-dataset/attacks/7.mp4",
+   "type": "replay_screen",
+   "source": "unidata_monitors",
+   "id": "7.mp4",
+   "n_faces": 7,
+   "score": 0.9815459677151271,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.9815459677151271,
+    "fsl_nuaa_final_s2022": 0.6696834252881152,
+    "erm_nuaa_best_s2022": 0.9324628029550824,
+    "erm_nuaa_final_s2022": 0.9324628029550824
+   }
+  },
+  {
+   "file": "datasets/tapakah68/monitors-replay-attacks-dataset/attacks/8.mp4",
+   "type": "replay_screen",
+   "source": "unidata_monitors",
+   "id": "8.mp4",
+   "n_faces": 7,
+   "score": 0.4055538879391471,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.4055538879391471,
+    "fsl_nuaa_final_s2022": 0.2581795546325988,
+    "erm_nuaa_best_s2022": 0.2109518361643755,
+    "erm_nuaa_final_s2022": 0.2109518361643755
+   }
+  },
+  {
+   "file": "datasets/tapakah68/monitors-replay-attacks-dataset/attacks/9.mp4",
+   "type": "replay_screen",
+   "source": "unidata_monitors",
+   "id": "9.mp4",
+   "n_faces": 8,
+   "score": 0.7225768068456091,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.7225768068456091,
+    "fsl_nuaa_final_s2022": 0.44287702214933233,
+    "erm_nuaa_best_s2022": 0.562217379338108,
+    "erm_nuaa_final_s2022": 0.562217379338108
+   }
+  },
+  {
+   "file": "datasets/axondata/liveness-detection-real-and-display-attacks-5k/Axon Labs Replay Display sample/Real/1.jpg",
+   "type": "live",
+   "source": "axon_replay",
+   "id": "1.jpg",
+   "n_faces": 1,
+   "score": 0.0004344320623204112,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0004344320623204112,
+    "fsl_nuaa_final_s2022": 0.00017480799579061568,
+    "erm_nuaa_best_s2022": 0.00023096056247595698,
+    "erm_nuaa_final_s2022": 0.00023096056247595698
+   }
+  },
+  {
+   "file": "datasets/axondata/liveness-detection-real-and-display-attacks-5k/Axon Labs Replay Display sample/Real/2.jpg",
+   "type": "live",
+   "source": "axon_replay",
+   "id": "2.jpg",
+   "n_faces": 1,
+   "score": 0.002802301896736026,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.002802301896736026,
+    "fsl_nuaa_final_s2022": 0.0001516999618615955,
+    "erm_nuaa_best_s2022": 0.008661660365760326,
+    "erm_nuaa_final_s2022": 0.008661660365760326
+   }
+  },
+  {
+   "file": "datasets/axondata/liveness-detection-real-and-display-attacks-5k/Axon Labs Replay Display sample/Real/3.jpg",
+   "type": "live",
+   "source": "axon_replay",
+   "id": "3.jpg",
+   "n_faces": 1,
+   "score": 0.035652950406074524,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.035652950406074524,
+    "fsl_nuaa_final_s2022": 0.03787453472614288,
+    "erm_nuaa_best_s2022": 0.011540540494024754,
+    "erm_nuaa_final_s2022": 0.011540540494024754
+   }
+  },
+  {
+   "file": "datasets/axondata/liveness-detection-real-and-display-attacks-5k/Axon Labs Replay Display sample/Real/4.jpg",
+   "type": "live",
+   "source": "axon_replay",
+   "id": "4.jpg",
+   "n_faces": 1,
+   "score": 0.0006302155670709908,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0006302155670709908,
+    "fsl_nuaa_final_s2022": 0.0002639523008838296,
+    "erm_nuaa_best_s2022": 0.004665957763791084,
+    "erm_nuaa_final_s2022": 0.004665957763791084
+   }
+  },
+  {
+   "file": "datasets/axondata/liveness-detection-real-and-display-attacks-5k/Axon Labs Replay Display sample/Real/5.jpg",
+   "type": "live",
+   "source": "axon_replay",
+   "id": "5.jpg",
+   "n_faces": 1,
+   "score": 0.0004286746261641383,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0004286746261641383,
+    "fsl_nuaa_final_s2022": 0.00012613892613444477,
+    "erm_nuaa_best_s2022": 0.001323051517829299,
+    "erm_nuaa_final_s2022": 0.001323051517829299
+   }
+  },
+  {
+   "file": "datasets/axondata/liveness-detection-real-and-display-attacks-5k/Axon Labs Replay Display sample/Screen/20240823_194131.mp4",
+   "type": "replay_screen",
+   "source": "axon_replay",
+   "id": "20240823_194131.mp4",
+   "n_faces": 8,
+   "score": 0.0009400794842804316,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0009400794842804316,
+    "fsl_nuaa_final_s2022": 0.00018259154330735328,
+    "erm_nuaa_best_s2022": 0.0008620188955319463,
+    "erm_nuaa_final_s2022": 0.0008620188955319463
+   }
+  },
+  {
+   "file": "datasets/axondata/liveness-detection-real-and-display-attacks-5k/Axon Labs Replay Display sample/Screen/20240823_194241.mp4",
+   "type": "replay_screen",
+   "source": "axon_replay",
+   "id": "20240823_194241.mp4",
+   "n_faces": 8,
+   "score": 0.0007485817623091862,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0007485817623091862,
+    "fsl_nuaa_final_s2022": 0.0001054686708812369,
+    "erm_nuaa_best_s2022": 0.011192028759978712,
+    "erm_nuaa_final_s2022": 0.011192028759978712
+   }
+  },
+  {
+   "file": "datasets/axondata/liveness-detection-real-and-display-attacks-5k/Axon Labs Replay Display sample/Screen/IMG_5915.MOV",
+   "type": "replay_screen",
+   "source": "axon_replay",
+   "id": "IMG_5915.MOV",
+   "n_faces": 8,
+   "score": 0.002256258361740038,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.002256258361740038,
+    "fsl_nuaa_final_s2022": 0.0006505685141746653,
+    "erm_nuaa_best_s2022": 0.0003410738247566769,
+    "erm_nuaa_final_s2022": 0.0003410738247566769
+   }
+  },
+  {
+   "file": "datasets/axondata/liveness-detection-real-and-display-attacks-5k/Axon Labs Replay Display sample/Screen/IMG_5987.MOV",
+   "type": "replay_screen",
+   "source": "axon_replay",
+   "id": "IMG_5987.MOV",
+   "n_faces": 8,
+   "score": 0.000462874180811923,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.000462874180811923,
+    "fsl_nuaa_final_s2022": 0.00012696461726591224,
+    "erm_nuaa_best_s2022": 0.0009875177477169927,
+    "erm_nuaa_final_s2022": 0.0009875177477169927
+   }
+  },
+  {
+   "file": "datasets/axondata/liveness-detection-real-and-display-attacks-5k/Axon Labs Replay Display sample/Screen/VID_20240823_171603.mp4",
+   "type": "replay_screen",
+   "source": "axon_replay",
+   "id": "VID_20240823_171603.mp4",
+   "n_faces": 8,
+   "score": 0.000773852072597947,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.000773852072597947,
+    "fsl_nuaa_final_s2022": 0.00022537809763889527,
+    "erm_nuaa_best_s2022": 0.0016058553783295793,
+    "erm_nuaa_final_s2022": 0.0016058553783295793
+   }
+  },
+  {
+   "file": "datasets/axondata/3d-mannequin-dataset-for-liveness-detection/Mannequins dataset/Female/1.jpg",
+   "type": "mask_3d_mannequin",
+   "source": "axon_mannequin",
+   "id": "1.jpg",
+   "n_faces": 1,
+   "score": 0.000277508981525898,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.000277508981525898,
+    "fsl_nuaa_final_s2022": 1.582793083798606e-05,
+    "erm_nuaa_best_s2022": 1.1954122101087705e-06,
+    "erm_nuaa_final_s2022": 1.1954122101087705e-06
+   }
+  },
+  {
+   "file": "datasets/axondata/3d-mannequin-dataset-for-liveness-detection/Mannequins dataset/Female/10.jpg",
+   "type": "mask_3d_mannequin",
+   "source": "axon_mannequin",
+   "id": "10.jpg",
+   "n_faces": 1,
+   "score": 0.00044466613326221704,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.00044466613326221704,
+    "fsl_nuaa_final_s2022": 0.00011793629528256133,
+    "erm_nuaa_best_s2022": 9.352365304948762e-05,
+    "erm_nuaa_final_s2022": 9.352365304948762e-05
+   }
+  },
+  {
+   "file": "datasets/axondata/3d-mannequin-dataset-for-liveness-detection/Mannequins dataset/Female/2.jpg",
+   "type": "mask_3d_mannequin",
+   "source": "axon_mannequin",
+   "id": "2.jpg",
+   "n_faces": 1,
+   "score": 0.00041857894393615425,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.00041857894393615425,
+    "fsl_nuaa_final_s2022": 7.094690226949751e-05,
+    "erm_nuaa_best_s2022": 4.974224793841131e-06,
+    "erm_nuaa_final_s2022": 4.974224793841131e-06
+   }
+  },
+  {
+   "file": "datasets/axondata/3d-mannequin-dataset-for-liveness-detection/Mannequins dataset/Female/3.jpg",
+   "type": "mask_3d_mannequin",
+   "source": "axon_mannequin",
+   "id": "3.jpg",
+   "n_faces": 1,
+   "score": 0.0010861005866900086,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0010861005866900086,
+    "fsl_nuaa_final_s2022": 0.00014892409672029316,
+    "erm_nuaa_best_s2022": 6.556743301189272e-06,
+    "erm_nuaa_final_s2022": 6.556743301189272e-06
+   }
+  },
+  {
+   "file": "datasets/axondata/3d-mannequin-dataset-for-liveness-detection/Mannequins dataset/Female/4.jpg",
+   "type": "mask_3d_mannequin",
+   "source": "axon_mannequin",
+   "id": "4.jpg",
+   "n_faces": 1,
+   "score": 0.0003513258998282254,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0003513258998282254,
+    "fsl_nuaa_final_s2022": 2.8744070732500404e-05,
+    "erm_nuaa_best_s2022": 4.590271146298619e-06,
+    "erm_nuaa_final_s2022": 4.590271146298619e-06
+   }
+  },
+  {
+   "file": "datasets/axondata/3d-mannequin-dataset-for-liveness-detection/Mannequins dataset/Female/5.jpg",
+   "type": "mask_3d_mannequin",
+   "source": "axon_mannequin",
+   "id": "5.jpg",
+   "n_faces": 1,
+   "score": 0.000514491752255708,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.000514491752255708,
+    "fsl_nuaa_final_s2022": 5.9666002925951034e-05,
+    "erm_nuaa_best_s2022": 2.868707042580354e-06,
+    "erm_nuaa_final_s2022": 2.868707042580354e-06
+   }
+  },
+  {
+   "file": "datasets/axondata/3d-mannequin-dataset-for-liveness-detection/Mannequins dataset/Female/6.jpg",
+   "type": "mask_3d_mannequin",
+   "source": "axon_mannequin",
+   "id": "6.jpg",
+   "n_faces": 1,
+   "score": 0.0005532617215067148,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0005532617215067148,
+    "fsl_nuaa_final_s2022": 4.173234628979117e-05,
+    "erm_nuaa_best_s2022": 7.764641850371845e-06,
+    "erm_nuaa_final_s2022": 7.764641850371845e-06
+   }
+  },
+  {
+   "file": "datasets/axondata/3d-mannequin-dataset-for-liveness-detection/Mannequins dataset/Female/7.jpg",
+   "type": "mask_3d_mannequin",
+   "source": "axon_mannequin",
+   "id": "7.jpg",
+   "n_faces": 1,
+   "score": 0.000566487608011812,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.000566487608011812,
+    "fsl_nuaa_final_s2022": 0.00010016443411586806,
+    "erm_nuaa_best_s2022": 0.0003719725937116891,
+    "erm_nuaa_final_s2022": 0.0003719725937116891
+   }
+  },
+  {
+   "file": "datasets/axondata/3d-mannequin-dataset-for-liveness-detection/Mannequins dataset/Female/8.jpg",
+   "type": "mask_3d_mannequin",
+   "source": "axon_mannequin",
+   "id": "8.jpg",
+   "n_faces": 1,
+   "score": 0.00074494763975963,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.00074494763975963,
+    "fsl_nuaa_final_s2022": 0.00019531251746229827,
+    "erm_nuaa_best_s2022": 1.489963960921159e-05,
+    "erm_nuaa_final_s2022": 1.489963960921159e-05
+   }
+  },
+  {
+   "file": "datasets/axondata/3d-mannequin-dataset-for-liveness-detection/Mannequins dataset/Female/9.jpg",
+   "type": "mask_3d_mannequin",
+   "source": "axon_mannequin",
+   "id": "9.jpg",
+   "n_faces": 1,
+   "score": 0.00023107731249183416,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.00023107731249183416,
+    "fsl_nuaa_final_s2022": 4.771467501996085e-05,
+    "erm_nuaa_best_s2022": 0.0005565318861044943,
+    "erm_nuaa_final_s2022": 0.0005565318861044943
+   }
+  },
+  {
+   "file": "datasets/axondata/3d-mannequin-dataset-for-liveness-detection/Mannequins dataset/Male/1.jpg",
+   "type": "mask_3d_mannequin",
+   "source": "axon_mannequin",
+   "id": "1.jpg",
+   "n_faces": 1,
+   "score": 0.00029473559698089957,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.00029473559698089957,
+    "fsl_nuaa_final_s2022": 4.856758823734708e-05,
+    "erm_nuaa_best_s2022": 0.0006233832682482898,
+    "erm_nuaa_final_s2022": 0.0006233832682482898
+   }
+  },
+  {
+   "file": "datasets/axondata/3d-mannequin-dataset-for-liveness-detection/Mannequins dataset/Male/10.jpg",
+   "type": "mask_3d_mannequin",
+   "source": "axon_mannequin",
+   "id": "10.jpg",
+   "n_faces": 1,
+   "score": 0.0005805071559734643,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0005805071559734643,
+    "fsl_nuaa_final_s2022": 3.9432354242308065e-05,
+    "erm_nuaa_best_s2022": 0.0004308046482037753,
+    "erm_nuaa_final_s2022": 0.0004308046482037753
+   }
+  },
+  {
+   "file": "datasets/axondata/3d-mannequin-dataset-for-liveness-detection/Mannequins dataset/Male/2.jpg",
+   "type": "mask_3d_mannequin",
+   "source": "axon_mannequin",
+   "id": "2.jpg",
+   "n_faces": 1,
+   "score": 0.0006579303881153464,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0006579303881153464,
+    "fsl_nuaa_final_s2022": 3.485127308522351e-05,
+    "erm_nuaa_best_s2022": 5.693624552804977e-05,
+    "erm_nuaa_final_s2022": 5.693624552804977e-05
+   }
+  },
+  {
+   "file": "datasets/axondata/3d-mannequin-dataset-for-liveness-detection/Mannequins dataset/Male/3.jpg",
+   "type": "mask_3d_mannequin",
+   "source": "axon_mannequin",
+   "id": "3.jpg",
+   "n_faces": 1,
+   "score": 0.0007919039344415069,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0007919039344415069,
+    "fsl_nuaa_final_s2022": 9.428749035578221e-05,
+    "erm_nuaa_best_s2022": 0.0002994844107888639,
+    "erm_nuaa_final_s2022": 0.0002994844107888639
+   }
+  },
+  {
+   "file": "datasets/axondata/3d-mannequin-dataset-for-liveness-detection/Mannequins dataset/Male/4.jpg",
+   "type": "mask_3d_mannequin",
+   "source": "axon_mannequin",
+   "id": "4.jpg",
+   "n_faces": 1,
+   "score": 0.00021819044195581228,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.00021819044195581228,
+    "fsl_nuaa_final_s2022": 1.7713209672365338e-05,
+    "erm_nuaa_best_s2022": 0.00045304661034606397,
+    "erm_nuaa_final_s2022": 0.00045304661034606397
+   }
+  },
+  {
+   "file": "datasets/axondata/3d-mannequin-dataset-for-liveness-detection/Mannequins dataset/Male/5.jpg",
+   "type": "mask_3d_mannequin",
+   "source": "axon_mannequin",
+   "id": "5.jpg",
+   "n_faces": 1,
+   "score": 0.00027078596758656204,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.00027078596758656204,
+    "fsl_nuaa_final_s2022": 2.3319820684264414e-05,
+    "erm_nuaa_best_s2022": 7.435196312144399e-05,
+    "erm_nuaa_final_s2022": 7.435196312144399e-05
+   }
+  },
+  {
+   "file": "datasets/axondata/3d-mannequin-dataset-for-liveness-detection/Mannequins dataset/Male/6.jpg",
+   "type": "mask_3d_mannequin",
+   "source": "axon_mannequin",
+   "id": "6.jpg",
+   "n_faces": 1,
+   "score": 0.0005985367461107671,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.0005985367461107671,
+    "fsl_nuaa_final_s2022": 8.064945723162964e-05,
+    "erm_nuaa_best_s2022": 2.7264394475423614e-07,
+    "erm_nuaa_final_s2022": 2.7264394475423614e-07
+   }
+  },
+  {
+   "file": "datasets/axondata/3d-mannequin-dataset-for-liveness-detection/Mannequins dataset/Male/7.jpg",
+   "type": "mask_3d_mannequin",
+   "source": "axon_mannequin",
+   "id": "7.jpg",
+   "n_faces": 1,
+   "score": 0.00048468526802025735,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.00048468526802025735,
+    "fsl_nuaa_final_s2022": 4.25064135924913e-05,
+    "erm_nuaa_best_s2022": 1.993425797763848e-07,
+    "erm_nuaa_final_s2022": 1.993425797763848e-07
+   }
+  },
+  {
+   "file": "datasets/axondata/3d-mannequin-dataset-for-liveness-detection/Mannequins dataset/Male/8.jpg",
+   "type": "mask_3d_mannequin",
+   "source": "axon_mannequin",
+   "id": "8.jpg",
+   "n_faces": 1,
+   "score": 0.00019188213627785444,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.00019188213627785444,
+    "fsl_nuaa_final_s2022": 3.759003448067233e-05,
+    "erm_nuaa_best_s2022": 8.208118742913939e-06,
+    "erm_nuaa_final_s2022": 8.208118742913939e-06
+   }
+  },
+  {
+   "file": "datasets/axondata/3d-mannequin-dataset-for-liveness-detection/Mannequins dataset/Male/9.jpg",
+   "type": "mask_3d_mannequin",
+   "source": "axon_mannequin",
+   "id": "9.jpg",
+   "n_faces": 1,
+   "score": 0.00040232721948996186,
+   "scores": {
+    "fsl_nuaa_best_s2022": 0.00040232721948996186,
+    "fsl_nuaa_final_s2022": 3.7101977795828134e-05,
+    "erm_nuaa_best_s2022": 3.4108372346963733e-05,
+    "erm_nuaa_final_s2022": 3.4108372346963733e-05
+   }
+  }
+ ],
+ "per_model": {
+  "fsl_nuaa_best_s2022": {
+   "mask_3d_mannequin": {
+    "n": 20,
+    "auc_vs_live": 0.12599999999999997,
+    "apcer@0.5": 1.0
+   },
+   "print_a4": {
+    "n": 9,
+    "auc_vs_live": 0.8933333333333334,
+    "apcer@0.5": 0.4444444444444444
+   },
+   "print_cutout": {
+    "n": 9,
+    "auc_vs_live": 0.5925925925925926,
+    "apcer@0.5": 1.0
+   },
+   "replay_screen": {
+    "n": 24,
+    "auc_vs_live": 0.6105555555555555,
+    "apcer@0.5": 0.6666666666666666
+   },
+   "all_attacks": {
+    "n": 62,
+    "auc_vs_live": 0.49268817204301074,
+    "apcer@0.5": 0.7903225806451613
+   },
+   "live": {
+    "n": 75,
+    "bpcer@0.5": 0.12
+   }
+  },
+  "fsl_nuaa_final_s2022": {
+   "mask_3d_mannequin": {
+    "n": 20,
+    "auc_vs_live": 0.05933333333333332,
+    "apcer@0.5": 1.0
+   },
+   "print_a4": {
+    "n": 9,
+    "auc_vs_live": 0.8577777777777778,
+    "apcer@0.5": 0.5555555555555556
+   },
+   "print_cutout": {
+    "n": 9,
+    "auc_vs_live": 0.56,
+    "apcer@0.5": 1.0
+   },
+   "replay_screen": {
+    "n": 24,
+    "auc_vs_live": 0.6372222222222222,
+    "apcer@0.5": 0.75
+   },
+   "all_attacks": {
+    "n": 62,
+    "auc_vs_live": 0.4716129032258065,
+    "apcer@0.5": 0.8387096774193549
+   },
+   "live": {
+    "n": 75,
+    "bpcer@0.5": 0.04
+   }
+  },
+  "erm_nuaa_best_s2022": {
+   "mask_3d_mannequin": {
+    "n": 20,
+    "auc_vs_live": 0.10799999999999998,
+    "apcer@0.5": 1.0
+   },
+   "print_a4": {
+    "n": 9,
+    "auc_vs_live": 0.9362962962962962,
+    "apcer@0.5": 0.5555555555555556
+   },
+   "print_cutout": {
+    "n": 9,
+    "auc_vs_live": 0.5407407407407407,
+    "apcer@0.5": 1.0
+   },
+   "replay_screen": {
+    "n": 24,
+    "auc_vs_live": 0.6711111111111111,
+    "apcer@0.5": 0.6666666666666666
+   },
+   "all_attacks": {
+    "n": 62,
+    "auc_vs_live": 0.5090322580645161,
+    "apcer@0.5": 0.8064516129032258
+   },
+   "live": {
+    "n": 75,
+    "bpcer@0.5": 0.04
+   }
+  },
+  "erm_nuaa_final_s2022": {
+   "mask_3d_mannequin": {
+    "n": 20,
+    "auc_vs_live": 0.10799999999999998,
+    "apcer@0.5": 1.0
+   },
+   "print_a4": {
+    "n": 9,
+    "auc_vs_live": 0.9362962962962962,
+    "apcer@0.5": 0.5555555555555556
+   },
+   "print_cutout": {
+    "n": 9,
+    "auc_vs_live": 0.5407407407407407,
+    "apcer@0.5": 1.0
+   },
+   "replay_screen": {
+    "n": 24,
+    "auc_vs_live": 0.6711111111111111,
+    "apcer@0.5": 0.6666666666666666
+   },
+   "all_attacks": {
+    "n": 62,
+    "auc_vs_live": 0.5090322580645161,
+    "apcer@0.5": 0.8064516129032258
+   },
+   "live": {
+    "n": 75,
+    "bpcer@0.5": 0.04
+   }
+  }
+ },
+ "no_face": [],
+ "summary": {
+  "live": {
+   "n": 75,
+   "mean_score": 0.11231541676814982,
+   "bpcer@0.057": 0.2,
+   "bpcer@0.5": 0.12
+  },
+  "mask_3d_mannequin": {
+   "n": 20,
+   "mean_score": 0.0004839965717110317,
+   "apcer@0.057": 1.0,
+   "apcer@0.5": 1.0,
+   "auc_vs_live": 0.12599999999999997
+  },
+  "print_a4": {
+   "n": 9,
+   "mean_score": 0.562306493708903,
+   "apcer@0.057": 0.2222222222222222,
+   "apcer@0.5": 0.4444444444444444,
+   "auc_vs_live": 0.8933333333333334
+  },
+  "print_cutout": {
+   "n": 9,
+   "mean_score": 0.07339160548793394,
+   "apcer@0.057": 0.5555555555555556,
+   "apcer@0.5": 1.0,
+   "auc_vs_live": 0.5925925925925926
+  },
+  "replay_screen": {
+   "n": 24,
+   "mean_score": 0.3394547862476675,
+   "apcer@0.057": 0.4166666666666667,
+   "apcer@0.5": 0.6666666666666666,
+   "auc_vs_live": 0.6105555555555555
+  },
+  "all_attacks": {
+   "n": 62,
+   "apcer@0.057": 0.5967741935483871,
+   "apcer@0.5": 0.7903225806451613,
+   "auc_vs_live": 0.49268817204301074
+  },
+  "worst_apcer@0.057": 1.0,
+  "worst_apcer@0.5": 1.0
+ }
+}

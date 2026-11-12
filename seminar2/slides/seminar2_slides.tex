@@ -72,7 +72,7 @@
     \midrule
     1 & Mã công khai chạy được không? & không: vá 4 chỗ, 5 điểm lệch bài báo \\
     2 & FSL hơn ResNet-18 trên NUAA? & ngang nhau (\nuaaFslBestHter\% so với \nuaaErmBestHter\%); FSL ổn định hơn \\
-    3 & Sang camera, tấn công mới? & AUC gộp \cdAllAuc; ma-nơ-canh 3D lọt qua \cdMannequinApcer\% \\
+    3 & Sang camera, tấn công mới? & AUC gộp \cdAllAuc, ResNet-18 cũng vậy; ma-nơ-canh lọt \cdMannequinApcer\% \\
     \bottomrule
   \end{tabular}}
   \showtakeaway
@@ -331,7 +331,7 @@
 \end{frame}
 
 \begin{frame}{Sang camera mới}
-  \takeaway[\cdLiveN{} mẫu thật, \cdAllN{} mẫu giả, nhiều điện thoại \cite{unidataas,unidatalive,unidatamon,axondisp,axonman}. Trên test NUAA: AUC \demoAuc\%. Khoảng tin cậy 95\% (bootstrap): gộp \cdAllCi; A4 \cdPrintACi; ma-nơ-canh \cdMannequinCi. Đường đứt: 0,5 là đoán bừa. Một checkpoint FSL, chưa có ResNet-18 trên tập này.]{AUC gộp chỉ còn \F{\cdAllAuc} (khoảng tin cậy chứa 0,5): ngang đoán bừa; chỉ ảnh in A4, cùng họ với NUAA, còn bắt được.}
+  \takeaway[\cdLiveN{} mẫu thật, \cdAllN{} mẫu giả, nhiều điện thoại \cite{unidataas,unidatalive,unidatamon,axondisp,axonman}. Trên test NUAA: AUC \demoAuc\%. Khoảng tin cậy 95\% (bootstrap): gộp \cdAllCi; A4 \cdPrintACi; ma-nơ-canh \cdMannequinCi. Đường đứt: 0,5 là đoán bừa. Checkpoint FSL của demo; so với ResNet-18: slide 21.]{AUC gộp chỉ còn \F{\cdAllAuc} (khoảng tin cậy chứa 0,5): ngang đoán bừa; chỉ ảnh in A4, cùng họ với NUAA, còn bắt được.}
   \dia{\begin{tikzpicture}
   \begin{axis}[xbar,width=110mm,height=55mm,bar width=10pt,xmin=0,xmax=1.08,ymin=.4,ymax=5.6,
     xlabel={AUC},ytick={1,2,3,4,5},yticklabels={ma-nơ-canh 3D,phát lại màn hình,ảnh in cắt rời,ảnh in A4,gộp mọi tấn công},
@@ -378,6 +378,23 @@
     gộp & \cdAllN & \cdAllAuc & \cdAllApcer\% \\
     \bottomrule
   \end{tabular}}
+  \showtakeaway
+\end{frame}
+
+\begin{frame}{FSL so với ResNet-18 trên camera mới}
+  \takeaway[Seed 2022 của NUAA lần 2, cùng \cdLiveN{} mẫu thật và \cdAllN{} mẫu giả. Hiệu AUC gộp (FSL trừ ResNet-18), bootstrap ghép cặp: \cdvDiffAll, khoảng tin cậy 95\% \cdvDiffAllCi. Ở ngưỡng 0,5: lọt qua \cdvFslApcerHalf\% so với \cdvErmApcerHalf\%. Checkpoint FSL mới cho AUC gộp \cdvFslAllAuc, gần trùng bản demo (\cdAllAuc). seminar2/results/crossdata\_v2\_20261112.]{Sang miền mới, FSL \F{không tổng quát hóa tốt hơn} mô hình thường: AUC gộp \cdvFslAllAuc{} so với \cdvErmAllAuc.}
+  \dia{\begin{tikzpicture}
+  \begin{axis}[xbar,width=110mm,height=58mm,bar width=7pt,xmin=0,xmax=1.12,ymin=.4,ymax=5.6,
+    xlabel={AUC},ytick={1,2,3,4,5},yticklabels={ma-nơ-canh 3D,phát lại màn hình,ảnh in cắt rời,ảnh in A4,gộp mọi tấn công},
+    xmajorgrids,grid style={muted!20},reverse legend,
+    legend style={at={(0.98,0.03)},anchor=south east,draw=none,fill=none},
+    nodes near coords,every node near coord/.append style={/pgf/number format/.cd,use comma,fixed,fixed zerofill,precision=2}]
+  \addplot[fill=muted!50,draw=none] coordinates {(\cdvErmMannequinAucRaw,1) (\cdvErmReplayAucRaw,2) (\cdvErmPrintCutAucRaw,3) (\cdvErmPrintAAucRaw,4) (\cdvErmAllAucRaw,5)};
+  \addplot[fill=key,draw=none] coordinates {(\cdvFslMannequinAucRaw,1) (\cdvFslReplayAucRaw,2) (\cdvFslPrintCutAucRaw,3) (\cdvFslPrintAAucRaw,4) (\cdvFslAllAucRaw,5)};
+  \legend{ResNet-18,FSL}
+  \draw[ink,dashed,thick] (axis cs:0.5,.4) -- (axis cs:0.5,5.6);
+  \end{axis}
+  \end{tikzpicture}}
   \showtakeaway
 \end{frame}
 
@@ -441,7 +458,7 @@
       \begin{itemize}\setlength\itemsep{0.6em}
         \item chưa có OCIM: chưa tái lập Bảng 1
         \item NUAA nhỏ: 9 người ở tập train; 3 seed
-        \item một checkpoint cho thử khác bộ
+        \item thử khác bộ: một seed mỗi mô hình
       \end{itemize}
     \column{0.46\textwidth}
       \textbf{Việc tiếp theo}

@@ -64,6 +64,18 @@ for k, n in names.items():
     lo, hi = ci[k]["ci95"]
     out.append(f"\\newcommand{{\\cd{n}Ci}}{{{lo:.2f}; {hi:.2f}}}".replace(".", "{,}"))
 
+cd2 = json.loads((R / "crossdata_v2_20261112/bootstrap_ci.json").read_text())
+for mk, key in (("fsl_nuaa_best_s2022", "Fsl"), ("erm_nuaa_best_s2022", "Erm")):
+    for k, n in names.items():
+        m(f"cdv{key}{n}Auc", cd2["models"][mk][k]["auc"], "{:.3f}")
+lo, hi = cd2["paired_fsl_best_minus_erm"]["all_attacks"]["ci95"]
+m("cdvDiffAll", cd2["paired_fsl_best_minus_erm"]["all_attacks"]["diff"], "{:.3f}")
+out.append(f"\\newcommand{{\\cdvDiffAllCi}}{{{lo:.2f}; {hi:.2f}}}".replace(".", "{,}"))
+pm = json.loads((R / "crossdata_v2_20261112/crossdata_results.json").read_text())["per_model"]
+for mk, key in (("fsl_nuaa_best_s2022", "Fsl"), ("erm_nuaa_best_s2022", "Erm")):
+    m(f"cdv{key}ApcerHalf", pm[mk]["all_attacks"]["apcer@0.5"] * 100, "{:.0f}")
+    m(f"cdv{key}BpcerHalf", pm[mk]["live"]["bpcer@0.5"] * 100, "{:.0f}")
+
 items = json.loads((R / "crossdata_20261112/crossdata_results.json").read_text())["items"]
 pos = {"live": 5, "print_a4": 4, "print_cutout": 3, "replay_screen": 2, "mask_3d_mannequin": 1}
 dat = Path(__file__).parent / "data"
