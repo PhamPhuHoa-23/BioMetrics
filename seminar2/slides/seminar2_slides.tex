@@ -42,22 +42,7 @@
     \shade[inner color=key,outer color=paper] (0,0) circle (#1);\end{scope}
   \draw[muted] (0,0) circle (9mm);}
 
-% section pages that say where we are, what is settled, and what comes next
-\newcommand{\sx}[3]{\ifnum#1=#2 \K{#3}\else\gray{#3}\fi}
-\newcommand{\secframe}[4]{% #1 index, #2 name, #3 settled so far, #4 question
-  \section{#2}
-  \begin{frame}[noframenumbering]{#2}
-    \takeaway[Đã có: #3]{#4}
-    \makebox[\textwidth]{\renewcommand{\arraystretch}{1.9}%
-    \begin{tabular}{@{}r@{\hspace{1.2em}}l@{}}
-      \sx{1}{#1}{1} & \sx{1}{#1}{Bài toán và chương 20} \\
-      \sx{2}{#1}{2} & \sx{2}{#1}{Phương pháp FSL} \\
-      \sx{3}{#1}{3} & \sx{3}{#1}{Tái lập mã nguồn} \\
-      \sx{4}{#1}{4} & \sx{4}{#1}{Kết quả} \\
-      \sx{5}{#1}{5} & \sx{5}{#1}{Bài học} \\
-    \end{tabular}}
-    \showtakeaway
-  \end{frame}}
+\newcommand{\secframe}[4]{\section{#2}}% #1 index, #2 name; #3, #4 kept for the script
 
 \title{Tái lập FSL: chống giả mạo khuôn mặt từ góc nhìn đường tắt tần số}
 \subtitle{Seminar 2, môn Sinh trắc học \quad\gray{Cao và Ma, WACV 2025 \cite{cao2025}; chương 20 \cite{nixon2008}}}
@@ -70,12 +55,27 @@
 \begin{frame}{Dàn bài}
   \makebox[\textwidth]{\renewcommand{\arraystretch}{2.2}%
   \begin{tabular}{@{}r@{\hspace{1.4em}}l@{\hspace{2.4em}}l@{}}
-    \gray{1} & Bài toán       & ảnh in qua mặt camera; hai cảnh báo của chương 20 \\
+    \gray{1} & Bài toán       & ảnh in qua mặt camera; câu hỏi mở và cảnh báo của chương 20 \\
     \gray{2} & Phương pháp    & FSL = tái tạo phổ + DFM + SIM \\
     \gray{3} & Tái lập        & 4 bản vá, 5 điểm mã lệch bài báo \\
     \gray{4} & Kết quả        & AUC gộp \cdAllAuc{} khi sang camera mới \\
     \gray{5} & Bài học        & báo lỗi theo từng loại vật giả \\
   \end{tabular}}
+\end{frame}
+
+\begin{frame}{Ba kết quả chính}
+  \takeaway[Kết quả trước, chi tiết sau: mỗi dòng được chứng minh ở một phần của bài; số liệu trong seminar2/results.]{Mã cần vá; trên NUAA chưa đủ bằng chứng FSL hơn ResNet-18; sang camera mới mô hình \F{gần như đoán bừa}.}
+  \makebox[\textwidth]{\slidetable
+  \begin{tabular}{@{}rll@{}}
+    \toprule\headrow
+    & Câu hỏi & Kết quả \\
+    \midrule
+    1 & Mã công khai chạy được không? & không: vá 4 chỗ, 5 điểm lệch bài báo \\
+    2 & FSL hơn ResNet-18 trên NUAA? & chọn theo mã: \nuaaFslBestHter\% so với \nuaaErmBestHter\%; bước cuối: \nuaaFslFinalHter\% so với \nuaaErmFinalHter\% \\
+    3 & Sang camera, tấn công mới? & AUC gộp \cdAllAuc; ma-nơ-canh 3D lọt qua \cdMannequinApcer\% \\
+    \bottomrule
+  \end{tabular}}
+  \showtakeaway
 \end{frame}
 
 % ============================================================== 1
@@ -105,7 +105,7 @@
 \end{frame}
 
 \begin{frame}{Dấu hiệu năm 2008}
-  \takeaway[Phổ Fourier: Li và cộng sự \cite{li2004}. Cảm biến đa phổ: Rowe và cộng sự \cite{rowe2008}. Cả hai được chương 20 \cite{nixon2008} trình bày. Hình minh họa.]{Chương 20: dấu hiệu chống giả mạo do \K{con người chọn}, dựa trên vật lý của mặt thật.}
+  \takeaway[Phổ Fourier: Li và cộng sự \cite{li2004}. Cảm biến đa phổ: Rowe và cộng sự \cite{rowe2008}. Chương 20 \cite{nixon2008} trích Li 2004 cho phân tích Fourier khuôn mặt (tr. 413) và trình bày cảm biến đa phổ ở mục 20.3. Hình minh họa.]{Chương 20: dấu hiệu chống giả mạo do \K{con người chọn}, dựa trên vật lý của mặt thật.}
   \dia{\begin{tikzpicture}
     \spectrum{8mm} \node[align=center] at (0,-12.5mm) {mặt thật:\\nhiều tần số cao};
     \begin{scope}[shift={(2.6,0)}]\spectrum{3.5mm}\end{scope} \node[align=center] at (2.6,-12.5mm) {ảnh in:\\mất tần số cao};
@@ -121,11 +121,11 @@
   \showtakeaway
 \end{frame}
 
-\begin{frame}{Hai cảnh báo}
-  \takeaway[Phần kết và phần đánh giá của chương 20 \cite{nixon2008}.]{Hai câu hỏi chương 20 để ngỏ, và Seminar 2 \K{đo cả hai} trên mô hình nhóm tự huấn luyện.}
+\begin{frame}{Hai câu hỏi của chương}
+  \takeaway[Câu hỏi mở: phần kết chương 20 \cite{nixon2008} (chương thấy MSI ``hứa hẹn'' với vật giả chưa biết nhưng chưa kiểm hết). Cảnh báo: phần đánh giá của chương.]{Một câu hỏi mở và một cảnh báo; Seminar 2 \K{đo cả hai} trên mô hình nhóm tự huấn luyện.}
   \dia{\begin{tikzpicture}
-    \node[box,text width=52mm,minimum height=20mm] (a) {\textbf{Cảnh báo 1}\\[1mm]kiểu tấn công \textcolor{foil}{hoàn toàn mới}\\thì dấu hiệu cũ còn đúng không?};
-    \node[box,text width=52mm,minimum height=20mm,right=10mm of a] (b) {\textbf{Cảnh báo 2}\\[1mm]một đường ROC \textcolor{foil}{gộp mọi vật giả}\\có thể che một vật liệu qua mặt được};
+    \node[box,text width=52mm,minimum height=20mm] (a) {\textbf{Câu hỏi mở}\\[1mm]kiểu tấn công \textcolor{foil}{hoàn toàn mới}\\thì dấu hiệu cũ còn đúng không?};
+    \node[box,text width=52mm,minimum height=20mm,right=10mm of a] (b) {\textbf{Cảnh báo}\\[1mm]một đường ROC \textcolor{foil}{gộp mọi vật giả}\\có thể che một vật liệu qua mặt được};
   \end{tikzpicture}}
   \showtakeaway
 \end{frame}
@@ -229,20 +229,7 @@
 % ============================================================== 3
 \secframe{3}{Tái lập mã nguồn}{FSL = tái tạo phổ + DFM + SIM}{Mã công khai có chạy ra đúng phương pháp trong bài báo không?}
 
-\begin{frame}{Ba kết quả chính}
-  \takeaway[Chi tiết ở các phần sau; số liệu trong seminar2/results.]{Mã cần vá; trên NUAA chưa đủ bằng chứng FSL hơn ResNet-18; sang camera mới mô hình \F{gần như đoán bừa}.}
-  \makebox[\textwidth]{\slidetable
-  \begin{tabular}{@{}rll@{}}
-    \toprule\headrow
-    & Câu hỏi & Kết quả \\
-    \midrule
-    1 & Mã công khai chạy được không? & không: vá 4 chỗ, 5 điểm lệch bài báo \\
-    2 & FSL hơn ResNet-18 trên NUAA? & chọn theo mã: \nuaaFslBestHter\% so với \nuaaErmBestHter\%; bước cuối: \nuaaFslFinalHter\% so với \nuaaErmFinalHter\% \\
-    3 & Sang camera, tấn công mới? & AUC gộp \cdAllAuc; ma-nơ-canh 3D lọt qua \cdMannequinApcer\% \\
-    \bottomrule
-  \end{tabular}}
-  \showtakeaway
-\end{frame}
+
 
 \newcommand{\journey}[6]{%
   \dia{\begin{tikzpicture}[node distance=6mm and 7mm]
@@ -255,18 +242,8 @@
     \node[#6,minimum width=34mm,below=of s3] (r3) {huấn luyện, đánh giá,\\test chạy hết};
     \draw[arr] (s1) -- (r1); \draw[arr] (s2) -- (r2); \draw[arr] (s3) -- (r3);
   \end{tikzpicture}}}
-\begin{frame}{Tái lập, bước 1}
-  \takeaway[Mã chính thức UniDefense, commit 6213c4e \cite{unidefense}, viết cho PyTorch 1.12; Kaggle hiện dùng PyTorch 2.11.]{Mã gốc dừng ngay vòng lặp đầu: một \F{lỗi môi trường}, dễ sửa.}
-  \journey{hit}{dim}{dim}{bad}{dim}{dim}
-  \showtakeaway
-\end{frame}
-\begin{frame}{Tái lập, bước 2}
-  \takeaway[Engine gọi hàm huấn luyện của một mô hình khác trong cùng kho mã; hàm đúng cho FSL có sẵn nhưng không nơi nào gọi.]{Sửa môi trường xong vẫn hỏng: lỗi nằm \F{trong mã phát hành}, không phải môi trường.}
-  \journey{box}{hit}{dim}{bad}{bad}{dim}
-  \showtakeaway
-\end{frame}
-\begin{frame}{Tái lập, bước 3}
-  \takeaway[Kiểm trên Kaggle T4: huấn luyện 300 bước, đánh giá và test đều xong; 0,71 giây mỗi bước.]{Vá đủ 4 chỗ thì toàn bộ quy trình \K{chạy hết}.}
+\begin{frame}{Tái lập từng bước}
+  \takeaway[Bước 1: mã UniDefense commit 6213c4e \cite{unidefense} viết cho PyTorch 1.12, Kaggle dùng 2.11. Bước 2: engine gọi hàm huấn luyện của một mô hình khác; hàm đúng cho FSL có sẵn nhưng không nơi nào gọi. Bước 3: Kaggle T4, 300 bước, 0,71 giây mỗi bước.]{Tách từng nguyên nhân: lỗi đầu do \F{môi trường}, lỗi thứ hai nằm \F{trong mã phát hành}; vá đủ 4 chỗ thì chạy hết.}
   \journey{box}{box}{hit}{bad}{bad}{hit}
   \showtakeaway
 \end{frame}
@@ -324,7 +301,7 @@
 \secframe{4}{Kết quả}{mã chạy được sau 4 bản vá; cách chấm của mã lạc quan}{FSL tốt đến đâu, trên dữ liệu cũ và trên camera mới?}
 
 \begin{frame}{Trên NUAA}
-  \takeaway[NUAA \cite{nuaa}, 3 seed mỗi mô hình, Kaggle T4, 3000 bước. Seed 2023: ResNet-18 \nuaaErmSeedB\%, FSL \nuaaFslSeedB\%.]{FSL chỉ thắng khi \F{chọn checkpoint bằng tập test}; ở bước cuối hai mô hình ngang nhau.}
+  \takeaway[NUAA \cite{nuaa}, 3 seed mỗi mô hình, Kaggle T4, 3000 bước. Seed 2023: ResNet-18 \nuaaErmSeedB\%, FSL \nuaaFslSeedB\%. Cột phải lệch về FSL chủ yếu vì seed 2024 của ResNet-18 dao động mạnh (TB \nuaaErmSeedC\%).]{FSL chỉ thắng khi \F{chọn checkpoint bằng tập test}; ở bước cuối hai mô hình ngang nhau.}
   \dia{\begin{tikzpicture}
   \begin{axis}[ybar,width=110mm,height=55mm,bar width=12pt,xmin=.4,xmax=3.6,ymin=0,ymax=27,
     ylabel={HTER (\%), thấp là tốt},xtick={1,2,3},xticklabels={chọn theo mã,bước cuối,TB mọi lần đánh giá},
@@ -339,7 +316,7 @@
 \end{frame}
 
 \begin{frame}{Sang camera mới}
-  \takeaway[\cdLiveN{} mẫu thật, \cdAllN{} mẫu giả, nhiều điện thoại \cite{unidataas,unidatalive,unidatamon,axondisp,axonman}. Trên test NUAA: AUC \demoAuc\%. Đường đứt: 0,5 là đoán bừa.]{AUC gộp chỉ còn \F{\cdAllAuc}: ngang đoán bừa; chỉ ảnh in A4, cùng họ với NUAA, còn bắt được.}
+  \takeaway[\cdLiveN{} mẫu thật, \cdAllN{} mẫu giả, nhiều điện thoại \cite{unidataas,unidatalive,unidatamon,axondisp,axonman}. Trên test NUAA: AUC \demoAuc\%. Khoảng tin cậy 95\% (bootstrap): gộp \cdAllCi; A4 \cdPrintACi; ma-nơ-canh \cdMannequinCi. Đường đứt: 0,5 là đoán bừa. Một checkpoint FSL, chưa có ResNet-18 trên tập này.]{AUC gộp chỉ còn \F{\cdAllAuc} (khoảng tin cậy chứa 0,5): ngang đoán bừa; chỉ ảnh in A4, cùng họ với NUAA, còn bắt được.}
   \dia{\begin{tikzpicture}
   \begin{axis}[xbar,width=110mm,height=55mm,bar width=10pt,xmin=0,xmax=1.08,ymin=.4,ymax=5.6,
     xlabel={AUC},ytick={1,2,3,4,5},yticklabels={ma-nơ-canh 3D,phát lại màn hình,ảnh in cắt rời,ảnh in A4,gộp mọi tấn công},
@@ -372,7 +349,7 @@
 \end{frame}
 
 \begin{frame}{Theo từng vật liệu}
-  \takeaway[APCER tại ngưỡng \demoThr{}. Báo theo từng vật liệu và lấy giá trị xấu nhất: ISO/IEC 30107-3 \cite{iso30107}. Bài báo chỉ báo số gộp trên OCIM \cite{cao2025}.]{Dòng gộp lọt \cdAllApcer\%; tách ra thì \F{ma-nơ-canh lọt \cdMannequinApcer\%}: đúng cảnh báo 2.}
+  \takeaway[APCER tại ngưỡng \demoThr{}. Báo theo từng vật liệu và lấy giá trị xấu nhất: ISO/IEC 30107-3 \cite{iso30107}. Bài báo chỉ báo số gộp trên OCIM \cite{cao2025}.]{Dòng gộp lọt \cdAllApcer\%; tách ra thì \F{ma-nơ-canh lọt \cdMannequinApcer\%}: đúng cảnh báo của chương 20.}
   \makebox[\textwidth]{\slidetable
   \begin{tabular}{@{}lccc@{}}
     \toprule\headrow
@@ -390,7 +367,7 @@
 \end{frame}
 
 \begin{frame}{Demo LiveCheck}
-  \takeaway[Ảnh chụp chế độ xem thử với khuôn mặt vẽ giả lập; không dùng ảnh người thật trong slide.]{Web tự thiết kế chạy mô hình nhóm huấn luyện: \K{\webAcc{}} ảnh test đúng trên Kaggle.}
+  \takeaway[Ảnh chụp chế độ xem thử với khuôn mặt vẽ giả lập; không dùng ảnh người thật trong slide.]{Web tự thiết kế chạy mô hình nhóm huấn luyện: \K{\webAcc{}} ảnh test NUAA đúng, trùng gọi mô hình trực tiếp.}
   \fig{figs/livecheck_mock.jpg}
   \showtakeaway
 \end{frame}
@@ -412,10 +389,10 @@
 \secframe{5}{Bài học}{FSL trông thắng trên NUAA, nhưng sụp khi sang camera và vật liệu mới}{Điều này nói gì về chương 20 và về cách đọc một bài báo?}
 
 \begin{frame}{Nối lại chương 20}
-  \takeaway[Cảnh báo: chương 20 \cite{nixon2008}. Bằng chứng: FSL tái lập trên dữ liệu mở, thử trên mẫu Unidata và Axon.]{Trong thử nghiệm này, hai lo ngại năm 2008 \K{vẫn đúng} với một mô hình học sâu năm 2025.}
+  \takeaway[Câu hỏi và cảnh báo: chương 20 \cite{nixon2008}. Bằng chứng: FSL tái lập trên dữ liệu mở, thử trên mẫu Unidata và Axon.]{Trong thử nghiệm này, hai lo ngại năm 2008 \K{vẫn đúng} với một mô hình học sâu năm 2025.}
   \dia{\begin{tikzpicture}[node distance=6mm and 16mm]
-    \node[box,text width=48mm,minimum height=15mm] (w1) {\textbf{Cảnh báo 1}: tấn công\\hoàn toàn mới thì sao?};
-    \node[box,text width=48mm,minimum height=15mm,below=of w1] (w2) {\textbf{Cảnh báo 2}: ROC gộp\\che một vật liệu};
+    \node[box,text width=48mm,minimum height=15mm] (w1) {\textbf{Câu hỏi mở}: tấn công\\hoàn toàn mới thì sao?};
+    \node[box,text width=48mm,minimum height=15mm,below=of w1] (w2) {\textbf{Cảnh báo}: ROC gộp\\che một vật liệu};
     \node[bad,text width=52mm,minimum height=15mm,right=of w1] (e1) {AUC gộp \cdAllAuc;\\\cdLiveBpcer\% người thật bị chặn};
     \node[bad,text width=52mm,minimum height=15mm,right=of w2] (e2) {gộp lọt \cdAllApcer\%;\\ma-nơ-canh lọt \cdMannequinApcer\%};
     \draw[arr] (w1) -- node[above]{nhóm đo} (e1); \draw[arr] (w2) -- node[above]{nhóm đo} (e2);

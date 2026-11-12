@@ -53,6 +53,11 @@ for k, n in names.items():
 m("cdLiveBpcer", cd["live"]["bpcer@0.057"] * 100, "{:.1f}")
 out.append(f"\\newcommand{{\\cdLiveN}}{{{cd['live']['n']}}}")
 
+ci = json.loads((R / "crossdata_20261112/bootstrap_ci.json").read_text())["groups"]
+for k, n in names.items():
+    lo, hi = ci[k]["ci95"]
+    out.append(f"\\newcommand{{\\cd{n}Ci}}{{{lo:.2f}; {hi:.2f}}}".replace(".", "{,}"))
+
 items = json.loads((R / "crossdata_20261112/crossdata_results.json").read_text())["items"]
 pos = {"live": 5, "print_a4": 4, "print_cutout": 3, "replay_screen": 2, "mask_3d_mannequin": 1}
 dat = Path(__file__).parent / "data"

@@ -18,6 +18,21 @@ Tiền xử lý như phụ lục bài báo: MTCNN, khuôn mặt lớn nhất, ph
 APCER: tỷ lệ mẫu giả bị nhận là thật (theo từng loại vật giả, ISO/IEC 30107-3). BPCER: tỷ lệ người thật bị chặn.
 Ngưỡng 0,057 là điểm EER trên tập train NUAA; 0,5 là mặc định.
 
+## Khoảng tin cậy (bootstrap)
+
+`bootstrap_ci.json`: lấy mẫu lại có hoàn lại 2.000 lần, riêng tập thật và tập giả, seed 0; khoảng phân vị 95%.
+
+| Nhóm | AUC | Khoảng tin cậy 95% |
+|---|---|---|
+| Ảnh in A4 | 0,901 | 0,81 đến 0,97 |
+| Ảnh in cắt rời | 0,689 | 0,52 đến 0,84 |
+| Phát lại qua màn hình | 0,615 | 0,46 đến 0,76 |
+| Mặt ma-nơ-canh 3D | 0,077 | 0,03 đến 0,14 |
+| Gộp mọi tấn công | 0,494 | 0,39 đến 0,60 |
+
+Dù mẫu nhỏ, ba kết luận đứng vững: AUC gộp không phân biệt được với đoán bừa (khoảng chứa 0,5); ma-nơ-canh nằm
+hẳn dưới 0,5; ảnh in A4 nằm hẳn trên 0,5.
+
 ## Đọc kết quả
 
 - **Trên NUAA AUC 97,34%, sang dữ liệu khác chỉ còn 49,4% khi gộp mọi tấn công**, tức ngang đoán ngẫu nhiên. Mô hình học
