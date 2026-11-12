@@ -20,6 +20,13 @@ REPO = "/kaggle/tmp/UniDefense"
 COMMIT = "6213c4e"
 DATA = "/kaggle/tmp/nuaa_ocim"
 SEEDS = [2022, 2023, 2024]
+try:
+    ONLY_SEED  # noqa: F821  (set by build_kernel.py --only-seed)
+except NameError:
+    ONLY_SEED, ONLY_MODEL, CPU = None, None, False
+if ONLY_SEED:
+    SEEDS = [ONLY_SEED]
+MODELS = [ONLY_MODEL] if ONLY_MODEL else ["fsl", "erm"]
 STEPS, VAL = 3000, 250
 t0 = time.time()
 R = {"protocol": "NUAA official split (train: client+imposter train lists, test: client+imposter test lists), per-image metrics",
@@ -27,11 +34,15 @@ R = {"protocol": "NUAA official split (train: client+imposter train lists, test:
 
 
 def sh(cmd, log=None, cwd=None, env=None, timeout=None):
-    p = subprocess.run(cmd, shell=True, capture_output=True, text=True, cwd=cwd, timeout=timeout,
-                       env={**os.environ, **(env or {})})
+    try:
+        p = subprocess.run(cmd, shell=True, capture_output=True, text=True, cwd=cwd, timeout=timeout,
+                           env={**os.environ, **(env or {})})
+        rc, txt = p.returncode, p.stdout + p.stderr
+    except subprocess.TimeoutExpired as e:  # keep what was logged; records.txt survives on disk
+        rc, txt = -9, (e.stdout or b"").decode(errors="ignore") if isinstance(e.stdout, bytes) else (e.stdout or "")
     if log:
-        open(f"{W}/{log}", "w").write(p.stdout + p.stderr)
-    return p.returncode, p.stdout + p.stderr
+        open(f"{W}/{log}", "w").write(txt)
+    return rc, txt
 
 
 def save():
@@ -43,12 +54,23 @@ os.makedirs("/kaggle/tmp", exist_ok=True)
 for n, b in BUNDLE.items():  # noqa: F821
     open(f"/kaggle/tmp/{n}", "w").write(b)
 R["gpu"] = sh("nvidia-smi -L")[1].strip()
-if "GPU" not in R["gpu"]:
+if "GPU" not in R["gpu"] and not CPU:
     R["abort"] = "no GPU"; save(); sys.exit(42)
+R["device"] = "cpu" if CPU else "gpu"
 R["pip"] = sh("pip install -q albumentations==1.4.2 lmdb==1.4.1 timm==0.9.16 gdown 2>&1 | tail -2")[0]
 sh(f"git clone -q https://github.com/VISION-SJTU/UniDefense {REPO} && cd {REPO} && git checkout -q {COMMIT}")
 R["commit"] = sh(f"cd {REPO} && git log -1 --format=%H")[1].strip()
 R["patch"] = sh(f"python /kaggle/tmp/apply_compat.py {REPO}")[1].strip().splitlines()
+if CPU:
+    # CPU port of the official engine, kernel only: no SyncBatchNorm or CUDA device, gloo instead of nccl
+    for fn, a_, b_ in [("engine/abstract_engine.py", "torch.cuda.set_device(self.local_rank)", "pass"),
+                       ("engine/ocim_engine.py", 'torch.device("cuda:" + str(self.local_rank))', 'torch.device("cpu")'),
+                       ("engine/ocim_engine.py", "torch.nn.SyncBatchNorm.convert_sync_batchnorm(self.model).to(self.device)", "self.model.to(self.device)"),
+                       ("engine/ocim_engine.py", "device_ids=[self.local_rank]", "device_ids=None"),
+                       ("config_template/ocim/model_fsl.yml", "backend: nccl", "backend: gloo")]:
+        s_ = open(f"{REPO}/{fn}").read(); n_ = s_.count(a_)
+        R.setdefault("cpu_patch", []).append(f"{fn}: {a_[:40]} x{n_}")
+        open(f"{REPO}/{fn}", "w").write(s_.replace(a_, b_))
 os.makedirs(f"{REPO}/ckpt", exist_ok=True)
 sh(f"wget -q -O {REPO}/ckpt/resnet18-5c106cde.pth https://download.pytorch.org/models/resnet18-5c106cde.pth")
 
@@ -68,35 +90,39 @@ d = re.sub(r"val_steps: \d+", f"val_steps: {VAL}", d)
 d = re.sub(r"log_steps: \d+", "log_steps: 50", d)
 open(f"{REPO}/config/ocim/data_nuaa.yml", "w").write(d)
 R["config_data"] = d
-ENV = {"WANDB_MODE": "offline", "WANDB_SILENT": "true", "TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD": "1"}
+ENV = {"OMP_NUM_THREADS": str(os.cpu_count() or 4), "WANDB_MODE": "offline", "WANDB_SILENT": "true", "TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD": "1"}
 
 for seed in SEEDS:
-    sh(f"sed -i 's/seed=[0-9]\\+/seed={seed}/' {REPO}/dataset/ocim.py {REPO}/dataset/abstract_dataset.py")
-    # the engine re-seeds with fixed_randomness(seed=42) after building data and model, which would make
-    # sampling, augmentation and DFM masks identical across seeds; make that seed follow the run seed too
-    sh(f"sed -i 's/def fixed_randomness(seed=[0-9]*)/def fixed_randomness(seed={seed})/' {REPO}/engine/abstract_engine.py")
-    m = open(f"{REPO}/config_template/ocim/model_fsl.yml").read()
-    m = re.sub(r'file: ".*?"', f'file: "{REPO}/config/ocim/data_nuaa.yml"', m)
-    m = re.sub(r"id: \S+", f"id: NUAA_s{seed}", m)
-    open(f"{REPO}/config/ocim/model_nuaa.yml", "w").write(m)
+  if "fsl" in MODELS:
+      sh(f"sed -i 's/seed=[0-9]\\+/seed={seed}/' {REPO}/dataset/ocim.py {REPO}/dataset/abstract_dataset.py")
+      # the engine re-seeds with fixed_randomness(seed=42) after building data and model, which would make
+      # sampling, augmentation and DFM masks identical across seeds; make that seed follow the run seed too
+      sh(f"sed -i 's/def fixed_randomness(seed=[0-9]*)/def fixed_randomness(seed={seed})/' {REPO}/engine/abstract_engine.py")
+      m = open(f"{REPO}/config_template/ocim/model_fsl.yml").read()
+      m = re.sub(r'file: ".*?"', f'file: "{REPO}/config/ocim/data_nuaa.yml"', m)
+      m = re.sub(r"id: \S+", f"id: NUAA_s{seed}", m)
+      open(f"{REPO}/config/ocim/model_nuaa.yml", "w").write(m)
+      t = time.time()
+      rc, out = sh("torchrun --nproc_per_node=1 --master_port 10020 main.py --config config/ocim/model_nuaa.yml --engine OCIM --offline",
+                   log=f"fsl_train_s{seed}.log", cwd=REPO, env={**ENV, "PYTHONHASHSEED": str(seed)}, timeout=(11 if CPU else 4) * 3600)
+      rec = f"{REPO}/runs/FSL/NUAA_s{seed}/records.txt"
+      txt = out + (open(rec).read() if os.path.exists(rec) else "")
+      ev = {int(s): dict(step=int(s), hter=float(h), auc=float(a)) for s, h, a in
+            re.findall(r"Eval Step (\d+), EER \S+, HTER (\S+), TPR5% \S+, AUC (\S+),", txt)}
+      ev = [ev[k] for k in sorted(ev)]  # the same lines appear in stdout and records.txt
+      f = {"seed": seed, "rc": rc, "train_min": round((time.time() - t) / 60, 1), "evals": ev}
+      if ev:
+          f["best_by_code_rule"] = max(ev, key=lambda e: e["auc"] - e["hter"])
+          f["final"] = ev[-1]
+      R["fsl"].append(f); save()
+      if seed == 2022:
+          sh(f"cp {REPO}/runs/FSL/NUAA_s{seed}/best_model.bin {W}/fsl_nuaa_best_s{seed}.bin")
+          sh(f"cp {REPO}/runs/FSL/NUAA_s{seed}/latest_model.bin {W}/fsl_nuaa_final_s{seed}.bin")
+  if "erm" in MODELS:
     t = time.time()
-    rc, out = sh("torchrun --nproc_per_node=1 --master_port 10020 main.py --config config/ocim/model_nuaa.yml --engine OCIM --offline",
-                 log=f"fsl_train_s{seed}.log", cwd=REPO, env={**ENV, "PYTHONHASHSEED": str(seed)}, timeout=4 * 3600)
-    rec = f"{REPO}/runs/FSL/NUAA_s{seed}/records.txt"
-    txt = out + (open(rec).read() if os.path.exists(rec) else "")
-    ev = {int(s): dict(step=int(s), hter=float(h), auc=float(a)) for s, h, a in
-          re.findall(r"Eval Step (\d+), EER \S+, HTER (\S+), TPR5% \S+, AUC (\S+),", txt)}
-    ev = [ev[k] for k in sorted(ev)]  # the same lines appear in stdout and records.txt
-    f = {"seed": seed, "rc": rc, "train_min": round((time.time() - t) / 60, 1), "evals": ev}
-    if ev:
-        f["best_by_code_rule"] = max(ev, key=lambda e: e["auc"] - e["hter"])
-        f["final"] = ev[-1]
-    R["fsl"].append(f); save()
-    if seed == SEEDS[0]:
-        sh(f"cp {REPO}/runs/FSL/NUAA_s{seed}/best_model.bin {W}/fsl_nuaa_best_s{seed}.bin")
-    t = time.time()
+    keep = f" --save-best {W}/erm_nuaa_best_s{seed}.bin --save-final {W}/erm_nuaa_final_s{seed}.bin" if seed == 2022 else ""
     rc, out = sh(f"python /kaggle/tmp/erm_resnet18.py --repo {REPO} --data-cfg {REPO}/config/ocim/data_nuaa.yml "
-                 f"--steps {STEPS} --val {VAL} --seed {seed} --out {W}/erm_s{seed}.json", log=f"erm_s{seed}.log", timeout=3 * 3600)
+                 f"--steps {STEPS} --val {VAL} --seed {seed} --out {W}/erm_s{seed}.json" + keep, log=f"erm_s{seed}.log", timeout=(11 if CPU else 3) * 3600)
     e = json.load(open(f"{W}/erm_s{seed}.json")) if os.path.exists(f"{W}/erm_s{seed}.json") else {"rc": rc}
     e["train_min"] = round((time.time() - t) / 60, 1)
     R["erm"].append(e); save()

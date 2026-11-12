@@ -29,8 +29,30 @@ import cv2, torch  # noqa: E402
 import infer  # noqa: E402
 from facenet_pytorch import MTCNN  # noqa: E402
 from sklearn.metrics import roc_auc_score  # noqa: E402
-ck = glob.glob("/kaggle/input/**/fsl_nuaa_best_s2022.bin", recursive=True)[0]
-model = infer.load(REPO, ck, "cpu")
+import torch.nn as nn, torchvision  # noqa: E402
+
+
+def load_erm(path):
+    net = torchvision.models.resnet18(); net.fc = nn.Linear(512, 2)
+    net.load_state_dict(torch.load(path, map_location="cpu")); return net.eval()
+
+
+@torch.no_grad()
+def erm_prob(net, face):
+    img = cv2.resize(cv2.cvtColor(face, cv2.COLOR_BGR2RGB), (256, 256)).astype(np.float32) / 255.0
+    x = torch.from_numpy((img - 0.5) / 0.5).permute(2, 0, 1)[None]
+    return torch.softmax(net(x), 1)[0, 1].item()  # class 1 = attack, as in the training lists
+
+
+# every NUAA-trained checkpoint found in the attached datasets: FSL and ResNet-18, code-rule and last step
+MODELS = {}
+for name in ("fsl_nuaa_best_s2022", "fsl_nuaa_final_s2022", "erm_nuaa_best_s2022", "erm_nuaa_final_s2022"):
+    c = glob.glob(f"/kaggle/input/**/{name}.bin", recursive=True)
+    if c:
+        m = infer.load(REPO, c[0], "cpu") if name.startswith("fsl") else load_erm(c[0])
+        MODELS[name] = (lambda f, m=m: infer.spoof_prob(m, f, "cpu")) if name.startswith("fsl") else (lambda f, m=m: erm_prob(m, f))
+R["models"] = list(MODELS)
+PRIMARY = "fsl_nuaa_best_s2022"
 det = MTCNN(keep_all=True, device="cpu")
 
 
@@ -97,11 +119,23 @@ def face_crop(img):
 
 rows = []
 for path, typ, src, sid in items():
-    ps = [infer.spoof_prob(model, f, "cpu") for f in (face_crop(x) for x in frames(path)) if f is not None]
+    faces = [f for f in (face_crop(x) for x in frames(path)) if f is not None]
+    sc = {n: (float(np.mean([fn(f) for f in faces])) if faces else None) for n, fn in MODELS.items()}
     rows.append({"file": path.split("/kaggle/input/")[-1], "type": typ, "source": src, "id": sid,
-                 "n_faces": len(ps), "score": float(np.mean(ps)) if ps else None})
-    print(typ, src, len(ps), rows[-1]["score"], flush=True)
+                 "n_faces": len(faces), "score": sc.get(PRIMARY), "scores": sc})
+    print(typ, src, len(faces), sc, flush=True)
 R["items"] = rows
+per_model = {}
+for n in MODELS:
+    okn = [r for r in rows if r["scores"][n] is not None]
+    lv = [r["scores"][n] for r in okn if r["type"] == "live"]
+    per_model[n] = {}
+    for typ in sorted({r["type"] for r in okn} - {"live"}) + ["all_attacks"]:
+        at = [r["scores"][n] for r in okn if r["type"] != "live" and (typ == "all_attacks" or r["type"] == typ)]
+        per_model[n][typ] = {"n": len(at), "auc_vs_live": float(roc_auc_score([0] * len(lv) + [1] * len(at), lv + at)),
+                             "apcer@0.5": float(np.mean([s < 0.5 for s in at]))}
+    per_model[n]["live"] = {"n": len(lv), "bpcer@0.5": float(np.mean([s >= 0.5 for s in lv]))}
+R["per_model"] = per_model
 ok = [r for r in rows if r["score"] is not None]
 R["no_face"] = [r["file"] for r in rows if r["score"] is None]
 live = [r["score"] for r in ok if r["type"] == "live"]

@@ -16,7 +16,7 @@ for n, b in BUNDLE.items():  # noqa: F821
     os.makedirs(os.path.dirname(dst), exist_ok=True); open(dst, "w").write(b)
 def sh(c): p = subprocess.run(c, shell=True, capture_output=True, text=True); return p.returncode, p.stdout + p.stderr
 R = {}
-R["pip"] = sh("pip install -q timm==0.9.16 gdown fastapi uvicorn python-multipart requests 2>&1 | tail -2")[0]
+R["pip"] = sh("pip install -q timm==0.9.16 gdown fastapi uvicorn python-multipart requests 2>&1 | tail -2; pip install -q facenet-pytorch --no-deps 2>&1 | tail -1")[0]
 sh(f"git clone -q https://github.com/VISION-SJTU/UniDefense {REPO} && cd {REPO} && git checkout -q 6213c4e")
 sh(f"cd /kaggle/tmp && python -c \"import gdown; gdown.download(id='{NUAA_ID}', output='d.zip', quiet=True)\" && unzip -q -o d.zip")  # noqa: F821
 src = os.path.dirname(glob.glob("/kaggle/tmp/**/client_test_face.txt", recursive=True)[0])

@@ -45,7 +45,8 @@ INFO = {
 
 def create_app(model, dev):
     app = FastAPI(title="FSL anti-spoofing demo")
-    det = cv2.CascadeClassifier(infer.HAAR)
+    det = infer.make_detector()
+    INFO["detector"] = type(det).__name__
     app.mount("/static", StaticFiles(directory=os.path.join(HERE, "static")), name="static")
 
     @app.get("/")

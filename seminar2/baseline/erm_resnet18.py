@@ -14,6 +14,7 @@ the test set.
 """
 import argparse
 import json
+import os
 import random
 import sys
 
@@ -53,7 +54,9 @@ def main(a):
     t_train = A.Compose([A.RandomResizedCrop(height=256, width=256, scale=(0.2, 1.0), interpolation=2), A.HorizontalFlip(),
                          A.Normalize(mean=(0.5,) * 3, std=(0.5,) * 3), ToTensorV2()])
     t_test = A.Compose([A.Resize(256, 256), A.Normalize(mean=(0.5,) * 3, std=(0.5,) * 3), ToTensorV2()])
-    dev = "cuda"
+    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    if dev == "cpu":
+        torch.set_num_threads(os.cpu_count() or 4)
     net = torchvision.models.resnet18()
     net.load_state_dict(torch.load(f"{a.repo}/ckpt/resnet18-5c106cde.pth", weights_only=False))
     net.fc = nn.Linear(512, 2)
@@ -87,10 +90,15 @@ def main(a):
         opt.zero_grad(); loss.backward(); opt.step()
         if step % a.val == 0:
             e = evaluate(); e["step"] = step; evals.append(e)
+            if a.save_best and e["auc"] - e["hter"] >= max(v["auc"] - v["hter"] for v in evals):
+                torch.save(net.state_dict(), a.save_best)
+            json.dump({"partial": True, "evals": evals}, open(a.out, "w"))
             print(f"ERM step {step} loss {loss.item():.4f} AUC {e['auc']:.4f} HTER {e['hter']:.4f}", flush=True)
     best = max(evals, key=lambda e: e["auc"] - e["hter"])
     json.dump({"model": "ERM ResNet-18", "seed": a.seed, "steps": a.steps, "evals": evals,
                "best_by_code_rule": best, "final": evals[-1]}, open(a.out, "w"), indent=1)
+    if a.save_final:
+        torch.save(net.state_dict(), a.save_final)
 
 
 if __name__ == "__main__":
@@ -101,4 +109,6 @@ if __name__ == "__main__":
     ap.add_argument("--val", type=int, default=250)
     ap.add_argument("--seed", type=int, default=2022)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--save-best", help="save the state_dict of the step chosen by the code rule")
+    ap.add_argument("--save-final", help="save the state_dict of the last step")
     main(ap.parse_args())

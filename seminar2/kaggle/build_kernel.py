@@ -35,6 +35,8 @@ ap.add_argument("--demo-check", help="owner/slug of the NUAA kernel whose checkp
 ap.add_argument("--protocol", choices=["M", "C", "I", "O"], help="full run on real data for this target domain")
 ap.add_argument("--seed", type=int, default=2022)
 ap.add_argument("--mc-steps", type=int, help="override K (mc_steps); the released config uses 3, the supplementary says 4")
+ap.add_argument("--only-seed", type=int, help="NUAA: run one seed only (one kernel per run on the CPU pool)")
+ap.add_argument("--only-model", choices=["fsl", "erm"], help="NUAA: run one model only")
 ap.add_argument("--data", help="private Kaggle dataset owner/slug with the prepared OCIM root")
 a = ap.parse_args()
 out = Path(a.out)
@@ -56,7 +58,7 @@ elif a.demo_check:
 elif a.nuaa:
     nid = (ROOT / "seminar2/data/.nuaa_drive_id").read_text().strip()
     body = (Path(__file__).parent / "nuaa_main.py").read_text()
-    head = f"NUAA_ID = {nid!r}\n"
+    head = f"NUAA_ID = {nid!r}\nONLY_SEED = {a.only_seed!r}\nONLY_MODEL = {a.only_model!r}\nCPU = {a.cpu!r}\n"
 elif a.protocol:
     assert a.data, "--data is required with --protocol"
     body = (Path(__file__).parent / "full_main.py").read_text()
