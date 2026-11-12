@@ -1,0 +1,1147 @@
+{
+ "frames_per_video": 8,
+ "pip": 0,
+ "items": [
+  {
+   "file": "datasets/tapakah68/anti-spoofing/cut-out printouts/0001e96803--6228928cb608822f9f53589e.mp4",
+   "type": "print_cutout",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--6228928cb608822f9f53589e",
+   "n_faces": 8,
+   "score": 0.42058910243213177
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/cut-out printouts/0001e96803--62294efac72a824e5bb369f3.mp4",
+   "type": "print_cutout",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--62294efac72a824e5bb369f3",
+   "n_faces": 8,
+   "score": 0.012533892266219482
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/cut-out printouts/0001e96803--623955e76e1ee5175569a12b.mp4",
+   "type": "print_cutout",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--623955e76e1ee5175569a12b",
+   "n_faces": 6,
+   "score": 0.22317659358183542
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/cut-out printouts/0001e96803--6239bb2420237d576aade0ea.mp4",
+   "type": "print_cutout",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--6239bb2420237d576aade0ea",
+   "n_faces": 8,
+   "score": 0.056478323735063896
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/cut-out printouts/0001e96803--6239cf6720237d576aafbe45.mp4",
+   "type": "print_cutout",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--6239cf6720237d576aafbe45",
+   "n_faces": 8,
+   "score": 0.0019842754263663664
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/cut-out printouts/0001e96803--624508e961974a65884d9fd3.mp4",
+   "type": "print_cutout",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--624508e961974a65884d9fd3",
+   "n_faces": 7,
+   "score": 0.08748213807120919
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/cut-out printouts/0001e96803--62457bc94ff454214e8af551.mp4",
+   "type": "print_cutout",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--62457bc94ff454214e8af551",
+   "n_faces": 8,
+   "score": 0.005542042667912028
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/cut-out printouts/0001e96803--625473b64949293a58c89e41.mp4",
+   "type": "print_cutout",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--625473b64949293a58c89e41",
+   "n_faces": 8,
+   "score": 0.2989104650914669
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/cut-out printouts/0001e96803--62663cf6d21d14509973bcb4.mp4",
+   "type": "print_cutout",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--62663cf6d21d14509973bcb4",
+   "n_faces": 8,
+   "score": 0.0016642014088574797
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/live_selfie/0001e96803--6228928cb608822f9f53589e__Xiaomi redmi note 9 pro.jpg",
+   "type": "live",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--6228928cb608822f9f53589e_selfie",
+   "n_faces": 1,
+   "score": 0.07553526014089584
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/live_selfie/0001e96803--62294efac72a824e5bb369f3__Xiaomi note 10s.jpg",
+   "type": "live",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--62294efac72a824e5bb369f3_selfie",
+   "n_faces": 1,
+   "score": 0.9880814552307129
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/live_selfie/0001e96803--623955e76e1ee5175569a12b__HONOR 10I .jpg",
+   "type": "live",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--623955e76e1ee5175569a12b_selfie",
+   "n_faces": 1,
+   "score": 0.042781274765729904
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/live_selfie/0001e96803--6239bb2420237d576aade0ea__Moto G30.jpg",
+   "type": "live",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--6239bb2420237d576aade0ea_selfie",
+   "n_faces": 1,
+   "score": 0.015416212379932404
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/live_selfie/0001e96803--6239cf6720237d576aafbe45__Samsung Galaxy a22.jpg",
+   "type": "live",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--6239cf6720237d576aafbe45_selfie",
+   "n_faces": 1,
+   "score": 0.00010887635289691389
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/live_selfie/0001e96803--624508e961974a65884d9fd3__Redmi note 9.jpg",
+   "type": "live",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--624508e961974a65884d9fd3_selfie",
+   "n_faces": 1,
+   "score": 0.14055967330932617
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/live_selfie/0001e96803--62457bc94ff454214e8af551__Infinix note 11.jpg",
+   "type": "live",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--62457bc94ff454214e8af551_selfie",
+   "n_faces": 1,
+   "score": 0.00030687733669765294
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/live_selfie/0001e96803--625473b64949293a58c89e41__Oppo a5s.jpg",
+   "type": "live",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--625473b64949293a58c89e41_selfie",
+   "n_faces": 1,
+   "score": 9.48939923546277e-05
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/live_selfie/0001e96803--62663cf6d21d14509973bcb4__Poco x3.jpg",
+   "type": "live",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--62663cf6d21d14509973bcb4_selfie",
+   "n_faces": 1,
+   "score": 0.0021154778078198433
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/live_video/0001e96803--6228928cb608822f9f53589e__Xiaomi redmi note 9 pro.mp4",
+   "type": "live",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--6228928cb608822f9f53589e_video",
+   "n_faces": 8,
+   "score": 0.056069495622068644
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/live_video/0001e96803--62294efac72a824e5bb369f3__Xiaomi note 10s.mp4",
+   "type": "live",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--62294efac72a824e5bb369f3_video",
+   "n_faces": 8,
+   "score": 0.8919001072645187
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/live_video/0001e96803--623955e76e1ee5175569a12b__HONOR 10I .mp4",
+   "type": "live",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--623955e76e1ee5175569a12b_video",
+   "n_faces": 8,
+   "score": 0.04493296379223466
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/live_video/0001e96803--6239bb2420237d576aade0ea__Moto G30.mp4",
+   "type": "live",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--6239bb2420237d576aade0ea_video",
+   "n_faces": 8,
+   "score": 0.012544160534162074
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/live_video/0001e96803--6239cf6720237d576aafbe45__Samsung Galaxy a22.mp4",
+   "type": "live",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--6239cf6720237d576aafbe45_video",
+   "n_faces": 6,
+   "score": 1.7745310894194215e-05
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/live_video/0001e96803--624508e961974a65884d9fd3__Redmi note 9.mp4",
+   "type": "live",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--624508e961974a65884d9fd3_video",
+   "n_faces": 8,
+   "score": 0.3153907060914207
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/live_video/0001e96803--62457bc94ff454214e8af551__Infinix note 11.mp4",
+   "type": "live",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--62457bc94ff454214e8af551_video",
+   "n_faces": 8,
+   "score": 0.0004426133523338649
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/live_video/0001e96803--625473b64949293a58c89e41__Oppo a5s.mp4",
+   "type": "live",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--625473b64949293a58c89e41_video",
+   "n_faces": 8,
+   "score": 0.0005019004329369636
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/live_video/0001e96803--62663cf6d21d14509973bcb4__Poco x3.mp4",
+   "type": "live",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--62663cf6d21d14509973bcb4_video",
+   "n_faces": 8,
+   "score": 0.0011667848193610553
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/printouts/0001e96803--6228928cb608822f9f53589e.mp4",
+   "type": "print_a4",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--6228928cb608822f9f53589e",
+   "n_faces": 8,
+   "score": 0.9965162202715874
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/printouts/0001e96803--62294efac72a824e5bb369f3.mp4",
+   "type": "print_a4",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--62294efac72a824e5bb369f3",
+   "n_faces": 7,
+   "score": 0.9726606862885612
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/printouts/0001e96803--623955e76e1ee5175569a12b.mp4",
+   "type": "print_a4",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--623955e76e1ee5175569a12b",
+   "n_faces": 5,
+   "score": 0.4650742635130882
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/printouts/0001e96803--6239bb2420237d576aade0ea.mp4",
+   "type": "print_a4",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--6239bb2420237d576aade0ea",
+   "n_faces": 8,
+   "score": 0.718098368961364
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/printouts/0001e96803--6239cf6720237d576aafbe45.mp4",
+   "type": "print_a4",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--6239cf6720237d576aafbe45",
+   "n_faces": 3,
+   "score": 0.055269620924567185
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/printouts/0001e96803--624508e961974a65884d9fd3.mp4",
+   "type": "print_a4",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--624508e961974a65884d9fd3",
+   "n_faces": 8,
+   "score": 0.6862242721254006
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/printouts/0001e96803--62457bc94ff454214e8af551.mp4",
+   "type": "print_a4",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--62457bc94ff454214e8af551",
+   "n_faces": 8,
+   "score": 0.046731830152566545
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/printouts/0001e96803--625473b64949293a58c89e41.mp4",
+   "type": "print_a4",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--625473b64949293a58c89e41",
+   "n_faces": 8,
+   "score": 0.8060618601739407
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/printouts/0001e96803--62663cf6d21d14509973bcb4.mp4",
+   "type": "print_a4",
+   "source": "unidata_antispoofing",
+   "id": "0001e96803--62663cf6d21d14509973bcb4",
+   "n_faces": 8,
+   "score": 0.08018342987634242
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/replay/0001ffba3c--62880080572a894c5df8f427__Samsung Galaxy J2 Core __Samsung Galaxy A22.mp4",
+   "type": "replay_screen",
+   "source": "unidata_antispoofing",
+   "id": "0001ffba3c--62880080572a894c5df8f427",
+   "n_faces": 8,
+   "score": 0.8263163194060326
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/replay/0001ffba3c--6289196875a5cf63cd0cb302__Samsung galaxy s20 __IPhone 6s plus.mp4",
+   "type": "replay_screen",
+   "source": "unidata_antispoofing",
+   "id": "0001ffba3c--6289196875a5cf63cd0cb302",
+   "n_faces": 5,
+   "score": 0.0016257434122962876
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/replay/0001ffba3c--628a68b5180bc205cf8704d2__Vivo y10__Honor 10 lite.mp4",
+   "type": "replay_screen",
+   "source": "unidata_antispoofing",
+   "id": "0001ffba3c--628a68b5180bc205cf8704d2",
+   "n_faces": 8,
+   "score": 0.4404256480920594
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/replay/0001ffba3c--628c9dbb2579312f1ac7ee6f__-  20__- 22.mp4",
+   "type": "replay_screen",
+   "source": "unidata_antispoofing",
+   "id": "0001ffba3c--628c9dbb2579312f1ac7ee6f",
+   "n_faces": 8,
+   "score": 0.16294590389588848
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/replay/0001ffba3c--628e621c6789b1401e3cb184__Honor 50__Samsung note 9.mp4",
+   "type": "replay_screen",
+   "source": "unidata_antispoofing",
+   "id": "0001ffba3c--628e621c6789b1401e3cb184",
+   "n_faces": 7,
+   "score": 0.00018788786344105444
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/replay/0001ffba3c--628f8595ab45cb7cba7116fd__iPhone 12 PRO__iPhone X.MOV",
+   "type": "replay_screen",
+   "source": "unidata_antispoofing",
+   "id": "0001ffba3c--628f8595ab45cb7cba7116fd",
+   "n_faces": 8,
+   "score": 0.0024740927401580848
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/replay/0001ffba3c--629066494796d7421dad66b7__iPhone xr __iPhone 6s.MOV",
+   "type": "replay_screen",
+   "source": "unidata_antispoofing",
+   "id": "0001ffba3c--629066494796d7421dad66b7",
+   "n_faces": 6,
+   "score": 7.557414903658355e-06
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/replay/0001ffba3c--6295ba1f8753764e91dcf5df__Poco X3 Pro__Tecno Pouvoir 4.mp4",
+   "type": "replay_screen",
+   "source": "unidata_antispoofing",
+   "id": "0001ffba3c--6295ba1f8753764e91dcf5df",
+   "n_faces": 8,
+   "score": 0.1939125979988603
+  },
+  {
+   "file": "datasets/tapakah68/anti-spoofing/replay/0001ffba3c--62960f430bd50b2755f74916__Galaxy M31__M2003J15SG.mp4",
+   "type": "replay_screen",
+   "source": "unidata_antispoofing",
+   "id": "0001ffba3c--62960f430bd50b2755f74916",
+   "n_faces": 8,
+   "score": 0.8681179471313953
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621ea6adb419e86592d408c5/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621ea6adb419e86592d408c5_selfie",
+   "n_faces": 1,
+   "score": 0.06308566778898239
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621ea6adb419e86592d408c5/live_video.mp4",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621ea6adb419e86592d408c5_video",
+   "n_faces": 8,
+   "score": 0.09900142042897642
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621ea6b1e2c5d221d5131267/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621ea6b1e2c5d221d5131267_selfie",
+   "n_faces": 1,
+   "score": 0.00012115784193156287
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621ea6b1e2c5d221d5131267/live_video.MOV",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621ea6b1e2c5d221d5131267_video",
+   "n_faces": 8,
+   "score": 7.2386056558571e-05
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621ea6ba1185323cad2532b0/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621ea6ba1185323cad2532b0_selfie",
+   "n_faces": 1,
+   "score": 0.005479742307215929
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621ea6ba1185323cad2532b0/live_video.mp4",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621ea6ba1185323cad2532b0_video",
+   "n_faces": 7,
+   "score": 0.005433199045780514
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621ea6c1b99da7739f2be705/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621ea6c1b99da7739f2be705_selfie",
+   "n_faces": 1,
+   "score": 0.04884521663188934
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621ea6c1b99da7739f2be705/live_video.MOV",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621ea6c1b99da7739f2be705_video",
+   "n_faces": 8,
+   "score": 0.008131207345286384
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621ea6f51185323cad2533b8/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621ea6f51185323cad2533b8_selfie",
+   "n_faces": 1,
+   "score": 0.031628552824258804
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621ea6f51185323cad2533b8/live_video.mp4",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621ea6f51185323cad2533b8_video",
+   "n_faces": 8,
+   "score": 0.5687184929847717
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621f73fc7c3ae23005b89f74/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621f73fc7c3ae23005b89f74_selfie",
+   "n_faces": 1,
+   "score": 0.013079497031867504
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621f73fc7c3ae23005b89f74/live_video.MOV",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621f73fc7c3ae23005b89f74_video",
+   "n_faces": 8,
+   "score": 0.001294585395953618
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621f74a85af9d379642ce38f/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621f74a85af9d379642ce38f_selfie",
+   "n_faces": 1,
+   "score": 0.0004356189165264368
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621f74a85af9d379642ce38f/live_video.MOV",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621f74a85af9d379642ce38f_video",
+   "n_faces": 8,
+   "score": 0.0002379907000431558
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621f74f67610eb59dffc6431/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621f74f67610eb59dffc6431_selfie",
+   "n_faces": 1,
+   "score": 0.024810506030917168
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621f74f67610eb59dffc6431/live_video.MOV",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621f74f67610eb59dffc6431_video",
+   "n_faces": 8,
+   "score": 0.0007806738776707789
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621f75430eecea22af1df23e/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621f75430eecea22af1df23e_selfie",
+   "n_faces": 1,
+   "score": 0.0008580621215514839
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621f75430eecea22af1df23e/live_video.mp4",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621f75430eecea22af1df23e_video",
+   "n_faces": 8,
+   "score": 0.006503946264274418
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621f75587c3ae23005b8adf1/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621f75587c3ae23005b8adf1_selfie",
+   "n_faces": 1,
+   "score": 0.002636391669511795
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621f75587c3ae23005b8adf1/live_video.mp4",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621f75587c3ae23005b8adf1_video",
+   "n_faces": 8,
+   "score": 0.13470253336708993
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621f755e459d001ed834cbb5/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621f755e459d001ed834cbb5_selfie",
+   "n_faces": 1,
+   "score": 0.0011278559686616063
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621f755e459d001ed834cbb5/live_video.mp4",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621f755e459d001ed834cbb5_video",
+   "n_faces": 8,
+   "score": 0.0035808296379400417
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621f75c97610eb59dffc7030/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621f75c97610eb59dffc7030_selfie",
+   "n_faces": 1,
+   "score": 0.007936334237456322
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621f75c97610eb59dffc7030/live_video.mp4",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621f75c97610eb59dffc7030_video",
+   "n_faces": 7,
+   "score": 0.020595926957737123
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621f762b779c5d6618c34920/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621f762b779c5d6618c34920_selfie",
+   "n_faces": 1,
+   "score": 0.8032917380332947
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621f762b779c5d6618c34920/live_video.mp4",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621f762b779c5d6618c34920_video",
+   "n_faces": 8,
+   "score": 0.7142461948096752
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621f7640ae84134bae50c875/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621f7640ae84134bae50c875_selfie",
+   "n_faces": 1,
+   "score": 5.9254918596707284e-05
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621f7640ae84134bae50c875/live_video.mp4",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621f7640ae84134bae50c875_video",
+   "n_faces": 8,
+   "score": 4.6950754722274723e-05
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621f7647009671488f39cca2/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621f7647009671488f39cca2_selfie",
+   "n_faces": 1,
+   "score": 0.002135966205969453
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--621f7647009671488f39cca2/live_video.mp4",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--621f7647009671488f39cca2_video",
+   "n_faces": 8,
+   "score": 0.0010274303604091983
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--62209b0f1e149a2c4be3130c/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--62209b0f1e149a2c4be3130c_selfie",
+   "n_faces": 1,
+   "score": 0.0023693463299423456
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--62209b0f1e149a2c4be3130c/live_video.mp4",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--62209b0f1e149a2c4be3130c_video",
+   "n_faces": 8,
+   "score": 0.0017736060872266535
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--6221e1a899d6fe4e24ba05ec/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--6221e1a899d6fe4e24ba05ec_selfie",
+   "n_faces": 1,
+   "score": 0.01969432458281517
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--6221e1a899d6fe4e24ba05ec/live_video.3gp",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--6221e1a899d6fe4e24ba05ec_video",
+   "n_faces": 7,
+   "score": 0.012103618991594496
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--62294d1373a36d72fbbb4548/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--62294d1373a36d72fbbb4548_selfie",
+   "n_faces": 1,
+   "score": 0.0011715830769389868
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--62294d1373a36d72fbbb4548/live_video.mp4",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--62294d1373a36d72fbbb4548_video",
+   "n_faces": 8,
+   "score": 0.0006702386526740156
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--622e5d6b21965b1ff1380c0e/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--622e5d6b21965b1ff1380c0e_selfie",
+   "n_faces": 1,
+   "score": 0.18850843608379364
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--622e5d6b21965b1ff1380c0e/live_video.mp4",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--622e5d6b21965b1ff1380c0e_video",
+   "n_faces": 8,
+   "score": 0.3090786880347878
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--6238f1fa0478c01e4272b19c/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--6238f1fa0478c01e4272b19c_selfie",
+   "n_faces": 1,
+   "score": 0.08808185160160065
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--6238f1fa0478c01e4272b19c/live_video.MOV",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--6238f1fa0478c01e4272b19c_video",
+   "n_faces": 8,
+   "score": 0.16458164248615503
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--623a074bb0675269bc1442ae/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--623a074bb0675269bc1442ae_selfie",
+   "n_faces": 1,
+   "score": 0.003094017505645752
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--623a074bb0675269bc1442ae/live_video.mp4",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--623a074bb0675269bc1442ae_video",
+   "n_faces": 7,
+   "score": 0.004536663539641138
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--62421a6b74c10315675b9eb3/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--62421a6b74c10315675b9eb3_selfie",
+   "n_faces": 1,
+   "score": 0.0015614638105034828
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--62421a6b74c10315675b9eb3/live_video.MOV",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--62421a6b74c10315675b9eb3_video",
+   "n_faces": 8,
+   "score": 0.0009708594552648719
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--62429a307e1d23128a3b43cd/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--62429a307e1d23128a3b43cd_selfie",
+   "n_faces": 1,
+   "score": 0.04146788269281387
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--62429a307e1d23128a3b43cd/live_video.mp4",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--62429a307e1d23128a3b43cd_video",
+   "n_faces": 7,
+   "score": 0.0008957704308808648
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--624324023caf6971024bd220/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--624324023caf6971024bd220_selfie",
+   "n_faces": 1,
+   "score": 0.0029248192440718412
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--624324023caf6971024bd220/live_video.mp4",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--624324023caf6971024bd220_video",
+   "n_faces": 7,
+   "score": 0.003908119447130177
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--624c537a6c319c28fbd30808/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--624c537a6c319c28fbd30808_selfie",
+   "n_faces": 1,
+   "score": 0.1043417751789093
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--624c537a6c319c28fbd30808/live_video.mp4",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--624c537a6c319c28fbd30808_video",
+   "n_faces": 8,
+   "score": 0.04552720516221598
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--6266a9012065600057a7394e/live_selfie.jpg",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--6266a9012065600057a7394e_selfie",
+   "n_faces": 1,
+   "score": 0.0024086839985102415
+  },
+  {
+   "file": "datasets/trainingdatapro/anti-spoofing-live/samples/0001e96803--6266a9012065600057a7394e/live_video.mp4",
+   "type": "live",
+   "source": "unidata_live",
+   "id": "0001e96803--6266a9012065600057a7394e_video",
+   "n_faces": 7,
+   "score": 0.0017932337359525263
+  },
+  {
+   "file": "datasets/tapakah68/monitors-replay-attacks-dataset/attacks/0.mp4",
+   "type": "replay_screen",
+   "source": "unidata_monitors",
+   "id": "0.mp4",
+   "n_faces": 8,
+   "score": 0.41008139168843627
+  },
+  {
+   "file": "datasets/tapakah68/monitors-replay-attacks-dataset/attacks/1.mp4",
+   "type": "replay_screen",
+   "source": "unidata_monitors",
+   "id": "1.mp4",
+   "n_faces": 6,
+   "score": 0.9030189315478007
+  },
+  {
+   "file": "datasets/tapakah68/monitors-replay-attacks-dataset/attacks/2.MOV",
+   "type": "replay_screen",
+   "source": "unidata_monitors",
+   "id": "2.MOV",
+   "n_faces": 8,
+   "score": 0.9437881857156754
+  },
+  {
+   "file": "datasets/tapakah68/monitors-replay-attacks-dataset/attacks/3.mp4",
+   "type": "replay_screen",
+   "source": "unidata_monitors",
+   "id": "3.mp4",
+   "n_faces": 7,
+   "score": 0.0008628901954840071
+  },
+  {
+   "file": "datasets/tapakah68/monitors-replay-attacks-dataset/attacks/4.mp4",
+   "type": "replay_screen",
+   "source": "unidata_monitors",
+   "id": "4.mp4",
+   "n_faces": 3,
+   "score": 0.7469253838062286
+  },
+  {
+   "file": "datasets/tapakah68/monitors-replay-attacks-dataset/attacks/5.MOV",
+   "type": "replay_screen",
+   "source": "unidata_monitors",
+   "id": "5.MOV",
+   "n_faces": 7,
+   "score": 0.001299062624769119
+  },
+  {
+   "file": "datasets/tapakah68/monitors-replay-attacks-dataset/attacks/6.mp4",
+   "type": "replay_screen",
+   "source": "unidata_monitors",
+   "id": "6.mp4",
+   "n_faces": 8,
+   "score": 0.03071661449757812
+  },
+  {
+   "file": "datasets/tapakah68/monitors-replay-attacks-dataset/attacks/7.mp4",
+   "type": "replay_screen",
+   "source": "unidata_monitors",
+   "id": "7.mp4",
+   "n_faces": 7,
+   "score": 0.8294692294938224
+  },
+  {
+   "file": "datasets/tapakah68/monitors-replay-attacks-dataset/attacks/8.mp4",
+   "type": "replay_screen",
+   "source": "unidata_monitors",
+   "id": "8.mp4",
+   "n_faces": 7,
+   "score": 0.30846210602404817
+  },
+  {
+   "file": "datasets/tapakah68/monitors-replay-attacks-dataset/attacks/9.mp4",
+   "type": "replay_screen",
+   "source": "unidata_monitors",
+   "id": "9.mp4",
+   "n_faces": 8,
+   "score": 0.17823909467915655
+  },
+  {
+   "file": "datasets/axondata/liveness-detection-real-and-display-attacks-5k/Axon Labs Replay Display sample/Real/1.jpg",
+   "type": "live",
+   "source": "axon_replay",
+   "id": "1.jpg",
+   "n_faces": 1,
+   "score": 0.0015800235560163856
+  },
+  {
+   "file": "datasets/axondata/liveness-detection-real-and-display-attacks-5k/Axon Labs Replay Display sample/Real/2.jpg",
+   "type": "live",
+   "source": "axon_replay",
+   "id": "2.jpg",
+   "n_faces": 1,
+   "score": 0.0006292816251516342
+  },
+  {
+   "file": "datasets/axondata/liveness-detection-real-and-display-attacks-5k/Axon Labs Replay Display sample/Real/3.jpg",
+   "type": "live",
+   "source": "axon_replay",
+   "id": "3.jpg",
+   "n_faces": 1,
+   "score": 0.09119618684053421
+  },
+  {
+   "file": "datasets/axondata/liveness-detection-real-and-display-attacks-5k/Axon Labs Replay Display sample/Real/4.jpg",
+   "type": "live",
+   "source": "axon_replay",
+   "id": "4.jpg",
+   "n_faces": 1,
+   "score": 0.0017404973041266203
+  },
+  {
+   "file": "datasets/axondata/liveness-detection-real-and-display-attacks-5k/Axon Labs Replay Display sample/Real/5.jpg",
+   "type": "live",
+   "source": "axon_replay",
+   "id": "5.jpg",
+   "n_faces": 1,
+   "score": 0.0004785686614923179
+  },
+  {
+   "file": "datasets/axondata/liveness-detection-real-and-display-attacks-5k/Axon Labs Replay Display sample/Screen/20240823_194131.mp4",
+   "type": "replay_screen",
+   "source": "axon_replay",
+   "id": "20240823_194131.mp4",
+   "n_faces": 8,
+   "score": 0.0012868213816545904
+  },
+  {
+   "file": "datasets/axondata/liveness-detection-real-and-display-attacks-5k/Axon Labs Replay Display sample/Screen/20240823_194241.mp4",
+   "type": "replay_screen",
+   "source": "axon_replay",
+   "id": "20240823_194241.mp4",
+   "n_faces": 8,
+   "score": 0.000355755470081931
+  },
+  {
+   "file": "datasets/axondata/liveness-detection-real-and-display-attacks-5k/Axon Labs Replay Display sample/Screen/IMG_5915.MOV",
+   "type": "replay_screen",
+   "source": "axon_replay",
+   "id": "IMG_5915.MOV",
+   "n_faces": 8,
+   "score": 0.003534347575623542
+  },
+  {
+   "file": "datasets/axondata/liveness-detection-real-and-display-attacks-5k/Axon Labs Replay Display sample/Screen/IMG_5987.MOV",
+   "type": "replay_screen",
+   "source": "axon_replay",
+   "id": "IMG_5987.MOV",
+   "n_faces": 8,
+   "score": 0.0002174013261537766
+  },
+  {
+   "file": "datasets/axondata/liveness-detection-real-and-display-attacks-5k/Axon Labs Replay Display sample/Screen/VID_20240823_171603.mp4",
+   "type": "replay_screen",
+   "source": "axon_replay",
+   "id": "VID_20240823_171603.mp4",
+   "n_faces": 8,
+   "score": 0.0016944240742304828
+  },
+  {
+   "file": "datasets/axondata/3d-mannequin-dataset-for-liveness-detection/Mannequins dataset/Female/1.jpg",
+   "type": "mask_3d_mannequin",
+   "source": "axon_mannequin",
+   "id": "1.jpg",
+   "n_faces": 1,
+   "score": 2.211626679127221e-06
+  },
+  {
+   "file": "datasets/axondata/3d-mannequin-dataset-for-liveness-detection/Mannequins dataset/Female/10.jpg",
+   "type": "mask_3d_mannequin",
+   "source": "axon_mannequin",
+   "id": "10.jpg",
+   "n_faces": 1,
+   "score": 0.0012995314318686724
+  },
+  {
+   "file": "datasets/axondata/3d-mannequin-dataset-for-liveness-detection/Mannequins dataset/Female/2.jpg",
+   "type": "mask_3d_mannequin",
+   "source": "axon_mannequin",
+   "id": "2.jpg",
+   "n_faces": 1,
+   "score": 0.0001656573440413922
+  },
+  {
+   "file": "datasets/axondata/3d-mannequin-dataset-for-liveness-detection/Mannequins dataset/Female/3.jpg",
+   "type": "mask_3d_mannequin",
+   "source": "axon_mannequin",
+   "id": "3.jpg",
+   "n_faces": 1,
+   "score": 0.0003904149925801903
+  },
+  {
+   "file": "datasets/axondata/3d-mannequin-dataset-for-liveness-detection/Mannequins dataset/Female/4.jpg",
+   "type": "mask_3d_mannequin",
+   "source": "axon_mannequin",
+   "id": "4.jpg",
+   "n_faces": 1,
+   "score": 1.9178052752977237e-05
+  },
+  {
+   "file": "datasets/axondata/3d-mannequin-dataset-for-liveness-detection/Mannequins dataset/Female/5.jpg",
+   "type": "mask_3d_mannequin",
+   "source": "axon_mannequin",
+   "id": "5.jpg",
+   "n_faces": 1,
+   "score": 7.371925312327221e-05
+  },
+  {
+   "file": "datasets/axondata/3d-mannequin-dataset-for-liveness-detection/Mannequins dataset/Female/6.jpg",
+   "type": "mask_3d_mannequin",
+   "source": "axon_mannequin",
+   "id": "6.jpg",
+   "n_faces": 1,
+   "score": 3.215199103578925e-05
+  },
+  {
+   "file": "datasets/axondata/3d-mannequin-dataset-for-liveness-detection/Mannequins dataset/Female/7.jpg",
+   "type": "mask_3d_mannequin",
+   "source": "axon_mannequin",
+   "id": "7.jpg",
+   "n_faces": 1,
+   "score": 0.00020377524197101593
+  },
+  {
+   "file": "datasets/axondata/3d-mannequin-dataset-for-liveness-detection/Mannequins dataset/Female/8.jpg",
+   "type": "mask_3d_mannequin",
+   "source": "axon_mannequin",
+   "id": "8.jpg",
+   "n_faces": 1,
+   "score": 0.00019719799456652254
+  },
+  {
+   "file": "datasets/axondata/3d-mannequin-dataset-for-liveness-detection/Mannequins dataset/Female/9.jpg",
+   "type": "mask_3d_mannequin",
+   "source": "axon_mannequin",
+   "id": "9.jpg",
+   "n_faces": 1,
+   "score": 8.5243365901988e-05
+  },
+  {
+   "file": "datasets/axondata/3d-mannequin-dataset-for-liveness-detection/Mannequins dataset/Male/1.jpg",
+   "type": "mask_3d_mannequin",
+   "source": "axon_mannequin",
+   "id": "1.jpg",
+   "n_faces": 1,
+   "score": 6.682011007796973e-05
+  },
+  {
+   "file": "datasets/axondata/3d-mannequin-dataset-for-liveness-detection/Mannequins dataset/Male/10.jpg",
+   "type": "mask_3d_mannequin",
+   "source": "axon_mannequin",
+   "id": "10.jpg",
+   "n_faces": 1,
+   "score": 0.00010597142681945115
+  },
+  {
+   "file": "datasets/axondata/3d-mannequin-dataset-for-liveness-detection/Mannequins dataset/Male/2.jpg",
+   "type": "mask_3d_mannequin",
+   "source": "axon_mannequin",
+   "id": "2.jpg",
+   "n_faces": 1,
+   "score": 0.00012192936992505565
+  },
+  {
+   "file": "datasets/axondata/3d-mannequin-dataset-for-liveness-detection/Mannequins dataset/Male/3.jpg",
+   "type": "mask_3d_mannequin",
+   "source": "axon_mannequin",
+   "id": "3.jpg",
+   "n_faces": 1,
+   "score": 0.00033775169868022203
+  },
+  {
+   "file": "datasets/axondata/3d-mannequin-dataset-for-liveness-detection/Mannequins dataset/Male/4.jpg",
+   "type": "mask_3d_mannequin",
+   "source": "axon_mannequin",
+   "id": "4.jpg",
+   "n_faces": 1,
+   "score": 2.2043614080757834e-05
+  },
+  {
+   "file": "datasets/axondata/3d-mannequin-dataset-for-liveness-detection/Mannequins dataset/Male/5.jpg",
+   "type": "mask_3d_mannequin",
+   "source": "axon_mannequin",
+   "id": "5.jpg",
+   "n_faces": 1,
+   "score": 5.6599419622216374e-05
+  },
+  {
+   "file": "datasets/axondata/3d-mannequin-dataset-for-liveness-detection/Mannequins dataset/Male/6.jpg",
+   "type": "mask_3d_mannequin",
+   "source": "axon_mannequin",
+   "id": "6.jpg",
+   "n_faces": 1,
+   "score": 0.0003600644413381815
+  },
+  {
+   "file": "datasets/axondata/3d-mannequin-dataset-for-liveness-detection/Mannequins dataset/Male/7.jpg",
+   "type": "mask_3d_mannequin",
+   "source": "axon_mannequin",
+   "id": "7.jpg",
+   "n_faces": 1,
+   "score": 0.0002047158486675471
+  },
+  {
+   "file": "datasets/axondata/3d-mannequin-dataset-for-liveness-detection/Mannequins dataset/Male/8.jpg",
+   "type": "mask_3d_mannequin",
+   "source": "axon_mannequin",
+   "id": "8.jpg",
+   "n_faces": 1,
+   "score": 0.00017148713232018054
+  },
+  {
+   "file": "datasets/axondata/3d-mannequin-dataset-for-liveness-detection/Mannequins dataset/Male/9.jpg",
+   "type": "mask_3d_mannequin",
+   "source": "axon_mannequin",
+   "id": "9.jpg",
+   "n_faces": 1,
+   "score": 1.9782533854595385e-05
+  }
+ ],
+ "no_face": [],
+ "summary": {
+  "live": {
+   "n": 75,
+   "mean_score": 0.0833994692955761,
+   "bpcer@0.057": 0.22666666666666666,
+   "bpcer@0.5": 0.06666666666666667
+  },
+  "mask_3d_mannequin": {
+   "n": 20,
+   "mean_score": 0.00019681234449535622,
+   "apcer@0.057": 1.0,
+   "apcer@0.5": 1.0,
+   "auc_vs_live": 0.07666666666666667
+  },
+  "print_a4": {
+   "n": 9,
+   "mean_score": 0.5363133946986021,
+   "apcer@0.057": 0.2222222222222222,
+   "apcer@0.5": 0.4444444444444444,
+   "auc_vs_live": 0.9007407407407406
+  },
+  "print_cutout": {
+   "n": 9,
+   "mean_score": 0.1231512260756736,
+   "apcer@0.057": 0.5555555555555556,
+   "apcer@0.5": 1.0,
+   "auc_vs_live": 0.6888888888888889
+  },
+  "replay_screen": {
+   "n": 24,
+   "mean_score": 0.2856652224189908,
+   "apcer@0.057": 0.5,
+   "apcer@0.5": 0.75,
+   "auc_vs_live": 0.615
+  },
+  "all_attacks": {
+   "n": 62,
+   "apcer@0.057": 0.6290322580645161,
+   "apcer@0.5": 0.8225806451612904,
+   "auc_vs_live": 0.4935483870967742
+  },
+  "worst_apcer@0.057": 1.0,
+  "worst_apcer@0.5": 1.0
+ }
+}

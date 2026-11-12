@@ -29,6 +29,7 @@ ap.add_argument("--slug", default="biometrics-s2-smoke")
 ap.add_argument("--nuaa", action="store_true", help="open-data track on NUAA; reads the Drive id from seminar2/data/.nuaa_drive_id (gitignored)")
 ap.add_argument("--ckpt-dataset", help="private dataset owner/slug holding fsl_nuaa_best_s2022.bin (instead of the kernel output)")
 ap.add_argument("--cpu", action="store_true", help="CPU kernel (no GPU quota)")
+ap.add_argument("--crossdata", action="store_true", help="cross-dataset test on owner-published Kaggle samples (needs --ckpt-dataset)")
 ap.add_argument("--webui-check", action="store_true", help="end-to-end check of the custom web demo (needs --ckpt-dataset)")
 ap.add_argument("--demo-check", help="owner/slug of the NUAA kernel whose checkpoint is checked")
 ap.add_argument("--protocol", choices=["M", "C", "I", "O"], help="full run on real data for this target domain")
@@ -39,7 +40,12 @@ a = ap.parse_args()
 out = Path(a.out)
 out.mkdir(parents=True, exist_ok=True)
 bundle = {k: v.read_text() for k, v in FILES.items()}
-if a.webui_check:
+CROSS = ["tapakah68/anti-spoofing", "trainingdatapro/anti-spoofing-live", "tapakah68/monitors-replay-attacks-dataset",
+         "axondata/liveness-detection-real-and-display-attacks-5k", "axondata/3d-mannequin-dataset-for-liveness-detection"]
+if a.crossdata:
+    body = (Path(__file__).parent / "crossdata_main.py").read_text()
+    head = ""
+elif a.webui_check:
     nid = (ROOT / "seminar2/data/.nuaa_drive_id").read_text().strip()
     body = (Path(__file__).parent / "webui_check_main.py").read_text()
     head = f"NUAA_ID = {nid!r}\n"
@@ -61,6 +67,6 @@ else:
 (out / "kernel.py").write_text(head + "BUNDLE = " + json.dumps(bundle) + "\n\n" + body)
 meta = {"id": f"{a.owner}/{a.slug}", "title": a.slug, "code_file": "kernel.py", "language": "python",
         "kernel_type": "script", "is_private": True, "enable_gpu": not a.cpu, "enable_internet": True,
-        "dataset_sources": [a.data] if a.protocol else ([a.ckpt_dataset] if a.ckpt_dataset else []), "competition_sources": [], "kernel_sources": [a.demo_check] if (a.demo_check and not a.ckpt_dataset) else []}
+        "dataset_sources": [a.data] if a.protocol else ([a.ckpt_dataset] if a.ckpt_dataset else []) + (CROSS if a.crossdata else []), "competition_sources": [], "kernel_sources": [a.demo_check] if (a.demo_check and not a.ckpt_dataset) else []}
 (out / "kernel-metadata.json").write_text(json.dumps(meta))
 print("built", out / "kernel.py", len((out / "kernel.py").read_text()), "bytes")

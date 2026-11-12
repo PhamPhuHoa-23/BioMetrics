@@ -13,6 +13,26 @@ Ghi chú NUAA: một lần tra khác cho rằng NUAA cần ký thỏa thuận g�
 2026-11-11: link tải hiển thị công khai, trang không nhắc tới thỏa thuận, chữ ký hay email. Điều khoản chỉ là: dùng cho
 nghiên cứu, phi thương mại, không phát tán lại dữ liệu hay link, trích dẫn bài ECCV 2010.
 
+## Mẫu do chính công ty dữ liệu đăng trên Kaggle (dùng được, giấy phép rõ)
+
+| Bộ trên Kaggle | Chủ sở hữu | Giấy phép | Nội dung mẫu |
+|---|---|---|---|
+| `tapakah68/anti-spoofing` | Unidata | CC BY-NC-ND 4.0 | 9 người: selfie thật, video thật, video ảnh in A4, video ảnh cắt rời, video phát lại |
+| `trainingdatapro/anti-spoofing-live` | Unidata (TrainingData.pro) | CC BY-NC-ND 4.0 | khoảng 30 người: selfie thật + video thật, nhiều điện thoại |
+| `tapakah68/monitors-replay-attacks-dataset` | Unidata | CC BY-NC-ND 4.0 | 10 video phát lại trên màn hình máy tính |
+| `axondata/liveness-detection-real-and-display-attacks-5k` | Axon Labs | CC BY-NC 4.0 | 5 ảnh thật, 5 video phát lại trên màn hình |
+| `axondata/3d-mannequin-dataset-for-liveness-detection` | Axon Labs | CC BY-NC 4.0 | 20 ảnh mặt ma-nơ-canh 3D |
+
+Đây là bản mẫu của bộ dữ liệu thương mại, do chủ sở hữu tự đăng kèm giấy phép phi thương mại (khác bản cá nhân đăng lại).
+Quá nhỏ để huấn luyện, nhưng đủ làm **tập kiểm tra khác bộ dữ liệu, tách theo loại tấn công** (ISO/IEC 30107-3):
+`kaggle/crossdata_main.py`. Không phát tán lại dữ liệu (ND/NC); chỉ báo số liệu.
+
+## Có form, không phải ký (sinh viên tự xin được)
+
+**SynthASpoof** (Fraunhofer IGD, CVPRW 2023, https://github.com/meilfang/SynthASpoof): ảnh tổng hợp, CC BY-NC-SA 4.0,
+form với email trường. Dùng để huấn luyện. Hướng dẫn: `emails/07_SynthASpoof.md`.
+Zalo AI 2022 liveness: có link tải trực tiếp nhưng không ghi giấy phép, nên không dùng.
+
 ## Vân tay, mống mắt, tĩnh mạch (gần chương 20 hơn)
 
 Không bộ nào mở hoàn toàn. Dễ nhất là **LivDet Fingerprint** (2009 đến 2015): chỉ cần gửi email với tên, đơn vị,
