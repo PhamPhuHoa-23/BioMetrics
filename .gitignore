@@ -20,3 +20,8 @@ seminar2/results/**/*.png
 *.nav
 *.snm
 _ref/
+
+# third-party PDFs (copyright): keep local only, never publish
+docs/*.pdf
+!docs/Cao_Towards_Generalized_Face_Anti-Spoofing_from_a_Frequency_Shortcut_View_WACV_2025_paper.pdf
+docs/papers-for-figures/*.pdf

@@ -68,7 +68,7 @@ Seed: mã gốc cố định seed ở hai chỗ: `seed=2022` trong bộ đọc d
 
 ## Phân công Seminar 2 và khai báo AI
 
-Bảng phân công dưới đây là **bản đề xuất theo phần thuyết trình, nhóm xác nhận hoặc sửa trước khi nộp**; tỷ lệ chia đều
+Bảng phân công dưới đây chia theo phần thuyết trình, đã được nhóm xác nhận ngày 12/11/2026; tỷ lệ chia đều
 như Seminar 1. Mỗi người phải trả lời được câu hỏi vấn đáp về phần mình.
 
 | Thành viên | MSSV | Phần phụ trách (slide) | Tỷ lệ |
