@@ -1,0 +1,160 @@
+{
+ "protocol": "NUAA official split (train: client+imposter train lists, test: client+imposter test lists), per-image metrics",
+ "steps": 3000,
+ "val_every": 250,
+ "seeds": [
+  2022
+ ],
+ "fsl": [],
+ "erm": [
+  {
+   "model": "ERM ResNet-18",
+   "seed": 2022,
+   "steps": 3000,
+   "evals": [
+    {
+     "auc": 0.9199665466813557,
+     "hter": 0.16997436866761162,
+     "eer": 0.17010935601580096,
+     "step": 250
+    },
+    {
+     "auc": 0.9464250218473497,
+     "hter": 0.13457131023484442,
+     "eer": 0.1346988370077544,
+     "step": 500
+    },
+    {
+     "auc": 0.9470657277116502,
+     "hter": 0.13278621938466834,
+     "eer": 0.1327894462766256,
+     "step": 750
+    },
+    {
+     "auc": 0.9452191193920103,
+     "hter": 0.13536463518410996,
+     "eer": 0.13539316091000747,
+     "step": 1000
+    },
+    {
+     "auc": 0.9418216151374176,
+     "hter": 0.13894702744386472,
+     "eer": 0.13886478041911748,
+     "step": 1250
+    },
+    {
+     "auc": 0.953188974747737,
+     "hter": 0.12213804365256917,
+     "eer": 0.12220100676959611,
+     "step": 1500
+    },
+    {
+     "auc": 0.9578406815774205,
+     "hter": 0.11629953756830297,
+     "eer": 0.11629982153437063,
+     "step": 1750
+    },
+    {
+     "auc": 0.9546779143559109,
+     "hter": 0.11964641834089011,
+     "eer": 0.11959729213556311,
+     "step": 2000
+    },
+    {
+     "auc": 0.9479604803308798,
+     "hter": 0.1338399157972215,
+     "eer": 0.13384889946460474,
+     "step": 2250
+    },
+    {
+     "auc": 0.9592400684782627,
+     "hter": 0.10752280431682773,
+     "eer": 0.10605797604523248,
+     "step": 2500
+    },
+    {
+     "auc": 0.957595386153649,
+     "hter": 0.10999000850970148,
+     "eer": 0.1102239194597168,
+     "step": 2750
+    },
+    {
+     "auc": 0.9646028790485492,
+     "hter": 0.09618074353994288,
+     "eer": 0.09616386044043253,
+     "step": 3000
+    }
+   ],
+   "best_by_code_rule": {
+    "auc": 0.9646028790485492,
+    "hter": 0.09618074353994288,
+    "eer": 0.09616386044043253,
+    "step": 3000
+   },
+   "final": {
+    "auc": 0.9646028790485492,
+    "hter": 0.09618074353994288,
+    "eer": 0.09616386044043253,
+    "step": 3000
+   },
+   "train_min": 289.5
+  }
+ ],
+ "gpu": "/bin/sh: 1: nvidia-smi: not found",
+ "device": "cpu",
+ "pip": 0,
+ "commit": "6213c4e7cf932c2bedd27711bac0df6a0fa08afb",
+ "patch": [
+  "patched: engine/ocim_engine.py: 'out_dict = self.train_unidefense_model('",
+  "patched: engine/ocim_engine.py: 'path, tgt = self.train_iters[domain_idx].next()'",
+  "patched: main.py: '                        default=0,\\n                        h'",
+  "patched: dataset/abstract_dataset.py: 'readonly=True, max_readers=512)'"
+ ],
+ "cpu_patch": [
+  "engine/abstract_engine.py: torch.cuda.set_device(self.local_rank) x1",
+  "engine/ocim_engine.py: torch.device(\"cuda:\" + str(self.local_ra x2",
+  "engine/ocim_engine.py: torch.nn.SyncBatchNorm.convert_sync_batc x1",
+  "engine/ocim_engine.py: device_ids=[self.local_rank] x1",
+  "config_template/ocim/model_fsl.yml: backend: nccl x1"
+ ],
+ "data": [
+  "NUAA train client: 1743 images, missing 0",
+  "NUAA train imposter: 1748 images, missing 0",
+  "NUAA test client: 3362 images, missing 0",
+  "NUAA test imposter: 5761 images, missing 0"
+ ],
+ "wall_h": 4.84,
+ "config_data": "root: /kaggle/tmp/nuaa_ocim\n\nO_root: Oulu_NPU\nC_root: CASIA_database\nI_root: replayattack\nM_root: MSU-MFSD\n\nuse_lmdb: True\n\ntest_fpv: 10\n\n# # # # # dataset composition # # # # #\ntrain_dataset: [O]\ndev_dataset: [M]\ntest_dataset: [M]\n\n# # # # # training parameters # # # # #\nnum_steps: 3000\nlog_steps: 50\nval_steps: 250\n\n# # # # # transforms # # # # #\ntrain_transforms:\n  - name: \"RandomResizedCrop\"\n    params:\n      height: 256\n      width: 256\n      interpolation: 2 # INTER_CUBIC\n      p: 1.0\n      scale: [0.2, 1.0]\n  - name: \"HorizontalFlip\"\n    params:\n      p: 0.5\n  - name: \"Normalize\"\n    params:\n      mean: [0.5, 0.5, 0.5]\n      std: [0.5, 0.5, 0.5]\n\ndev_transforms:\n  - name: \"Resize\"\n    params:\n      height: 256\n      width: 256\n  - name: \"Normalize\"\n    params:\n      mean: [0.5, 0.5, 0.5]\n      std: [0.5, 0.5, 0.5]\n\ntest_transforms:\n  - name: \"Resize\"\n    params:\n      height: 256\n      width: 256\n  - name: \"Normalize\"\n    params:\n      mean: [0.5, 0.5, 0.5]\n      std: [0.5, 0.5, 0.5]\n",
+ "summary": {
+  "fsl": {
+   "best_by_code_rule": {},
+   "final": {}
+  },
+  "erm": {
+   "best_by_code_rule": {
+    "auc": [
+     96.46,
+     0.0,
+     1
+    ],
+    "hter": [
+     9.62,
+     0.0,
+     1
+    ]
+   },
+   "final": {
+    "auc": [
+     96.46,
+     0.0,
+     1
+    ],
+    "hter": [
+     9.62,
+     0.0,
+     1
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,107 @@
+{
+ "note": "per-image metrics on the official NUAA test list; code rule = eval with max(AUC-HTER) on the test set; final = step 3000; +- is the sample SD (n-1)",
+ "models": {
+  "fsl": {
+   "seeds": [
+    2024
+   ],
+   "per_seed": {
+    "2024": {
+     "best": {
+      "step": 1250,
+      "hter": 0.0618,
+      "auc": 0.9793
+     },
+     "final": {
+      "step": 3000,
+      "hter": 0.1298,
+      "auc": 0.9256
+     },
+     "mean_hter_all_evals": 10.13
+    }
+   },
+   "best_hter": [
+    6.18,
+    null
+   ],
+   "best_auc": [
+    97.93,
+    null
+   ],
+   "final_hter": [
+    12.98,
+    null
+   ],
+   "final_auc": [
+    92.56,
+    null
+   ],
+   "all_evals_hter": 10.13
+  },
+  "erm": {
+   "seeds": [
+    2022,
+    2023,
+    2024
+   ],
+   "per_seed": {
+    "2022": {
+     "best": {
+      "step": 3000,
+      "hter": 0.09618074353994288,
+      "auc": 0.9646028790485492
+     },
+     "final": {
+      "step": 3000,
+      "hter": 0.09618074353994288,
+      "auc": 0.9646028790485492
+     },
+     "mean_hter_all_evals": 12.64
+    },
+    "2023": {
+     "best": {
+      "step": 1000,
+      "hter": 0.06816577055445026,
+      "auc": 0.9800602855711665
+     },
+     "final": {
+      "step": 3000,
+      "hter": 0.13465810072260698,
+      "auc": 0.9381906387914138
+     },
+     "mean_hter_all_evals": 10.45
+    },
+    "2024": {
+     "best": {
+      "step": 500,
+      "hter": 0.10163501713763629,
+      "auc": 0.9476638644164266
+     },
+     "final": {
+      "step": 3000,
+      "hter": 0.3619516232609246,
+      "auc": 0.7223415598599828
+     },
+     "mean_hter_all_evals": 27.64
+    }
+   },
+   "best_hter": [
+    8.87,
+    1.8
+   ],
+   "best_auc": [
+    96.41,
+    1.62
+   ],
+   "final_hter": [
+    19.76,
+    14.36
+   ],
+   "final_auc": [
+    87.5,
+    13.29
+   ],
+   "all_evals_hter": 16.91
+  }
+ }
+}
