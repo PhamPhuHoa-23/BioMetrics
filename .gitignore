@@ -17,3 +17,5 @@ seminar2/data/.nuaa_drive_id
 seminar2/results/**/*.bin
 seminar2/results/**/*.jpg
 seminar2/results/**/*.png
+*.nav
+*.snm

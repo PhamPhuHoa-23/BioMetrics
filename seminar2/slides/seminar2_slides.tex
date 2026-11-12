@@ -1,0 +1,303 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme[progressbar=frametitle,numbering=fraction]{metropolis}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\renewcommand{\sfdefault}{uhv}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\input{numbers.tex}
+
+\definecolor{ink}{HTML}{1F2937}
+\definecolor{live}{HTML}{0E9F6E}
+\definecolor{spoof}{HTML}{E11D48}
+\definecolor{accent}{HTML}{3B5BFD}
+\definecolor{soft}{HTML}{EEF2F7}
+\setbeamercolor{frametitle}{bg=ink,fg=white}
+\setbeamercolor{progress bar}{fg=accent,bg=soft}
+\setbeamercolor{alerted text}{fg=spoof}
+\setbeamercolor{example text}{fg=live}
+\newcommand{\paperpdf}{../../docs/Cao_Towards_Generalized_Face_Anti-Spoofing_from_a_Frequency_Shortcut_View_WACV_2025_paper.pdf}
+\newcommand{\src}[1]{\par\vfill{\scriptsize\color{gray}Nguồn: #1}}
+\tikzset{
+  box/.style={draw=ink!40,fill=soft,rounded corners=4pt,align=center,minimum height=9mm,inner sep=4pt,font=\small},
+  done/.style={box,draw=live,fill=live!10},
+  fail/.style={box,draw=spoof,fill=spoof!10},
+  now/.style={box,draw=accent,fill=accent!10,line width=1pt},
+  arr/.style={-{Stealth[length=2.5mm]},thick,ink!60},
+}
+
+\title{Tái lập FSL: chống giả mạo khuôn mặt từ góc nhìn đường tắt tần số}
+\subtitle{Seminar 2 · Môn Sinh trắc học}
+\author{\small Nhóm 01: Phạm Phú Hòa · Huỳnh Trung Kiệt · Đào Sỹ Duy Minh · Trần Chí Nguyên · Nguyễn Lâm Phú Quý}
+\institute{\footnotesize Khoa Công nghệ Thông tin, Trường ĐH Khoa học Tự nhiên, ĐHQG-HCM}
+\date{Bài báo: Cao và Ma, WACV 2025 · Chương 20: \textit{Spoof Detection Schemes}}
+
+\begin{document}
+\maketitle
+
+% 1 -------------------------------------------------------------
+\begin{frame}{Một tấm ảnh in có thể mở khóa điện thoại không?}
+\begin{columns}[T]
+\column{.55\textwidth}
+\centering
+\begin{tikzpicture}[font=\small]
+  \node[box,minimum width=22mm,minimum height=16mm] (cam) at (0,0) {Camera\\điện thoại};
+  \node[done,minimum width=26mm] (live) at (-2.2,-2.6) {Người thật\\đứng trước camera};
+  \node[fail,minimum width=26mm] (spf) at (2.2,-2.6) {Ảnh in, video\\phát lại, mặt nạ};
+  \draw[arr] (live) -- (cam); \draw[arr] (spf) -- (cam);
+  \node[box,minimum width=40mm] (dec) at (0,2.1) {Bộ chống giả mạo:\\\textbf{thật} hay \textbf{giả}?};
+  \draw[arr] (cam) -- (dec);
+\end{tikzpicture}
+\column{.45\textwidth}
+\begin{itemize}
+  \item \textbf{Tấn công trình diễn}: đưa vật giả lên trước cảm biến thay cho mặt thật.
+  \item Rẻ, không cần phá phần mềm: chỉ cần một tấm ảnh.
+  \item Bộ chống giả mạo phải đúng cả khi gặp \alert{camera mới} và \alert{kiểu tấn công mới}.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% 2 -------------------------------------------------------------
+\begin{frame}{Chương 20 để ngỏ đúng câu hỏi đó}
+\begin{itemize}
+  \item Chương sách (2008) chống giả mạo bằng \textbf{dấu hiệu do người chọn}: phổ Fourier của ảnh in, cảm biến đa phổ đọc lớp da bên dưới.
+  \item Hai cảnh báo của chương:
+  \begin{enumerate}
+    \item Phần kết hỏi: các cách này có chống được \alert{kiểu tấn công hoàn toàn mới} không?
+    \item Một đường ROC \alert{gộp mọi vật giả} có thể che đi một vật liệu vẫn qua mặt được hệ thống.
+  \end{enumerate}
+  \item Bài báo năm 2025 học dấu hiệu từ dữ liệu và nhắm đúng câu hỏi 1: \textbf{tổng quát hóa sang miền chưa gặp}.
+  \item Seminar 2 kiểm cả hai cảnh báo trên mô hình nhóm tự huấn luyện lại.
+\end{itemize}
+\end{frame}
+
+% 3 -------------------------------------------------------------
+\begin{frame}{Ý tưởng bài báo: mô hình cũ chỉ nhìn một dải tần hẹp}
+\begin{columns}[c]
+\column{.58\textwidth}
+\includegraphics[page=4,trim=306.0bp 609.2bp 47.4bp 66.6bp,clip,width=\linewidth]{\paperpdf}
+\column{.42\textwidth}
+\begin{itemize}\small
+  \item \textbf{Đường tắt} (shortcut): quy tắc dễ học, đúng trên dữ liệu huấn luyện, sai ở nơi khác.
+  \item Đo bằng cách bỏ từng tần số: các phương pháp cũ chỉ cần 4\% đến 26\% số tần số để đạt 90\% AUC trên miền nguồn.
+  \item Giả thuyết: nhìn \textbf{rộng hơn} trên phổ thì tổng quát hóa tốt hơn.
+\end{itemize}
+\end{columns}
+\src{Hình 3, Cao và Ma (WACV 2025). R: tỷ lệ tần số trội; A: AUC miền đích.}
+\end{frame}
+
+% 4 -------------------------------------------------------------
+\begin{frame}{Phương pháp FSL: ba thành phần chống đường tắt}
+\centering
+\includegraphics[page=3,trim=67.3bp 526.7bp 67.3bp 67.3bp,clip,width=.72\textwidth]{\paperpdf}
+\vspace{1mm}
+\begin{columns}[T]
+\column{.33\textwidth}\small\textbf{(a) Tái tạo tần số}: bộ giải mã tái tạo phổ ảnh xám, buộc đặc trưng giữ đủ tần số.
+\column{.33\textwidth}\small\textbf{(b) DFM}: che dải tần mà mô hình đang dựa vào nhiều nhất, chỉ khi huấn luyện.
+\column{.33\textwidth}\small\textbf{(c) SIM}: giảm trọng số kênh mang nhiều thông tin phong cách của từng miền.
+\end{columns}
+\src{Hình 2, Cao và Ma (WACV 2025).}
+\end{frame}
+
+% 5 -------------------------------------------------------------
+\begin{frame}{Ba điều nhóm tìm ra}
+\begin{enumerate}
+  \item \textbf{Mã công khai không chạy được như phát hành.} Nhóm vá 4 chỗ, chứng minh bằng chạy thật; và mã lệch bài báo ở 5 điểm, trong đó cách chấm điểm làm con số lạc quan.
+  \item \textbf{Trên dữ liệu mở NUAA, chưa đủ bằng chứng FSL hơn ResNet-18 thường:} chọn checkpoint theo mã thì FSL thắng (HTER \nuaaFslBestHter\% so với \nuaaErmBestHter\%), nhưng ở bước cuối hai bên ngang nhau (\nuaaFslFinalHter\% so với \nuaaErmFinalHter\%).
+  \item \textbf{Sang camera và kiểu tấn công mới, mô hình gần như đoán bừa:} AUC gộp \cdAllAuc; ảnh in A4 vẫn bắt được (AUC \cdPrintAAuc), nhưng mặt ma-nơ-canh 3D \alert{lọt qua \cdMannequinApcer\%}. Đúng hai cảnh báo của chương 20.
+\end{enumerate}
+\end{frame}
+
+% 6-8 build: reproduction journey -------------------------------
+\newcommand{\journey}[6]{%
+\begin{tikzpicture}[node distance=5mm and 6mm,scale=.9,every node/.style={transform shape}]
+  \node[#1,minimum width=34mm] (s1) {\textbf{1} Chạy mã gốc\\như phát hành};
+  \node[#2,minimum width=34mm,right=of s1] (s2) {\textbf{2} Chỉ sửa lỗi\\môi trường};
+  \node[#3,minimum width=34mm,right=of s2] (s3) {\textbf{3} Vá đủ 4 chỗ};
+  \draw[arr] (s1) -- (s2); \draw[arr] (s2) -- (s3);
+  \node[#4,minimum width=34mm,below=of s1,font=\scriptsize] (r1) {\texttt{iterator.next()} không còn\\trong PyTorch mới};
+  \node[#5,minimum width=34mm,below=of s2,font=\scriptsize] (r2) {\texttt{TypeError}: engine gọi\\nhầm hàm huấn luyện};
+  \node[#6,minimum width=34mm,below=of s3,font=\scriptsize] (r3) {Huấn luyện, đánh giá,\\test chạy hết};
+  \draw[arr] (s1) -- (r1); \draw[arr] (s2) -- (r2); \draw[arr] (s3) -- (r3);
+\end{tikzpicture}}
+\begin{frame}{Tái lập, bước 1: mã gốc dừng ngay vòng lặp đầu}
+\centering\journey{now}{box}{box}{fail}{box}{box}
+\vfill
+\begin{itemize}\small
+  \item Mã chính thức (UniDefense, commit 6213c4e) viết cho PyTorch 1.12; Kaggle hiện là PyTorch 2.11.
+  \item Lỗi đầu tiên là lỗi môi trường, dễ sửa. Câu hỏi là: sửa xong có chạy không?
+\end{itemize}
+\end{frame}
+\begin{frame}{Tái lập, bước 2: sửa môi trường xong vẫn hỏng, lỗi nằm trong engine}
+\centering\journey{done}{now}{box}{fail}{fail}{box}
+\vfill
+\begin{itemize}\small
+  \item Engine luôn gọi hàm huấn luyện của \textbf{mô hình khác} trong cùng kho mã; hàm đúng cho FSL có sẵn nhưng không nơi nào gọi.
+  \item Đây là lỗi của mã phát hành, không phải của môi trường: chạy hai lần, tách từng nguyên nhân.
+\end{itemize}
+\end{frame}
+\begin{frame}{Tái lập, bước 3: vá 4 chỗ thì chạy được, nhưng mã lệch bài báo}
+\centering\journey{done}{done}{now}{fail}{fail}{done}
+\par\vspace{2mm}
+\scriptsize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Mã công khai & Bài báo hoặc cách làm đúng \\
+\midrule
+Che $K=3$ mặt nạ mỗi bước & Phụ lục ghi $K=4$ \\
+DFM chỉ chạy với xác suất 0,5 mỗi lô & Không nhắc tới \\
+Ngưỡng HTER chọn \textbf{trên chính tập test} & Ngưỡng nên chọn không nhìn tập test \\
+Chọn checkpoint tốt nhất \textbf{bằng tập test} & Như trên \\
+Seed cố định 42 sau khi dựng mô hình & Các lần chạy khác seed phải thật sự khác \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+% 9 -------------------------------------------------------------
+\begin{frame}{Dữ liệu: bộ chuẩn phải xin, nên nhóm đi đường dữ liệu mở}
+\begin{columns}[T]
+\column{.5\textwidth}
+\textbf{Bộ chuẩn OCIM} (OULU-NPU, CASIA-FASD, Replay-Attack, MSU-MFSD)
+\begin{itemize}\small
+  \item Cần giảng viên biên chế ký thỏa thuận, gửi từ email trường.
+  \item Nhóm đã soạn thư cho từng bộ; đang chờ.
+  \item Không dùng bản cá nhân đăng lại trên Kaggle: vi phạm giấy phép gốc.
+\end{itemize}
+\column{.5\textwidth}
+\textbf{Dữ liệu mở, đúng giấy phép}
+\begin{itemize}\small
+  \item \textbf{NUAA}: ảnh in, 15 người, tập train và test chính thức. Dùng để huấn luyện.
+  \item \textbf{Mẫu Unidata, Axon Labs} do chủ sở hữu đăng (phi thương mại): ảnh in, phát lại, ma-nơ-canh. Dùng để thử khác bộ.
+  \item SynthASpoof (ảnh tổng hợp, chỉ cần form): bước tiếp theo.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% 10 ------------------------------------------------------------
+\begin{frame}{Trên NUAA, chưa đủ bằng chứng FSL tốt hơn ResNet-18 thường}
+\begin{columns}[c]
+\column{.56\textwidth}
+\begin{tikzpicture}
+\begin{axis}[ybar, width=.92\linewidth, height=55mm, bar width=9pt, ymin=0, ymax=25,
+  ylabel={HTER (\%), thấp là tốt}, symbolic x coords={best,final,all}, xtick=data,
+  xticklabels={Chọn theo mã,Bước cuối,TB mọi lần đánh giá}, x tick label style={font=\scriptsize,align=center,text width=20mm},
+  legend style={at={(0.5,1.03)},anchor=south,legend columns=2,font=\scriptsize,draw=none,fill=none}, ymajorgrids, grid style={gray!20},
+  nodes near coords, nodes near coords style={font=\tiny}, every node near coord/.append style={/pgf/number format/.cd,use comma,fixed,precision=1}]
+\addplot[fill=accent,draw=none] coordinates {(best,\nuaaFslBestHterRaw) (final,\nuaaFslFinalHterRaw) (all,\nuaaFslAllHterRaw)};
+\addplot[fill=gray!55,draw=none] coordinates {(best,\nuaaErmBestHterRaw) (final,\nuaaErmFinalHterRaw) (all,\nuaaErmAllHterRaw)};
+\legend{FSL,ResNet-18}
+\end{axis}
+\end{tikzpicture}
+\column{.44\textwidth}
+\begin{itemize}\small
+  \item 3 seed mỗi mô hình, cùng dữ liệu, cùng cách chấm.
+  \item Cột trái thắng rõ, nhưng nó \alert{chọn checkpoint bằng tập test}.
+  \item Ở bước cuối: \nuaaFslFinalHter\% so với \nuaaErmFinalHter\%, chênh nhỏ hơn độ lệch chuẩn.
+  \item Theo từng seed: ResNet-18 thắng ở seed 2023 (\nuaaErmSeedB\% so với \nuaaFslSeedB\%).
+\end{itemize}
+\end{columns}
+\src{Kaggle T4, 3000 bước, đánh giá mỗi 250 bước. Số liệu: seminar2/results/nuaa\_20261111.}
+\end{frame}
+
+% 11 ------------------------------------------------------------
+\begin{frame}{Sang dữ liệu khác, AUC gộp chỉ còn \cdAllAuc: ngang đoán bừa}
+\begin{columns}[c]
+\column{.58\textwidth}
+\begin{tikzpicture}
+\begin{axis}[xbar, width=.78\linewidth, height=55mm, bar width=9pt, xmin=0, xmax=1.05,
+  xlabel={AUC (0,5 là đoán bừa)}, symbolic y coords={man,rep,cut,a4,all}, ytick=data,
+  yticklabels={Ma-nơ-canh 3D,Phát lại màn hình,Ảnh in cắt rời,Ảnh in A4,\textbf{Gộp mọi tấn công}},
+  y tick label style={font=\scriptsize}, xmajorgrids, grid style={gray!20},
+  nodes near coords, nodes near coords style={font=\tiny}, every node near coord/.append style={/pgf/number format/.cd,use comma,fixed,fixed zerofill,precision=2}]
+\addplot[fill=accent,draw=none] coordinates {(\cdMannequinAucRaw,man) (\cdReplayAucRaw,rep) (\cdPrintCutAucRaw,cut) (\cdPrintAAucRaw,a4) (\cdAllAucRaw,all)};
+\draw[spoof,dashed,thick] (axis cs:0.5,man) ++(0,-5mm) -- (axis cs:0.5,all) -- ++(0,5mm);
+\end{axis}
+\end{tikzpicture}
+\column{.42\textwidth}
+\begin{itemize}\small
+  \item Trên NUAA: AUC \demoAuc\%. Sang \cdLiveN{} mẫu thật và \cdAllN{} mẫu giả mới: \cdAllAuc.
+  \item Ảnh in A4, cùng họ với NUAA, vẫn bắt được: \cdPrintAAuc.
+  \item Ma-nơ-canh 3D: \alert{lọt qua \cdMannequinApcer\%}, còn ``thật'' hơn người thật.
+  \item \cdLiveBpcer\% người thật bị chặn nhầm: camera khác, ngưỡng không mang sang được.
+\end{itemize}
+\end{columns}
+\src{Mẫu do Unidata và Axon Labs đăng trên Kaggle (CC BY-NC, CC BY-NC-ND). Ngưỡng \demoThr{} chọn trên tập train NUAA.}
+\end{frame}
+
+% 12 ------------------------------------------------------------
+\begin{frame}{Con số gộp che đi vật liệu nguy hiểm nhất, đúng như chương 20 cảnh báo}
+\centering
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Loại vật giả & Số mẫu & AUC & Tỷ lệ lọt qua (APCER) \\
+\midrule
+Ảnh in A4 & \cdPrintAN & \cdPrintAAuc & \cdPrintAApcer\% \\
+Ảnh in cắt rời & \cdPrintCutN & \cdPrintCutAuc & \cdPrintCutApcer\% \\
+Phát lại qua màn hình & \cdReplayN & \cdReplayAuc & \cdReplayApcer\% \\
+Mặt ma-nơ-canh 3D & \cdMannequinN & \cdMannequinAuc & \alert{\cdMannequinApcer\%} \\
+\midrule
+\textbf{Gộp} & \cdAllN & \cdAllAuc & \cdAllApcer\% \\
+\bottomrule
+\end{tabular}
+\vspace{4mm}
+\begin{itemize}\small
+  \item Chỉ nhìn dòng ``Gộp'' thì không thấy có một vật liệu qua mặt hoàn toàn.
+  \item Chuẩn ISO/IEC 30107-3 yêu cầu báo APCER riêng từng loại vật giả và lấy giá trị xấu nhất; bài báo chỉ báo số gộp trên OCIM.
+\end{itemize}
+\end{frame}
+
+% 13 ------------------------------------------------------------
+\begin{frame}{Demo LiveCheck: web tự thiết kế, chạy mô hình nhóm huấn luyện}
+\begin{columns}[c]
+\column{.6\textwidth}
+\includegraphics[width=\linewidth]{figs/livecheck_mock.jpg}
+\column{.4\textwidth}
+\begin{itemize}\small
+  \item Tải ảnh, kéo thả, hoặc \textbf{webcam trực tiếp} có khung mặt.
+  \item Đồng hồ xác suất giả, thanh kéo ngưỡng, lịch sử.
+  \item Backend FastAPI; kiểm trên Kaggle với mô hình thật: \webAcc{} ảnh test đúng, kết quả trùng gọi trực tiếp, \webMs{} ms mỗi ảnh trên CPU.
+  \item Thẻ ``giới hạn'' nói thẳng: chỉ học ảnh in.
+\end{itemize}
+\end{columns}
+\src{Ảnh chụp ở chế độ xem thử với khuôn mặt vẽ giả lập (không dùng ảnh người thật trong slide).}
+\end{frame}
+
+% 14 ------------------------------------------------------------
+\begin{frame}{Bài học}
+\begin{enumerate}
+  \item \textbf{Tái lập là kiểm chứng, không phải sao chép.} Mã chính thức cũng có lỗi và lệch bài báo; phải chạy tách từng nguyên nhân.
+  \item \textbf{Cách chấm quyết định kết luận.} Chọn ngưỡng và checkpoint bằng tập test làm FSL trông thắng; nhìn bước cuối thì chưa.
+  \item \textbf{Tổng quát hóa là bài toán thật.} Học trên một bộ nhỏ, mô hình chỉ nhớ đặc điểm của bộ đó; bài báo học trên ba bộ nguồn là có lý do.
+  \item \textbf{Báo theo từng vật liệu.} Lời khuyên năm 2008 của chương 20 vẫn đúng với mô hình học sâu năm 2025.
+\end{enumerate}
+\end{frame}
+
+% 15 ------------------------------------------------------------
+\begin{frame}{Hạn chế và việc tiếp theo}
+\begin{columns}[T]
+\column{.5\textwidth}
+\textbf{Hạn chế}
+\begin{itemize}\small
+  \item Chưa tái lập Bảng 1: chưa có dữ liệu OCIM.
+  \item NUAA nhỏ (9 người ở tập train); 3 seed.
+  \item Tập thử khác bộ nhỏ (9 đến 24 mẫu mỗi loại).
+  \item Lần chạy NUAA đầu còn lỗi seed và bộ tối ưu của baseline (đã sửa).
+\end{itemize}
+\column{.5\textwidth}
+\textbf{Việc tiếp theo}
+\begin{itemize}\small
+  \item Chạy lại NUAA với seed và bộ tối ưu đã sửa (đã lên lịch).
+  \item Có OCIM: chạy 4 giao thức × 3 seed, báo cả HTER theo mã lẫn theo ngưỡng cố định.
+  \item Huấn luyện trên SynthASpoof (ảnh tổng hợp), thử trên NUAA và mẫu Unidata, Axon.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}[standout]
+Cảm ơn thầy cô và các bạn\\[4mm]
+{\normalsize Mã, kết quả và demo: github.com/PhamPhuHoa-23/BioMetrics (thư mục \texttt{seminar2})}
+\end{frame}
+\end{document}

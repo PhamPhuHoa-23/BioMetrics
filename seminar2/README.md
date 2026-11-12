@@ -16,6 +16,7 @@ Mã gốc: https://github.com/VISION-SJTU/UniDefense, cố định ở commit `6
 | Dữ liệu mở thay thế | **NUAA: đã chạy** (3 seed). Chọn checkpoint theo quy tắc của mã (nhìn tập test): FSL HTER 7,06% so với ResNet-18 12,84%; ở bước cuối hai mô hình ngang nhau (18,09% so với 17,59%); với 3 seed chưa đủ bằng chứng FSL tốt hơn. Cần chạy lại sau khi sửa seed và bộ tối ưu (14/11). Chi tiết `results/nuaa_20261111/RESULTS.md` |
 | Kiểm tra khác bộ dữ liệu | **Xong** trên mẫu Unidata và Axon (giấy phép phi thương mại, chủ sở hữu tự đăng): FSL học trên NUAA còn AUC 0,49 khi gộp mọi tấn công; ảnh in A4 0,90, phát lại 0,62, ma-nơ-canh 3D lọt qua 100%. Đúng cảnh báo "ROC gộp che một vật liệu" của chương 20. `results/crossdata_20261112/RESULTS.md` |
 | Thư xin dữ liệu | Soạn sẵn từng bộ trong `data/emails/` (tin nhắn cho giảng viên, TA và 5 thư tiếng Anh) |
+| Slide thuyết trình | **Xong:** `slides/seminar2_slides.pdf` (Beamer, 17 trang, khoảng 12 đến 15 phút) và kịch bản lời nói `slides/seminar2_script.pdf`. Mọi con số sinh từ JSON kết quả bằng `slides/make_numbers.py` |
 | Demo | **Web demo LiveCheck** (`demo/web/`, FastAPI + HTML/CSS/JS; tải ảnh, webcam trực tiếp, đồng hồ xác suất, ngưỡng, lịch sử, sáng/tối). Đã kiểm trên Kaggle với model thật: trang và file tĩnh trả 200, 20/20 ảnh test đúng, kết quả API trùng gọi trực tiếp, khoảng 70–110 ms mỗi ảnh trên CPU, chụp màn hình bằng Chromium headless khớp (`results/webui_check_20261112/`). Kiểm dòng lệnh: `results/democheck_20261112/` |
 
 Không số nào từ dữ liệu tổng hợp là kết quả tái lập. Dữ liệu tổng hợp chỉ để chứng minh quy trình chạy từ đầu tới cuối.
@@ -70,6 +71,7 @@ Seed: mã gốc cố định seed ở hai chỗ: `seed=2022` trong bộ đọc d
 | `kaggle/full_main.py` | Kernel chạy thật một giao thức (8000 bước), xuất `result_<P>.json` và checkpoint |
 | `demo/infer.py` | Demo dòng lệnh thật/giả trên ảnh hoặc webcam |
 | `demo/web/` | Web demo LiveCheck: `server.py` (FastAPI), `static/` (HTML, CSS, JS), `requirements.txt` |
+| `slides/` | Slide Seminar 2 (`seminar2_slides.tex`), kịch bản (`seminar2_script.tex`), `make_numbers.py` sinh `numbers.tex` từ kết quả |
 | `results/smoke_20261111/` | Kết quả smoke tải về từ Kaggle: báo cáo JSON, log từng bước |
 
 ## Chạy
