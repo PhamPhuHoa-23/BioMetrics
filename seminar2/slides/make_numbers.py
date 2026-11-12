@@ -53,6 +53,15 @@ for k, n in names.items():
 m("cdLiveBpcer", cd["live"]["bpcer@0.057"] * 100, "{:.1f}")
 out.append(f"\\newcommand{{\\cdLiveN}}{{{cd['live']['n']}}}")
 
+items = json.loads((R / "crossdata_20261112/crossdata_results.json").read_text())["items"]
+pos = {"live": 5, "print_a4": 4, "print_cutout": 3, "replay_screen": 2, "mask_3d_mannequin": 1}
+dat = Path(__file__).parent / "data"
+dat.mkdir(exist_ok=True)
+for t, y in pos.items():
+    sc = sorted(r["score"] for r in items if r["type"] == t)
+    rows = [f"{max(s, 1e-6):.6g} {y + 0.28 * (((i * 0.618034) % 1) - 0.5):.3f}" for i, s in enumerate(sc)]
+    (dat / f"cd_{t}.dat").write_text("s y\n" + "\n".join(rows) + "\n")
+
 web = json.loads((R / "webui_check_20261112/webui_check.json").read_text())
 out.append(f"\\newcommand{{\\webAcc}}{{{round(web['accuracy_at_0.057'] * len(web['cropped_cases']))}/{len(web['cropped_cases'])}}}")
 ms = sorted(r["ms"] for r in web["cropped_cases"][1:])  # drop the first call (model warm-up)
