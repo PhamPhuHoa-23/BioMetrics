@@ -64,14 +64,14 @@
 \end{frame}
 
 \begin{frame}{Ba kết quả chính}
-  \takeaway[Kết quả trước, chi tiết sau: mỗi dòng được chứng minh ở một phần của bài; số liệu trong seminar2/results.]{Mã cần vá; trên NUAA chưa đủ bằng chứng FSL hơn ResNet-18; sang camera mới mô hình \F{gần như đoán bừa}.}
+  \takeaway[Kết quả trước, chi tiết sau: mỗi dòng được chứng minh ở một phần của bài; số liệu trong seminar2/results.]{Mã cần vá; trên NUAA FSL ngang ResNet-18, chỉ ổn định hơn; sang camera mới mô hình \F{gần như đoán bừa}.}
   \makebox[\textwidth]{\slidetable
   \begin{tabular}{@{}rll@{}}
     \toprule\headrow
     & Câu hỏi & Kết quả \\
     \midrule
     1 & Mã công khai chạy được không? & không: vá 4 chỗ, 5 điểm lệch bài báo \\
-    2 & FSL hơn ResNet-18 trên NUAA? & chọn theo mã: \nuaaFslBestHter\% so với \nuaaErmBestHter\%; bước cuối: \nuaaFslFinalHter\% so với \nuaaErmFinalHter\% \\
+    2 & FSL hơn ResNet-18 trên NUAA? & ngang nhau (\nuaaFslBestHter\% so với \nuaaErmBestHter\%); FSL ổn định hơn \\
     3 & Sang camera, tấn công mới? & AUC gộp \cdAllAuc; ma-nơ-canh 3D lọt qua \cdMannequinApcer\% \\
     \bottomrule
   \end{tabular}}
@@ -300,16 +300,31 @@
 % ============================================================== 4
 \secframe{4}{Kết quả}{mã chạy được sau 4 bản vá; cách chấm của mã lạc quan}{FSL tốt đến đâu, trên dữ liệu cũ và trên camera mới?}
 
-\begin{frame}{Trên NUAA}
-  \takeaway[NUAA \cite{nuaa}, 3 seed mỗi mô hình, Kaggle T4, 3000 bước. Seed 2023: ResNet-18 \nuaaErmSeedB\%, FSL \nuaaFslSeedB\%. Cột phải lệch về FSL chủ yếu vì seed 2024 của ResNet-18 dao động mạnh (TB \nuaaErmSeedC\%).]{FSL chỉ thắng khi \F{chọn checkpoint bằng tập test}; ở bước cuối hai mô hình ngang nhau.}
+\begin{frame}{Trên NUAA: so sánh công bằng}
+  \takeaway[NUAA \cite{nuaa}, 3 seed mỗi mô hình, 3000 bước, checkpoint chọn theo quy tắc của mã (nhìn tập test). Lần 1: FSL đổi seed chưa hết, ResNet-18 dùng AdamW thường. Lần 2: đổi seed toàn bộ, ResNet-18 dùng đúng bộ tối ưu của FSL (amsgrad). seminar2/results/nuaa\_v2\_20261112.]{Khoảng cách ở lần 1 đến từ \F{baseline chưa công bằng}; sửa bộ tối ưu, hai mô hình ngang nhau.}
   \dia{\begin{tikzpicture}
-  \begin{axis}[ybar,width=110mm,height=55mm,bar width=12pt,xmin=.4,xmax=3.6,ymin=0,ymax=27,
-    ylabel={HTER (\%), thấp là tốt},xtick={1,2,3},xticklabels={chọn theo mã,bước cuối,TB mọi lần đánh giá},
-    legend style={at={(0.02,0.98)},anchor=north west,legend columns=2,draw=none,fill=none},ymajorgrids,grid style={muted!20},
-    nodes near coords,every node near coord/.append style={/pgf/number format/.cd,use comma,fixed,fixed zerofill,precision=1}]
-  \addplot[fill=key,draw=none] coordinates {(1,\nuaaFslBestHterRaw) (2,\nuaaFslFinalHterRaw) (3,\nuaaFslAllHterRaw)};
-  \addplot[fill=muted!50,draw=none] coordinates {(1,\nuaaErmBestHterRaw) (2,\nuaaErmFinalHterRaw) (3,\nuaaErmAllHterRaw)};
+  \begin{axis}[ybar,width=100mm,height=52mm,bar width=16pt,xmin=.4,xmax=2.6,ymin=0,ymax=18,
+    ylabel={HTER (\%), thấp là tốt},xtick={1,2},xticklabels={lần 1: baseline lệch,lần 2: baseline công bằng},
+    legend style={at={(0.98,0.98)},anchor=north east,legend columns=2,draw=none,fill=none},ymajorgrids,grid style={muted!20},
+    nodes near coords,every node near coord/.append style={/pgf/number format/.cd,use comma,fixed,fixed zerofill,precision=2}]
+  \addplot[fill=key,draw=none] coordinates {(1,\nuaaVoneFslBestHterRaw) (2,\nuaaFslBestHterRaw)};
+  \addplot[fill=muted!50,draw=none] coordinates {(1,\nuaaVoneErmBestHterRaw) (2,\nuaaErmBestHterRaw)};
   \legend{FSL,ResNet-18}
+  \end{axis}
+  \end{tikzpicture}}
+  \showtakeaway
+\end{frame}
+
+\begin{frame}{Trên NUAA: điểm FSL hơn là độ ổn định}
+  \takeaway[Lần 2, bước 3000, không nhìn tập test. Trung bình: FSL \nuaaFslFinalHter\% $\pm$ \nuaaFslFinalHterSd, ResNet-18 \nuaaErmFinalHter\% $\pm$ \nuaaErmFinalHterSd. Ở 2 trong 3 seed ResNet-18 còn tốt hơn; 3 seed chỉ cho thấy xu hướng.]{Ba seed FSL nằm sát nhau (\nuaaFslFinalMin\% đến \nuaaFslFinalMax\%); ResNet-18 có một seed \F{sụp tới \nuaaErmFinalMax\%}.}
+  \dia{\begin{tikzpicture}
+  \begin{axis}[width=100mm,height=50mm,xmin=0,xmax=40,ymin=.4,ymax=2.6,ytick={1,2},yticklabels={ResNet-18,FSL},
+    xlabel={HTER (\%) ở bước cuối, thấp là tốt},xmajorgrids,grid style={muted!20},
+    nodes near coords,point meta=explicit symbolic,every node near coord/.append style={anchor=south,font=\footnotesize}]
+  \addplot[only marks,mark=*,mark size=3.2pt,key] coordinates {(\nuaaFslFinalARaw,2)[] (\nuaaFslFinalBRaw,2)[] (\nuaaFslFinalCRaw,2)[]};
+  \node[key,anchor=south,font=\footnotesize] at (axis cs:\nuaaFslFinalBRaw,2.12) {cả 3 seed};
+  \addplot[only marks,mark=*,mark size=3.2pt,muted] coordinates {(\nuaaErmFinalARaw,1)[2022] (\nuaaErmFinalBRaw,1)[2023]};
+  \addplot[only marks,mark=*,mark size=3.2pt,foil] coordinates {(\nuaaErmFinalCRaw,1)[2024]};
   \end{axis}
   \end{tikzpicture}}
   \showtakeaway
@@ -386,7 +401,7 @@
 \end{frame}
 
 % ============================================================== 5
-\secframe{5}{Bài học}{FSL trông thắng trên NUAA, nhưng sụp khi sang camera và vật liệu mới}{Điều này nói gì về chương 20 và về cách đọc một bài báo?}
+\secframe{5}{Bài học}{FSL ngang baseline trên NUAA, và sụp khi sang camera và vật liệu mới}{Điều này nói gì về chương 20 và về cách đọc một bài báo?}
 
 \begin{frame}{Nối lại chương 20}
   \takeaway[Câu hỏi và cảnh báo: chương 20 \cite{nixon2008}, viết chủ yếu cho vân tay; áp sang khuôn mặt là phép tương tự. Bằng chứng: FSL tái lập trên dữ liệu mở, thử trên mẫu Unidata và Axon.]{Trong thử nghiệm này, hai lo ngại năm 2008 \K{vẫn đúng} với một mô hình học sâu năm 2025.}
@@ -410,7 +425,7 @@
     & Bài học & Bằng chứng trong Seminar 2 \\
     \midrule
     1 & mã chính thức cũng có lỗi & 4 bản vá, tách từng nguyên nhân bằng chạy thật \\
-    2 & cách chấm quyết định kết luận & chọn bằng tập test: FSL thắng; bước cuối: ngang \\
+    2 & cách so sánh quyết định kết luận & baseline lệch: FSL thắng; baseline công bằng: ngang \\
     3 & tổng quát hóa là bài toán thật & học trên NUAA, sang camera mới: AUC \cdAllAuc \\
     4 & báo theo từng vật liệu & gộp lọt \cdAllApcer\%, ma-nơ-canh lọt \cdMannequinApcer\% \\
     \bottomrule
@@ -419,7 +434,7 @@
 \end{frame}
 
 \begin{frame}{Hạn chế và việc tiếp theo}
-  \takeaway[Tập thử khác bộ nhỏ: 9 đến 24 mẫu mỗi loại; ma-nơ-canh chụp khác bối cảnh. Lần chạy NUAA đầu còn lỗi seed và bộ tối ưu của baseline, đã sửa.]{Chưa tái lập được Bảng 1; bước kế tiếp phụ thuộc \F{dữ liệu OCIM}.}
+  \takeaway[Tập thử khác bộ nhỏ: 9 đến 24 mẫu mỗi loại; ma-nơ-canh chụp khác bối cảnh. Lần chạy NUAA đầu còn lỗi seed và bộ tối ưu của baseline; lần 2 đã sửa và chạy lại.]{Chưa tái lập được Bảng 1; bước kế tiếp phụ thuộc \F{dữ liệu OCIM}.}
   \begin{columns}[T]
     \column{0.46\textwidth}
       \textbf{Hạn chế}
@@ -431,7 +446,7 @@
     \column{0.46\textwidth}
       \textbf{Việc tiếp theo}
       \begin{itemize}\setlength\itemsep{0.6em}
-        \item chạy lại NUAA, seed và bộ tối ưu đã sửa (14/11)
+        \item thêm seed cho NUAA để kiểm xu hướng ổn định
         \item có OCIM: 4 giao thức × 3 seed, hai cách tính HTER
         \item huấn luyện trên SynthASpoof \cite{synthaspoof}
       \end{itemize}

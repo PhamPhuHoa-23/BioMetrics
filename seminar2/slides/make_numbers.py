@@ -24,17 +24,23 @@ def dedup(ev):
     return [d[k] for k in sorted(d)]
 
 
-for model, key in (("fsl", "Fsl"), ("erm", "Erm")):
+for model, key in (("fsl", "Fsl"), ("erm", "Erm")):  # run 1 (seed and baseline optimizer not yet fixed)
     runs = [dedup(x["evals"]) for x in nuaa[model]]
     best = [max(ev, key=lambda e: e["auc"] - e["hter"]) for ev in runs]
-    fin = [ev[-1] for ev in runs]
-    m(f"nuaa{key}BestHter", st.mean(e["hter"] * 100 for e in best))
-    m(f"nuaa{key}BestHterSd", st.stdev(e["hter"] * 100 for e in best))
-    m(f"nuaa{key}FinalHter", st.mean(e["hter"] * 100 for e in fin))
-    m(f"nuaa{key}FinalHterSd", st.stdev(e["hter"] * 100 for e in fin))
-    m(f"nuaa{key}AllHter", st.mean(e["hter"] * 100 for ev in runs for e in ev))
-    for i, ev in enumerate(runs):
-        m(f"nuaa{key}Seed{'ABC'[i]}", st.mean(e["hter"] * 100 for e in ev))
+    m(f"nuaaVone{key}BestHter", st.mean(e["hter"] * 100 for e in best))
+
+v2 = json.loads((R / "nuaa_v2_20261112/summary.json").read_text())["models"]
+for model, key in (("fsl", "Fsl"), ("erm", "Erm")):
+    x = v2[model]
+    for k, n in (("best_hter", "BestHter"), ("best_auc", "BestAuc"), ("final_hter", "FinalHter"), ("final_auc", "FinalAuc")):
+        m(f"nuaa{key}{n}", x[k][0])
+        m(f"nuaa{key}{n}Sd", x[k][1])
+    m(f"nuaa{key}AllHter", x["all_evals_hter"])
+    fin = sorted(100 * v["final"]["hter"] for v in x["per_seed"].values())
+    m(f"nuaa{key}FinalMin", fin[0], "{:.1f}")
+    m(f"nuaa{key}FinalMax", fin[-1], "{:.1f}")
+    for i, s_ in enumerate(sorted(x["per_seed"])):
+        m(f"nuaa{key}Final{'ABC'[i]}", 100 * x["per_seed"][s_]["final"]["hter"], "{:.1f}")
 
 demo = json.loads((R / "democheck_20261112/demo_check.json").read_text())
 m("demoAuc", demo["test_at_train_thr"]["auc"] * 100)
