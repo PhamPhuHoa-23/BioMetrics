@@ -6,31 +6,35 @@
     2022,
     2023,
     2024,
-    2028
+    2025,
+    2026,
+    2027,
+    2028,
+    2029
    ],
-   "n": 4,
+   "n": 8,
    "best_hter": [
-    8.68,
-    1.97
+    7.65,
+    1.98
    ],
    "best_auc": [
-    96.06,
-    1.33
+    96.53,
+    1.18
    ],
    "final_hter": [
-    12.15,
-    1.74
+    17.89,
+    10.15
    ],
    "final_auc": [
-    93.37,
-    0.88
+    89.54,
+    6.99
    ],
-   "final_hter_median": 12.62,
+   "final_hter_median": 13.32,
    "final_hter_range": [
     9.68,
-    13.67
+    38.52
    ],
-   "final_hter_over_20pct": 0,
+   "final_hter_over_20pct": 2,
    "per_seed": {
     "2022": {
      "best_step": 1250,
@@ -50,11 +54,35 @@
      "final_hter": 12.98,
      "final_auc": 92.56
     },
+    "2025": {
+     "best_step": 1750,
+     "best_hter": 8.22,
+     "final_hter": 27.35,
+     "final_auc": 83.68
+    },
+    "2026": {
+     "best_step": 1250,
+     "best_hter": 7.51,
+     "final_hter": 9.86,
+     "final_auc": 95.54
+    },
+    "2027": {
+     "best_step": 1000,
+     "best_hter": 4.68,
+     "final_hter": 18.77,
+     "final_auc": 88.58
+    },
     "2028": {
      "best_step": 2250,
      "best_hter": 8.24,
      "final_hter": 9.68,
      "final_auc": 94.62
+    },
+    "2029": {
+     "best_step": 2250,
+     "best_hter": 6.08,
+     "final_hter": 38.52,
+     "final_auc": 75.06
     }
    }
   },
@@ -146,37 +174,44 @@
   "fslk4": {
    "seeds": [
     2022,
+    2023,
     2024
    ],
-   "n": 2,
+   "n": 3,
    "best_hter": [
-    5.38,
-    0.47
+    6.57,
+    2.09
    ],
    "best_auc": [
-    98.29,
-    0.9
+    97.4,
+    1.68
    ],
    "final_hter": [
-    11.78,
-    4.79
+    15.11,
+    6.69
    ],
    "final_auc": [
-    92.81,
-    4.18
+    90.99,
+    4.31
    ],
-   "final_hter_median": 11.78,
+   "final_hter_median": 15.17,
    "final_hter_range": [
     8.39,
-    15.17
+    21.77
    ],
-   "final_hter_over_20pct": 0,
+   "final_hter_over_20pct": 1,
    "per_seed": {
     "2022": {
      "best_step": 1250,
      "best_hter": 5.72,
      "final_hter": 15.17,
      "final_auc": 89.85
+    },
+    "2023": {
+     "best_step": 750,
+     "best_hter": 8.95,
+     "final_hter": 21.77,
+     "final_auc": 87.36
     },
     "2024": {
      "best_step": 1000,
@@ -192,23 +227,29 @@
    2022,
    2023,
    2024,
-   2028
+   2025,
+   2026,
+   2027,
+   2028,
+   2029
   ],
-  "fsl_minus_erm_mean": -6.09,
-  "fsl_better_seeds": 2,
-  "sd_ratio_fsl_over_erm": 0.173,
+  "fsl_minus_erm_mean": 0.72,
+  "fsl_better_seeds": 4,
+  "sd_ratio_fsl_over_erm": 1.009,
   "sd_ratio_ci95": [
-   0.031,
-   0.873
+   0.238,
+   5.652
   ]
  },
  "k4_vs_k3_final": {
   "paired_seeds": [
    2022,
+   2023,
    2024
   ],
   "k4_minus_k3": {
    "2022": 2.9,
+   "2023": 8.1,
    "2024": -4.59
   }
  }
