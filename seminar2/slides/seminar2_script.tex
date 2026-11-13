@@ -22,7 +22,7 @@ Chào thầy cô và các bạn. Nhóm 01 trình bày Seminar 2: tái lập bài
 giả mạo khuôn mặt, và nối kết quả với chương 20 của sách, \textit{Spoof Detection Schemes}, mà nhóm đã phân tích ở Seminar 1.
 
 \slide{Slide 1. Dàn bài}{0:20}
-Bài gồm năm phần. Mỗi dòng ở đây là một ý sẽ được chứng minh: ảnh in có qua mặt được camera không, cùng một câu hỏi mở và một cảnh báo của chương 20; FSL gồm ba thành phần; mã nguồn cần bốn bản vá; kết quả chính là AUC gộp \cdAllAuc{} khi sang camera mới; và bài học là phải báo lỗi theo từng loại vật giả.
+Bài gồm năm phần. Mỗi dòng ở đây là một ý sẽ được chứng minh: ảnh in có qua mặt được camera không, cùng một câu hỏi mở và một cảnh báo của chương 20; FSL gồm ba thành phần; mã nguồn cần bốn bản vá; kết quả chính là AUC gộp \cdsAllAuc{} khi sang camera và kiểu tấn công mới; và bài học là phải báo lỗi theo từng loại vật giả.
 
 \slide{Slide 2. Ba kết quả chính}{0:50}
 Nói kết quả trước, chứng minh sau. Ba kết quả chính. Một, mã công khai không chạy được như phát hành; nhóm vá bốn chỗ, và tìm ra năm điểm
@@ -128,7 +128,7 @@ meta như phụ lục bài báo, ba seed, chưa thấy khác K bằng 3. Bài h�
 đưa lên slide một xu hướng chỉ do may rủi.
 
 \slide{Slide 18. Sang miền mới: camera và kiểu tấn công cùng đổi}{11:30}
-Đây là kết quả nhóm thấy quan trọng nhất. FSL học trên NUAA đạt AUC \nuaaFslBestAuc{} phần trăm trên tập test của chính NUAA,
+Đây là kết quả nhóm thấy quan trọng nhất. FSL học trên NUAA đạt AUC \nuaaFslBestAuc{} phần trăm trên tập test của chính NUAA (checkpoint chọn theo quy tắc của mã, nhìn tập test; bước cuối \nuaaFslFinalAuc),
 trung bình \nuaaFslN{} seed. Đem sang \cdLiveN{} mẫu người thật và \cdAllN{} mẫu giả mới, chụp bằng nhiều điện thoại, AUC gộp
 trung bình \cdvSeeds{} seed chỉ còn \cdsAllAuc, khoảng tin cậy chứa 0,5: không phân biệt được với đoán bừa. Lưu ý là camera và
 kiểu tấn công cùng đổi, nên nhóm không tách được phần nào do camera. Ảnh in A4, cùng họ tấn công với NUAA, vẫn bắt được, AUC
@@ -175,13 +175,13 @@ hạn: mô hình mới học ảnh in. Bản đầu dùng bộ dò mặt Haar, b
 \slide{Slide 24. Nối lại chương 20}{16:40}
 Phần cuối: kết quả này nói gì về chương 20. Quay lại hai điều của chương năm 2008. Câu hỏi mở, tấn công mới thì sao: nhóm đo được AUC gộp \cdsAllAuc{} khi đổi camera và kiểu
 tấn công, ngang đoán bừa. Cảnh báo, ROC gộp che một vật liệu: dòng gộp cho thấy \cdsAllApcer{}
-phần trăm lọt qua, nhưng riêng ma-nơ-canh là \cdsMannequinApcer{} phần trăm. Trong thử nghiệm này, lời lo ngại của một chương sách năm 2008 vẫn đúng với một mô hình học sâu năm 2025.
+phần trăm lọt qua, nhưng riêng ma-nơ-canh là \cdsMannequinApcer{} phần trăm. Trong thử nghiệm này, với mô hình chỉ học từ NUAA và mẫu thử nhỏ, lời lo ngại của một chương sách năm 2008 vẫn đúng.
 
 \slide{Slide 25. Bốn bài học}{17:10}
 Nhóm rút ra bốn bài học. Tái lập là kiểm chứng chứ không phải sao chép: mã chính thức cũng có lỗi. Cách chấm quyết định kết
 luận: chọn ngưỡng và checkpoint bằng tập test, hay một baseline dùng bộ tối ưu kém hơn, đều làm phương pháp trông thắng. Tổng quát hóa là bài toán thật: học trên một bộ nhỏ
 thì chỉ nhớ bộ đó, và đó là lý do bài báo học trên ba bộ nguồn. Cuối cùng, lời khuyên năm 2008 của chương 20, báo theo từng
-vật liệu, vẫn đúng với mô hình học sâu năm 2025.
+vật liệu, vẫn đúng trong thử nghiệm của nhóm.
 
 \slide{Slide 26. Hạn chế và việc tiếp theo}{17:50}
 Nhóm chưa tái lập được Bảng 1 vì chưa có OCIM; NUAA nhỏ, và ở cả hai mô hình một số seed sụp ở bước cuối; tập thử khác bộ cũng nhỏ. Lần chạy NUAA đầu còn lỗi
@@ -189,14 +189,14 @@ seed và bộ tối ưu của baseline; nhóm đã sửa và chạy lại, đó 
 cách tính HTER. Nhóm cũng sẽ huấn luyện trên SynthASpoof, một bộ ảnh tổng hợp, rồi thử trên NUAA và các bộ mẫu.
 
 \slide{Slide 27. Điều cần nhớ}{18:30}
-Nếu chỉ nhớ một điều: một mô hình đạt AUC \nuaaFslBestAuc{} phần trăm trên dữ liệu cũ vẫn có thể, trong mẫu thử này, để ma-nơ-canh lọt \cdsMannequinApcer{} phần trăm, nên hãy báo lỗi theo từng loại vật giả. Mã, kết quả và demo nằm trong thư mục seminar2 của kho mã nhóm; các trang cuối là tài liệu tham khảo, phân công và khai báo dùng AI. Nhóm xin nhận câu hỏi.
+Nếu chỉ nhớ một điều: một mô hình đạt AUC khoảng 90 đến \nuaaFslBestAuc{} phần trăm trên dữ liệu cũ vẫn có thể, trong mẫu thử này, để ma-nơ-canh lọt \cdsMannequinApcer{} phần trăm, nên hãy báo lỗi theo từng loại vật giả. Mã, kết quả và demo nằm trong thư mục seminar2 của kho mã nhóm; các trang cuối là tài liệu tham khảo, phân công và khai báo dùng AI. Nhóm xin nhận câu hỏi.
 
 \section*{Câu hỏi vấn đáp dự kiến}
 \begin{enumerate}
 \item \textbf{HTER \nuaaFslBestHter\% hay \nuaaFslFinalHter\% mới đúng?} Bước cuối đúng hơn: mã gốc chọn checkpoint có AUC trừ HTER lớn nhất trên chính tập test, tức nhìn đáp án; cùng quy tắc đó cho cả hai mô hình nên vẫn so được, nhưng con số tuyệt đối lạc quan.
 \item \textbf{Vì sao hàm \texttt{train\_unidefense\_model} không chạy được với FSL?} Nó gọi mô hình mà không truyền \texttt{sum\_real}, \texttt{sum\_fake}; FSL cần hai số này để tạo nhãn cho DFM chọn vòng tần số làm mất mát phân loại cao nhất.
 \item \textbf{Vì sao AUC ma-nơ-canh chỉ \cdsMannequinAuc, thấp hơn đoán bừa?} Mô hình cho ma-nơ-canh điểm ``giả'' thấp hơn hầu hết người thật, tức xếp hạng ngược. Có thể vì chưa từng thấy mặt nhựa, nhưng ảnh ma-nơ-canh còn chụp studio nền trơn, nên chưa tách được hai nguyên nhân.
-\item \textbf{Khóa cửa nên đặt ngưỡng ở đâu?} Chọn trên dữ liệu của chính camera triển khai, không chọn trên tập test: ngưỡng EER \demoThr{} chọn trên train NUAA bị học thuộc (train gần như không sai), nên chặn nhầm \cdLiveBpcer\% người thật ở checkpoint demo; ở ngưỡng 0,5 chỉ khoảng \cdsLiveBpcer\%, nhưng lọt qua lại tăng. Khóa cửa ưu tiên APCER thấp, chấp nhận BPCER cao hơn.
+\item \textbf{Khóa cửa nên đặt ngưỡng ở đâu?} Chọn trên dữ liệu của chính camera triển khai, không chọn trên tập test: ngưỡng EER \demoThr{} chọn trên train NUAA bị học thuộc (train gần như không sai), nên chặn nhầm \cdLiveBpcer\% người thật ở checkpoint demo (lần thử đầu, một checkpoint); ở ngưỡng 0,5, trung bình 6 seed, chỉ khoảng \cdsLiveBpcer\%, nhưng lọt qua lại tăng. Khóa cửa ưu tiên APCER thấp, chấp nhận BPCER cao hơn.
 \item \textbf{Chương 20 nói gì về ROC gộp, kết quả nhóm xác nhận chỗ nào?} Chương cảnh báo ROC gộp mọi vật giả che một vật liệu qua mặt được; nhóm thấy dòng gộp lọt \cdsAllApcer\% nhưng ma-nơ-canh lọt \cdsMannequinApcer\%, đúng như ISO/IEC 30107-3 yêu cầu báo theo từng loại và lấy giá trị xấu nhất.
 \item \textbf{Nhóm dùng AI thế nào?} Claude Code viết bản vá, kernel, demo, slide và bản nháp phân tích; mọi số liệu sinh từ log Kaggle và được slide đọc tự động; lỗi mã gốc được xác nhận bằng chạy thật. Mỗi thành viên phải tự giải thích được phần mình.
 \end{enumerate}

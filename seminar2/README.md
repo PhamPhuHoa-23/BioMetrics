@@ -13,7 +13,7 @@ Mã gốc: https://github.com/VISION-SJTU/UniDefense, cố định ở commit `6
 | Số đo chi phí (tham số, FLOPs) | Đã chạy lại độc lập trên Kaggle T4: 6,42 GFLOPs; bỏ khối giải mã 2-3 còn 5,35, logit trùng khớp |
 | Dữ liệu OCIM thật | **Chưa có.** Cần giảng viên ký giấy phép, xem `data/DATA_REQUESTS.md` |
 | Tái lập Bảng 1 (HTER, AUC trên 4 giao thức) | Chờ dữ liệu |
-| Dữ liệu mở thay thế | **NUAA: 8 seed mỗi mô hình** (ResNet-18 dùng đúng bộ tối ưu của FSL). Chọn checkpoint theo quy tắc của mã: FSL HTER 7,65% so với ResNet-18 7,57%; bước cuối 17,89 ± 10,15% so với 17,17 ± 10,06%, mỗi mô hình 2 seed sụp, tức ngang nhau cả về độ ổn định (3 seed đầu từng gợi ý FSL ổn định hơn; thêm seed thì không). Khoảng cách ở lần 1 (7,06% so với 12,84%) chủ yếu do baseline chưa công bằng. K=4 như phụ lục bài báo, 3 seed: chưa khác K=3. Chi tiết `results/nuaa_seeds_20261113/RESULTS.md`. Thử khác bộ (mẫu Unidata, Axon), 6 seed: AUC gộp FSL 0,475 so với ResNet-18 0,521, FSL không hơn ở seed nào, cả hai quanh mức đoán bừa (`results/crossdata_allseeds_20261113/RESULTS.md`). Checkpoint mọi lần chạy (31 file, có SHA256): GitHub Release `checkpoints-nuaa-20261113`, https://github.com/PhamPhuHoa-23/BioMetrics/releases/tag/checkpoints-nuaa-20261113 |
+| Dữ liệu mở thay thế | **NUAA: 8 seed mỗi mô hình** (ResNet-18 dùng đúng bộ tối ưu của FSL). Chọn checkpoint theo quy tắc của mã: FSL HTER 7,65% so với ResNet-18 7,57%; bước cuối 17,89 ± 10,15% so với 17,17 ± 10,06%, mỗi mô hình 2 seed sụp, tức ngang nhau cả về độ ổn định (3 seed đầu từng gợi ý FSL ổn định hơn; thêm seed thì không). Khoảng cách ở lần 1 (7,06% so với 12,84%) chủ yếu do baseline chưa công bằng. K=4 như phụ lục bài báo, 3 seed: chưa khác K=3. Chi tiết `results/nuaa_seeds_20261113/RESULTS.md`. Checkpoint mọi lần chạy (31 file, có SHA256): GitHub Release `checkpoints-nuaa-20261113`, https://github.com/PhamPhuHoa-23/BioMetrics/releases/tag/checkpoints-nuaa-20261113 |
 | Kiểm tra khác bộ dữ liệu | **Xong**, 6 seed mỗi mô hình, trên mẫu Unidata và Axon (giấy phép phi thương mại, chủ sở hữu tự đăng): AUC gộp FSL 0,475 (khoảng tin cậy 95% 0,37 đến 0,58), ResNet-18 0,521; FSL không hơn ở seed nào. Ảnh in A4 0,88, phát lại 0,61, ma-nơ-canh 3D 0,10 và lọt qua 100% ở ngưỡng 0,5. Đúng cảnh báo "ROC gộp che một vật liệu" của chương 20. `results/crossdata_allseeds_20261113/RESULTS.md` |
 | Thư xin dữ liệu | Soạn sẵn từng bộ trong `data/emails/` (tin nhắn cho giảng viên, TA và 5 thư tiếng Anh) |
 | Slide thuyết trình | **Xong:** `slides/seminar2_slides.pdf` (27 slide nội dung + tài liệu tham khảo + phân công và khai báo AI; khung make-slides: mỗi slide một kết luận và một bằng chứng, kiểm tràn tự động) và kịch bản `slides/seminar2_script.pdf` (mốc phút, người trình bày từng phần, các bước demo, 6 câu hỏi vấn đáp). Build: `cd slides && python3 make_numbers.py && ./checkslides.sh seminar2_slides.tex` (lualatex) |
@@ -67,9 +67,9 @@ Seed: mã gốc cố định seed ở hai chỗ: `seed=2022` trong bộ đọc d
    8 giờ cho FSL):
 
        for S in 2022 2023 2024 2025 2026 2027 2028 2029; do for M in fsl erm; do
-         python3 seminar2/kaggle/build_kernel.py seminar2/kaggle/stage_$M_$S --nuaa --cpu --only-seed $S --only-model $M \
-           --owner <tài khoản Kaggle> --slug biometrics-s2-nuaa-cpu-$M-$S
-         kaggle kernels push -p seminar2/kaggle/stage_$M_$S
+         python3 seminar2/kaggle/build_kernel.py seminar2/kaggle/stage_${M}_${S} --nuaa --cpu --only-seed "$S" --only-model "$M" \
+           --owner <tài khoản Kaggle> --slug biometrics-s2-nuaa-cpu-${M}-${S}
+         kaggle kernels push -p seminar2/kaggle/stage_${M}_${S}
        done; done
        # FSL với K=4 như phụ lục bài báo: thêm --mc-steps 4 (nhóm chạy seed 2022 đến 2024)
 
@@ -158,23 +158,14 @@ Chạy thật, sau khi có dữ liệu và đã tạo Kaggle dataset **riêng t�
     done
 
 So sánh với Bảng 1 của bài báo (HTER, AUC %): M 5,95 / 98,52; C 7,33 / 97,86; I 5,45 / 98,77; O 10,88 / 96,29;
-trung bình 7,40 / 97,86. Bài báo báo cáo một lần chạy; nhóm chạy ít nhất 3 seed để có độ lệch chuẩn.
+trung bình 7,40 / 97,86. Bài báo báo cáo một lần chạy; kế hoạch cho OCIM là ít nhất 3 seed mỗi giao thức để có độ lệch chuẩn.
 
 Web demo (mở http://127.0.0.1:8000):
 
     pip install -r seminar2/demo/web/requirements.txt
     pip install --no-deps facenet-pytorch
-    python seminar2/demo/web/server.py --repo docs/UniDefense --ckpt <fsl_nuaa_best_s2022.bin>
+    python seminar2/demo/web/server.py --repo docs/UniDefense --ckpt v1_fsl_best_s2022.bin   # tải từ GitHub Release, xem mục Chạy lại
 
 Demo dòng lệnh:
 
     python seminar2/demo/infer.py --repo docs/UniDefense --ckpt best_model_M.bin --webcam 0
-
-## Lưu ý tài nguyên
-
-BioMetrics không có trong bảng ưu tiên GPU của workspace (`~/PhD_Farming/CLAUDE.md` mục 2), nên chạy như
-bậc thấp nhất: chỉ T4, tránh ba tài khoản RTX, tối đa 2 kernel cùng lúc.
-
-Ước lượng GPU theo smoke (0,71 giây/bước trên T4): 4 giao thức × 3 seed × 1,6 giờ ≈ 19 giờ, thêm 4 lần K = 4 ≈ 6,5 giờ,
-tổng khoảng 26 giờ T4, tức chưa tới một tài khoản Kaggle mỗi tuần (30 giờ). Với giới hạn 2 kernel cùng lúc, chạy hết
-mất khoảng 13 giờ đồng hồ. Ngày 2026-11-11 phần lớn tài khoản trong pool đã hết quota tuần; quota làm mới thứ Bảy.
