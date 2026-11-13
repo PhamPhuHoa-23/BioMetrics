@@ -24,6 +24,14 @@ try:
     ONLY_SEED  # noqa: F821  (set by build_kernel.py --only-seed)
 except NameError:
     ONLY_SEED, ONLY_MODEL, CPU = None, None, False
+try:
+    MC_STEPS  # noqa: F821  (set by build_kernel.py --mc-steps)
+except NameError:
+    MC_STEPS = None
+try:
+    SAVE_ALL  # noqa: F821  (single-seed kernels keep every checkpoint for the cross-data test)
+except NameError:
+    SAVE_ALL = False
 if ONLY_SEED:
     SEEDS = [ONLY_SEED]
 MODELS = [ONLY_MODEL] if ONLY_MODEL else ["fsl", "erm"]
@@ -101,6 +109,9 @@ for seed in SEEDS:
       m = open(f"{REPO}/config_template/ocim/model_fsl.yml").read()
       m = re.sub(r'file: ".*?"', f'file: "{REPO}/config/ocim/data_nuaa.yml"', m)
       m = re.sub(r"id: \S+", f"id: NUAA_s{seed}", m)
+      if MC_STEPS:
+          m = re.sub(r"mc_steps: \d+", f"mc_steps: {MC_STEPS}", m)
+          R["mc_steps"] = MC_STEPS
       open(f"{REPO}/config/ocim/model_nuaa.yml", "w").write(m)
       t = time.time()
       rc, out = sh("torchrun --nproc_per_node=1 --master_port 10020 main.py --config config/ocim/model_nuaa.yml --engine OCIM --offline",
@@ -115,12 +126,12 @@ for seed in SEEDS:
           f["best_by_code_rule"] = max(ev, key=lambda e: e["auc"] - e["hter"])
           f["final"] = ev[-1]
       R["fsl"].append(f); save()
-      if seed == 2022:
+      if seed == 2022 or SAVE_ALL:
           sh(f"cp {REPO}/runs/FSL/NUAA_s{seed}/best_model.bin {W}/fsl_nuaa_best_s{seed}.bin")
           sh(f"cp {REPO}/runs/FSL/NUAA_s{seed}/latest_model.bin {W}/fsl_nuaa_final_s{seed}.bin")
   if "erm" in MODELS:
     t = time.time()
-    keep = f" --save-best {W}/erm_nuaa_best_s{seed}.bin --save-final {W}/erm_nuaa_final_s{seed}.bin" if seed == 2022 else ""
+    keep = f" --save-best {W}/erm_nuaa_best_s{seed}.bin --save-final {W}/erm_nuaa_final_s{seed}.bin" if (seed == 2022 or SAVE_ALL) else ""
     rc, out = sh(f"python /kaggle/tmp/erm_resnet18.py --repo {REPO} --data-cfg {REPO}/config/ocim/data_nuaa.yml "
                  f"--steps {STEPS} --val {VAL} --seed {seed} --out {W}/erm_s{seed}.json" + keep, log=f"erm_s{seed}.log", timeout=(11 if CPU else 3) * 3600)
     e = json.load(open(f"{W}/erm_s{seed}.json")) if os.path.exists(f"{W}/erm_s{seed}.json") else {"rc": rc}

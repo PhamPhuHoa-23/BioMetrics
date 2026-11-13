@@ -58,7 +58,7 @@ elif a.demo_check:
 elif a.nuaa:
     nid = (ROOT / "seminar2/data/.nuaa_drive_id").read_text().strip()
     body = (Path(__file__).parent / "nuaa_main.py").read_text()
-    head = f"NUAA_ID = {nid!r}\nONLY_SEED = {a.only_seed!r}\nONLY_MODEL = {a.only_model!r}\nCPU = {a.cpu!r}\n"
+    head = f"NUAA_ID = {nid!r}\nONLY_SEED = {a.only_seed!r}\nONLY_MODEL = {a.only_model!r}\nCPU = {a.cpu!r}\nMC_STEPS = {a.mc_steps!r}\nSAVE_ALL = {bool(a.only_seed)!r}\n"
 elif a.protocol:
     assert a.data, "--data is required with --protocol"
     body = (Path(__file__).parent / "full_main.py").read_text()
