@@ -9,12 +9,14 @@ File nộp: `submission/NhomXX_..._Seminar1.pdf`. Đề bài: `docs/seminar1.txt
 Trên TeX Live/TinyTeX cần `\usepackage[english,vietnamese]{babel}` và không nạp `kaotheorems` (đã sửa).
 
 ## Manual steps for the user
-0. (Seminar 2, 12/11) Minh: System Settings > Privacy & Security > Camera, bật cho Claude, rồi báo để chạy lại webcam_check. Hòa: xóa PDF bản quyền khỏi lịch sử rồi đổi repo sang public (lệnh trong STATE Running jobs và tin nhắn 12/11). Gửi thư trong `seminar2/data/emails/GUI_NGAY.md`.
+0. (Seminar 2) Camera đã bật (13/11). Còn: Minh cầm điện thoại có ảnh chân dung trước webcam và báo "sẵn sàng" để thử vật giả (`webcam_check.py --label replay`). Hòa: xóa PDF bản quyền khỏi lịch sử rồi đổi repo sang public (lệnh trong STATE Running jobs và tin nhắn 12/11). Gửi thư trong `seminar2/data/emails/GUI_NGAY.md`.
 1. Điền số nhóm: thay `XX` trong `template/main.tex` (3 chỗ), build lại, đổi tên file nộp.
 2. Cả nhóm đọc lại chương 5 (TC5) và phụ lục B (khai báo AI); bổ sung công cụ AI khác nếu thành viên nào đã dùng.
 3. Trưởng nhóm nộp lên Moodle, mục Seminar 1.
 
 ## Decisions ledger
+- 2026-11-13: chấm giả lập vòng 1 (giảng viên 7,4, TA 8,0). Đã sửa: số khác bộ trên slide 2, 18, 20, 24, 27 đổi sang trung bình 6 seed (macro `\cds*`, ngưỡng 0,5); slide 19 ghi rõ checkpoint demo; tiêu đề slide 18 nêu camera và kiểu tấn công cùng đổi; README có lệnh chạy lại 8 seed, K=4, khác bộ, tải checkpoint từ Release; mốc thời gian kịch bản chia theo số chữ (136 đến 184 chữ/phút); bỏ .pyc và file .campaign khỏi git; LICENSE ghi checkpoint không thuộc MIT.
+- 2026-11-13: webcam thật với mô hình FSL chạy được trên Mac: 10/10 khung người thật đúng (`seminar2/results/webcam_20261113/`).
 - 2026-11-13: 8 seed lật kết luận "FSL ổn định hơn" (SD 10,15 so với 10,06); slide 17 đổi thành bài học về số seed. Khác bộ 6 seed: FSL không hơn ResNet-18 ở seed nào.
 - 2026-11-13: user yêu cầu đưa mọi checkpoint lên GitHub; chọn Release (không commit vào git, giữ lịch sử nhẹ), pre-release, ghi chú điều khoản NUAA.
 - 2026-11-10: giữ khổ B4 (không đổi A4); đóng góp chia đều 20%; số nhóm để XX cho nhóm tự điền.
