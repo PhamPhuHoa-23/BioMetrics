@@ -75,17 +75,25 @@ for k, n in names.items():
     lo, hi = ci[k]["ci95"]
     out.append(f"\\newcommand{{\\cd{n}Ci}}{{{lo:.2f}; {hi:.2f}}}".replace(".", "{,}"))
 
-cd2 = json.loads((R / "crossdata_v2_20261112/bootstrap_ci.json").read_text())
-for mk, key in (("fsl_nuaa_best_s2022", "Fsl"), ("erm_nuaa_best_s2022", "Erm")):
+ca = json.loads((R / "crossdata_allseeds_20261113/bootstrap_ci.json").read_text())  # 6 seeds per model
+m("cdvSeeds", len(ca["seeds"]["fsl_best"]), "{:d}")
+for arm, key in (("fsl_best", "Fsl"), ("erm_best", "Erm"), ("fsl_final", "FslFin"), ("erm_final", "ErmFin")):
     for k, n in names.items():
-        m(f"cdv{key}{n}Auc", cd2["models"][mk][k]["auc"], "{:.3f}")
-lo, hi = cd2["paired_fsl_best_minus_erm"]["all_attacks"]["ci95"]
-m("cdvDiffAll", cd2["paired_fsl_best_minus_erm"]["all_attacks"]["diff"], "{:.3f}")
-out.append(f"\\newcommand{{\\cdvDiffAllCi}}{{{lo:.2f}; {hi:.2f}}}".replace(".", "{,}"))
-pm = json.loads((R / "crossdata_v2_20261112/crossdata_results.json").read_text())["per_model"]
-for mk, key in (("fsl_nuaa_best_s2022", "Fsl"), ("erm_nuaa_best_s2022", "Erm")):
-    m(f"cdv{key}ApcerHalf", pm[mk]["all_attacks"]["apcer@0.5"] * 100, "{:.0f}")
-    m(f"cdv{key}BpcerHalf", pm[mk]["live"]["bpcer@0.5"] * 100, "{:.0f}")
+        m(f"cdv{key}{n}Auc", ca["arms"][arm][k]["mean"], "{:.3f}")
+    a = ca["arms"][arm]["all_attacks"]
+    m(f"cdv{key}AllMin", a["min"], "{:.2f}")
+    m(f"cdv{key}AllMax", a["max"], "{:.2f}")
+    ss = ca["seeds"][arm]
+    p_ = arm.split("_")[0] + "_nuaa_" + arm.split("_")[1]
+    m(f"cdv{key}ApcerHalf", st.mean(ca["at_0.5"][f"{p_}_s{s}"]["apcer"] for s in ss), "{:.0f}")
+    m(f"cdv{key}BpcerHalf", st.mean(ca["at_0.5"][f"{p_}_s{s}"]["bpcer"] for s in ss), "{:.0f}")
+for w, key in (("best", "All"), ("final", "Final")):
+    d = ca["paired"][f"fsl_minus_erm_{w}"]["all_attacks"]
+    m(f"cdvDiff{key}", d["mean"], "{:.3f}")
+    out.append(f"\\newcommand{{\\cdvDiff{key}Ci}}{{{d['ci95'][0]:.3f}; {d['ci95'][1]:.3f}}}".replace(".", "{,}"))
+    m(f"cdvFslBetter{key}", d["fsl_better_seeds"], "{:d}")
+m("cdvFslSeedTwoAllAuc", ca["per_model"]["fsl_nuaa_best_s2022"]["all_attacks"], "{:.3f}")
+m("cdvFslkAllAuc", ca["arms"]["fslk4_best"]["all_attacks"]["mean"], "{:.3f}")
 
 items = json.loads((R / "crossdata_20261112/crossdata_results.json").read_text())["items"]
 pos = {"live": 5, "print_a4": 4, "print_cutout": 3, "replay_screen": 2, "mask_3d_mannequin": 1}

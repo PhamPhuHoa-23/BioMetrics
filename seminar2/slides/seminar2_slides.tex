@@ -385,7 +385,7 @@
 \end{frame}
 
 \begin{frame}{FSL so với ResNet-18 trên camera mới}
-  \takeaway[Seed 2022 của NUAA lần 2, cùng \cdLiveN{} mẫu thật và \cdAllN{} mẫu giả. Hiệu AUC gộp (FSL trừ ResNet-18), bootstrap ghép cặp: \cdvDiffAll, khoảng tin cậy 95\% \cdvDiffAllCi. Ở ngưỡng 0,5: lọt qua \cdvFslApcerHalf\% so với \cdvErmApcerHalf\%. Checkpoint FSL mới cho AUC gộp \cdvFslAllAuc, gần trùng bản demo (\cdAllAuc). seminar2/results/crossdata\_v2\_20261112.]{Sang miền mới, FSL \F{không tổng quát hóa tốt hơn} mô hình thường: AUC gộp \cdvFslAllAuc{} so với \cdvErmAllAuc.}
+  \takeaway[Trung bình \cdvSeeds{} seed mỗi mô hình (2022, 2025 đến 2029), checkpoint chọn theo quy tắc của mã; cùng \cdLiveN{} mẫu thật và \cdAllN{} mẫu giả. AUC gộp theo seed: FSL \cdvFslAllMin{} đến \cdvFslAllMax, ResNet-18 \cdvErmAllMin{} đến \cdvErmAllMax. Hiệu FSL trừ ResNet-18 (bootstrap ghép theo seed và theo mẫu): \cdvDiffAll, khoảng tin cậy 95\% \cdvDiffAllCi; ở bước cuối \cdvDiffFinal{} (\cdvDiffFinalCi), FSL hơn ở \cdvFslBetterFinal/\cdvSeeds{} seed. FSL K=4: \cdvFslkAllAuc. Ở ngưỡng 0,5: lọt qua \cdvFslApcerHalf\% so với \cdvErmApcerHalf\%. seminar2/results/crossdata\_allseeds\_20261113.]{Sang miền mới, FSL \F{không hơn ResNet-18 ở seed nào} (\cdvFslBetterAll/\cdvSeeds); cả hai quanh 0,5: AUC gộp \cdvFslAllAuc{} so với \cdvErmAllAuc.}
   \dia{\begin{tikzpicture}
   \begin{axis}[xbar,width=110mm,height=58mm,bar width=7pt,xmin=0,xmax=1.12,ymin=.4,ymax=5.6,
     xlabel={AUC},ytick={1,2,3,4,5},yticklabels={ma-nơ-canh 3D,phát lại màn hình,ảnh in cắt rời,ảnh in A4,gộp mọi tấn công},
@@ -461,7 +461,7 @@
       \begin{itemize}\setlength\itemsep{0.6em}
         \item chưa có OCIM: chưa tái lập Bảng 1
         \item NUAA nhỏ: 9 người ở tập train; seed sụp ở cả hai mô hình
-        \item thử khác bộ: một seed mỗi mô hình
+        \item thử khác bộ: mẫu nhỏ, 9 đến 24 mỗi loại
       \end{itemize}
     \column{0.46\textwidth}
       \textbf{Việc tiếp theo}

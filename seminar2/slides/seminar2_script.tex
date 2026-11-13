@@ -145,12 +145,12 @@ loại lọt qua hoàn toàn. Đó đúng là điều chương 20 cảnh báo t�
 báo tỷ lệ lọt qua riêng cho từng loại vật giả và lấy giá trị xấu nhất. Bài báo chỉ báo số gộp trên OCIM.
 
 \slide{Slide 21. FSL so với ResNet-18 trên camera mới}{13:40}
-Câu hỏi tự nhiên: vậy FSL có tổng quát hóa tốt hơn một mô hình thường không, vì đó chính là mục tiêu của bài báo? Nhóm đem cả
-hai mô hình của lần chạy thứ hai, cùng seed, chấm trên cùng các mẫu mới. AUC gộp của FSL là \cdvFslAllAuc, của ResNet-18 là
-\cdvErmAllAuc; hiệu số tính bằng bootstrap ghép cặp là \cdvDiffAll, khoảng tin cậy chứa 0. Hai mô hình sai giống hệt nhau: bắt
-được ảnh in A4, để lọt ma-nơ-canh. Nghĩa là sụp đổ đến từ dữ liệu huấn luyện quá hẹp, không phải riêng kiến trúc FSL; và
-DFM với SIM không bù được việc chỉ học trên một bộ nhỏ. Thêm một điều: checkpoint FSL mới cho \cdvFslAllAuc, gần trùng bản demo,
-nên kết luận không phải do một lần chạy may rủi.
+Câu hỏi tự nhiên: vậy FSL có tổng quát hóa tốt hơn một mô hình thường không, vì đó chính là mục tiêu của bài báo? Nhóm đem
+checkpoint của \cdvSeeds{} seed mỗi mô hình, chấm trên cùng các mẫu mới. Trung bình AUC gộp của FSL là \cdvFslAllAuc, của
+ResNet-18 là \cdvErmAllAuc; ở cả \cdvSeeds{} seed, FSL đều không hơn. Chênh lệch nhỏ, \cdvDiffAll, và nếu lấy checkpoint ở bước cuối
+thì khoảng tin cậy chứa 0; điều chắc chắn là cả hai đều quanh mức đoán bừa. Hai mô hình sai giống hệt nhau: bắt được ảnh in A4,
+để lọt ma-nơ-canh. Nghĩa là sụp đổ đến từ dữ liệu huấn luyện quá hẹp, không phải riêng kiến trúc FSL; và DFM với SIM không bù
+được việc chỉ học trên một bộ nhỏ. Đổi sang K bằng 4 cũng vậy, AUC gộp \cdvFslkAllAuc.
 
 \slide{Slide 22. Demo LiveCheck}{14:20}
 Nhóm làm một web demo tên LiveCheck. Người dùng tải ảnh hoặc bật webcam; hệ thống dò khuôn mặt, cắt rộng 1,3 lần như bài báo,
