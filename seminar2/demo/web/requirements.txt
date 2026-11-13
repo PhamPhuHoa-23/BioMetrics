@@ -6,4 +6,4 @@ numpy
 fastapi>=0.110
 uvicorn>=0.29
 python-multipart
-facenet-pytorch  # MTCNN face detector; without it the demo falls back to Haar (install with --no-deps)
+# MTCNN face detector: pip install --no-deps facenet-pytorch (without it the demo falls back to Haar)

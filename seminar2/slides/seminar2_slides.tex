@@ -55,10 +55,10 @@
 \begin{frame}{Dàn bài}
   \makebox[\textwidth]{\renewcommand{\arraystretch}{2.2}%
   \begin{tabular}{@{}r@{\hspace{1.4em}}l@{\hspace{2.4em}}l@{}}
-    \gray{1} & Bài toán       & ảnh in qua mặt camera; câu hỏi mở và cảnh báo của chương 20 \\
+    \gray{1} & Bài toán       & ảnh in có qua mặt được camera không; câu hỏi mở và cảnh báo của chương 20 \\
     \gray{2} & Phương pháp    & FSL = tái tạo phổ + DFM + SIM \\
     \gray{3} & Tái lập        & 4 bản vá, 5 điểm mã lệch bài báo \\
-    \gray{4} & Kết quả        & AUC gộp \cdAllAuc{} khi sang camera mới \\
+    \gray{4} & Kết quả        & AUC gộp \cdsAllAuc{} khi sang miền mới \\
     \gray{5} & Bài học        & báo lỗi theo từng loại vật giả \\
   \end{tabular}}
 \end{frame}
@@ -71,8 +71,8 @@
     & Câu hỏi & Kết quả \\
     \midrule
     1 & Mã công khai chạy được không? & không: vá 4 chỗ, 5 điểm lệch bài báo \\
-    2 & FSL hơn ResNet-18 trên NUAA? & ngang nhau (\nuaaFslBestHter\% so với \nuaaErmBestHter\%, \nuaaFslN{} seed) \\
-    3 & Sang camera, tấn công mới? & AUC gộp \cdAllAuc, ResNet-18 cũng vậy; ma-nơ-canh lọt \cdMannequinApcer\% \\
+    2 & FSL hơn ResNet-18 trên NUAA? & ngang nhau (\nuaaFslN{} seed, bước cuối \nuaaFslFinalHter\% so với \nuaaErmFinalHter\%) \\
+    3 & Sang camera, tấn công mới? & AUC gộp FSL \cdsAllAuc, ResNet-18 \cdvErmAllAuc; ma-nơ-canh lọt \cdsMannequinApcer\% \\
     \bottomrule
   \end{tabular}}
   \showtakeaway
@@ -210,7 +210,7 @@
   \showtakeaway
 \end{frame}
 
-\begin{frame}{(c) SIM: hãm phong cách}
+\begin{frame}{(c) SIM: giảm phụ thuộc phong cách ảnh}
   \takeaway[Hàm \texttt{attention\_corr}, \texttt{attention\_head} trong mã chính thức \cite{unidefense}. Chiều cao cột: minh họa, không phải số đo.]{Kênh lệch nhiều giữa mã hóa và giải mã mang \F{phong cách} của bộ dữ liệu: giảm trọng số.}
   \dia{\begin{tikzpicture}[x=7mm,y=10mm]
     \foreach \k/\s in {1/.25,2/.9,3/.35,4/.15,5/1.0,6/.3,7/.55,8/.2}{
@@ -253,7 +253,7 @@
   \makebox[\textwidth]{\slidetable
   \begin{tabular}{@{}ll@{}}
     \toprule\headrow
-    Mã công khai & Bài báo, hoặc cách làm đúng \\
+    Mã công khai & Bài báo / cách làm đúng \\
     \midrule
     thử $K=3$ vòng tần số mỗi bước & phụ lục ghi $K=4$ \\
     DFM chạy với xác suất 0,5 mỗi lô & không nhắc tới \\
@@ -300,11 +300,11 @@
 % ============================================================== 4
 \secframe{4}{Kết quả}{mã chạy được sau 4 bản vá; cách chấm của mã lạc quan}{FSL tốt đến đâu, trên dữ liệu cũ và trên camera mới?}
 
-\begin{frame}{Trên NUAA: so sánh công bằng}
+\begin{frame}{Trên NUAA: cùng bộ tối ưu thì hai mô hình ngang nhau}
   \takeaway[NUAA \cite{nuaa}, 3000 bước, checkpoint chọn theo quy tắc của mã (nhìn tập test). Lần 1, 3 seed: FSL đổi seed chưa hết, ResNet-18 dùng AdamW thường. Lần 2, \nuaaFslN{} seed mỗi mô hình: đổi seed toàn bộ, ResNet-18 dùng đúng bộ tối ưu của FSL (amsgrad). seminar2/results/nuaa\_seeds\_20261113.]{Khoảng cách ở lần 1 đến từ \F{baseline chưa công bằng}; sửa bộ tối ưu, hai mô hình ngang nhau.}
   \dia{\begin{tikzpicture}
   \begin{axis}[ybar,width=100mm,height=52mm,bar width=16pt,xmin=.4,xmax=2.6,ymin=0,ymax=18,
-    ylabel={HTER (\%), thấp là tốt},xtick={1,2},xticklabels={lần 1: baseline lệch,lần 2: baseline công bằng},
+    ylabel={HTER (\%), thấp là tốt},xtick={1,2},xticklabels={lần 1 (3 seed): baseline lệch,lần 2 (\nuaaFslN{} seed): cùng bộ tối ưu},
     legend style={at={(0.98,0.98)},anchor=north east,legend columns=2,draw=none,fill=none},ymajorgrids,grid style={muted!20},
     nodes near coords,every node near coord/.append style={/pgf/number format/.cd,use comma,fixed,fixed zerofill,precision=2}]
   \addplot[fill=key,draw=none] coordinates {(1,\nuaaVoneFslBestHterRaw) (2,\nuaaFslBestHterRaw)};
@@ -333,15 +333,15 @@
   \showtakeaway
 \end{frame}
 
-\begin{frame}{Sang camera mới}
-  \takeaway[\cdLiveN{} mẫu thật, \cdAllN{} mẫu giả, nhiều điện thoại \cite{unidataas,unidatalive,unidatamon,axondisp,axonman}. Trên test NUAA: AUC \demoAuc\%. Khoảng tin cậy 95\% (bootstrap): gộp \cdAllCi; A4 \cdPrintACi; ma-nơ-canh \cdMannequinCi. Đường đứt: 0,5 là đoán bừa. Checkpoint FSL của demo; so với ResNet-18: slide 21.]{AUC gộp chỉ còn \F{\cdAllAuc} (khoảng tin cậy chứa 0,5): ngang đoán bừa; chỉ ảnh in A4, cùng họ với NUAA, còn bắt được.}
+\begin{frame}{Sang miền mới: camera và kiểu tấn công cùng đổi}
+  \takeaway[FSL, trung bình \cdvSeeds{} seed; \cdLiveN{} mẫu thật, \cdAllN{} mẫu giả, nhiều điện thoại \cite{unidataas,unidatalive,unidatamon,axondisp,axonman}. Trên test NUAA: AUC \nuaaFslBestAuc\% (\nuaaFslN{} seed). Khoảng tin cậy 95\%: gộp \cdsAllCi; A4 \cdsPrintACi; ma-nơ-canh \cdsMannequinCi. Đường đứt: đoán bừa. So với ResNet-18: slide 21.]{AUC gộp chỉ còn \F{\cdsAllAuc}: ngang đoán bừa; chỉ ảnh in A4, cùng họ với NUAA, còn bắt được.}
   \dia{\begin{tikzpicture}
   \begin{axis}[xbar,width=110mm,height=55mm,bar width=10pt,xmin=0,xmax=1.08,ymin=.4,ymax=5.6,
     xlabel={AUC},ytick={1,2,3,4,5},yticklabels={ma-nơ-canh 3D,phát lại màn hình,ảnh in cắt rời,ảnh in A4,gộp mọi tấn công},
     xmajorgrids,grid style={muted!20},
     nodes near coords,every node near coord/.append style={/pgf/number format/.cd,use comma,fixed,fixed zerofill,precision=2}]
-  \addplot[fill=key,draw=none] coordinates {(\cdMannequinAucRaw,1) (\cdReplayAucRaw,2) (\cdPrintCutAucRaw,3) (\cdPrintAAucRaw,4)};
-  \addplot[fill=foil,draw=none] coordinates {(\cdAllAucRaw,5)};
+  \addplot[fill=key,draw=none] coordinates {(\cdsMannequinAucRaw,1) (\cdsReplayAucRaw,2) (\cdsPrintCutAucRaw,3) (\cdsPrintAAucRaw,4)};
+  \addplot[fill=foil,draw=none] coordinates {(\cdsAllAucRaw,5)};
   \draw[ink,dashed,thick] (axis cs:0.5,.4) -- (axis cs:0.5,5.6);
   \end{axis}
   \end{tikzpicture}}
@@ -349,7 +349,7 @@
 \end{frame}
 
 \begin{frame}{Từng mẫu một}
-  \takeaway[Mỗi chấm: một ảnh hoặc video; bên phải ngưỡng \demoThr{} (chọn trên train NUAA) là bị gọi ``giả''. Ma-nơ-canh là ảnh tĩnh, chụp khác bối cảnh. seminar2/results/crossdata\_20261112.]{Cả \cdMannequinN{} ảnh ma-nơ-canh có điểm dưới 0,002: \F{``thật'' hơn người thật}.}
+  \takeaway[Checkpoint của demo (lần 1, seed 2022). Mỗi chấm: một ảnh hoặc video; bên phải ngưỡng \demoThr{} (chọn trên train NUAA) là bị gọi ``giả''. Ma-nơ-canh là ảnh tĩnh, chụp khác bối cảnh. seminar2/results/crossdata\_20261112.]{Cả \cdMannequinN{} ảnh ma-nơ-canh có điểm dưới 0,002: \F{``thật'' hơn người thật}.}
   \dia{\begin{tikzpicture}
   \begin{axis}[width=120mm,height=60mm,xmode=log,xmin=1e-6,xmax=1.5,ymin=.5,ymax=5.5,
     ytick={1,2,3,4,5},yticklabels={ma-nơ-canh 3D,phát lại,ảnh in cắt rời,ảnh in A4,người thật},
@@ -360,25 +360,25 @@
   \addplot[only marks,mark=*,mark size=1.8pt,foil!70,fill opacity=.7] table[x=s,y=y]{data/cd_replay_screen.dat};
   \addplot[only marks,mark=*,mark size=1.8pt,foil,fill opacity=.85] table[x=s,y=y]{data/cd_mask_3d_mannequin.dat};
   \draw[ink,dashed,thick] (axis cs:\demoThrRaw,.5) -- (axis cs:\demoThrRaw,5.5);
-  \node[anchor=south west,fill=ground,inner sep=1pt] at (axis cs:\demoThrRaw,0.55) {ngưỡng};
+  \node[anchor=south east,fill=ground,inner sep=1pt] at (axis cs:\demoThrRaw,0.55) {ngưỡng};
   \end{axis}
   \end{tikzpicture}}
   \showtakeaway
 \end{frame}
 
 \begin{frame}{Theo từng vật liệu}
-  \takeaway[APCER tại ngưỡng \demoThr{}. Báo theo từng vật liệu và lấy giá trị xấu nhất: ISO/IEC 30107-3 \cite{iso30107}. Bài báo chỉ báo số gộp trên OCIM \cite{cao2025}.]{Dòng gộp lọt \cdAllApcer\%; tách ra thì \F{ma-nơ-canh lọt \cdMannequinApcer\%}: đúng cảnh báo của chương 20.}
+  \takeaway[FSL, trung bình \cdvSeeds{} seed, APCER tại ngưỡng 0,5. Báo theo từng vật liệu và lấy giá trị xấu nhất: ISO/IEC 30107-3 \cite{iso30107}. Bài báo chỉ báo số gộp trên OCIM \cite{cao2025}.]{Dòng gộp lọt \cdsAllApcer\%; tách ra, từ \cdsPrintAApcer\% (ảnh in A4) đến \F{\cdsMannequinApcer\% (ma-nơ-canh)}: đúng cảnh báo của chương 20.}
   \makebox[\textwidth]{\slidetable
   \begin{tabular}{@{}lccc@{}}
     \toprule\headrow
     Loại vật giả & Số mẫu & AUC & Lọt qua (APCER) \\
     \midrule
-    ảnh in A4 & \cdPrintAN & \cdPrintAAuc & \cdPrintAApcer\% \\
-    ảnh in cắt rời & \cdPrintCutN & \cdPrintCutAuc & \cdPrintCutApcer\% \\
-    phát lại qua màn hình & \cdReplayN & \cdReplayAuc & \cdReplayApcer\% \\
-    mặt ma-nơ-canh 3D & \cdMannequinN & \cdMannequinAuc & \textcolor{foil}{\cdMannequinApcer\%} \\
+    ảnh in A4 & \cdsPrintAN & \cdsPrintAAuc & \cdsPrintAApcer\% \\
+    ảnh in cắt rời & \cdsPrintCutN & \cdsPrintCutAuc & \cdsPrintCutApcer\% \\
+    phát lại qua màn hình & \cdsReplayN & \cdsReplayAuc & \cdsReplayApcer\% \\
+    mặt ma-nơ-canh 3D & \cdsMannequinN & \cdsMannequinAuc & \textcolor{foil}{\cdsMannequinApcer\%} \\
     \midrule
-    gộp & \cdAllN & \cdAllAuc & \cdAllApcer\% \\
+    gộp & \cdsAllN & \cdsAllAuc & \cdsAllApcer\% \\
     \bottomrule
   \end{tabular}}
   \showtakeaway
@@ -390,7 +390,7 @@
   \begin{axis}[xbar,width=110mm,height=58mm,bar width=7pt,xmin=0,xmax=1.12,ymin=.4,ymax=5.6,
     xlabel={AUC},ytick={1,2,3,4,5},yticklabels={ma-nơ-canh 3D,phát lại màn hình,ảnh in cắt rời,ảnh in A4,gộp mọi tấn công},
     xmajorgrids,grid style={muted!20},reverse legend,
-    legend style={at={(0.98,0.03)},anchor=south east,draw=none,fill=none},
+    legend style={at={(0.5,1.02)},anchor=south,legend columns=2,draw=none,fill=none},
     nodes near coords,every node near coord/.append style={/pgf/number format/.cd,use comma,fixed,fixed zerofill,precision=2}]
   \addplot[fill=muted!50,draw=none] coordinates {(\cdvErmMannequinAucRaw,1) (\cdvErmReplayAucRaw,2) (\cdvErmPrintCutAucRaw,3) (\cdvErmPrintAAucRaw,4) (\cdvErmAllAucRaw,5)};
   \addplot[fill=key,draw=none] coordinates {(\cdvFslMannequinAucRaw,1) (\cdvFslReplayAucRaw,2) (\cdvFslPrintCutAucRaw,3) (\cdvFslPrintAAucRaw,4) (\cdvFslAllAucRaw,5)};
@@ -402,7 +402,7 @@
 \end{frame}
 
 \begin{frame}{Demo LiveCheck}
-  \takeaway[Ảnh chụp chế độ xem thử với khuôn mặt vẽ giả lập; không dùng ảnh người thật trong slide.]{Web tự thiết kế chạy mô hình nhóm huấn luyện: \K{\webAcc{}} ảnh test NUAA đúng, trùng gọi mô hình trực tiếp.}
+  \takeaway[Ảnh chụp chế độ xem thử với khuôn mặt vẽ giả lập; không dùng ảnh người thật trong slide.]{Web demo nhóm tự viết, chạy mô hình nhóm tự huấn luyện: \K{\webAcc{}} ảnh test NUAA đúng, trùng gọi mô hình trực tiếp.}
   \fig{figs/livecheck_mock.jpg}
   \showtakeaway
 \end{frame}
@@ -428,8 +428,8 @@
   \dia{\begin{tikzpicture}[node distance=6mm and 16mm]
     \node[box,text width=48mm,minimum height=15mm] (w1) {\textbf{Câu hỏi mở}: tấn công\\hoàn toàn mới thì sao?};
     \node[box,text width=48mm,minimum height=15mm,below=of w1] (w2) {\textbf{Cảnh báo}: ROC gộp\\che một vật liệu};
-    \node[bad,text width=52mm,minimum height=15mm,right=of w1] (e1) {AUC gộp \cdAllAuc;\\\cdLiveBpcer\% người thật bị chặn};
-    \node[bad,text width=52mm,minimum height=15mm,right=of w2] (e2) {gộp lọt \cdAllApcer\%;\\ma-nơ-canh lọt \cdMannequinApcer\%};
+    \node[bad,text width=52mm,minimum height=15mm,right=of w1] (e1) {AUC gộp \cdsAllAuc;\\ngang đoán bừa};
+    \node[bad,text width=52mm,minimum height=15mm,right=of w2] (e2) {gộp lọt \cdsAllApcer\%;\\ma-nơ-canh lọt \cdsMannequinApcer\%};
     \draw[arr] (w1) -- node[above]{nhóm đo} (e1); \draw[arr] (w2) -- node[above]{nhóm đo} (e2);
     \node[above=2mm of w1,text=muted] {2008: chương sách};
     \node[above=2mm of e1,text=muted] {2026: FSL tái lập};
@@ -446,8 +446,8 @@
     \midrule
     1 & mã chính thức cũng có lỗi & 4 bản vá, tách từng nguyên nhân bằng chạy thật \\
     2 & cách so sánh quyết định kết luận & baseline lệch: FSL thắng; công bằng: ngang; 3 seed: FSL ổn định, 8 seed: không \\
-    3 & tổng quát hóa là bài toán thật & học trên NUAA, sang camera mới: AUC \cdAllAuc \\
-    4 & báo theo từng vật liệu & gộp lọt \cdAllApcer\%, ma-nơ-canh lọt \cdMannequinApcer\% \\
+    3 & tổng quát hóa là bài toán thật & học trên NUAA, sang miền mới: AUC \cdsAllAuc \\
+    4 & báo theo từng vật liệu & gộp lọt \cdsAllApcer\%, ma-nơ-canh lọt \cdsMannequinApcer\% \\
     \bottomrule
   \end{tabular}}
   \showtakeaway
@@ -475,11 +475,11 @@
 \end{frame}
 
 \begin{frame}{Điều cần nhớ}
-  \takeaway[Mã, kết quả, demo, slide: \url{https://github.com/PhamPhuHoa-23/BioMetrics}, thư mục \texttt{seminar2}.]{Một mô hình đạt AUC \demoAuc\% trên dữ liệu cũ vẫn có thể để \F{ma-nơ-canh lọt \cdMannequinApcer\%}: hãy báo theo từng vật liệu.}
+  \takeaway[Mã, kết quả, demo, slide: \url{https://github.com/PhamPhuHoa-23/BioMetrics}, thư mục \texttt{seminar2}.]{Một mô hình đạt AUC \nuaaFslBestAuc\% trên dữ liệu cũ vẫn có thể, trong mẫu thử này, để \F{ma-nơ-canh lọt \cdsMannequinApcer\%}: hãy báo theo từng vật liệu.}
   \makebox[\textwidth]{\renewcommand{\arraystretch}{2.0}%
   \begin{tabular}{@{}l@{\hspace{2em}}l@{}}
     \gray{Nhóm 01} & Hòa, Kiệt, Minh, Nguyên, Quý \\
-    \gray{Câu hỏi} & xin mời thầy cô và các bạn \\
+    \gray{Câu hỏi} & nhóm xin nhận câu hỏi \\
   \end{tabular}}
   \showtakeaway
 \end{frame}

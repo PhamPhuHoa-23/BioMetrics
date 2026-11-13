@@ -1,9 +1,9 @@
-# Seminar 2: tái lập Cao & Ma (WACV 2025) trên giao thức OCIM
+# Seminar 2: tái lập Cao & Ma (WACV 2025): chuẩn bị cho OCIM, kết quả hiện có trên NUAA
 
 Bài báo: J. Cao and C. Ma, "Towards generalized face anti-spoofing from a frequency shortcut view," WACV 2025.
 Mã gốc: https://github.com/VISION-SJTU/UniDefense, cố định ở commit `6213c4e` (submodule `docs/UniDefense`).
 
-## Tình trạng (cập nhật 2026-11-12)
+## Tình trạng (cập nhật 2026-11-13)
 
 | Hạng mục | Trạng thái |
 |---|---|
@@ -14,10 +14,10 @@ Mã gốc: https://github.com/VISION-SJTU/UniDefense, cố định ở commit `6
 | Dữ liệu OCIM thật | **Chưa có.** Cần giảng viên ký giấy phép, xem `data/DATA_REQUESTS.md` |
 | Tái lập Bảng 1 (HTER, AUC trên 4 giao thức) | Chờ dữ liệu |
 | Dữ liệu mở thay thế | **NUAA: 8 seed mỗi mô hình** (ResNet-18 dùng đúng bộ tối ưu của FSL). Chọn checkpoint theo quy tắc của mã: FSL HTER 7,65% so với ResNet-18 7,57%; bước cuối 17,89 ± 10,15% so với 17,17 ± 10,06%, mỗi mô hình 2 seed sụp, tức ngang nhau cả về độ ổn định (3 seed đầu từng gợi ý FSL ổn định hơn; thêm seed thì không). Khoảng cách ở lần 1 (7,06% so với 12,84%) chủ yếu do baseline chưa công bằng. K=4 như phụ lục bài báo, 3 seed: chưa khác K=3. Chi tiết `results/nuaa_seeds_20261113/RESULTS.md`. Thử khác bộ (mẫu Unidata, Axon), 6 seed: AUC gộp FSL 0,475 so với ResNet-18 0,521, FSL không hơn ở seed nào, cả hai quanh mức đoán bừa (`results/crossdata_allseeds_20261113/RESULTS.md`). Checkpoint mọi lần chạy (31 file, có SHA256): GitHub Release `checkpoints-nuaa-20261113`, https://github.com/PhamPhuHoa-23/BioMetrics/releases/tag/checkpoints-nuaa-20261113 |
-| Kiểm tra khác bộ dữ liệu | **Xong** trên mẫu Unidata và Axon (giấy phép phi thương mại, chủ sở hữu tự đăng): FSL học trên NUAA còn AUC 0,49 khi gộp mọi tấn công; ảnh in A4 0,90, phát lại 0,62, ma-nơ-canh 3D lọt qua 100%. Đúng cảnh báo "ROC gộp che một vật liệu" của chương 20. `results/crossdata_20261112/RESULTS.md`. Khoảng tin cậy 95% (bootstrap, `bootstrap_ci.json`): gộp 0,39 đến 0,60 (chứa 0,5), ma-nơ-canh 0,03 đến 0,14, ảnh in A4 0,81 đến 0,97 |
+| Kiểm tra khác bộ dữ liệu | **Xong**, 6 seed mỗi mô hình, trên mẫu Unidata và Axon (giấy phép phi thương mại, chủ sở hữu tự đăng): AUC gộp FSL 0,475 (khoảng tin cậy 95% 0,37 đến 0,58), ResNet-18 0,521; FSL không hơn ở seed nào. Ảnh in A4 0,88, phát lại 0,61, ma-nơ-canh 3D 0,10 và lọt qua 100% ở ngưỡng 0,5. Đúng cảnh báo "ROC gộp che một vật liệu" của chương 20. `results/crossdata_allseeds_20261113/RESULTS.md` |
 | Thư xin dữ liệu | Soạn sẵn từng bộ trong `data/emails/` (tin nhắn cho giảng viên, TA và 5 thư tiếng Anh) |
-| Slide thuyết trình | **Xong:** `slides/seminar2_slides.pdf` (25 slide nội dung + tài liệu tham khảo + phân công và khai báo AI; khung make-slides: mỗi slide một kết luận và một bằng chứng, kiểm tràn tự động) và kịch bản `slides/seminar2_script.pdf` (mốc phút, người trình bày từng phần, các bước demo, 6 câu hỏi vấn đáp). Build: `cd slides && python3 make_numbers.py && ./checkslides.sh seminar2_slides.tex` (lualatex) |
-| Demo | **Web demo LiveCheck** (`demo/web/`, FastAPI + HTML/CSS/JS; tải ảnh, webcam trực tiếp, đồng hồ xác suất, ngưỡng, lịch sử, sáng/tối). Đã kiểm trên Kaggle với model thật: trang và file tĩnh trả 200, 20/20 ảnh test đúng, kết quả API trùng gọi trực tiếp, khoảng 70–110 ms mỗi ảnh trên CPU, chụp màn hình bằng Chromium headless khớp (`results/webui_check_20261112/`). Kiểm dòng lệnh: `results/democheck_20261112/`. **Bộ dò mặt:** bản đầu dùng Haar (OpenCV) bỏ sót 3/6 ảnh NUAA cắt sát; đã đổi sang MTCNN có đệm viền, dò được 6/6 và gán nhãn đúng 6/6 (`results/webui_check_20261112_mtcnn/`). Webcam mới kiểm ở chế độ xem thử, chưa kiểm với camera thật cùng mô hình |
+| Slide thuyết trình | **Xong:** `slides/seminar2_slides.pdf` (27 slide nội dung + tài liệu tham khảo + phân công và khai báo AI; khung make-slides: mỗi slide một kết luận và một bằng chứng, kiểm tràn tự động) và kịch bản `slides/seminar2_script.pdf` (mốc phút, người trình bày từng phần, các bước demo, 6 câu hỏi vấn đáp). Build: `cd slides && python3 make_numbers.py && ./checkslides.sh seminar2_slides.tex` (lualatex) |
+| Demo | **Web demo LiveCheck** (`demo/web/`, FastAPI + HTML/CSS/JS; tải ảnh, webcam trực tiếp, đồng hồ xác suất, ngưỡng, lịch sử, sáng/tối). Đã kiểm trên Kaggle với model thật: trang và file tĩnh trả 200, 20/20 ảnh test đúng, kết quả API trùng gọi trực tiếp, khoảng 70–110 ms mỗi ảnh trên CPU, chụp màn hình bằng Chromium headless khớp (`results/webui_check_20261112/`). Kiểm dòng lệnh: `results/democheck_20261112/`. **Bộ dò mặt:** bản đầu dùng Haar (OpenCV) bỏ sót 3/6 ảnh NUAA cắt sát; đã đổi sang MTCNN có đệm viền, dò được 6/6 và gán nhãn đúng 6/6 (`results/webui_check_20261112_mtcnn/`). Webcam thật với mô hình FSL (13/11, MacBook): 10/10 khung người thật được gọi đúng, xác suất giả 0,001 đến 0,004 (`results/webcam_20261113/`); chưa thử vật giả trước webcam |
 
 Không số nào từ dữ liệu tổng hợp là kết quả tái lập. Dữ liệu tổng hợp chỉ để chứng minh quy trình chạy từ đầu tới cuối.
 
@@ -57,14 +57,37 @@ Seed: mã gốc cố định seed ở hai chỗ: `seed=2022` trong bộ đọc d
 
 ## Chạy lại từ đầu (người ngoài nhóm)
 
+0. `git clone --recurse-submodules https://github.com/PhamPhuHoa-23/BioMetrics.git` (hoặc `git submodule update --init`
+   nếu đã clone), rồi `python3 seminar2/patches/apply_compat.py docs/UniDefense`. Không cần dữ liệu cho bước này;
+   kernel smoke (mục Chạy) kiểm cả quy trình trên dữ liệu tổng hợp.
 1. Lấy đường dẫn tải NUAA Photograph Imposter từ trang chính thức của tác giả (Tan và cộng sự, ECCV 2010), đồng ý
    điều khoản nghiên cứu phi thương mại. Điều khoản cấm chia sẻ lại đường dẫn, nên repo không chứa nó: ghi ID Google
-   Drive của bạn vào `data/.nuaa_drive_id` (file này đã gitignore).
-2. `python3 kaggle/build_kernel.py <thư mục kernel> --nuaa --owner <tài khoản Kaggle của bạn>`: kernel tự tải NUAA,
-   chạy `data/prepare_nuaa.py`, huấn luyện FSL và ResNet-18 3 seed (Kaggle T4, khoảng 1,5 giờ).
-3. Checkpoint của nhóm để riêng tư vì nhóm chưa chắc điều khoản NUAA cho phép phát tán mô hình học từ dữ liệu này;
-   bước 2 tạo lại được.
-4. Không cần dữ liệu: `python3 patches/apply_compat.py <đường dẫn UniDefense>`, và kernel smoke chạy trên dữ liệu tổng hợp.
+   Drive của bạn vào `seminar2/data/.nuaa_drive_id` (file này đã gitignore).
+2. Huấn luyện NUAA, mỗi kernel một mô hình và một seed, chạy CPU (không tốn quota GPU, khoảng 4 giờ cho ResNet-18 và
+   8 giờ cho FSL):
+
+       for S in 2022 2023 2024 2025 2026 2027 2028 2029; do for M in fsl erm; do
+         python3 seminar2/kaggle/build_kernel.py seminar2/kaggle/stage_$M_$S --nuaa --cpu --only-seed $S --only-model $M \
+           --owner <tài khoản Kaggle> --slug biometrics-s2-nuaa-cpu-$M-$S
+         kaggle kernels push -p seminar2/kaggle/stage_$M_$S
+       done; done
+       # FSL với K=4 như phụ lục bài báo: thêm --mc-steps 4 (nhóm chạy seed 2022 đến 2024)
+
+   Tải output từng kernel (`kaggle kernels output <owner>/<slug> -p seminar2/results/nuaa_seeds_20261113/<slug>`),
+   rồi gộp: `python3 seminar2/results/nuaa_seeds_20261113/aggregate.py` (sinh `summary.json`).
+3. Thử khác bộ: tạo một Kaggle dataset riêng tư chứa các checkpoint, tên dạng `<fsl|erm|fslk4>_nuaa_<best|final>_s<seed>.bin`
+   (đổi tên file trong Release: `seeds_fsl_best_s2025.bin` thành `fsl_nuaa_best_s2025.bin`, `fslk4_best_s2022.bin` thành
+   `fslk4_nuaa_best_s2022.bin`), rồi:
+
+       python3 seminar2/kaggle/build_kernel.py seminar2/kaggle/stage_crossdata --crossdata --cpu \
+         --ckpt-dataset <owner>/<dataset> --owner <owner> --slug biometrics-s2-crossdata-allseeds
+       kaggle kernels push -p seminar2/kaggle/stage_crossdata
+
+   Kernel tự gắn năm bộ mẫu công khai của Unidata và Axon Labs trên Kaggle. Tải `crossdata_results.json` về
+   `seminar2/results/crossdata_allseeds_20261113/` rồi chạy `bootstrap.py` trong thư mục đó (sinh `bootstrap_ci.json`).
+4. Bỏ qua bước 2: tải sẵn checkpoint của nhóm từ GitHub Release `checkpoints-nuaa-20261113`
+   (https://github.com/PhamPhuHoa-23/BioMetrics/releases/tag/checkpoints-nuaa-20261113), kiểm bằng `shasum -a 256 -c SHA256SUMS.txt`. Trọng số học từ NUAA, chỉ dùng cho nghiên cứu theo điều khoản NUAA.
+5. Slide sinh số từ các file kết quả: `cd seminar2/slides && python3 make_numbers.py && ./checkslides.sh seminar2_slides.tex`.
 
 ## Phân công Seminar 2 và khai báo AI
 
@@ -95,7 +118,9 @@ như Seminar 1. Mỗi người phải trả lời được câu hỏi vấn đá
 | `data/PUBLIC_ALTERNATIVES.md` | Bộ dữ liệu công khai chính thức và vì sao chọn NUAA |
 | `data/prepare_nuaa.py` | Chuyển NUAA sang định dạng của mã gốc (mỗi ảnh là một "video" để chỉ số tính theo ảnh) |
 | `baseline/erm_resnet18.py` | Mốc so sánh: ResNet-18 thường, cùng dữ liệu, cùng cài đặt, cùng cách chấm |
-| `kaggle/nuaa_main.py` | Kernel nhánh dữ liệu mở: NUAA, FSL và ResNet-18, 3 seed |
+| `kaggle/nuaa_main.py` | Kernel nhánh dữ liệu mở: NUAA, FSL và ResNet-18; một hoặc nhiều seed (`--only-seed`, `--only-model`, `--mc-steps`) |
+| `kaggle/crossdata_main.py` | Kernel thử khác bộ: nạp mọi checkpoint trong dataset, chấm trên mẫu Unidata và Axon |
+| `kaggle/demo_check_main.py`, `kaggle/webui_check_main.py` | Kernel kiểm demo dòng lệnh và web demo với mô hình thật |
 | `kaggle/build_kernel.py` | Đóng gói kernel Kaggle tự chứa (smoke hoặc chạy thật theo giao thức) |
 | `kaggle/smoke_main.py` | Kernel smoke: mã gốc nguyên bản, mã đã vá, huấn luyện ngắn, test, đo chi phí |
 | `kaggle/full_main.py` | Kernel chạy thật một giao thức (8000 bước), xuất `result_<P>.json` và checkpoint |
@@ -103,6 +128,10 @@ như Seminar 1. Mỗi người phải trả lời được câu hỏi vấn đá
 | `demo/web/` | Web demo LiveCheck: `server.py` (FastAPI), `static/` (HTML, CSS, JS), `requirements.txt` |
 | `slides/` | Slide Seminar 2 (`seminar2_slides.tex`), kịch bản (`seminar2_script.tex`), `make_numbers.py` sinh `numbers.tex` từ kết quả |
 | `results/smoke_20261111/` | Kết quả smoke tải về từ Kaggle: báo cáo JSON, log từng bước |
+| `results/nuaa_seeds_20261113/` | **Kết quả NUAA chính thức**: 8 seed mỗi mô hình, nhánh K=4 (`RESULTS.md`, `summary.json`) |
+| `results/crossdata_allseeds_20261113/` | **Thử khác bộ chính thức**: 6 seed mỗi mô hình, khoảng tin cậy bootstrap |
+| `results/nuaa_20261111/`, `nuaa_v2_20261112/`, `crossdata_20261112/`, `crossdata_v2_20261112/` | Các lần chạy trước, giữ lại để truy vết (lần 1 có baseline chưa công bằng) |
+| `results/webcam_20261113/` | Thử webcam thật với mô hình FSL (chỉ điểm số, không ảnh) |
 
 ## Chạy
 
@@ -110,8 +139,7 @@ Nhánh dữ liệu mở NUAA (cần file cục bộ `seminar2/data/.nuaa_drive_i
 Detectedface lấy từ trang tải NUAA; file này gitignore vì điều khoản NUAA cấm chia sẻ link):
 
     python seminar2/kaggle/build_kernel.py seminar2/kaggle/stage_nuaa --nuaa --slug biometrics-s2-nuaa
-    python3 ~/PhD_Farming/infra/kaggle_for_research/scripts/kaggle_pool.py push seminar2/kaggle/stage_nuaa \
-      --accelerator NvidiaTeslaT4 --exclude tntduong,nvviet05,nguyendinhhaduong
+    kaggle kernels push -p seminar2/kaggle/stage_nuaa
 
 Lưu ý khi đọc kết quả: engine gốc chọn checkpoint tốt nhất bằng chính tập test (quy tắc AUC trừ HTER ở mỗi lần
 đánh giá), nên nhóm báo cáo cả "tốt nhất theo quy tắc của mã" lẫn "bước cuối cùng".
@@ -119,16 +147,14 @@ Lưu ý khi đọc kết quả: engine gốc chọn checkpoint tốt nhất bằ
 Smoke (không cần dữ liệu thật):
 
     python seminar2/kaggle/build_kernel.py seminar2/kaggle/stage_smoke
-    python3 ~/PhD_Farming/infra/kaggle_for_research/scripts/kaggle_pool.py push seminar2/kaggle/stage_smoke \
-      --accelerator NvidiaTeslaT4 --exclude tntduong,nvviet05,nguyendinhhaduong
+    kaggle kernels push -p seminar2/kaggle/stage_smoke   # bật GPU T4 trong kernel-metadata.json
 
 Chạy thật, sau khi có dữ liệu và đã tạo Kaggle dataset **riêng tư** `<owner>/<slug>`, mỗi giao thức một kernel:
 
     for P in M C I O; do
       python seminar2/kaggle/build_kernel.py seminar2/kaggle/stage_full_$P --protocol $P --data <owner>/<slug> \
         --slug biometrics-s2-full-$(echo $P | tr A-Z a-z) --seed 2022   # lặp lại với 2023, 2024
-      python3 ~/PhD_Farming/infra/kaggle_for_research/scripts/kaggle_pool.py push seminar2/kaggle/stage_full_$P \
-        --accelerator NvidiaTeslaT4 --exclude tntduong,nvviet05,nguyendinhhaduong --require-dataset <owner>/<slug>
+      kaggle kernels push -p seminar2/kaggle/stage_full_$P
     done
 
 So sánh với Bảng 1 của bài báo (HTER, AUC %): M 5,95 / 98,52; C 7,33 / 97,86; I 5,45 / 98,77; O 10,88 / 96,29;
@@ -137,6 +163,7 @@ trung bình 7,40 / 97,86. Bài báo báo cáo một lần chạy; nhóm chạy �
 Web demo (mở http://127.0.0.1:8000):
 
     pip install -r seminar2/demo/web/requirements.txt
+    pip install --no-deps facenet-pytorch
     python seminar2/demo/web/server.py --repo docs/UniDefense --ckpt <fsl_nuaa_best_s2022.bin>
 
 Demo dòng lệnh:

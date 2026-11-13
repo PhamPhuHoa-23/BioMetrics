@@ -1,5 +1,7 @@
 # Kiểm tra khác bộ dữ liệu: FSL học trên NUAA, thử trên mẫu Unidata và Axon (2026-11-12)
 
+> Lần thử đầu, chỉ checkpoint FSL seed 2022. Số chính thức (6 seed, có ResNet-18): `../crossdata_allseeds_20261113/RESULTS.md`.
+
 Kernel `daosyduyminh/biometrics-s2-crossdata` (CPU, chỉ suy luận). Checkpoint: FSL seed 2022 huấn luyện trên NUAA
 (`../nuaa_20261111/`). Dữ liệu thử: 5 bộ mẫu do chính chủ sở hữu đăng trên Kaggle, giấy phép phi thương mại
 (`../../data/PUBLIC_ALTERNATIVES.md`); không phát tán lại dữ liệu, chỉ báo số liệu.

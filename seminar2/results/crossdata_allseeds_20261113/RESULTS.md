@@ -23,6 +23,7 @@ AUC so với người thật, trung bình 6 seed (khoảng tin cậy 95%), check
 Bước cuối: AUC gộp FSL 0,489, ResNet-18 0,512, hiệu số −0,023 (−0,090; 0,047), FSL hơn ở 2/6 seed.
 FSL K=4 (3 seed): AUC gộp 0,488 ở cả hai checkpoint. AUC gộp theo seed: FSL 0,46 đến 0,49, ResNet-18 0,47 đến 0,58.
 Ở ngưỡng 0,5, trung bình 6 seed: lọt qua FSL 83%, ResNet-18 80%; người thật bị chặn nhầm 6% ở cả hai.
+Theo vật liệu (FSL, ngưỡng 0,5, trung bình 6 seed): ảnh in A4 lọt 52%, cắt rời 96%, phát lại 75%, ma-nơ-canh 100%.
 
 ## Đọc kết quả
 

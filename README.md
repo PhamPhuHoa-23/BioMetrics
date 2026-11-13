@@ -30,7 +30,7 @@ Ba lượt là để số trang mục lục ổn định. Trên TeX Live cần `
 - Mã gốc **không chạy được như phát hành** trên PyTorch hiện tại; `seminar2/patches/apply_compat.py` sửa 4 chỗ, có
   bằng chứng chạy trên Kaggle (`seminar2/results/smoke_20261111/`).
 - Bốn bộ dữ liệu OCIM cần giảng viên ký thỏa thuận; thư soạn sẵn trong `seminar2/data/emails/`.
-- Trong lúc chờ, nhánh dữ liệu mở NUAA đã chạy: FSL so với ResNet-18, 3 seed (`seminar2/results/nuaa_20261111/RESULTS.md`).
+- Trong lúc chờ, nhánh dữ liệu mở NUAA đã chạy: FSL so với ResNet-18, 8 seed mỗi mô hình (`seminar2/results/nuaa_seeds_20261113/RESULTS.md`), và thử khác bộ trên 6 seed (`seminar2/results/crossdata_allseeds_20261113/RESULTS.md`).
 - Demo: web LiveCheck (`seminar2/demo/web/`) và dòng lệnh (`seminar2/demo/infer.py`).
 
 ### Chạy web demo (LiveCheck)
@@ -38,16 +38,20 @@ Ba lượt là để số trang mục lục ổn định. Trên TeX Live cần `
 Giao diện tự thiết kế (HTML, CSS, JavaScript) với backend FastAPI: tải ảnh hoặc kéo thả, webcam trực tiếp có khung mặt,
 đồng hồ xác suất, thanh kéo ngưỡng, lịch sử, chế độ sáng và tối, dùng được trên điện thoại.
 
-    git submodule update --init
+    git clone --recurse-submodules https://github.com/PhamPhuHoa-23/BioMetrics.git && cd BioMetrics
+    python3 seminar2/patches/apply_compat.py docs/UniDefense
     pip install -r seminar2/demo/web/requirements.txt
-    python seminar2/demo/web/server.py --repo docs/UniDefense --ckpt <fsl_nuaa_best_s2022.bin>
+    pip install --no-deps facenet-pytorch   # bộ dò mặt MTCNN; thiếu thì demo dùng Haar, bỏ sót mặt cắt sát
+    gh release download checkpoints-nuaa-20261113 -R PhamPhuHoa-23/BioMetrics -p v1_fsl_best_s2022.bin -p SHA256SUMS.txt
+    shasum -a 256 -c SHA256SUMS.txt --ignore-missing
+    python seminar2/demo/web/server.py --repo docs/UniDefense --ckpt v1_fsl_best_s2022.bin
     # mở http://127.0.0.1:8000  (webcam chỉ chạy trên localhost hoặc HTTPS)
 
 Xem giao diện không cần mô hình: `python3 -m http.server 8765 --directory seminar2/demo/web` rồi mở
 `http://127.0.0.1:8765/static/index.html?mock=1` (kết quả ngẫu nhiên, chỉ để xem giao diện).
 
-Checkpoint (48 MB) không nằm trong git; lấy từ dataset Kaggle riêng tư `daosyduyminh/biometrics-s2-fsl-nuaa-ckpt`
-hoặc output của kernel `hnhhctiliu/biometrics-s2-nuaa`.
+Checkpoint không nằm trong git mà ở GitHub Release `checkpoints-nuaa-20261113` (https://github.com/PhamPhuHoa-23/BioMetrics/releases/tag/checkpoints-nuaa-20261113): 31 file, kèm `SHA256SUMS.txt`.
+Tải trên trình duyệt cũng được. `v1_fsl_best_s2022.bin` là checkpoint của demo.
 
 ## Dữ liệu và điều khoản
 

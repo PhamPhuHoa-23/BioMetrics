@@ -34,3 +34,6 @@ Scope of this license
    other datasets named in this repository remain under their owners' terms
    (research and non-commercial use; no redistribution). Result files contain
    only scores and metrics, not images.
+4. Model checkpoints in the GitHub Release were trained on NUAA and are not
+   covered by the MIT License; use them for research and non-commercial
+   purposes only, under the NUAA terms.

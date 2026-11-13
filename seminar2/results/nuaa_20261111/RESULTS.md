@@ -1,5 +1,7 @@
 # Kết quả nhánh dữ liệu mở: NUAA (Kaggle T4, 2026-11-11)
 
+> Lần 1, baseline chưa công bằng (seed FSL đổi chưa hết, ResNet-18 dùng AdamW thường). Số chính thức: `../nuaa_seeds_20261113/RESULTS.md`.
+
 Kernel `hnhhctiliu/biometrics-s2-nuaa`, 1 × Tesla T4, 1,46 giờ. Mã gốc UniDefense commit `6213c4e` đã vá
 (`seminar2/patches/apply_compat.py`). Dữ liệu: NUAA Detectedface, danh sách train/test chính thức
 (train 1.743 thật + 1.748 giả; test 3.362 thật + 5.761 giả), tính chỉ số theo từng ảnh.

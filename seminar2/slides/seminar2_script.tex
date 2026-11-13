@@ -7,7 +7,7 @@
 \renewcommand{\familydefault}{\sfdefault}
 \renewcommand{\sfdefault}{uhv}
 \title{Kịch bản thuyết trình Seminar 2, Nhóm 01}
-\author{Tái lập FSL (Cao và Ma, WACV 2025) · khoảng 18 phút, gồm 2 phút demo}
+\author{Tái lập FSL (Cao và Ma, WACV 2025) · khoảng 19 phút, gồm 2 phút demo}
 \date{}
 \newcommand{\slide}[2]{\subsection*{#1\hfill{\normalfont\small #2}}}
 \begin{document}
@@ -22,36 +22,36 @@ Chào thầy cô và các bạn. Nhóm 01 trình bày Seminar 2: tái lập bài
 giả mạo khuôn mặt, và nối kết quả với chương 20 của sách, \textit{Spoof Detection Schemes}, mà nhóm đã phân tích ở Seminar 1.
 
 \slide{Slide 1. Dàn bài}{0:20}
-Bài gồm năm phần. Mỗi dòng ở đây là một ý sẽ được chứng minh: ảnh in qua mặt camera, cùng một câu hỏi mở và một cảnh báo của chương 20; FSL gồm ba thành phần; mã nguồn cần bốn bản vá; kết quả chính là AUC gộp \cdAllAuc{} khi sang camera mới; và bài học là phải báo lỗi theo từng loại vật giả.
+Bài gồm năm phần. Mỗi dòng ở đây là một ý sẽ được chứng minh: ảnh in có qua mặt được camera không, cùng một câu hỏi mở và một cảnh báo của chương 20; FSL gồm ba thành phần; mã nguồn cần bốn bản vá; kết quả chính là AUC gộp \cdAllAuc{} khi sang camera mới; và bài học là phải báo lỗi theo từng loại vật giả.
 
 \slide{Slide 2. Ba kết quả chính}{0:50}
 Nói kết quả trước, chứng minh sau. Ba kết quả chính. Một, mã công khai không chạy được như phát hành; nhóm vá bốn chỗ, và tìm ra năm điểm
 mã lệch bài báo. Hai, trên dữ liệu mở NUAA, khi so sánh công bằng, FSL ngang một ResNet-18 thường, HTER \nuaaFslBestHter{} so với
 \nuaaErmBestHter{} phần trăm, kể cả về độ ổn định giữa các seed.
-Ba, đem sang camera và kiểu tấn công mới, AUC gộp chỉ còn \cdAllAuc, ngang đoán bừa, và mặt ma-nơ-canh 3D lọt qua
-\cdMannequinApcer{} phần trăm.
+Ba, đem sang camera và kiểu tấn công mới, AUC gộp chỉ còn \cdsAllAuc, ngang đoán bừa, và mặt ma-nơ-canh 3D lọt qua
+\cdsMannequinApcer{} phần trăm.
 
 \section*{Phần 1. Bài toán và chương 20 \normalfont\small (trình bày: Kiệt)}
 
-\slide{Slide 3. Tấn công trình diễn}{1:40}
+\slide{Slide 3. Tấn công trình diễn}{1:20}
 Phần thứ nhất trả lời câu hỏi mở đầu: một tấm ảnh in có qua mặt được camera không. Bắt đầu bằng hình bên trái. Camera điện thoại nhìn thấy bốn thứ: một người thật, một tấm ảnh in, một video phát lại trên
 điện thoại khác, và một mặt nạ 3D. Với phần nhận diện, cả bốn đều là ``khuôn mặt''. Kẻ gian không cần phá phần mềm, chỉ cần giơ
 vật giả trước camera; chuẩn ISO gọi đó là tấn công trình diễn. Vì vậy cần thêm một khâu, bộ chống giả mạo, để quyết định mở khóa
 hay từ chối. Khó nhất là khâu này phải đúng cả khi gặp camera mới hay một kiểu tấn công chưa từng thấy.
 
-\slide{Slide 4. Dấu hiệu năm 2008}{2:30}
+\slide{Slide 4. Dấu hiệu năm 2008}{2:10}
 Chương 20 viết năm 2008, khi dấu hiệu chống giả mạo do con người chọn. Bên trái là ý của Li và cộng sự: ảnh in làm mất
 tần số cao, nên phổ Fourier của ảnh in co về tâm, còn mặt thật trải rộng hơn. Bên phải là cảm biến đa phổ: chiếu nhiều bước sóng,
 mỗi bước sóng đi sâu một mức vào da, nên đọc được lớp da dưới bề mặt mà vật giả khó bắt chước. Chương 20 trích Li 2004 cho ý phân tích Fourier khuôn mặt, ở trang 413.
 
-\slide{Slide 5. Hai câu hỏi của chương}{3:10}
+\slide{Slide 5. Hai câu hỏi của chương}{2:50}
 Chương để lại hai điều. Thứ nhất là một câu hỏi mở ở phần kết: các cách này có chống được kiểu tấn công hoàn toàn mới
 không; chương thấy cảm biến đa phổ hứa hẹn với vật giả chưa biết, nhưng đó là cho vân tay; áp câu hỏi này sang khuôn mặt là phép tương tự của nhóm. Thứ hai là một cảnh báo ở phần đánh giá: một
 đường ROC gộp mọi vật giả có thể che đi một vật liệu vẫn qua mặt được. Cả hai sẽ quay lại ở cuối bài.
 
 \section*{Phần 2. Phương pháp FSL \normalfont\small (trình bày: Minh)}
 
-\slide{Slide 6. Đường tắt tần số}{3:40}
+\slide{Slide 6. Đường tắt tần số}{3:30}
 Phần thứ hai chuyển sang năm 2025: mô hình học sâu tự học dấu hiệu, vậy nó học được gì. Năm 2025, mô hình học dấu hiệu từ dữ liệu, nhưng lại gặp vấn đề ``đường tắt'': mạng nơ-ron hay chọn quy tắc dễ nhất để phân
 loại. Hình bên trái minh họa phổ tần số: mô hình cũ chỉ dựa vào một vòng tần số hẹp, tô cam. Bài báo đo được các phương pháp cũ
 chỉ cần khoảng 5 đến 15 phần trăm số tần số đã đạt 90 phần trăm AUC trên dữ liệu huấn luyện. Ý tưởng của FSL, hình bên phải, là buộc
@@ -72,38 +72,38 @@ Thành phần thứ nhất. Ảnh xám được chia mảnh và biến đổi Fo
 hai phổ, cả phần thực và phần ảo, thay vì so từng điểm ảnh, để lỗi ở tần số cao không bị lấn át. Tần số nào đang tái tạo sai nhiều
 thì được tăng trọng số. Một chi tiết nhóm phát hiện khi đọc mã: bộ giải mã vẫn chạy cả lúc suy luận, vì SIM cần đầu ra của nó.
 
-\slide{Slide 10. (b) DFM}{6:10}
+\slide{Slide 10. (b) DFM}{6:00}
 Thành phần thứ hai, che tần số động. Phổ đặc trưng 16 nhân 16 được chia thành 8 vòng, mỗi vòng là các ô cách tâm cùng một
 khoảng. Mỗi bước, mô hình bốc ngẫu nhiên vài vòng, thử che từng vòng và xem mất mát phân loại tăng bao nhiêu. Vòng làm mô hình sai
 nhiều nhất, ở đây là vòng 7, chính là dải mô hình đang dựa vào; vòng đó bị che, và mô hình phải học từ các dải còn lại. Trong mã,
 số vòng thử là 3 trong khi phụ lục ghi 4, và DFM chỉ chạy ở một nửa số lô.
 
-\slide{Slide 11. (c) SIM}{6:50}
+\slide{Slide 11. (c) SIM}{6:40}
 Thành phần thứ ba. Với từng kênh đặc trưng, SIM đo độ lệch giữa phổ của bộ mã hóa và phổ của bộ giải mã, cột cam. Kênh lệch
 nhiều được xem là mang phong cách của bộ dữ liệu, như màu hay ánh sáng, ít mang dấu hiệu giả mạo; nên trọng số của nó, cột xanh,
 bị giảm. Hình là minh họa, không phải số đo.
 
 \section*{Phần 3. Tái lập mã nguồn \normalfont\small (trình bày: Hòa)}
 
-\slide{Slide 12. Tái lập từng bước}{7:20}
+\slide{Slide 12. Tái lập từng bước}{7:10}
 Phần thứ ba: mã công khai có chạy ra đúng phương pháp trong bài báo không. Bước đầu, nhóm chạy mã chính thức đúng như phát hành trên Kaggle. Mã viết cho PyTorch 1.12, còn Kaggle hiện dùng 2.11, nên
 dừng ngay vòng lặp đầu vì hàm \texttt{next} kiểu cũ không còn. Đây là lỗi môi trường, dễ sửa.  Nhóm chỉ sửa lỗi môi trường rồi chạy lại, và vẫn hỏng, lần này với \texttt{TypeError}. Lần theo mã, engine huấn luyện luôn gọi
 hàm của một mô hình khác trong cùng kho mã; hàm đúng cho FSL có sẵn nhưng không chỗ nào gọi. Như vậy đây là lỗi của mã phát
 hành. Việc chạy hai lần như vậy giúp tách rõ nguyên nhân, thay vì sửa đại cho chạy được. Vá đủ bốn chỗ thì huấn luyện, đánh giá và test chạy hết.
 
-\slide{Slide 13. Mã lệch bài báo}{8:20}
+\slide{Slide 13. Mã lệch bài báo}{8:00}
 Chạy được rồi, nhưng đọc kỹ mã, nhóm thấy năm điểm lệch bài báo. Mã che ba mặt nạ
 mỗi bước trong khi phụ lục ghi bốn; DFM chỉ chạy với xác suất một nửa; ngưỡng tính HTER được chọn ngay trên tập test; checkpoint
 tốt nhất cũng chọn bằng tập test; và seed bị cố định lại sau khi dựng mô hình. Hai điểm về tập test làm con số lạc quan hơn
 tình huống dùng thật.
 
-\slide{Slide 14. Cách chấm}{9:00}
+\slide{Slide 14. Cách chấm}{8:30}
 Trước khi xem số, cần hiểu cách chấm. Mô hình cho mỗi mẫu một điểm ``giả''; người thật nằm bên trái, vật giả bên phải, và ta
 đặt một ngưỡng. Vật giả rơi bên trái ngưỡng là lọt qua, gọi là APCER, và chuẩn ISO yêu cầu báo riêng cho từng loại vật giả. Người
 thật rơi bên phải là bị chặn nhầm, gọi là BPCER. HTER là trung bình hai tỷ lệ lỗi. Cái bẫy: mã gốc chọn ngưỡng ngay trên tập test,
-tức nhìn đáp án rồi mới đặt ngưỡng, nên con số lạc quan. Nhóm báo thêm HTER tại ngưỡng chọn trên tập train.
+tức nhìn đáp án rồi mới đặt ngưỡng, nên con số lạc quan. Vì vậy nhóm báo thêm HTER ở bước cuối, không nhìn tập test.
 
-\slide{Slide 15. Dữ liệu}{9:40}
+\slide{Slide 15. Dữ liệu}{9:10}
 Bốn bộ dữ liệu chuẩn của bài báo, gọi chung là OCIM, đều cần giảng viên ký thỏa thuận; nhóm đã soạn thư và đang chờ. Nhóm không
 dùng các bản cá nhân đăng lại trên Kaggle vì vi phạm giấy phép gốc. Thay vào đó, sơ đồ này là đường đi của nhóm: NUAA để huấn
 luyện, dùng bản mặt đã cắt sẵn của NUAA (các bộ mẫu mới thì cắt bằng MTCNN rộng 1,3 lần như bài báo), huấn luyện FSL và ResNet-18 mỗi mô hình \nuaaFslN{} seed, rồi thử ở hai nơi: tập test
@@ -111,14 +111,14 @@ của chính NUAA, và các bộ mẫu do Unidata và Axon Labs đăng, chụp b
 
 \section*{Phần 4. Kết quả \normalfont\small (trình bày: Nguyên)}
 
-\slide{Slide 16. Trên NUAA: so sánh công bằng}{10:20}
+\slide{Slide 16. Trên NUAA: cùng bộ tối ưu thì hai mô hình ngang nhau}{9:50}
 Phần thứ tư: FSL tốt đến đâu, trên dữ liệu cũ và trên camera mới. Trên NUAA, nhóm huấn luyện FSL và một ResNet-18 thường, mỗi
 mô hình ba seed, cùng dữ liệu và cùng cách chấm. Ở lần chạy đầu, FSL thắng rõ: HTER \nuaaVoneFslBestHter{} so với
 \nuaaVoneErmBestHter{} phần trăm. Khi rà lại mã, nhóm thấy hai chỗ không công bằng: seed của FSL chưa đổi hết, và ResNet-18
 dùng bộ tối ưu khác FSL. Sửa cả hai rồi chạy lại với \nuaaFslN{} seed mỗi mô hình, khoảng cách biến mất: \nuaaFslBestHter{} so với \nuaaErmBestHter{} phần trăm.
 Bài học: phần lớn cái thắng ở lần đầu đến từ baseline yếu, không phải từ phương pháp.
 
-\slide{Slide 17. Trên NUAA: 3 seed tưởng FSL ổn định hơn, 8 seed thì không}{10:50}
+\slide{Slide 17. Trên NUAA: 3 seed tưởng FSL ổn định hơn, 8 seed thì không}{10:30}
 Vậy FSL có hơn ở độ ổn định không? Với ba seed đầu, nhóm tưởng là có: ba vòng rỗng của FSL nằm sát nhau, độ lệch chuẩn
 \nuaaThreeFslFinalHterSd{} so với \nuaaThreeErmFinalHterSd{} của ResNet-18, vì ResNet-18 có một seed sụp. Nhưng ba seed là quá ít
 để nói về độ ổn định, nên nhóm chạy thêm năm seed cho mỗi mô hình. Kết quả lật lại: FSL cũng có \nuaaFslCollapsed{} seed sụp,
@@ -127,24 +127,24 @@ so với \nuaaErmFinalMedian{} phần trăm, và FSL tốt hơn ở đúng \nuaa
 meta như phụ lục bài báo, ba seed, chưa thấy khác K bằng 3. Bài học ở đây: một kết luận về độ ổn định cần đủ seed, và nhóm suýt
 đưa lên slide một xu hướng chỉ do may rủi.
 
-\slide{Slide 18. Sang camera mới}{11:40}
-Đây là kết quả nhóm thấy quan trọng nhất. Mô hình học trên NUAA đạt AUC \demoAuc{} phần trăm trên tập test của chính NUAA.
-Đem sang \cdLiveN{} mẫu người thật và \cdAllN{} mẫu giả mới, chụp bằng nhiều điện thoại, AUC gộp chỉ còn \cdAllAuc; khoảng tin cậy 95 phần trăm tính bằng bootstrap là \cdAllCi, chứa 0,5, nên không phân biệt được với đoán bừa.
-Ảnh in A4, cùng họ tấn công với NUAA, vẫn bắt được, AUC \cdPrintAAuc. Nhưng mặt ma-nơ-canh 3D lọt qua toàn bộ, điểm còn giống
-người thật hơn cả người thật. Và \cdLiveBpcer{} phần trăm người thật bị chặn nhầm, vì ngưỡng chọn trên NUAA không mang sang camera
-khác được. Đây là checkpoint FSL của demo; so với ResNet-18, nhóm trình bày ở slide 21.
+\slide{Slide 18. Sang miền mới: camera và kiểu tấn công cùng đổi}{11:30}
+Đây là kết quả nhóm thấy quan trọng nhất. FSL học trên NUAA đạt AUC \nuaaFslBestAuc{} phần trăm trên tập test của chính NUAA,
+trung bình \nuaaFslN{} seed. Đem sang \cdLiveN{} mẫu người thật và \cdAllN{} mẫu giả mới, chụp bằng nhiều điện thoại, AUC gộp
+trung bình \cdvSeeds{} seed chỉ còn \cdsAllAuc, khoảng tin cậy chứa 0,5: không phân biệt được với đoán bừa. Lưu ý là camera và
+kiểu tấn công cùng đổi, nên nhóm không tách được phần nào do camera. Ảnh in A4, cùng họ tấn công với NUAA, vẫn bắt được, AUC
+\cdsPrintAAuc. Mặt ma-nơ-canh 3D thì lọt qua gần hết, AUC chỉ \cdsMannequinAuc. So với ResNet-18, nhóm trình bày ở slide 21.
 
-\slide{Slide 19. Từng mẫu một}{12:30}
-Slide này cho thấy vì sao. Mỗi chấm là một ảnh hoặc video, trục ngang là điểm ``giả'' theo thang log, đường đứt là ngưỡng.
+\slide{Slide 19. Từng mẫu một}{12:10}
+Slide này nhìn từng mẫu với checkpoint của demo. Mỗi chấm là một ảnh hoặc video, trục ngang là điểm ``giả'' theo thang log, đường đứt là ngưỡng.
 Cả \cdMannequinN{} ảnh ma-nơ-canh dồn về bên trái, điểm dưới 0,002, còn thấp hơn đa số người thật: có thể vì mô hình chưa từng thấy mặt
 nhựa, nhưng ảnh ma-nơ-canh còn chụp ở bối cảnh studio khác hẳn, nên nhóm chưa tách được hai nguyên nhân. Người thật thì trải rộng, một phần vượt ngưỡng nên bị chặn nhầm.
 
-\slide{Slide 20. Theo từng vật liệu}{13:10}
-Bảng này tách theo từng loại vật giả. Nếu chỉ nhìn dòng gộp, \cdAllApcer{} phần trăm mẫu giả lọt qua, ta không thấy có một
-loại lọt qua hoàn toàn. Đó đúng là điều chương 20 cảnh báo từ năm 2008, và nay đã thành yêu cầu của chuẩn ISO/IEC 30107-3:
+\slide{Slide 20. Theo từng vật liệu}{12:40}
+Bảng này tách theo từng loại vật giả, trung bình \cdvSeeds{} seed, ở ngưỡng 0,5. Dòng gộp cho thấy \cdsAllApcer{} phần trăm mẫu
+giả lọt qua; tách ra thì từ \cdsPrintAApcer{} phần trăm với ảnh in A4 đến \cdsMannequinApcer{} phần trăm với ma-nơ-canh, tức một loại lọt hoàn toàn. Đó đúng là điều chương 20 cảnh báo từ năm 2008, và nay đã thành yêu cầu của chuẩn ISO/IEC 30107-3:
 báo tỷ lệ lọt qua riêng cho từng loại vật giả và lấy giá trị xấu nhất. Bài báo chỉ báo số gộp trên OCIM.
 
-\slide{Slide 21. FSL so với ResNet-18 trên camera mới}{13:40}
+\slide{Slide 21. FSL so với ResNet-18 trên camera mới}{13:20}
 Câu hỏi tự nhiên: vậy FSL có tổng quát hóa tốt hơn một mô hình thường không, vì đó chính là mục tiêu của bài báo? Nhóm đem
 checkpoint của \cdvSeeds{} seed mỗi mô hình, chấm trên cùng các mẫu mới. Trung bình AUC gộp của FSL là \cdvFslAllAuc, của
 ResNet-18 là \cdvErmAllAuc; ở cả \cdvSeeds{} seed, FSL đều không hơn. Chênh lệch nhỏ, \cdvDiffAll, và nếu lấy checkpoint ở bước cuối
@@ -152,7 +152,7 @@ thì khoảng tin cậy chứa 0; điều chắc chắn là cả hai đều quan
 để lọt ma-nơ-canh. Nghĩa là sụp đổ đến từ dữ liệu huấn luyện quá hẹp, không phải riêng kiến trúc FSL; và DFM với SIM không bù
 được việc chỉ học trên một bộ nhỏ. Đổi sang K bằng 4 cũng vậy, AUC gộp \cdvFslkAllAuc.
 
-\slide{Slide 22. Demo LiveCheck}{14:20}
+\slide{Slide 22. Demo LiveCheck}{14:10}
 Nhóm làm một web demo tên LiveCheck. Người dùng tải ảnh hoặc bật webcam; hệ thống dò khuôn mặt, cắt rộng 1,3 lần như bài báo,
 rồi cho xác suất giả trên một đồng hồ, có thanh kéo ngưỡng và lịch sử.
 
@@ -165,39 +165,39 @@ rồi cho xác suất giả trên một đồng hồ, có thanh kéo ngưỡng v
 \item Chỉ vào thẻ giới hạn trên trang: mô hình chỉ học ảnh in.
 \end{enumerate}
 
-\slide{Slide 23. Đường đi một ảnh}{16:20}
+\slide{Slide 23. Đường đi một ảnh}{16:10}
 Sơ đồ này là đường đi của một ảnh. Nhóm đã kiểm trên Kaggle với mô hình thật: \webAcc{}
 ảnh test NUAA đúng, kết quả trùng khi gọi mô hình trực tiếp, mỗi ảnh khoảng \webMs{} mili giây trên CPU. Trang có thẻ ghi rõ giới
 hạn: mô hình mới học ảnh in. Bản đầu dùng bộ dò mặt Haar, bỏ sót 3 trong 6 ảnh cắt sát mặt; nhóm đổi sang MTCNN, đúng bộ dò bài báo dùng, và dò được cả 6.
 
 \section*{Phần 5. Bài học \normalfont\small (trình bày: Quý)}
 
-\slide{Slide 24. Nối lại chương 20}{16:50}
-Phần cuối: kết quả này nói gì về chương 20. Quay lại hai điều của chương năm 2008. Câu hỏi mở, tấn công mới thì sao: nhóm đo được AUC gộp \cdAllAuc{} khi đổi camera và kiểu
-tấn công, và \cdLiveBpcer{} phần trăm người thật bị chặn. Cảnh báo, ROC gộp che một vật liệu: dòng gộp cho thấy \cdAllApcer{}
-phần trăm lọt qua, nhưng riêng ma-nơ-canh là \cdMannequinApcer{} phần trăm. Trong thử nghiệm này, lời lo ngại của một chương sách năm 2008 vẫn đúng với một mô hình học sâu năm 2025.
+\slide{Slide 24. Nối lại chương 20}{16:40}
+Phần cuối: kết quả này nói gì về chương 20. Quay lại hai điều của chương năm 2008. Câu hỏi mở, tấn công mới thì sao: nhóm đo được AUC gộp \cdsAllAuc{} khi đổi camera và kiểu
+tấn công, ngang đoán bừa. Cảnh báo, ROC gộp che một vật liệu: dòng gộp cho thấy \cdsAllApcer{}
+phần trăm lọt qua, nhưng riêng ma-nơ-canh là \cdsMannequinApcer{} phần trăm. Trong thử nghiệm này, lời lo ngại của một chương sách năm 2008 vẫn đúng với một mô hình học sâu năm 2025.
 
-\slide{Slide 25. Bốn bài học}{17:30}
+\slide{Slide 25. Bốn bài học}{17:10}
 Nhóm rút ra bốn bài học. Tái lập là kiểm chứng chứ không phải sao chép: mã chính thức cũng có lỗi. Cách chấm quyết định kết
 luận: chọn ngưỡng và checkpoint bằng tập test, hay một baseline dùng bộ tối ưu kém hơn, đều làm phương pháp trông thắng. Tổng quát hóa là bài toán thật: học trên một bộ nhỏ
 thì chỉ nhớ bộ đó, và đó là lý do bài báo học trên ba bộ nguồn. Cuối cùng, lời khuyên năm 2008 của chương 20, báo theo từng
 vật liệu, vẫn đúng với mô hình học sâu năm 2025.
 
-\slide{Slide 26. Hạn chế và việc tiếp theo}{18:00}
+\slide{Slide 26. Hạn chế và việc tiếp theo}{17:50}
 Nhóm chưa tái lập được Bảng 1 vì chưa có OCIM; NUAA nhỏ, và ở cả hai mô hình một số seed sụp ở bước cuối; tập thử khác bộ cũng nhỏ. Lần chạy NUAA đầu còn lỗi
 seed và bộ tối ưu của baseline; nhóm đã sửa và chạy lại, đó là con số trên slide. Khi có OCIM, nhóm chạy bốn giao thức với ba seed và báo cả hai
 cách tính HTER. Nhóm cũng sẽ huấn luyện trên SynthASpoof, một bộ ảnh tổng hợp, rồi thử trên NUAA và các bộ mẫu.
 
-\slide{Slide 27. Điều cần nhớ}{18:40}
-Nếu chỉ nhớ một điều: một mô hình đạt AUC \demoAuc{} phần trăm trên dữ liệu cũ vẫn có thể để ma-nơ-canh lọt \cdMannequinApcer{} phần trăm, nên hãy báo lỗi theo từng loại vật giả. Mã, kết quả và demo nằm trong thư mục seminar2 của kho mã nhóm; các trang cuối là tài liệu tham khảo, phân công và khai báo dùng AI. Nhóm xin nhận câu hỏi.
+\slide{Slide 27. Điều cần nhớ}{18:30}
+Nếu chỉ nhớ một điều: một mô hình đạt AUC \nuaaFslBestAuc{} phần trăm trên dữ liệu cũ vẫn có thể, trong mẫu thử này, để ma-nơ-canh lọt \cdsMannequinApcer{} phần trăm, nên hãy báo lỗi theo từng loại vật giả. Mã, kết quả và demo nằm trong thư mục seminar2 của kho mã nhóm; các trang cuối là tài liệu tham khảo, phân công và khai báo dùng AI. Nhóm xin nhận câu hỏi.
 
 \section*{Câu hỏi vấn đáp dự kiến}
 \begin{enumerate}
 \item \textbf{HTER \nuaaFslBestHter\% hay \nuaaFslFinalHter\% mới đúng?} Bước cuối đúng hơn: mã gốc chọn checkpoint có AUC trừ HTER lớn nhất trên chính tập test, tức nhìn đáp án; cùng quy tắc đó cho cả hai mô hình nên vẫn so được, nhưng con số tuyệt đối lạc quan.
 \item \textbf{Vì sao hàm \texttt{train\_unidefense\_model} không chạy được với FSL?} Nó gọi mô hình mà không truyền \texttt{sum\_real}, \texttt{sum\_fake}; FSL cần hai số này để tạo nhãn cho DFM chọn vòng tần số làm mất mát phân loại cao nhất.
-\item \textbf{Vì sao AUC ma-nơ-canh là 0,077, thấp hơn đoán bừa?} Mô hình cho ma-nơ-canh điểm ``giả'' thấp hơn hầu hết người thật, tức xếp hạng ngược. Có thể vì chưa từng thấy mặt nhựa, nhưng ảnh ma-nơ-canh còn chụp studio nền trơn, nên chưa tách được hai nguyên nhân.
-\item \textbf{Khóa cửa nên đặt ngưỡng ở đâu?} Chọn trên dữ liệu của chính camera triển khai, không chọn trên tập test: ở ngưỡng \demoThr{} lấy từ NUAA, \cdLiveBpcer\% người thật trên điện thoại bị chặn. Khóa cửa ưu tiên APCER thấp, chấp nhận BPCER cao hơn.
-\item \textbf{Chương 20 nói gì về ROC gộp, kết quả nhóm xác nhận chỗ nào?} Chương cảnh báo ROC gộp mọi vật giả che một vật liệu qua mặt được; nhóm thấy dòng gộp lọt \cdAllApcer\% nhưng ma-nơ-canh lọt \cdMannequinApcer\%, đúng như ISO/IEC 30107-3 yêu cầu báo theo từng loại và lấy giá trị xấu nhất.
+\item \textbf{Vì sao AUC ma-nơ-canh chỉ \cdsMannequinAuc, thấp hơn đoán bừa?} Mô hình cho ma-nơ-canh điểm ``giả'' thấp hơn hầu hết người thật, tức xếp hạng ngược. Có thể vì chưa từng thấy mặt nhựa, nhưng ảnh ma-nơ-canh còn chụp studio nền trơn, nên chưa tách được hai nguyên nhân.
+\item \textbf{Khóa cửa nên đặt ngưỡng ở đâu?} Chọn trên dữ liệu của chính camera triển khai, không chọn trên tập test: ngưỡng EER \demoThr{} chọn trên train NUAA bị học thuộc (train gần như không sai), nên chặn nhầm \cdLiveBpcer\% người thật ở checkpoint demo; ở ngưỡng 0,5 chỉ khoảng \cdsLiveBpcer\%, nhưng lọt qua lại tăng. Khóa cửa ưu tiên APCER thấp, chấp nhận BPCER cao hơn.
+\item \textbf{Chương 20 nói gì về ROC gộp, kết quả nhóm xác nhận chỗ nào?} Chương cảnh báo ROC gộp mọi vật giả che một vật liệu qua mặt được; nhóm thấy dòng gộp lọt \cdsAllApcer\% nhưng ma-nơ-canh lọt \cdsMannequinApcer\%, đúng như ISO/IEC 30107-3 yêu cầu báo theo từng loại và lấy giá trị xấu nhất.
 \item \textbf{Nhóm dùng AI thế nào?} Claude Code viết bản vá, kernel, demo, slide và bản nháp phân tích; mọi số liệu sinh từ log Kaggle và được slide đọc tự động; lỗi mã gốc được xác nhận bằng chạy thật. Mỗi thành viên phải tự giải thích được phần mình.
 \end{enumerate}
 \end{document}

@@ -1,5 +1,7 @@
 # Thử khác bộ lần 2: FSL so với ResNet-18 trên mẫu Unidata và Axon (2026-11-12)
 
+> Một seed mỗi mô hình. Số chính thức (6 seed): `../crossdata_allseeds_20261113/RESULTS.md`.
+
 Kernel `daosyduyminh/biometrics-s2-crossdata-v2` (CPU, chỉ suy luận). Cùng dữ liệu, tiền xử lý và cách chấm như lần 1
 (`../crossdata_20261112/RESULTS.md`): 75 mẫu thật, 62 mẫu giả, MTCNN phóng khung 1,3 lần, video lấy 8 khung.
 Checkpoint: seed 2022 của NUAA lần 2 (`../nuaa_v2_20261112/`), dataset riêng tư `daosyduyminh/biometrics-s2-nuaa-v2-ckpt`:

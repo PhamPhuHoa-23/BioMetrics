@@ -1,5 +1,7 @@
 # Kết quả NUAA lần 2 (v2): đã sửa seed và bộ tối ưu (Kaggle CPU, 2026-11-12)
 
+> Lần 2, 3 seed. Đã gộp vào kết quả 8 seed chính thức: `../nuaa_seeds_20261113/RESULTS.md` (kết luận "FSL ổn định hơn" ở đây không đứng vững khi có 8 seed).
+
 Sáu kernel CPU, mỗi kernel một mô hình và một seed (không tốn quota GPU):
 `trngbotrn/…-fsl-2022`, `kakagotto/…-fsl-2023`, `minh2duy/…-fsl-2024`, `trngthtnhi/…-erm-2022`,
 `tonngohan/…-erm-2023`, `chunaiu/…-erm-2024` (tiền tố `biometrics-s2-nuaa-cpu`). Mã gốc UniDefense commit `6213c4e`,

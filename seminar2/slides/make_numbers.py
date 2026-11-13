@@ -93,6 +93,19 @@ for w, key in (("best", "All"), ("final", "Final")):
     out.append(f"\\newcommand{{\\cdvDiff{key}Ci}}{{{d['ci95'][0]:.3f}; {d['ci95'][1]:.3f}}}".replace(".", "{,}"))
     m(f"cdvFslBetter{key}", d["fsl_better_seeds"], "{:d}")
 m("cdvFslSeedTwoAllAuc", ca["per_model"]["fsl_nuaa_best_s2022"]["all_attacks"], "{:.3f}")
+# headline cross-data numbers: FSL, 6 seeds, code-rule checkpoint; APCER/BPCER at the fixed threshold 0.5
+ci = json.loads((R / "crossdata_allseeds_20261113/crossdata_results.json").read_text())["items"]
+fs = [f"fsl_nuaa_best_s{s}" for s in ca["seeds"]["fsl_best"]]
+for k, n in list(names.items()):
+    a = ca["arms"]["fsl_best"][k]
+    m(f"cds{n}Auc", a["mean"], "{:.3f}")
+    out.append(f"\\newcommand{{\\cds{n}Ci}}{{{a['ci95'][0]:.2f}; {a['ci95'][1]:.2f}}}".replace(".", "{,}"))
+    types = [k] if k != "all_attacks" else ["print_a4", "print_cutout", "replay_screen", "mask_3d_mannequin"]
+    sp = [r for r in ci if r["type"] in types]
+    m(f"cds{n}Apcer", 100 * st.mean(st.mean(r["scores"][f] < 0.5 for r in sp) for f in fs), "{:.0f}")
+    m(f"cds{n}N", len(sp), "{:d}")
+lv = [r for r in ci if r["type"] == "live"]
+m("cdsLiveBpcer", 100 * st.mean(st.mean(r["scores"][f] >= 0.5 for r in lv) for f in fs), "{:.0f}")
 m("cdvFslkAllAuc", ca["arms"]["fslk4_best"]["all_attacks"]["mean"], "{:.3f}")
 
 items = json.loads((R / "crossdata_20261112/crossdata_results.json").read_text())["items"]
