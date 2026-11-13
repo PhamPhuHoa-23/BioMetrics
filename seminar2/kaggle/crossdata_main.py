@@ -46,11 +46,13 @@ def erm_prob(net, face):
 
 # every NUAA-trained checkpoint found in the attached datasets: FSL and ResNet-18, code-rule and last step
 MODELS = {}
-for name in ("fsl_nuaa_best_s2022", "fsl_nuaa_final_s2022", "erm_nuaa_best_s2022", "erm_nuaa_final_s2022"):
-    c = glob.glob(f"/kaggle/input/**/{name}.bin", recursive=True)
-    if c:
-        m = infer.load(REPO, c[0], "cpu") if name.startswith("fsl") else load_erm(c[0])
-        MODELS[name] = (lambda f, m=m: infer.spoof_prob(m, f, "cpu")) if name.startswith("fsl") else (lambda f, m=m: erm_prob(m, f))
+# names: {fsl,fslk4,erm}_nuaa_{best,final}_s{seed}; fslk4 files are renamed before upload so seeds do not collide
+CKPT = {}
+for f in sorted(glob.glob("/kaggle/input/**/*_nuaa_*_s*.bin", recursive=True)):
+    CKPT.setdefault(os.path.basename(f)[:-4], f)
+for name, path in CKPT.items():
+    m = infer.load(REPO, path, "cpu") if name.startswith("fsl") else load_erm(path)
+    MODELS[name] = (lambda f, m=m: infer.spoof_prob(m, f, "cpu")) if name.startswith("fsl") else (lambda f, m=m: erm_prob(m, f))
 R["models"] = list(MODELS)
 PRIMARY = "fsl_nuaa_best_s2022"
 det = MTCNN(keep_all=True, device="cpu")
