@@ -27,7 +27,7 @@ Bài gồm năm phần. Mỗi dòng ở đây là một ý sẽ được chứng
 \slide{Slide 2. Ba kết quả chính}{0:50}
 Nói kết quả trước, chứng minh sau. Ba kết quả chính. Một, mã công khai không chạy được như phát hành; nhóm vá bốn chỗ, và tìm ra năm điểm
 mã lệch bài báo. Hai, trên dữ liệu mở NUAA, khi so sánh công bằng, FSL ngang một ResNet-18 thường, HTER \nuaaFslBestHter{} so với
-\nuaaErmBestHter{} phần trăm; FSL chỉ hơn ở chỗ ổn định giữa các seed.
+\nuaaErmBestHter{} phần trăm, kể cả về độ ổn định giữa các seed.
 Ba, đem sang camera và kiểu tấn công mới, AUC gộp chỉ còn \cdAllAuc, ngang đoán bừa, và mặt ma-nơ-canh 3D lọt qua
 \cdMannequinApcer{} phần trăm.
 
@@ -106,7 +106,7 @@ tức nhìn đáp án rồi mới đặt ngưỡng, nên con số lạc quan. Nh
 \slide{Slide 15. Dữ liệu}{9:40}
 Bốn bộ dữ liệu chuẩn của bài báo, gọi chung là OCIM, đều cần giảng viên ký thỏa thuận; nhóm đã soạn thư và đang chờ. Nhóm không
 dùng các bản cá nhân đăng lại trên Kaggle vì vi phạm giấy phép gốc. Thay vào đó, sơ đồ này là đường đi của nhóm: NUAA để huấn
-luyện, dùng bản mặt đã cắt sẵn của NUAA (các bộ mẫu mới thì cắt bằng MTCNN rộng 1,3 lần như bài báo), huấn luyện FSL và ResNet-18 mỗi mô hình ba seed, rồi thử ở hai nơi: tập test
+luyện, dùng bản mặt đã cắt sẵn của NUAA (các bộ mẫu mới thì cắt bằng MTCNN rộng 1,3 lần như bài báo), huấn luyện FSL và ResNet-18 mỗi mô hình \nuaaFslN{} seed, rồi thử ở hai nơi: tập test
 của chính NUAA, và các bộ mẫu do Unidata và Axon Labs đăng, chụp bằng camera khác và có kiểu tấn công khác.
 
 \section*{Phần 4. Kết quả \normalfont\small (trình bày: Nguyên)}
@@ -115,14 +115,17 @@ của chính NUAA, và các bộ mẫu do Unidata và Axon Labs đăng, chụp b
 Phần thứ tư: FSL tốt đến đâu, trên dữ liệu cũ và trên camera mới. Trên NUAA, nhóm huấn luyện FSL và một ResNet-18 thường, mỗi
 mô hình ba seed, cùng dữ liệu và cùng cách chấm. Ở lần chạy đầu, FSL thắng rõ: HTER \nuaaVoneFslBestHter{} so với
 \nuaaVoneErmBestHter{} phần trăm. Khi rà lại mã, nhóm thấy hai chỗ không công bằng: seed của FSL chưa đổi hết, và ResNet-18
-dùng bộ tối ưu khác FSL. Sửa cả hai rồi chạy lại, khoảng cách biến mất: \nuaaFslBestHter{} so với \nuaaErmBestHter{} phần trăm.
+dùng bộ tối ưu khác FSL. Sửa cả hai rồi chạy lại với \nuaaFslN{} seed mỗi mô hình, khoảng cách biến mất: \nuaaFslBestHter{} so với \nuaaErmBestHter{} phần trăm.
 Bài học: phần lớn cái thắng ở lần đầu đến từ baseline yếu, không phải từ phương pháp.
 
-\slide{Slide 17. Trên NUAA: điểm FSL hơn là độ ổn định}{10:50}
-Vậy FSL có hơn gì không? Có, nhưng ở chỗ khác: độ ổn định. Ở bước cuối, không nhìn tập test, ba seed FSL nằm sát nhau, từ
-\nuaaFslFinalMin{} đến \nuaaFslFinalMax{} phần trăm; ResNet-18 có một seed sụp tới \nuaaErmFinalMax{} phần trăm. Điều này hợp với
-thiết kế: DFM và SIM là cách điều chuẩn, chống phụ thuộc vào một dải tần hay một phong cách ảnh. Nhưng phải nói thẳng: ở hai
-trong ba seed, ResNet-18 còn tốt hơn FSL; với ba seed, đây là xu hướng, chưa phải kết luận.
+\slide{Slide 17. Trên NUAA: 3 seed tưởng FSL ổn định hơn, 8 seed thì không}{10:50}
+Vậy FSL có hơn ở độ ổn định không? Với ba seed đầu, nhóm tưởng là có: ba vòng rỗng của FSL nằm sát nhau, độ lệch chuẩn
+\nuaaThreeFslFinalHterSd{} so với \nuaaThreeErmFinalHterSd{} của ResNet-18, vì ResNet-18 có một seed sụp. Nhưng ba seed là quá ít
+để nói về độ ổn định, nên nhóm chạy thêm năm seed cho mỗi mô hình. Kết quả lật lại: FSL cũng có \nuaaFslCollapsed{} seed sụp,
+nặng nhất \nuaaFslFinalMax{} phần trăm; độ lệch chuẩn hai bên gần như bằng nhau, tỉ số \nuaaSdRatio; trung vị \nuaaFslFinalMedian{}
+so với \nuaaErmFinalMedian{} phần trăm, và FSL tốt hơn ở đúng \nuaaFslBetterSeeds{} trong \nuaaFslN{} seed. Nhóm cũng thử K bằng 4 bước
+meta như phụ lục bài báo, ba seed, chưa thấy khác K bằng 3. Bài học ở đây: một kết luận về độ ổn định cần đủ seed, và nhóm suýt
+đưa lên slide một xu hướng chỉ do may rủi.
 
 \slide{Slide 18. Sang camera mới}{11:40}
 Đây là kết quả nhóm thấy quan trọng nhất. Mô hình học trên NUAA đạt AUC \demoAuc{} phần trăm trên tập test của chính NUAA.
@@ -181,7 +184,7 @@ thì chỉ nhớ bộ đó, và đó là lý do bài báo học trên ba bộ ng
 vật liệu, vẫn đúng với mô hình học sâu năm 2025.
 
 \slide{Slide 26. Hạn chế và việc tiếp theo}{18:00}
-Nhóm chưa tái lập được Bảng 1 vì chưa có OCIM; NUAA nhỏ và mới có ba seed; tập thử khác bộ cũng nhỏ. Lần chạy NUAA đầu còn lỗi
+Nhóm chưa tái lập được Bảng 1 vì chưa có OCIM; NUAA nhỏ, và ở cả hai mô hình một số seed sụp ở bước cuối; tập thử khác bộ cũng nhỏ. Lần chạy NUAA đầu còn lỗi
 seed và bộ tối ưu của baseline; nhóm đã sửa và chạy lại, đó là con số trên slide. Khi có OCIM, nhóm chạy bốn giao thức với ba seed và báo cả hai
 cách tính HTER. Nhóm cũng sẽ huấn luyện trên SynthASpoof, một bộ ảnh tổng hợp, rồi thử trên NUAA và các bộ mẫu.
 

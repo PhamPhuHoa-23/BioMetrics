@@ -64,14 +64,14 @@
 \end{frame}
 
 \begin{frame}{Ba kết quả chính}
-  \takeaway[Kết quả trước, chi tiết sau: mỗi dòng được chứng minh ở một phần của bài; số liệu trong seminar2/results.]{Mã cần vá; trên NUAA FSL ngang ResNet-18, chỉ ổn định hơn; sang camera mới mô hình \F{gần như đoán bừa}.}
+  \takeaway[Kết quả trước, chi tiết sau: mỗi dòng được chứng minh ở một phần của bài; số liệu trong seminar2/results.]{Mã cần vá; trên NUAA FSL ngang ResNet-18, cả về độ ổn định; sang camera mới mô hình \F{gần như đoán bừa}.}
   \makebox[\textwidth]{\slidetable
   \begin{tabular}{@{}rll@{}}
     \toprule\headrow
     & Câu hỏi & Kết quả \\
     \midrule
     1 & Mã công khai chạy được không? & không: vá 4 chỗ, 5 điểm lệch bài báo \\
-    2 & FSL hơn ResNet-18 trên NUAA? & ngang nhau (\nuaaFslBestHter\% so với \nuaaErmBestHter\%); FSL ổn định hơn \\
+    2 & FSL hơn ResNet-18 trên NUAA? & ngang nhau (\nuaaFslBestHter\% so với \nuaaErmBestHter\%, \nuaaFslN{} seed) \\
     3 & Sang camera, tấn công mới? & AUC gộp \cdAllAuc, ResNet-18 cũng vậy; ma-nơ-canh lọt \cdMannequinApcer\% \\
     \bottomrule
   \end{tabular}}
@@ -301,7 +301,7 @@
 \secframe{4}{Kết quả}{mã chạy được sau 4 bản vá; cách chấm của mã lạc quan}{FSL tốt đến đâu, trên dữ liệu cũ và trên camera mới?}
 
 \begin{frame}{Trên NUAA: so sánh công bằng}
-  \takeaway[NUAA \cite{nuaa}, 3 seed mỗi mô hình, 3000 bước, checkpoint chọn theo quy tắc của mã (nhìn tập test). Lần 1: FSL đổi seed chưa hết, ResNet-18 dùng AdamW thường. Lần 2: đổi seed toàn bộ, ResNet-18 dùng đúng bộ tối ưu của FSL (amsgrad). seminar2/results/nuaa\_v2\_20261112.]{Khoảng cách ở lần 1 đến từ \F{baseline chưa công bằng}; sửa bộ tối ưu, hai mô hình ngang nhau.}
+  \takeaway[NUAA \cite{nuaa}, 3000 bước, checkpoint chọn theo quy tắc của mã (nhìn tập test). Lần 1, 3 seed: FSL đổi seed chưa hết, ResNet-18 dùng AdamW thường. Lần 2, \nuaaFslN{} seed mỗi mô hình: đổi seed toàn bộ, ResNet-18 dùng đúng bộ tối ưu của FSL (amsgrad). seminar2/results/nuaa\_seeds\_20261113.]{Khoảng cách ở lần 1 đến từ \F{baseline chưa công bằng}; sửa bộ tối ưu, hai mô hình ngang nhau.}
   \dia{\begin{tikzpicture}
   \begin{axis}[ybar,width=100mm,height=52mm,bar width=16pt,xmin=.4,xmax=2.6,ymin=0,ymax=18,
     ylabel={HTER (\%), thấp là tốt},xtick={1,2},xticklabels={lần 1: baseline lệch,lần 2: baseline công bằng},
@@ -315,16 +315,19 @@
   \showtakeaway
 \end{frame}
 
-\begin{frame}{Trên NUAA: điểm FSL hơn là độ ổn định}
-  \takeaway[Lần 2, bước 3000, không nhìn tập test. Trung bình: FSL \nuaaFslFinalHter\% $\pm$ \nuaaFslFinalHterSd, ResNet-18 \nuaaErmFinalHter\% $\pm$ \nuaaErmFinalHterSd. Ở 2 trong 3 seed ResNet-18 còn tốt hơn; 3 seed chỉ cho thấy xu hướng.]{Ba seed FSL nằm sát nhau (\nuaaFslFinalMin\% đến \nuaaFslFinalMax\%); ResNet-18 có một seed \F{sụp tới \nuaaErmFinalMax\%}.}
+\begin{frame}{Trên NUAA: 3 seed tưởng FSL ổn định hơn, 8 seed thì không}
+  \takeaway[Bước 3000, không nhìn tập test. Trung bình: FSL \nuaaFslFinalHter\% $\pm$ \nuaaFslFinalHterSd, ResNet-18 \nuaaErmFinalHter\% $\pm$ \nuaaErmFinalHterSd; trung vị \nuaaFslFinalMedian\% so với \nuaaErmFinalMedian\%; FSL tốt hơn ở \nuaaFslBetterSeeds/\nuaaFslN{} seed. Tỉ số SD \nuaaSdRatio{} (khoảng tin cậy 95\%: \nuaaSdRatioLo{} đến \nuaaSdRatioHi). K=4 như phụ lục bài báo, 3 seed: \nuaaFslkFinalHter\% $\pm$ \nuaaFslkFinalHterSd. Vòng rỗng: 3 seed đầu; cam: trên 20\%. seminar2/results/nuaa\_seeds\_20261113.]{Với 3 seed (vòng rỗng), FSL trông ổn định hơn hẳn (SD \nuaaThreeFslFinalHterSd{} so với \nuaaThreeErmFinalHterSd); thêm 5 seed, mỗi mô hình có \F{\nuaaFslCollapsed{} seed sụp}, độ phân tán ngang nhau.}
   \dia{\begin{tikzpicture}
-  \begin{axis}[width=100mm,height=50mm,xmin=0,xmax=40,ymin=.4,ymax=2.6,ytick={1,2},yticklabels={ResNet-18,FSL},
-    xlabel={HTER (\%) ở bước cuối, thấp là tốt},xmajorgrids,grid style={muted!20},
-    nodes near coords,point meta=explicit symbolic,every node near coord/.append style={anchor=south,font=\footnotesize}]
-  \addplot[only marks,mark=*,mark size=3.2pt,key] coordinates {(\nuaaFslFinalARaw,2)[] (\nuaaFslFinalBRaw,2)[] (\nuaaFslFinalCRaw,2)[]};
-  \node[key,anchor=south,font=\footnotesize] at (axis cs:\nuaaFslFinalBRaw,2.12) {cả 3 seed};
-  \addplot[only marks,mark=*,mark size=3.2pt,muted] coordinates {(\nuaaErmFinalARaw,1)[2022] (\nuaaErmFinalBRaw,1)[2023]};
-  \addplot[only marks,mark=*,mark size=3.2pt,foil] coordinates {(\nuaaErmFinalCRaw,1)[2024]};
+  \begin{axis}[width=104mm,height=50mm,xmin=0,xmax=42,ymin=.4,ymax=2.6,ytick={1,2},yticklabels={ResNet-18,FSL},
+    xlabel={HTER (\%) ở bước cuối, thấp là tốt},xmajorgrids,grid style={muted!20}]
+  \draw[dashed,foil!70] (axis cs:20,.4) -- (axis cs:20,2.6);
+  \addplot[only marks,mark=o,mark size=3.4pt,thick,key] coordinates {(\nuaaFslFinalARaw,2) (\nuaaFslFinalBRaw,2) (\nuaaFslFinalCRaw,2)};
+  \addplot[only marks,mark=*,mark size=3.2pt,key] coordinates {(\nuaaFslFinalERaw,2) (\nuaaFslFinalFRaw,2) (\nuaaFslFinalGRaw,2)};
+  \addplot[only marks,mark=*,mark size=3.2pt,foil] coordinates {(\nuaaFslFinalDRaw,2) (\nuaaFslFinalHRaw,2)};
+  \addplot[only marks,mark=o,mark size=3.4pt,thick,muted] coordinates {(\nuaaErmFinalARaw,1) (\nuaaErmFinalBRaw,1)};
+  \addplot[only marks,mark=o,mark size=3.4pt,thick,foil] coordinates {(\nuaaErmFinalCRaw,1)};
+  \addplot[only marks,mark=*,mark size=3.2pt,muted] coordinates {(\nuaaErmFinalDRaw,1) (\nuaaErmFinalERaw,1) (\nuaaErmFinalGRaw,1) (\nuaaErmFinalHRaw,1)};
+  \addplot[only marks,mark=*,mark size=3.2pt,foil] coordinates {(\nuaaErmFinalFRaw,1)};
   \end{axis}
   \end{tikzpicture}}
   \showtakeaway
@@ -442,7 +445,7 @@
     & Bài học & Bằng chứng trong Seminar 2 \\
     \midrule
     1 & mã chính thức cũng có lỗi & 4 bản vá, tách từng nguyên nhân bằng chạy thật \\
-    2 & cách so sánh quyết định kết luận & baseline lệch: FSL thắng; baseline công bằng: ngang \\
+    2 & cách so sánh quyết định kết luận & baseline lệch: FSL thắng; công bằng: ngang; 3 seed: FSL ổn định, 8 seed: không \\
     3 & tổng quát hóa là bài toán thật & học trên NUAA, sang camera mới: AUC \cdAllAuc \\
     4 & báo theo từng vật liệu & gộp lọt \cdAllApcer\%, ma-nơ-canh lọt \cdMannequinApcer\% \\
     \bottomrule
@@ -457,13 +460,13 @@
       \textbf{Hạn chế}
       \begin{itemize}\setlength\itemsep{0.6em}
         \item chưa có OCIM: chưa tái lập Bảng 1
-        \item NUAA nhỏ: 9 người ở tập train; 3 seed
+        \item NUAA nhỏ: 9 người ở tập train; seed sụp ở cả hai mô hình
         \item thử khác bộ: một seed mỗi mô hình
       \end{itemize}
     \column{0.46\textwidth}
       \textbf{Việc tiếp theo}
       \begin{itemize}\setlength\itemsep{0.6em}
-        \item thêm seed cho NUAA để kiểm xu hướng ổn định
+        \item K=4 như phụ lục bài báo: mới 3 seed, chưa khác K=3
         \item có OCIM: 4 giao thức × 3 seed, hai cách tính HTER
         \item huấn luyện trên SynthASpoof \cite{synthaspoof}
       \end{itemize}

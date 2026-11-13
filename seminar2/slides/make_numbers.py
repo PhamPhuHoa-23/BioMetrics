@@ -30,17 +30,28 @@ for model, key in (("fsl", "Fsl"), ("erm", "Erm")):  # run 1 (seed and baseline 
     m(f"nuaaVone{key}BestHter", st.mean(e["hter"] * 100 for e in best))
 
 v2 = json.loads((R / "nuaa_v2_20261112/summary.json").read_text())["models"]
-for model, key in (("fsl", "Fsl"), ("erm", "Erm")):
+for model, key in (("fsl", "Fsl"), ("erm", "Erm")):  # first 3 seeds only, for the "3 seeds looked stable" contrast
     x = v2[model]
+    m(f"nuaaThree{key}FinalHterSd", x["final_hter"][1])
+
+seeds = json.loads((R / "nuaa_seeds_20261113/summary.json").read_text())
+for arm, key in (("fsl", "Fsl"), ("erm", "Erm"), ("fslk4", "Fslk")):
+    x = seeds["arms"][arm]
+    m(f"nuaa{key}N", x["n"], "{:d}")
     for k, n in (("best_hter", "BestHter"), ("best_auc", "BestAuc"), ("final_hter", "FinalHter"), ("final_auc", "FinalAuc")):
         m(f"nuaa{key}{n}", x[k][0])
         m(f"nuaa{key}{n}Sd", x[k][1])
-    m(f"nuaa{key}AllHter", x["all_evals_hter"])
-    fin = sorted(100 * v["final"]["hter"] for v in x["per_seed"].values())
-    m(f"nuaa{key}FinalMin", fin[0], "{:.1f}")
-    m(f"nuaa{key}FinalMax", fin[-1], "{:.1f}")
+    m(f"nuaa{key}FinalMedian", x["final_hter_median"])
+    m(f"nuaa{key}FinalMin", x["final_hter_range"][0], "{:.1f}")
+    m(f"nuaa{key}FinalMax", x["final_hter_range"][1], "{:.1f}")
+    m(f"nuaa{key}Collapsed", x["final_hter_over_20pct"], "{:d}")
     for i, s_ in enumerate(sorted(x["per_seed"])):
-        m(f"nuaa{key}Final{'ABC'[i]}", 100 * x["per_seed"][s_]["final"]["hter"], "{:.1f}")
+        m(f"nuaa{key}Final{'ABCDEFGH'[i]}", x["per_seed"][s_]["final_hter"], "{:.1f}")
+c = seeds["fsl_vs_erm_final"]
+m("nuaaFslBetterSeeds", c["fsl_better_seeds"], "{:d}")
+m("nuaaSdRatio", c["sd_ratio_fsl_over_erm"])
+m("nuaaSdRatioLo", c["sd_ratio_ci95"][0])
+m("nuaaSdRatioHi", c["sd_ratio_ci95"][1])
 
 demo = json.loads((R / "democheck_20261112/demo_check.json").read_text())
 m("demoAuc", demo["test_at_train_thr"]["auc"] * 100)
