@@ -15,6 +15,7 @@ Trên TeX Live/TinyTeX cần `\usepackage[english,vietnamese]{babel}` và không
 3. Trưởng nhóm nộp lên Moodle, mục Seminar 1.
 
 ## Decisions ledger
+- 2026-11-13: user yêu cầu đưa mọi checkpoint lên GitHub; chọn Release (không commit vào git, giữ lịch sử nhẹ), pre-release, ghi chú điều khoản NUAA.
 - 2026-11-10: giữ khổ B4 (không đổi A4); đóng góp chia đều 20%; số nhóm để XX cho nhóm tự điền.
 - 2026-11-10: chấm giả lập theo rubric 2 vòng: 7,4 lên khoảng 8,6 trước các sửa vòng 2. Đã sửa: cầu nối Li 2004 (chương 20 tr. 413 và bài báo cùng trích), công thức điểm số MSI, hạn chế lấy từ phụ lục bài báo, TC5 có giả thuyết, cách đo, baseline, rủi ro; tham khảo theo thứ tự IEEE.
 
@@ -70,6 +71,10 @@ Trên TeX Live/TinyTeX cần `\usepackage[english,vietnamese]{babel}` và không
 - Còn lại từ chấm giả lập: gọn deck còn khoảng 24 slide (bỏ trang mục, gộp 3 slide tái lập), phóng chữ dòng nguồn và sơ đồ, sửa bộ đếm trang x/27, script thêm mốc phút + kịch bản demo + 5 câu vấn đáp, bootstrap CI cho AUC cross-data, ghi chương 20 chỉ cảnh báo ý ROC gộp (ý 1 là câu hỏi mở), repo đang private nên link 404, LICENSE.
 - 2026-11-12 (tiếp): làm nốt góp ý chấm giả lập: bootstrap CI cho AUC khác bộ (`results/crossdata_20261112/bootstrap_ci.json`, macro `\cd*Ci`); deck gọn còn 25 slide (bỏ 5 trang mục, gộp 3 slide tái lập, 'Ba kết quả chính' lên slide 2), chân trang x/25 khớp; dòng nguồn phóng từ footnotesize lên small (slidekit.sty); chương 20 ghi đúng: một câu hỏi mở + một cảnh báo; script có mốc phút, người trình bày từng phần, bước demo, 6 câu vấn đáp. Còn lại cho nhóm: xác nhận bảng phân công, mở public repo (link 404), LICENSE tùy nhóm; NUAA v2 tự chạy 14/11.
 - 2026-11-12: chấm lại sau sửa: 8,4/10. Trần ~9,3-9,5 cần OCIM + NUAA v2. Nhóm tự làm: chốt tỷ lệ đóng góp (bỏ chữ 'đề xuất'), mở public repo, kiểm webcam thật.
+
+## Running jobs (2026-11-13 09:10 UTC)
+- Chiến dịch seed NUAA: 8/13 xong, đã tải và kiểm (d55f190). Còn chạy: FSL 2025, 2026, 2027, 2029 và K=4 2023 (watch bph82shym).
+- Checkpoint lên GitHub Release `checkpoints-nuaa-20261113` (21 file, 971 MB, SHA256SUMS.txt; tải thử khớp). Khi 5 kernel còn lại xong: `gh release upload checkpoints-nuaa-20261113 <file>` theo cùng quy tắc tên `seeds_`/`fslk4_`, cập nhật SHA256SUMS.txt.
 
 ## Running jobs (2026-11-12 ~06:40 UTC)
 - 2026-11-13 01:24 UTC: chiến dịch CPU Kaggle (Minh: "tận dụng cpu"): 13 kernel đang chạy, danh sách ở `seminar2/kaggle/.campaign_20261113.txt`. (a) NUAA seed 2025-2029 cho FSL và ResNet-18 (10 kernel) để kiểm "FSL ổn định hơn" với 8 seed; (b) FSL K=4 (phụ lục ghi 4, mã đặt 3) seed 2022-2024 (3 kernel, slug `-fslk4-`). Kernel một seed giờ lưu cả checkpoint best/final (SAVE_ALL) để sau chạy thử khác bộ nhiều seed. Không dùng tài khoản RTX, hnhhctiliu, boymagic. FSL CPU khoảng 7,5 giờ; dự kiến xong khoảng 09:00-10:00 UTC. Xong thì: tải về `seminar2/results/nuaa_seeds_20261113/`, gộp với v2 (8 seed), K=4 so với K=3, rồi crossdata nhiều seed.
