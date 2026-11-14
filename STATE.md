@@ -15,6 +15,7 @@ Trên TeX Live/TinyTeX cần `\usepackage[english,vietnamese]{babel}` và không
 3. Trưởng nhóm nộp lên Moodle, mục Seminar 1.
 
 ## Decisions ledger
+- 2026-11-14: nhánh `kiet/seminar1-polish` đã ghi nhận merge vào main (merge -s ours, không đổi nội dung): mọi ý đã được Kiệt port vào main ở 1d2e0e7; main giữ bản rút gọn 10 trang, bỏ số CPU 122 xuống 89 ms vì chưa chạy lại độc lập.
 - 2026-11-13: chấm giả lập vòng 1 (giảng viên 7,4, TA 8,0). Đã sửa: số khác bộ trên slide 2, 18, 20, 24, 27 đổi sang trung bình 6 seed (macro `\cds*`, ngưỡng 0,5); slide 19 ghi rõ checkpoint demo; tiêu đề slide 18 nêu camera và kiểu tấn công cùng đổi; README có lệnh chạy lại 8 seed, K=4, khác bộ, tải checkpoint từ Release; mốc thời gian kịch bản chia theo số chữ (136 đến 184 chữ/phút); bỏ .pyc và file .campaign khỏi git; LICENSE ghi checkpoint không thuộc MIT.
 - 2026-11-13: webcam thật với mô hình FSL chạy được trên Mac: 10/10 khung người thật đúng (`seminar2/results/webcam_20261113/`).
 - 2026-11-13: 8 seed lật kết luận "FSL ổn định hơn" (SD 10,15 so với 10,06); slide 17 đổi thành bài học về số seed. Khác bộ 6 seed: FSL không hơn ResNet-18 ở seed nào.
