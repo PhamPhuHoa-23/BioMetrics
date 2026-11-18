@@ -32,6 +32,10 @@ try:
     SAVE_ALL  # noqa: F821  (single-seed kernels keep every checkpoint for the cross-data test)
 except NameError:
     SAVE_ALL = False
+try:
+    LAMBDA_LF  # noqa: F821  (set by build_kernel.py --lambda-lf; 0 removes the frequency-shortcut loss)
+except NameError:
+    LAMBDA_LF = None
 if ONLY_SEED:
     SEEDS = [ONLY_SEED]
 MODELS = [ONLY_MODEL] if ONLY_MODEL else ["fsl", "erm"]
@@ -112,6 +116,10 @@ for seed in SEEDS:
       if MC_STEPS:
           m = re.sub(r"mc_steps: \d+", f"mc_steps: {MC_STEPS}", m)
           R["mc_steps"] = MC_STEPS
+      if LAMBDA_LF is not None:
+          m, n = re.subn(r"lambda_lf: [0-9.]+", f"lambda_lf: {LAMBDA_LF}", m)
+          assert n == 1, "lambda_lf not found in model_fsl.yml"
+          R["lambda_lf"] = LAMBDA_LF
       open(f"{REPO}/config/ocim/model_nuaa.yml", "w").write(m)
       t = time.time()
       rc, out = sh("torchrun --nproc_per_node=1 --master_port 10020 main.py --config config/ocim/model_nuaa.yml --engine OCIM --offline",
