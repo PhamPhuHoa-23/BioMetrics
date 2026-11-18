@@ -2,48 +2,36 @@
 \section{Nhận xét của nhóm}
 \label{sec:rec-comments}
 
-Về hiệu quả, đóng góp thuyết phục nhất là cách đo đường tắt, hơn là thứ hạng: mức hơn trên OCIM nhỏ (HTER 7,40\% so
-với 7,83\% của SA-FAS) và không kèm độ lệch chuẩn. Bù lại, ba phép đo cùng chiều: tỷ lệ tần số trội 30\% đến 36\%
-(Hình~\ref{fig:cao-shortcut}), tỷ số ICC đảo chiều giữa hai miền, và HTER giảm dần theo từng thành phần
-(Bảng~\ref{tab:ablation}). Cả ba mới là tương quan trong cùng một bài, nhưng đủ để nhóm tin vào hướng đi.
+Về hiệu quả, đóng góp thuyết phục nhất của bài báo là cách đo đường tắt, hơn là thứ hạng: mức hơn trên OCIM nhỏ (7,40\% so
+với 7,83\% của SA-FAS) và không kèm độ lệch chuẩn. Bù lại, ba phép đo cùng chiều: mô hình dựa vào nhiều tần số hơn (30\% đến
+36\%, so với 4\% đến 26\% của các phương pháp trước; Hình~\ref{fig:cao-shortcut}), đặc trưng tách thật/giả tốt hơn trên miền
+chưa thấy, và lỗi giảm dần khi thêm từng thành phần (Bảng~\ref{tab:ablation}). Cả ba đều đến từ chính bài báo và chỉ cho thấy
+tương quan, nên nhóm xem đây là dấu hiệu đáng theo dõi chứ chưa phải chứng minh.
 
-Về tính thực tiễn, phương pháp hợp với mở khóa khuôn mặt trên điện thoại: chỉ cần camera RGB, nhãn thật/giả và ba lớp
-đầu của ResNet-18. Nhóm dựng mô hình từ mã nguồn và đo: toàn mô hình có 12,0 triệu tham số (ngang ResNet-18 đầy đủ,
-vì hai khối 512 kênh sau SIM chiếm 8,4 triệu) và 6,42 GFLOPs với ảnh $256\times256$. Khi suy luận, mã vẫn chạy cả ba khối
-giải mã dù SIM chỉ cần khối đầu; bỏ hai khối sau giảm FLOPs 17\% (còn 5,35 G) mà logit không đổi.
-So với MSI, cách này rẻ hơn nhiều
-nhưng mất dấu hiệu vật lý dưới da và dựa vào chi tiết mịn dễ đổi khi camera nén ảnh hoặc đổi độ phân giải. Với hệ thống cần an toàn cao, nhóm cho rằng phương pháp nên đi kèm một tín hiệu phần cứng chứ không thay thế hoàn toàn.
+Về tính thực tiễn, phương pháp hợp với mở khóa khuôn mặt trên điện thoại: chỉ cần camera thường, nhãn thật/giả và một mạng
+nhỏ. Nhóm dựng mô hình từ mã nguồn và đo được 12,0 triệu tham số và 6,42 GFLOPs với ảnh $256\times256$, ngang một ResNet-18
+đầy đủ. So với MSI, cách này rẻ hơn nhiều nhưng mất dấu hiệu vật lý dưới da, và dựa vào chi tiết mịn dễ đổi khi camera nén ảnh
+hay đổi độ phân giải. Với hệ thống cần an toàn cao, nhóm cho rằng phương pháp nên đi kèm một tín hiệu phần cứng chứ không thay
+thế hoàn toàn.
 
 \section{Đề xuất cải tiến hoặc ứng dụng}
 \label{sec:rec-proposals}
 
-\marginnote{\footnotesize\textbf{Vì sao HQ-WMCA?} Mỗi mẫu có sẵn ảnh màu, độ sâu, nhiệt, hồng ngoại gần và hồng ngoại sóng ngắn (SWIR) ở nhiều bước sóng \cite{mostaani2020}, gần nhất với dữ liệu đa phổ của chương 20. Trên bộ này, mô hình dùng hiệu ảnh SWIR đã vượt mô hình dùng ảnh màu hay tổ hợp các kênh khác \cite{heusch2020}, nên thông tin đa phổ đáng được khai thác.}
-\begin{margintable}
-	\footnotesize
-	\caption[Minh họa cơ chế trên dữ liệu tổng hợp hai kênh]{Minh họa cơ chế (không phải thực nghiệm trên ảnh thật). Ảnh tổng hợp $32\times32$ hai kênh; đặc trưng là năng lượng 8 dải tần mỗi kênh; hồi quy logistic; 3.000 mẫu huấn luyện, 2.000 mẫu miền đích, $K=4$. Dấu hiệu thật ở một kênh, đường tắt ở kênh kia đổi dải tần ở miền đích. AUC miền đích, trung bình $\pm$ độ lệch chuẩn qua 10 lần chạy. Khảo sát thêm 9 cấu hình biên độ (cùng cách dựng dữ liệu): khi đường tắt ở hồng ngoại, đề xuất tốt nhất ở cả 9; khi ở màu, DFM chỉ màu luôn nhỉnh hơn.}
-	\label{tab:toy}
-	\setlength{\tabcolsep}{2pt}
-	\begin{tabular}{@{}lcc@{}}
-		\toprule
-		Đường tắt ở kênh & màu & hồng ngoại\\
-		\midrule
-		Huấn luyện thường & 0,645$\pm$0,026 & 0,625$\pm$0,026\\
-		DFM chỉ kênh màu & \textbf{0,719}$\pm$0,013 & 0,550$\pm$0,028\\
-		Đề xuất & 0,691$\pm$0,014 & \textbf{0,679}$\pm$0,013\\
-		\bottomrule
-	\end{tabular}
-\end{margintable}
-\textbf{Đề xuất chính: che phổ động trên dữ liệu đa phổ.} Đề xuất ghép hai ý của hai tài liệu: MSI dùng nhiều bước
-sóng bổ sung cho nhau, còn DFM che dải mà mô hình đang dựa vào nhiều nhất. Mỗi kênh có một bộ mã hóa ba lớp ResNet-18 riêng; nhóm mở rộng mặt nạ của DFM
-sang cặp (kênh $c$, dải tần $\mathcal{B}_i$) trên đặc trưng của kênh đó rồi mới ghép các kênh: mỗi bước chọn ngẫu nhiên $K$ cặp, che từng cặp và giữ mặt nạ làm
-$\mathcal{L}_{\mathrm{CE}}$ lớn nhất, như cách chọn $\mathcal{M}'$. Mỗi mẫu vẫn chỉ chạy phần sau của mạng $K$ lần, chỉ thêm một phép FFT
-cho mỗi kênh; các kênh phải được căn chỉnh theo từng mẫu.
+DFM che một dải tần trong lúc huấn luyện, để mô hình không dựa vào một dải duy nhất. Nhóm đề xuất che thêm cả lúc kiểm tra, để
+xem quyết định có dồn vào một dải hay không. Gọi $z$ là điểm ``thật'' của mô hình (càng cao càng tin là người thật):
+\begin{enumerate}\setlength\itemsep{2pt}\setlength\topsep{2pt}
+	\item Chạy bình thường, được điểm $z_0$.
+	\item Lần lượt che từng dải $i$ bằng mặt nạ $\mathcal{M}_i$ của DFM, cho phần mạng phía sau chạy tiếp và được điểm $z_i$.
+	\item Đóng góp của dải $i$ là mức điểm tụt khi dải đó mất: $c_i=z_0-z_i$.
+	\item Điểm cuối là điểm còn lại sau khi bỏ dải quan trọng nhất: $s=z_0-\max_i c_i=\min_i z_i$.
+\end{enumerate}
+Hệ thống quyết định bằng $s$ thay cho $z_0$: một mẫu chỉ được nhận là người thật khi bằng chứng còn lại cả khi mất dải quan
+trọng nhất (Hình~\ref{fig:consensus}).
 
-\emph{Lập luận.} Nếu mô hình chỉ dựa vào một kênh (chẳng hạn vân Moiré trong ảnh màu), mặt nạ trên kênh đó sẽ liên tục
-được chọn, buộc mô hình học thêm dấu hiệu ở kênh khác. Khi đó, giống MSI, vật giả phải đúng ở mọi kênh cùng lúc mới
-qua mặt được hệ thống. \emph{Minh họa cơ chế} (Bảng~\ref{tab:toy}, một cấu hình chọn tay, không phải ảnh thật): khi đường tắt ở kênh màu, DFM chỉ trên
-màu nhỉnh hơn đề xuất; khi đường tắt ở hồng ngoại, DFM chỉ trên màu còn kém huấn luyện thường, còn đề xuất giữ được AUC.
-\emph{Giả thuyết trên dữ liệu thật} (bước đầu dùng ba kênh màu, hồng ngoại gần và SWIR): trên giao thức bỏ một kiểu tấn công của HQ-WMCA, ACER trung
-bình giảm và độ lệch chuẩn giữa các kiểu tấn công (hiện $\pm10{,}2$ điểm) thu hẹp so với DFM chỉ trên ảnh màu và mạng
-màu, độ sâu của George và Marcel \cite{george2021}, qua ít nhất ba lần chạy. \emph{Rủi ro:} che đúng kênh mang tín hiệu thật (như hồng ngoại với mặt nạ
-3D) có thể làm mô hình yếu đi; khi đó mỗi bước chỉ che một kênh và luôn giữ kênh màu. \textbf{Đề xuất phụ:} báo cáo APCER riêng cho ảnh in và video phát lại theo ISO/IEC 30107-3 \cite{iso30107}, đúng lời khuyên về ROC của chương 20; và gom các vòng $\ell_1=9,\dots,16$ thành dải mới để DFM che được vùng tần số cao đang bị bỏ qua ($K$ giữ nguyên nên chi phí không đổi).
+\sidefig{fig:consensus}{Điểm đồng thuận dải tần}{Ví dụ minh họa, các số là giả định, không phải kết quả thực nghiệm. Cột cam là điểm thấp nhất, chính là $s$. Hai mẫu cùng có $z_0=8$, nhưng mẫu A chỉ dựa vào một dải nên $s$ thấp.}
+\smallskip
+\noindent\input{fig-consensus}
+\smallskip
+
+Có thể tinh chỉnh thêm mô hình đã huấn luyện để $s$ cao hơn, bằng một số hạng phạt $\lambda\sum\max\bigl(0,\max_i c_i-m\bigr)$ khi
+một dải đóng góp quá lớn vào điểm của ảnh thật.

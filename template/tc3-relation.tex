@@ -56,15 +56,14 @@ liệu vừa khác kiểu tấn công mới gần với phần kiểu tấn côn
 	\end{tabular}
 \end{table}
 
-Bảng~\ref{tab:compare} tóm tắt các khác biệt. Khác biệt đầu tiên là dấu hiệu đến từ đâu. Chương 20 chọn trước dấu hiệu dựa trên hiểu biết về vật lý (ánh sáng xuyên vào
-da ở các độ sâu khác nhau) và dùng phần cứng để thu dấu hiệu đó. Bài báo dùng ảnh thông thường, để mạng tự tìm dấu hiệu, rồi
-mới phân tích xem mạng đã học gì. Vì vậy dấu hiệu của chương có ý nghĩa vật lý rõ ràng, còn dấu hiệu của bài báo
-chỉ được mô tả gián tiếp qua các dải tần. Hệ quả là mô hình đe dọa cũng khác: với MSI, kẻ tấn công phải làm vật giả
-có tính chất quang học giống da ở nhiều bước sóng; với bài báo, chỉ cần vật giả trông giống mặt thật trước camera RGB,
-đổi lại hệ thống chạy được trên thiết bị phổ thông không cần phần cứng riêng.
+Bảng~\ref{tab:compare} tóm tắt các khác biệt. Khác biệt đầu tiên là nguồn dấu hiệu: chương 20 chọn trước dấu hiệu từ
+vật lý (ánh sáng xuyên vào da ở các độ sâu khác nhau) và dùng phần cứng riêng để thu, còn bài báo dùng ảnh thường và để
+mạng tự tìm dấu hiệu. Vì vậy yêu cầu đặt ra cho kẻ tấn công cũng khác: với MSI, vật giả phải giống da về quang học ở nhiều
+bước sóng; với bài báo, chỉ cần trông giống mặt thật trước camera RGB, đổi lại không cần phần cứng riêng.
 
-Khác biệt thứ hai là rủi ro mà mỗi bên lo: chương lo vật giả mới lọt qua và bị đường ROC gộp che đi, bài báo lo đường tắt.
-Cả hai cùng hỏi kết quả tốt trên dữ liệu đã thấy có còn đáng tin khi điều kiện thay đổi hay không.
+Khác biệt thứ hai là điều mỗi bên lo ngại. Chương 20 lo một loại vật giả mới sẽ lọt qua, trong khi đường ROC tính chung cho
+mọi loại vật giả nên không cho thấy điều đó. Bài báo lo mạng học "đường tắt", tức dấu hiệu dễ nhận nhưng chỉ đúng trên dữ
+liệu huấn luyện. Hai nỗi lo này cùng một ý: kết quả tốt trên dữ liệu đã thấy chưa chắc còn tốt khi điều kiện thay đổi.
 
-Khác biệt thứ ba là cách kiểm tra: chương dùng một cảm biến và nhiều vật giả, bài báo đổi cả thiết bị, ánh sáng và bộ dữ
-liệu, nên số liệu hai bên (TAR 99,5\% tại FAR 0,9\% so với HTER, AUC) không so sánh trực tiếp được.
+Khác biệt thứ ba là cách kiểm tra. Chương 20 dùng một loại cảm biến và nhiều loại vật giả. Bài báo đổi cả camera, ánh sáng
+và bộ dữ liệu. Hai bên cũng dùng thước đo khác nhau (TAR tại FAR so với HTER và AUC), nên không thể so sánh trực tiếp số liệu.

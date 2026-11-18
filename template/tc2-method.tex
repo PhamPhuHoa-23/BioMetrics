@@ -8,7 +8,7 @@ Bài báo chỉ ra điểm các hướng trên bỏ qua: mạng nơ-ron có xu h
 
 \sidefig{fig:cao-why}{Phân tích tổng quát hóa từ góc nhìn đường tắt tần số}{Trái: AUC khi chỉ giữ một tỷ lệ tần số trội; đường liền là miền nguồn, đường đứt là miền đích. Phải: bản đồ tần số trội của SSDG và của bài báo. Nguồn: Hình 1 của \cite{cao2025}.}
 \medskip
-\noindent\includegraphics[page=1,trim=299.9bp 518.8bp 49.0bp 194.0bp,clip,width=0.9\textwidth]{../docs/Cao_Towards_Generalized_Face_Anti-Spoofing_from_a_Frequency_Shortcut_View_WACV_2025_paper.pdf}
+\centerline{\includegraphics[page=1,trim=307.6bp 518.8bp 65.4bp 194.0bp,clip,width=0.818\textwidth]{../docs/Cao_Towards_Generalized_Face_Anti-Spoofing_from_a_Frequency_Shortcut_View_WACV_2025_paper.pdf}}
 \medskip
 
 \section{Bài toán và mục tiêu}
@@ -33,7 +33,7 @@ chọn còn thay đổi theo từng mô hình và dữ liệu huấn luyện (H�
 
 \sidefig{fig:cao-shortcut}{Tần số trội của các phương pháp trước và của bài báo}{Tần số trội mà từng phương pháp học được trên bốn giao thức OCIM. R là tỷ lệ tần số trội trên tổng số tần số, A là AUC trên miền đích khi chỉ giữ các tần số trội. Nguồn: Hình 3 của \cite{cao2025}.}
 \medskip
-\noindent\includegraphics[page=4,trim=306.0bp 609.2bp 47.4bp 66.6bp,clip,width=0.92\textwidth]{../docs/Cao_Towards_Generalized_Face_Anti-Spoofing_from_a_Frequency_Shortcut_View_WACV_2025_paper.pdf}
+\centerline{\includegraphics[page=4,trim=306.0bp 609.2bp 64.0bp 66.6bp,clip,width=0.861\textwidth]{../docs/Cao_Towards_Generalized_Face_Anti-Spoofing_from_a_Frequency_Shortcut_View_WACV_2025_paper.pdf}}
 \medskip
 
 Mục tiêu kỹ thuật vì thế gồm hai phần. Một là giữ lại nhiều thông tin tần số hơn trong đặc trưng
@@ -46,7 +46,7 @@ Phương pháp chỉ cần nhãn thật/giả, không cần nhãn miền.
 
 \sidefig{fig:cao-pipeline}{Quy trình huấn luyện của bài báo}{Quy trình huấn luyện: (a) bộ tự mã hóa nhận biết tần số, (b) che tần số động (DFM), (c) điều biến ức chế phong cách (SIM). Nguồn: Hình 2 của \cite{cao2025}.}
 \medskip
-\noindent\includegraphics[page=3,trim=67.3bp 526.7bp 67.3bp 67.3bp,clip,width=\textwidth]{../docs/Cao_Towards_Generalized_Face_Anti-Spoofing_from_a_Frequency_Shortcut_View_WACV_2025_paper.pdf}
+\centerline{\includegraphics[page=3,trim=71.8bp 526.7bp 88.5bp 67.3bp,clip,width=0.946\textwidth]{../docs/Cao_Towards_Generalized_Face_Anti-Spoofing_from_a_Frequency_Shortcut_View_WACV_2025_paper.pdf}}
 \medskip
 
 Bài báo thêm ba thành phần vào một mạng phân loại nhị phân (Hình~\ref{fig:cao-pipeline}). Bộ mã hóa
@@ -54,10 +54,10 @@ là ba lớp đầu của ResNet-18, đầu ra $\boldsymbol{F}$ vừa đi vào b
 
 \sidefig{fig:cao-dfm}{Chọn mặt nạ trong DFM}{Chọn mặt nạ trong DFM: mỗi dải tần có một mặt nạ, và mặt nạ làm mất mát lớn nhất được loại bỏ. Nguồn: Hình 4 của \cite{cao2025}.}
 \medskip
-\noindent\includegraphics[page=5,trim=308.4bp 592.8bp 18.4bp 63.4bp,clip,width=0.8\textwidth]{../docs/Cao_Towards_Generalized_Face_Anti-Spoofing_from_a_Frequency_Shortcut_View_WACV_2025_paper.pdf}
+\centerline{\includegraphics[page=5,trim=309.1bp 592.8bp 68.6bp 63.4bp,clip,width=0.657\textwidth]{../docs/Cao_Towards_Generalized_Face_Anti-Spoofing_from_a_Frequency_Shortcut_View_WACV_2025_paper.pdf}}
 \medskip
 
-\subsection*{Bộ tự mã hóa nhận biết tần số}
+\subsection*{Frequency-aware Autoencoder}
 
 Bộ giải mã gồm ba khối, mỗi khối có các lớp \tn{Conv}, \tn{TransConv} và \tn{Conv}, và tái tạo lại
 ảnh xám của đầu vào. Dùng ảnh xám để tránh giữ lại sắc độ, độ bão hòa và ánh sáng, những thông tin gắn
@@ -76,7 +76,7 @@ $\mathcal{P}_{i,j}(\cdot)$ tách ảnh thành các mảnh $P\times P$ và $\alph
 với $\delta(\cdot)=\ln(1+\exp(\cdot))$, kéo các mẫu cùng nhãn lại gần nhau và đẩy các mẫu khác nhãn ra xa
 trong không gian đặc trưng của bộ mã hóa.
 
-\subsection*{Che tần số động (DFM)}
+\subsection*{Dynamic Frequency Masking (DFM)}
 
 \marginnote{\footnotesize\textbf{Ký hiệu.} $\boldsymbol{F}$: đặc trưng đầu ra của bộ mã hóa; $\mathcal{B}_i$: dải tần thứ $i$; $\mathcal{M}_i$: mặt nạ của dải đó; $\otimes$: nhân từng phần tử; $\mathcal{F},\mathcal{F}^{-1}$: biến đổi Fourier và Fourier ngược; $K$: số mặt nạ được chọn ngẫu nhiên.}
 \marginnote{\footnotesize\textbf{Vì sao không dùng Thuật toán 1?} Mỗi tần số của ảnh $H\times W$, với mỗi mẫu trong $N$ mẫu, cần một lần chạy mạng, tức chi phí $O(HWN)$.}
@@ -94,7 +94,7 @@ rồi tính mất mát $\mathcal{L}_{\mathrm{CE},i}$ tương ứng. Mặt nạ $
 Vì dải bị phụ thuộc nhiều nhất luôn bị che đi ở từng bước, mô hình phải chú ý tới những tần số chưa
 được khai thác. DFM chỉ hoạt động khi huấn luyện.
 
-\subsection*{Điều biến ức chế phong cách (SIM)}
+\subsection*{Style Inhibited Modulation (SIM)}
 
 \marginnote{\footnotesize\textbf{Ký hiệu.} $\boldsymbol{E}_{\mathrm{enc}},\boldsymbol{E}_{\mathrm{dec}}$: đặc trưng trung gian của bộ mã hóa và bộ giải mã; $f_\theta,f_\phi$: hai lớp tích chập $1\times1$ chiếu chúng vào cùng một không gian; $\mathrm{Pool}$: trung bình toàn cục; $\sigma$: softmax; $\odot$: nhân theo từng kênh.}
 DFM chỉ chọn và loại bỏ các thành phần tần số chứ không tinh chỉnh chúng, nên thông tin phong cách
@@ -114,7 +114,7 @@ giảm trọng số. Đặc trưng $\boldsymbol{F}''$ được đưa vào bộ p
 $\boldsymbol{F}'=\boldsymbol{F}$; còn SIM vẫn cần $\boldsymbol{E}_{\mathrm{dec}}$, nên bộ giải mã vẫn phải chạy. Bài báo không nói rõ
 điểm này; nhóm đã đọc mã nguồn công khai và xác nhận cả ba khối giải mã đều chạy khi suy luận \cite{unidefense}.
 
-\subsection*{Hàm mất mát và cài đặt}
+\subsection*{Training Loss and Implementation}
 
 \marginnote{\footnotesize\textbf{Cài đặt.} Ảnh được chuẩn hóa về $[-1,1]$, cắt ngẫu nhiên, đổi cỡ $256\times256$ và lật ngang ngẫu nhiên. Bộ tối ưu là AdamW, tốc độ học cố định $10^{-4}$, giảm trọng số $5\times10^{-5}$. Theo phụ lục, $P=16$, $K=4$, huấn luyện trên một GPU RTX 2080 Ti \cite{cao2025supp}.}
 Mất mát tổng kết hợp ba thành phần,
@@ -205,5 +205,5 @@ miền nguồn lẫn miền đích.
 
 \sidefig[1.4cm]{fig:cao-tsne}{Biểu đồ t-SNE của đặc trưng}{Biểu đồ t-SNE của đặc trưng: SSDG (a) và bài báo (b). Vòng tròn là mẫu thật, dấu nhân là mẫu giả; O là miền đích. Nguồn: Hình 5 của \cite{cao2025}.}
 \medskip
-\noindent\includegraphics[page=7,trim=306.0bp 326.7bp 52.3bp 383.6bp,clip,width=0.8\textwidth]{../docs/Cao_Towards_Generalized_Face_Anti-Spoofing_from_a_Frequency_Shortcut_View_WACV_2025_paper.pdf}
+\centerline{\includegraphics[page=7,trim=307.5bp 326.7bp 66.0bp 383.6bp,clip,width=0.752\textwidth]{../docs/Cao_Towards_Generalized_Face_Anti-Spoofing_from_a_Frequency_Shortcut_View_WACV_2025_paper.pdf}}
 \medskip

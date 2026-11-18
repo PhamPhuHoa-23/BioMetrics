@@ -14,7 +14,7 @@ Trần Chí Nguyên (23122044), Nguyễn Lâm Phú Quý (23122048).
 | `submission/` | **Bản nộp Seminar 1**: `Nhom01_..._Seminar1.pdf` |
 | `template/` | Mã LaTeX của báo cáo Seminar 1 (kaobook), mỗi chương một file `tc*.tex` |
 | `seminar2/` | **Seminar 2**: chạy lại bài báo, demo, kết quả. Đọc `seminar2/README.md` trước |
-| `analysis/` | Phân tích phục vụ báo cáo: đo chi phí mô hình (`fsl_cost.py`), thí nghiệm tổng hợp ở TC5 |
+| `analysis/` | Phân tích phục vụ báo cáo: đo chi phí mô hình (`fsl_cost.py`); `toy_channel_dfm/` là thí nghiệm tổng hợp cũ, không còn dùng trong báo cáo |
 | `docs/` | Đề bài (`seminar1.txt`), chương sách, bài báo, mã gốc (submodule), ảnh dùng trong báo cáo |
 | `reports/`, `research_notes/` | Ghi chú nghiên cứu của nhóm |
 | `STATE.md` | Tình trạng hiện tại, việc đang chạy, các bước tiếp theo |

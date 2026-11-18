@@ -2,17 +2,12 @@
 \section{Điểm mạnh}
 \label{sec:eval-strengths}
 
-Điểm mạnh đầu tiên là lập luận của bài báo có phép đo đi kèm, chứ không dừng ở giả thuyết. Việc mô hình
-dựa vào một dải tần hẹp được đo bằng Thuật toán 1, và phương pháp mới cho tỷ lệ tần số trội 30\% đến
-36\% ở bốn giao thức, trong khi các phương pháp trước chỉ từ 4\% đến 26\% (Hình~\ref{fig:cao-shortcut}).
-Phân tích \tn{intra-class correlation} (ICC) bổ sung một góc nhìn khác: so với SSDG, đặc trưng của
-phương pháp mới kém tách lớp hơn trên miền nguồn nhưng tách lớp tốt hơn trên miền đích ở cả bốn giao thức.
-Ở giao thức O\&M\&I $\to$ C, tỷ số ICC của SSDG so với phương pháp mới là hơn 4,0 trên miền nguồn nhưng chỉ
-còn khoảng 0,5 trên miền đích \cite{cao2025}. Phụ lục bổ sung góc nhìn theo thời gian: ở giao thức I\&C\&M $\to$ O, trong 8.000 vòng lặp đầu, độ
-lệch chuẩn mật độ phổ gradient giữa các dải tần của phương pháp giảm dần, còn của SSDG đứng ở mức cao \cite{cao2025supp}.
-Các phép đo này cùng chiều với giải thích của tác giả: SSDG dựa vào đường tắt nên tách tốt dữ liệu đã thấy nhưng không
-mang sang miền mới. Tuy vậy đây vẫn là tương quan; chính bài báo viết SSDG ``có lẽ'' dựa vào đường tắt, và không có thí
-nghiệm bỏ riêng DFM rồi đo lại tỷ lệ tần số trội.
+Điểm mạnh đầu tiên là lập luận của bài báo có phép đo đi kèm, chứ không dừng ở giả thuyết. Bằng Thuật toán 1, bài báo đo
+mức mô hình dựa vào một dải tần hẹp: phương pháp mới cho tỷ lệ tần số trội 30\% đến 36\% ở bốn giao thức, các phương pháp
+trước chỉ từ 4\% đến 26\% (Hình~\ref{fig:cao-shortcut}). Phân tích \tn{intra-class correlation} (ICC) cho thấy so với SSDG,
+đặc trưng của phương pháp mới tách lớp kém hơn trên miền nguồn nhưng tốt hơn trên miền đích \cite{cao2025}. Các phép đo
+này cùng chiều với giải thích của tác giả, nhưng vẫn chỉ là tương quan: chính bài báo viết SSDG ``có lẽ'' dựa vào đường
+tắt, và không có thí nghiệm bỏ riêng DFM rồi đo lại tỷ lệ tần số trội.
 
 \marginnote{\footnotesize\textbf{Chi phí.} Thuật toán 1 cần một lần chạy mạng cho mỗi tần số của mỗi mẫu. DFM chỉ chọn ngẫu nhiên $K$ mặt nạ ở mỗi bước và chỉ chạy khi huấn luyện \cite{cao2025}.}
 Điểm mạnh thứ hai là phương pháp chỉ cần nhãn thật/giả. Nhiều phương pháp căn chỉnh đặc trưng cần định
@@ -28,7 +23,7 @@ chỉ là ba lớp đầu của ResNet-18.
 Cuối cùng, phương pháp vẫn tốt hơn ngoài OCIM: ACER trung bình $7{,}9\%$ so với $11{,}7\%$ trên HQ-WMCA (có mặt nạ 3D), và
 AUC cao hơn UDG-FAS 1,65 điểm khi vừa khác miền vừa khác kiểu tấn công \cite{cao2025}, gần với câu hỏi cuối chương sách.
 
-\section{Hạn chế, giả định và vấn đề còn bỏ ngỏ}
+\section{Hạn chế, giả định và vấn đề chưa giải quyết}
 \label{sec:eval-limits}
 
 \subsection*{Hạn chế trong bằng chứng}
@@ -55,10 +50,7 @@ Phương pháp không dẫn đầu ở mọi cột. Trên Bảng~\ref{tab:benchm
 thức đích M (2,50\% so với 5,95\%), CF-PAD thấp hơn ở giao thức đích O (9,87\% so với 10,88\%), và AUC ở
 giao thức đích M cũng thấp hơn HPDR và SSAN (Bảng~\ref{tab:not-best}). Trên OULU-NPU (phụ lục), ACER ở giao thức 1 và 2 là 0,6\% và
 1,5\%, so với 0,0\% và 1,2\% của PatchNet \cite{cao2025supp}. Ưu thế của phương pháp nằm ở giá trị trung bình, và mức hơn cũng không lớn: HTER trung bình 7,40\% so với 7,83\% của SA-FAS và 8,15\%
-của UDG-FAS. Bảng 1 của bài báo ghi một số duy nhất cho mỗi giao thức, không kèm độ lệch chuẩn hay số
-lần chạy, nên khó nói chênh lệch dưới một điểm HTER có nằm ngoài dao động giữa các lần huấn luyện hay không.
-Ngược lại, trên HQ-WMCA độ lệch chuẩn lên tới $\pm 10{,}2$ điểm quanh giá trị trung bình $7{,}9\%$, cho
-thấy kết quả thay đổi nhiều giữa các kiểu tấn công.
+của UDG-FAS.
 
 Một điểm nữa liên quan trực tiếp đến chương sách: các tác giả chương 20 lưu ý rằng gộp mọi loại vật giả
 vào một đường ROC có thể che đi một kiểu tấn công vẫn qua mặt được hệ thống. Điều này cũng là yêu cầu
@@ -72,7 +64,7 @@ HQ-WMCA.
 Phương pháp dựa trên một số giả định mà bài báo không kiểm tra riêng. Thứ nhất, đường tắt được xem là nằm
 ở miền tần số của ảnh, cụ thể là các nhiễu mịn như vân Moiré, và việc che một dải tần ở mỗi bước đủ để
 buộc mô hình tìm sang dải khác. Thứ hai, thông tin phong cách (\tn{style}) được cho là chủ yếu nằm trong
-màu sắc, độ bão hòa và ánh sáng, nên phần mất đi khi bộ giải mã tái tạo ảnh xám được dùng làm thước đo
+màu sắc, độ bão hòa và sai lệch màu, nên phần mất đi khi bộ giải mã tái tạo ảnh xám được dùng làm thước đo
 phong cách; chính bài báo chỉ nói rằng phép so sánh này đánh giá phong cách ``ở một mức độ nhất định''.
 Thứ ba, các dải tần trong DFM được chia theo khoảng cách $\ell_1$ tới tần số thấp nhất và có năng lượng
 xấp xỉ nhau; cách chia khác có thể cho kết quả khác, và phần chính của bài báo không so sánh các cách chia. Trong
@@ -80,14 +72,16 @@ mã công khai, tám mặt nạ là tám vòng $\ell_1=1,\dots,8$ trên phổ $1
 thành phần một chiều và 113 vị trí có $\ell_1>8$, tức tần số cao nhất, không bao giờ bị che \cite{unidefense}; nếu đường
 tắt nằm ở đó, DFM không loại được.
 
-\subsection*{Vấn đề còn bỏ ngỏ}
+\subsection*{Vấn đề chưa giải quyết}
 
-Phụ lục của bài báo tự nêu hai hạn chế: phương pháp có thể không tổng quát hóa khi khác biệt thật/giả ở miền đích
-khác hẳn những gì có trong dữ liệu nguồn, và vẫn dễ bị tấn công đối kháng như các bộ phân loại ảnh khác
-\cite{cao2025supp}. Nhóm thấy còn ba câu hỏi nữa. Một là chi phí và khả năng tái hiện: phụ lục chỉ cho $K=4$, không có thời gian huấn
-luyện hay khảo sát theo $K$; còn mã công khai đặt $K=3$ trong cấu hình OCIM, chỉ áp dụng DFM cho khoảng một nửa số
-lô (xác suất 0,5, bài báo không nêu), bốc $K$ mặt nạ chung cho cả lô rồi mỗi mẫu chọn một, và không kèm trọng số đã huấn luyện \cite{unidefense}. Hai là độ bền khi điều
-kiện thu thay đổi theo hướng khác phong cách: ảnh bị đổi cỡ về $256\times256$, trong khi dấu vết tần số cao như vân Moiré
-thay đổi theo kích thước ảnh, và cả bài lẫn phụ lục không thử độ phân giải hay mức nén khác. Ba là phạm vi áp dụng:
-chưa có thử nghiệm triển khai trên thiết bị thật, nên mức tin cậy trước kiểu tấn công thực sự mới vẫn là câu hỏi mở,
-giống câu hỏi chương 20 nêu ở phần kết.
+Phụ lục của bài báo tự nêu hai hạn chế:
+\begin{itemize}\setlength\itemsep{2pt}\setlength\topsep{2pt}
+	\item phương pháp có thể không tổng quát hóa khi khác biệt thật/giả ở miền đích khác hẳn những gì có trong dữ liệu nguồn;
+	\item phương pháp vẫn dễ bị tấn công đối kháng như các bộ phân loại ảnh khác \cite{cao2025supp}.
+\end{itemize}
+Nhóm thấy còn ba câu hỏi nữa:
+\begin{enumerate}\setlength\itemsep{2pt}\setlength\topsep{2pt}
+	\item \textbf{Chi phí và khả năng tái hiện.} Phụ lục chỉ cho $K=4$, không có thời gian huấn luyện hay khảo sát theo $K$. Mã công khai đặt $K=3$ trong cấu hình OCIM, chỉ áp dụng DFM cho khoảng một nửa số lô (xác suất 0,5, bài báo không nêu), bốc $K$ mặt nạ chung cho cả lô rồi mỗi mẫu chọn một, và không kèm trọng số đã huấn luyện \cite{unidefense}.
+	\item \textbf{Độ bền khi điều kiện thu thay đổi theo hướng khác phong cách.} Ảnh bị đổi cỡ về $256\times256$, trong khi dấu vết tần số cao như vân Moiré thay đổi theo kích thước ảnh, và cả bài lẫn phụ lục không thử độ phân giải hay mức nén khác.
+	\item \textbf{Phạm vi áp dụng.} Chưa có thử nghiệm triển khai trên thiết bị thật, nên mức tin cậy trước kiểu tấn công thực sự mới vẫn là câu hỏi mở, giống câu hỏi chương 20 nêu ở phần kết.
+\end{enumerate}

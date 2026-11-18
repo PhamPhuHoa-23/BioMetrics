@@ -1,5 +1,9 @@
 # Synthetic check of the TC5 proposal (channel x band dynamic masking)
 
+**Not used in the report any more.** The 2026-11-17 revision of Chapter 5 dropped this experiment and Table 5.1: it is a
+logistic regression on FFT band energies of synthetic noise, not the UniDefense network, so it does not test the method.
+Kept only as a record of what was tried.
+
 Run (numpy only, a few seconds on CPU):
 
     python3 toy_dfm.py > toy_result.json
