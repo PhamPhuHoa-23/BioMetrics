@@ -76,6 +76,9 @@ Trên TeX Live/TinyTeX cần `\usepackage[english,vietnamese]{babel}` và không
 - 2026-11-12 (tiếp): làm nốt góp ý chấm giả lập: bootstrap CI cho AUC khác bộ (`results/crossdata_20261112/bootstrap_ci.json`, macro `\cd*Ci`); deck gọn còn 25 slide (bỏ 5 trang mục, gộp 3 slide tái lập, 'Ba kết quả chính' lên slide 2), chân trang x/25 khớp; dòng nguồn phóng từ footnotesize lên small (slidekit.sty); chương 20 ghi đúng: một câu hỏi mở + một cảnh báo; script có mốc phút, người trình bày từng phần, bước demo, 6 câu vấn đáp. Còn lại cho nhóm: xác nhận bảng phân công, mở public repo (link 404), LICENSE tùy nhóm; NUAA v2 tự chạy 14/11.
 - 2026-11-12: chấm lại sau sửa: 8,4/10. Trần ~9,3-9,5 cần OCIM + NUAA v2. Nhóm tự làm: chốt tỷ lệ đóng góp (bỏ chữ 'đề xuất'), mở public repo, kiểm webcam thật.
 
+## Running jobs (2026-11-18 04:35 UTC)
+- Ablation tần số + hoàn tất K=4 (đăng ký trước ở `seminar2/results/nuaa_ablation_20261118/PREREG.md`, commit b3d9940): 13 kernel CPU, danh sách `seminar2/kaggle/.campaign_20261118.txt` (fslnolf seed 2022-2029: FSL với lambda_lf = 0; fslk4 seed 2025-2029). Dự kiến xong 12:00-14:00 UTC. Khi xong: `kaggle_pool.py output <kernel> seminar2/results/nuaa_ablation_20261118/<slug>`, nén log train, chạy `aggregate.py` (hiệu số ghép cặp theo seed, bootstrap), viết RESULTS.md, cập nhật make_numbers.py, slide và kịch bản, build lại.
+
 ## Running jobs (2026-11-13 11:10 UTC)
 - Không còn job nào chạy. Chiến dịch seed NUAA xong 13/13 (`seminar2/results/nuaa_seeds_20261113/`); thử khác bộ 6 seed xong
   (`seminar2/results/crossdata_allseeds_20261113/`, kernel trunkdabest/biometrics-s2-crossdata-allseeds).
