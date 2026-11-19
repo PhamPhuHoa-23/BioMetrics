@@ -47,6 +47,19 @@ for arm, key in (("fsl", "Fsl"), ("erm", "Erm"), ("fslk4", "Fslk")):
     m(f"nuaa{key}Collapsed", x["final_hter_over_20pct"], "{:d}")
     for i, s_ in enumerate(sorted(x["per_seed"])):
         m(f"nuaa{key}Final{'ABCDEFGH'[i]}", x["per_seed"][s_]["final_hter"], "{:.1f}")
+abl = json.loads((R / "nuaa_ablation_20261118/summary.json").read_text())
+for arm, key in (("fslk4", "AblKfour"), ("fslnolf", "AblNolf")):
+    x = abl["arms"][arm]
+    m(f"{key}N", x["n"], "{:d}")
+    m(f"{key}FinalHter", x["final_hter"][0])
+    m(f"{key}FinalHterSd", x["final_hter"][1])
+    m(f"{key}BestHter", x["best_hter"][0])
+    m(f"{key}Collapsed", x["final_over_20pct"], "{:d}")
+    for k, n in (("final_hter", "Final"), ("best_hter", "Best")):
+        d = abl[f"A_{arm}_minus_fsl"][k]
+        m(f"{key}Diff{n}", d["mean_diff"])
+        m(f"{key}Diff{n}Lo", d["ci95"][0])
+        m(f"{key}Diff{n}Hi", d["ci95"][1])
 c = seeds["fsl_vs_erm_final"]
 m("nuaaFslBetterSeeds", c["fsl_better_seeds"], "{:d}")
 m("nuaaSdRatio", c["sd_ratio_fsl_over_erm"])

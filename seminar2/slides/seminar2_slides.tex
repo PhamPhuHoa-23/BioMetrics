@@ -316,7 +316,7 @@
 \end{frame}
 
 \begin{frame}{Trên NUAA: 3 seed tưởng FSL ổn định hơn, 8 seed thì không}
-  \takeaway[Bước 3000, không nhìn tập test. Trung bình: FSL \nuaaFslFinalHter\% $\pm$ \nuaaFslFinalHterSd, ResNet-18 \nuaaErmFinalHter\% $\pm$ \nuaaErmFinalHterSd; trung vị \nuaaFslFinalMedian\% so với \nuaaErmFinalMedian\%; FSL tốt hơn ở \nuaaFslBetterSeeds/\nuaaFslN{} seed. Tỉ số SD \nuaaSdRatio{} (khoảng tin cậy 95\%: \nuaaSdRatioLo{} đến \nuaaSdRatioHi). K=4 như phụ lục bài báo, 3 seed: \nuaaFslkFinalHter\% $\pm$ \nuaaFslkFinalHterSd. Vòng rỗng: 3 seed đầu; cam: trên 20\%. seminar2/results/nuaa\_seeds\_20261113.]{Với 3 seed (vòng rỗng), FSL trông ổn định hơn hẳn (SD \nuaaThreeFslFinalHterSd{} so với \nuaaThreeErmFinalHterSd); thêm 5 seed, mỗi mô hình có \F{\nuaaFslCollapsed{} seed sụp}, độ phân tán ngang nhau.}
+  \takeaway[Bước 3000, không nhìn tập test. Trung bình: FSL \nuaaFslFinalHter\% $\pm$ \nuaaFslFinalHterSd, ResNet-18 \nuaaErmFinalHter\% $\pm$ \nuaaErmFinalHterSd; trung vị \nuaaFslFinalMedian\% so với \nuaaErmFinalMedian\%; FSL tốt hơn ở \nuaaFslBetterSeeds/\nuaaFslN{} seed. Tỉ số SD \nuaaSdRatio{} (khoảng tin cậy 95\%: \nuaaSdRatioLo{} đến \nuaaSdRatioHi). K=4 như phụ lục, 8 seed: \AblKfourFinalHter\% $\pm$ \AblKfourFinalHterSd; bỏ loss tần số, 8 seed: \AblNolfFinalHter\% $\pm$ \AblNolfFinalHterSd{} (slide dự phòng). Vòng rỗng: 3 seed đầu; cam: trên 20\%. seminar2/results/nuaa\_seeds\_20261113.]{Với 3 seed (vòng rỗng), FSL trông ổn định hơn hẳn (SD \nuaaThreeFslFinalHterSd{} so với \nuaaThreeErmFinalHterSd); thêm 5 seed, mỗi mô hình có \F{\nuaaFslCollapsed{} seed sụp}, độ phân tán ngang nhau.}
   \dia{\begin{tikzpicture}
   \begin{axis}[width=104mm,height=50mm,xmin=0,xmax=42,ymin=.4,ymax=2.6,ytick={1,2},yticklabels={ResNet-18,FSL},
     xlabel={HTER (\%) ở bước cuối, thấp là tốt},xmajorgrids,grid style={muted!20}]
@@ -466,7 +466,7 @@
     \column{0.46\textwidth}
       \textbf{Việc tiếp theo}
       \begin{itemize}\setlength\itemsep{0.6em}
-        \item K=4 như phụ lục bài báo: mới 3 seed, chưa khác K=3
+        \item K=4 và bỏ loss tần số, 8 seed: chưa khác bản gốc; cần OCIM để thử đúng ý bài báo
         \item có OCIM: 4 giao thức × 3 seed, hai cách tính HTER
         \item huấn luyện trên SynthASpoof \cite{synthaspoof}
       \end{itemize}
@@ -525,6 +525,21 @@
     Nguyễn Lâm Phú Quý & phần 5: bài học; khung slide, tài liệu tham khảo & 20\% \\
     \midrule
     AI: Claude Code & bản vá, kernel, phân tích, demo, slide, tra DOI & kiểm bằng chạy thật \\
+    \bottomrule
+  \end{tabular}}
+  \showtakeaway
+\end{frame}
+
+\begin{frame}{Dự phòng: thành phần tần số có tác dụng trên NUAA không?}
+  \takeaway[8 seed ghép cặp với FSL gốc, khoảng tin cậy 95\% bằng bootstrap; quy tắc kết luận ghi trước khi chạy. Chọn theo mã: bỏ loss \AblNolfDiffBest{} (\AblNolfDiffBestLo{} đến \AblNolfDiffBestHi), K=4 \AblKfourDiffBest{} (\AblKfourDiffBestLo{} đến \AblKfourDiffBestHi). seminar2/results/nuaa\_ablation\_20261118.]{Bỏ loss tần số hay đổi sang K=4 đều \F{chưa khác bản gốc}: khoảng tin cậy chứa 0. NUAA chỉ có ảnh in, nên chưa kiểm được đúng ý bài báo.}
+  \makebox[\textwidth]{\slidetable
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule\headrow
+    Nhánh (\AblNolfN{} seed) & HTER bước cuối (\%) & Hiệu so với FSL gốc & Seed sụp \\
+    \midrule
+    FSL gốc ($K=3$, có loss tần số) & \nuaaFslFinalHter{} $\pm$ \nuaaFslFinalHterSd & & \nuaaFslCollapsed \\
+    bỏ loss tần số & \AblNolfFinalHter{} $\pm$ \AblNolfFinalHterSd & \AblNolfDiffFinal{} (\AblNolfDiffFinalLo; \AblNolfDiffFinalHi) & \AblNolfCollapsed \\
+    $K=4$ như phụ lục & \AblKfourFinalHter{} $\pm$ \AblKfourFinalHterSd & \AblKfourDiffFinal{} (\AblKfourDiffFinalLo; \AblKfourDiffFinalHi) & \AblKfourCollapsed \\
     \bottomrule
   \end{tabular}}
   \showtakeaway

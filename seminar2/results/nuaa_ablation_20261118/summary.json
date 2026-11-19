@@ -1,0 +1,317 @@
+{
+ "note": "HTER in %, positive diff = arm worse than released FSL; 95% bootstrap over seeds (4000, seed 0)",
+ "arms": {
+  "fsl": {
+   "seeds": [
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027,
+    2028,
+    2029
+   ],
+   "n": 8,
+   "final_hter": [
+    17.89,
+    10.15
+   ],
+   "best_hter": [
+    7.65,
+    1.98
+   ],
+   "final_over_20pct": 2,
+   "per_seed": {
+    "2022": {
+     "final_hter": 12.27,
+     "best_hter": 9.51,
+     "final_auc": 93.13
+    },
+    "2023": {
+     "final_hter": 13.67,
+     "best_hter": 10.79,
+     "final_auc": 93.16
+    },
+    "2024": {
+     "final_hter": 12.98,
+     "best_hter": 6.18,
+     "final_auc": 92.56
+    },
+    "2025": {
+     "final_hter": 27.35,
+     "best_hter": 8.22,
+     "final_auc": 83.68
+    },
+    "2026": {
+     "final_hter": 9.86,
+     "best_hter": 7.51,
+     "final_auc": 95.54
+    },
+    "2027": {
+     "final_hter": 18.77,
+     "best_hter": 4.68,
+     "final_auc": 88.58
+    },
+    "2028": {
+     "final_hter": 9.68,
+     "best_hter": 8.24,
+     "final_auc": 94.62
+    },
+    "2029": {
+     "final_hter": 38.52,
+     "best_hter": 6.08,
+     "final_auc": 75.06
+    }
+   }
+  },
+  "fslk4": {
+   "seeds": [
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027,
+    2028,
+    2029
+   ],
+   "n": 8,
+   "final_hter": [
+    13.93,
+    5.24
+   ],
+   "best_hter": [
+    6.59,
+    2.4
+   ],
+   "final_over_20pct": 2,
+   "per_seed": {
+    "2022": {
+     "final_hter": 15.17,
+     "best_hter": 5.72,
+     "final_auc": 89.85
+    },
+    "2023": {
+     "final_hter": 21.77,
+     "best_hter": 8.95,
+     "final_auc": 87.36
+    },
+    "2024": {
+     "final_hter": 8.39,
+     "best_hter": 5.05,
+     "final_auc": 95.76
+    },
+    "2025": {
+     "final_hter": 13.47,
+     "best_hter": 11.29,
+     "final_auc": 93.45
+    },
+    "2026": {
+     "final_hter": 6.9,
+     "best_hter": 6.54,
+     "final_auc": 96.94
+    },
+    "2027": {
+     "final_hter": 14.34,
+     "best_hter": 4.17,
+     "final_auc": 92.62
+    },
+    "2028": {
+     "final_hter": 20.29,
+     "best_hter": 4.67,
+     "final_auc": 89.06
+    },
+    "2029": {
+     "final_hter": 11.12,
+     "best_hter": 6.3,
+     "final_auc": 92.98
+    }
+   }
+  },
+  "fslnolf": {
+   "seeds": [
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027,
+    2028,
+    2029
+   ],
+   "n": 8,
+   "final_hter": [
+    19.61,
+    10.99
+   ],
+   "best_hter": [
+    7.17,
+    1.93
+   ],
+   "final_over_20pct": 3,
+   "per_seed": {
+    "2022": {
+     "final_hter": 29.12,
+     "best_hter": 6.58,
+     "final_auc": 83.01
+    },
+    "2023": {
+     "final_hter": 41.81,
+     "best_hter": 7.34,
+     "final_auc": 70.2
+    },
+    "2024": {
+     "final_hter": 17.27,
+     "best_hter": 4.89,
+     "final_auc": 91.42
+    },
+    "2025": {
+     "final_hter": 12.54,
+     "best_hter": 9.37,
+     "final_auc": 94.4
+    },
+    "2026": {
+     "final_hter": 10.16,
+     "best_hter": 5.34,
+     "final_auc": 96.01
+    },
+    "2027": {
+     "final_hter": 20.22,
+     "best_hter": 10.33,
+     "final_auc": 90.31
+    },
+    "2028": {
+     "final_hter": 9.29,
+     "best_hter": 7.77,
+     "final_auc": 96.69
+    },
+    "2029": {
+     "final_hter": 16.44,
+     "best_hter": 5.74,
+     "final_auc": 92.09
+    }
+   }
+  }
+ },
+ "A_fslnolf_minus_fsl": {
+  "final_hter": {
+   "seeds": [
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027,
+    2028,
+    2029
+   ],
+   "n": 8,
+   "mean_diff": 1.72,
+   "ci95": [
+    -8.48,
+    12.39
+   ],
+   "per_seed": {
+    "2022": 16.85,
+    "2023": 28.14,
+    "2024": 4.29,
+    "2025": -14.81,
+    "2026": 0.3,
+    "2027": 1.45,
+    "2028": -0.39,
+    "2029": -22.08
+   },
+   "verdict": "no_detectable_effect"
+  },
+  "best_hter": {
+   "seeds": [
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027,
+    2028,
+    2029
+   ],
+   "n": 8,
+   "mean_diff": -0.48,
+   "ci95": [
+    -2.13,
+    1.66
+   ],
+   "per_seed": {
+    "2022": -2.93,
+    "2023": -3.45,
+    "2024": -1.29,
+    "2025": 1.15,
+    "2026": -2.17,
+    "2027": 5.65,
+    "2028": -0.47,
+    "2029": -0.34
+   },
+   "verdict": "no_detectable_effect"
+  }
+ },
+ "A_fslk4_minus_fsl": {
+  "final_hter": {
+   "seeds": [
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027,
+    2028,
+    2029
+   ],
+   "n": 8,
+   "mean_diff": -3.96,
+   "ci95": [
+    -12.23,
+    3.62
+   ],
+   "per_seed": {
+    "2022": 2.9,
+    "2023": 8.1,
+    "2024": -4.59,
+    "2025": -13.88,
+    "2026": -2.96,
+    "2027": -4.43,
+    "2028": 10.61,
+    "2029": -27.4
+   },
+   "verdict": "no_detectable_effect"
+  },
+  "best_hter": {
+   "seeds": [
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027,
+    2028,
+    2029
+   ],
+   "n": 8,
+   "mean_diff": -1.06,
+   "ci95": [
+    -2.44,
+    0.43
+   ],
+   "per_seed": {
+    "2022": -3.79,
+    "2023": -1.84,
+    "2024": -1.13,
+    "2025": 3.07,
+    "2026": -0.97,
+    "2027": -0.51,
+    "2028": -3.57,
+    "2029": 0.22
+   },
+   "verdict": "no_detectable_effect"
+  }
+ }
+}
