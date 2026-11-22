@@ -1,0 +1,118 @@
+********** Train configurations begins. **********
+{'cfg_path': 'config/ocim/model_siw.yml',
+ 'config': {'crop': 'nocrop',
+            'debug': False,
+            'distribute': {'backend': 'gloo'},
+            'engine': 'OCIM',
+            'find_unused': False,
+            'id': 'SIW_s2022',
+            'lambda_lf': 1.0,
+            'lambda_triplet': 0.1,
+            'local_rank': 0,
+            'optimizer': {'amsgrad': True,
+                          'betas': [0.9, 0.999],
+                          'lr': 0.0001,
+                          'name': 'adamw',
+                          'weight_decay': 5e-05},
+            'resume': False,
+            'resume_best': False,
+            'warmup_step': 0},
+ 'data': {'file': './config/ocim/data_siw.yml',
+          'num_workers': 0,
+          'test_batch_size': 96,
+          'train_batch_size': 10,
+          'val_batch_size': 96},
+ 'model': {'drop_rate': 0.5,
+           'freq_norm': 'ortho',
+           'mc_steps': 3,
+           'mid_depth': 256,
+           'num_classes': 2,
+           'patch_size': 16,
+           'pretrained': 'ckpt/resnet18-5c106cde.pth'}}
+{'C_root': 'CASIA_database',
+ 'I_root': 'replayattack',
+ 'M_root': 'SiW-Mv2-test',
+ 'O_root': 'SiW-Mv2-train',
+ 'dev_dataset': ['M'],
+ 'dev_transforms': [{'name': 'Resize', 'params': {'height': 256, 'width': 256}},
+                    {'name': 'Normalize',
+                     'params': {'mean': [0.5, 0.5, 0.5],
+                                'std': [0.5, 0.5, 0.5]}}],
+ 'log_steps': 50,
+ 'num_steps': 3000,
+ 'num_workers': 0,
+ 'root': 'C:/Users/admin/Downloads/FAS_data/Siw-MV2_data',
+ 'test_dataset': 'M',
+ 'test_fpv': 10,
+ 'test_transforms': [{'name': 'Resize',
+                      'params': {'height': 256, 'width': 256}},
+                     {'name': 'Normalize',
+                      'params': {'mean': [0.5, 0.5, 0.5],
+                                 'std': [0.5, 0.5, 0.5]}}],
+ 'train_dataset': ['O'],
+ 'train_transforms': [{'name': 'RandomResizedCrop',
+                       'params': {'height': 256,
+                                  'interpolation': 2,
+                                  'p': 1.0,
+                                  'scale': [0.2, 1.0],
+                                  'width': 256}},
+                      {'name': 'HorizontalFlip', 'params': {'p': 0.5}},
+                      {'name': 'Normalize',
+                       'params': {'mean': [0.5, 0.5, 0.5],
+                                  'std': [0.5, 0.5, 0.5]}}],
+ 'use_lmdb': True,
+ 'val_steps': 250}
+********** Train configurations ends. **********
+crop: nocrop, train margin: (0.0, 0.5), val margin: 0.3
+Using model: 'FSL'
+ResExtractor with weights ckpt/resnet18-5c106cde.pth loaded.
+Using SyncBatchNorm.
+Using optimizer: 'adamw'
+No lr scheduler is used.
+Using loss: 'CrossEntropyLoss()'
+Using loss: 'AsymmetricalWeightedTripletLoss(
+  (margin_loss): SoftMarginLoss()
+)'
+Using loss: 'OriginalTripletLoss(
+  (margin_loss): SoftMarginLoss()
+)'
+Using loss: 'KLDivLoss()'
+Using loss: 'FactorizationLoss()'
+Using wandb for logging.
+
+Eval Step 250, EER 0.1040, HTER 0.1080, TPR5% 0.7619, AUC 0.9556, Thres 0.9223, ACC 0.8929
+Best Step 250, Best AUC 0.9556, Best HTER 0.1080, Running Time: 54s, Estimated Time: 11m
+
+Eval Step 500, EER 0.0581, HTER 0.0568, TPR5% 0.9206, AUC 0.9834, Thres 0.5611, ACC 0.9430
+Best Step 500, Best AUC 0.9834, Best HTER 0.0568, Running Time: 2m, Estimated Time: 10m
+
+Eval Step 750, EER 0.0595, HTER 0.0573, TPR5% 0.9365, AUC 0.9811, Thres 0.2971, ACC 0.9430
+Best Step 500, Best AUC 0.9834, Best HTER 0.0568, Running Time: 2m, Estimated Time: 10m
+
+Eval Step 1000, EER 0.0765, HTER 0.0779, TPR5% 0.8532, AUC 0.9770, Thres 0.9611, ACC 0.9223
+Best Step 500, Best AUC 0.9834, Best HTER 0.0568, Running Time: 3m, Estimated Time: 10m
+
+Eval Step 1250, EER 0.0873, HTER 0.0865, TPR5% 0.8016, AUC 0.9692, Thres 0.9892, ACC 0.9136
+Best Step 500, Best AUC 0.9834, Best HTER 0.0568, Running Time: 4m, Estimated Time: 10m
+
+Eval Step 1500, EER 0.0826, HTER 0.0810, TPR5% 0.8492, AUC 0.9765, Thres 0.9475, ACC 0.9188
+Best Step 500, Best AUC 0.9834, Best HTER 0.0568, Running Time: 5m, Estimated Time: 10m
+
+Eval Step 1750, EER 0.0581, HTER 0.0568, TPR5% 0.9206, AUC 0.9813, Thres 0.3871, ACC 0.9430
+Best Step 500, Best AUC 0.9834, Best HTER 0.0568, Running Time: 6m, Estimated Time: 10m
+
+Eval Step 2000, EER 0.0754, HTER 0.0744, TPR5% 0.8968, AUC 0.9792, Thres 0.1190, ACC 0.9257
+Best Step 500, Best AUC 0.9834, Best HTER 0.0568, Running Time: 7m, Estimated Time: 10m
+
+Eval Step 2250, EER 0.0714, HTER 0.0709, TPR5% 0.9008, AUC 0.9775, Thres 0.0601, ACC 0.9292
+Best Step 500, Best AUC 0.9834, Best HTER 0.0568, Running Time: 7m, Estimated Time: 10m
+
+Eval Step 2500, EER 0.0673, HTER 0.0678, TPR5% 0.9206, AUC 0.9836, Thres 0.7133, ACC 0.9326
+Best Step 500, Best AUC 0.9834, Best HTER 0.0568, Running Time: 8m, Estimated Time: 10m
+
+Eval Step 2750, EER 0.0520, HTER 0.0478, TPR5% 0.9325, AUC 0.9846, Thres 0.4354, ACC 0.9516
+Best Step 2750, Best AUC 0.9846, Best HTER 0.0478, Running Time: 10m, Estimated Time: 10m
+
+Eval Step 3000, EER 0.0673, HTER 0.0658, TPR5% 0.8730, AUC 0.9730, Thres 0.0227, ACC 0.9344
+Best Step 2750, Best AUC 0.9846, Best HTER 0.0478, Running Time: 11m, Estimated Time: 11m
+********** Training process ends. **********

@@ -1,0 +1,18 @@
+{
+ "n": 1600,
+ "n_live": 800,
+ "n_spoof": 800,
+ "n_masks": 8,
+ "seconds_per_image_all_masks": 0.002889859676361084,
+ "auc": {
+  "z0": 0.9711890625,
+  "s_min_all_masks": 0.9567078125,
+  "s_min_first_3_masks": 0.9622265625,
+  "s_min_with_z0_all_masks": 0.9567078125,
+  "mean_z_all_masks": 0.971875
+ },
+ "mean_max_contribution": {
+  "live": 9.023690223693848,
+  "spoof": 2.914813756942749
+ }
+}

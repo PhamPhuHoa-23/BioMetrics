@@ -1,0 +1,920 @@
+[
+ {
+  "fold": "Replay",
+  "variant": "V0",
+  "seed": 2022,
+  "latest": {
+   "frame_auc": 0.85532,
+   "video_auc": 0.8744299179081788,
+   "n_frames": 1050,
+   "n_videos": 292
+  }
+ },
+ {
+  "fold": "Replay",
+  "variant": "V1",
+  "seed": 2022,
+  "latest": {
+   "frame_auc": 0.817715,
+   "video_auc": 0.8634843417452113,
+   "n_frames": 1050,
+   "n_videos": 292
+  }
+ },
+ {
+  "fold": "Replay",
+  "variant": "V2",
+  "seed": 2022,
+  "latest": {
+   "frame_auc": 0.863385,
+   "video_auc": 0.8749366575453532,
+   "n_frames": 1050,
+   "n_videos": 292
+  }
+ },
+ {
+  "fold": "Replay",
+  "variant": "V3",
+  "seed": 2022,
+  "latest": {
+   "frame_auc": 0.85181,
+   "video_auc": 0.8641937772372555,
+   "n_frames": 1050,
+   "n_videos": 292
+  }
+ },
+ {
+  "fold": "Paper",
+  "variant": "V0",
+  "seed": 2022,
+  "latest": {
+   "frame_auc": 0.92333,
+   "video_auc": 0.9318720804886813,
+   "n_frames": 1050,
+   "n_videos": 308
+  }
+ },
+ {
+  "fold": "Paper",
+  "variant": "V1",
+  "seed": 2022,
+  "latest": {
+   "frame_auc": 0.904625,
+   "video_auc": 0.9151275601868487,
+   "n_frames": 1050,
+   "n_videos": 308
+  }
+ },
+ {
+  "fold": "Paper",
+  "variant": "V2",
+  "seed": 2022,
+  "latest": {
+   "frame_auc": 0.948,
+   "video_auc": 0.9535752784764643,
+   "n_frames": 1050,
+   "n_videos": 308
+  }
+ },
+ {
+  "fold": "Paper",
+  "variant": "V3",
+  "seed": 2022,
+  "latest": {
+   "frame_auc": 0.93466,
+   "video_auc": 0.9425799496945741,
+   "n_frames": 1050,
+   "n_videos": 308
+  }
+ },
+ {
+  "fold": "Mannequin",
+  "variant": "V0",
+  "seed": 2022,
+  "latest": {
+   "frame_auc": 0.959115,
+   "video_auc": 0.9830604178430266,
+   "n_frames": 1050,
+   "n_videos": 267
+  }
+ },
+ {
+  "fold": "Mannequin",
+  "variant": "V1",
+  "seed": 2022,
+  "latest": {
+   "frame_auc": 0.96965,
+   "video_auc": 0.9856013551665725,
+   "n_frames": 1050,
+   "n_videos": 267
+  }
+ },
+ {
+  "fold": "Mannequin",
+  "variant": "V2",
+  "seed": 2022,
+  "latest": {
+   "frame_auc": 0.94496,
+   "video_auc": 0.9683794466403162,
+   "n_frames": 1050,
+   "n_videos": 267
+  }
+ },
+ {
+  "fold": "Mannequin",
+  "variant": "V3",
+  "seed": 2022,
+  "latest": {
+   "frame_auc": 0.97666,
+   "video_auc": 0.9926595143986449,
+   "n_frames": 1050,
+   "n_videos": 267
+  }
+ },
+ {
+  "fold": "Replay",
+  "variant": "V4",
+  "seed": 2022,
+  "latest": {
+   "frame_auc": 0.928805,
+   "video_auc": 0.9505422114117766,
+   "n_frames": 1050,
+   "n_videos": 292
+  }
+ },
+ {
+  "fold": "Paper",
+  "variant": "V4",
+  "seed": 2022,
+  "latest": {
+   "frame_auc": 0.951055,
+   "video_auc": 0.959396334890406,
+   "n_frames": 1050,
+   "n_videos": 308
+  }
+ },
+ {
+  "fold": "Mannequin",
+  "variant": "V4",
+  "seed": 2022,
+  "latest": {
+   "frame_auc": 0.97263,
+   "video_auc": 0.9884246188594015,
+   "n_frames": 1050,
+   "n_videos": 267
+  }
+ },
+ {
+  "fold": "Replay",
+  "variant": "V0",
+  "seed": 2023,
+  "latest": {
+   "frame_auc": 0.90039,
+   "video_auc": 0.919631093544137,
+   "n_frames": 1050,
+   "n_videos": 292
+  }
+ },
+ {
+  "fold": "Replay",
+  "variant": "V3",
+  "seed": 2023,
+  "latest": {
+   "frame_auc": 0.899275,
+   "video_auc": 0.9149690888821324,
+   "n_frames": 1050,
+   "n_videos": 292
+  }
+ },
+ {
+  "fold": "Replay",
+  "variant": "V4",
+  "seed": 2023,
+  "latest": {
+   "frame_auc": 0.848755,
+   "video_auc": 0.8731123948515253,
+   "n_frames": 1050,
+   "n_videos": 292
+  }
+ },
+ {
+  "fold": "Paper",
+  "variant": "V0",
+  "seed": 2023,
+  "latest": {
+   "frame_auc": 0.958495,
+   "video_auc": 0.969601149838304,
+   "n_frames": 1050,
+   "n_videos": 308
+  }
+ },
+ {
+  "fold": "Paper",
+  "variant": "V3",
+  "seed": 2023,
+  "latest": {
+   "frame_auc": 0.924665,
+   "video_auc": 0.9371182177506289,
+   "n_frames": 1050,
+   "n_videos": 308
+  }
+ },
+ {
+  "fold": "Paper",
+  "variant": "V4",
+  "seed": 2023,
+  "latest": {
+   "frame_auc": 0.90622,
+   "video_auc": 0.9169241825368307,
+   "n_frames": 1050,
+   "n_videos": 308
+  }
+ },
+ {
+  "fold": "Mannequin",
+  "variant": "V0",
+  "seed": 2023,
+  "latest": {
+   "frame_auc": 0.934155,
+   "video_auc": 0.9621682665160926,
+   "n_frames": 1050,
+   "n_videos": 267
+  }
+ },
+ {
+  "fold": "Mannequin",
+  "variant": "V3",
+  "seed": 2023,
+  "latest": {
+   "frame_auc": 0.940975,
+   "video_auc": 0.968944099378882,
+   "n_frames": 1050,
+   "n_videos": 267
+  }
+ },
+ {
+  "fold": "Mannequin",
+  "variant": "V4",
+  "seed": 2023,
+  "latest": {
+   "frame_auc": 0.961565,
+   "video_auc": 0.9841897233201581,
+   "n_frames": 1050,
+   "n_videos": 267
+  }
+ },
+ {
+  "fold": "Replay",
+  "variant": "V0",
+  "seed": 2024,
+  "latest": {
+   "frame_auc": 0.89842,
+   "video_auc": 0.9210499645282254,
+   "n_frames": 1050,
+   "n_videos": 292
+  }
+ },
+ {
+  "fold": "Replay",
+  "variant": "V3",
+  "seed": 2024,
+  "latest": {
+   "frame_auc": 0.91703,
+   "video_auc": 0.932806324110672,
+   "n_frames": 1050,
+   "n_videos": 292
+  }
+ },
+ {
+  "fold": "Replay",
+  "variant": "V4",
+  "seed": 2024,
+  "latest": {
+   "frame_auc": 0.892815,
+   "video_auc": 0.9054423837032533,
+   "n_frames": 1050,
+   "n_videos": 292
+  }
+ },
+ {
+  "fold": "Paper",
+  "variant": "V0",
+  "seed": 2024,
+  "latest": {
+   "frame_auc": 0.944965,
+   "video_auc": 0.955803090190442,
+   "n_frames": 1050,
+   "n_videos": 308
+  }
+ },
+ {
+  "fold": "Paper",
+  "variant": "V3",
+  "seed": 2024,
+  "latest": {
+   "frame_auc": 0.906205,
+   "video_auc": 0.9149838303988501,
+   "n_frames": 1050,
+   "n_videos": 308
+  }
+ },
+ {
+  "fold": "Paper",
+  "variant": "V4",
+  "seed": 2024,
+  "latest": {
+   "frame_auc": 0.94003,
+   "video_auc": 0.9422206252245778,
+   "n_frames": 1050,
+   "n_videos": 308
+  }
+ },
+ {
+  "fold": "Mannequin",
+  "variant": "V0",
+  "seed": 2024,
+  "latest": {
+   "frame_auc": 0.895085,
+   "video_auc": 0.9153020892151327,
+   "n_frames": 1050,
+   "n_videos": 267
+  }
+ },
+ {
+  "fold": "Mannequin",
+  "variant": "V3",
+  "seed": 2024,
+  "latest": {
+   "frame_auc": 0.95456,
+   "video_auc": 0.974025974025974,
+   "n_frames": 1050,
+   "n_videos": 267
+  }
+ },
+ {
+  "fold": "Mannequin",
+  "variant": "V4",
+  "seed": 2024,
+  "latest": {
+   "frame_auc": 0.94186,
+   "video_auc": 0.9754376058723885,
+   "n_frames": 1050,
+   "n_videos": 267
+  }
+ },
+ {
+  "fold": "Replay",
+  "variant": "V5",
+  "seed": 2022,
+  "latest": {
+   "frame_auc": 0.92478,
+   "video_auc": 0.9442586399108138,
+   "n_frames": 1050,
+   "n_videos": 292
+  }
+ },
+ {
+  "fold": "Paper",
+  "variant": "V5",
+  "seed": 2022,
+  "latest": {
+   "frame_auc": 0.949895,
+   "video_auc": 0.9554437657204455,
+   "n_frames": 1050,
+   "n_videos": 308
+  }
+ },
+ {
+  "fold": "Mannequin",
+  "variant": "V5",
+  "seed": 2022,
+  "latest": {
+   "frame_auc": 0.946945,
+   "video_auc": 0.9669678147939017,
+   "n_frames": 1050,
+   "n_videos": 267
+  }
+ },
+ {
+  "fold": "Replay",
+  "variant": "V5",
+  "seed": 2023,
+  "latest": {
+   "frame_auc": 0.872205,
+   "video_auc": 0.8957129826695044,
+   "n_frames": 1050,
+   "n_videos": 292
+  }
+ },
+ {
+  "fold": "Paper",
+  "variant": "V5",
+  "seed": 2023,
+  "latest": {
+   "frame_auc": 0.934615,
+   "video_auc": 0.939202299676608,
+   "n_frames": 1050,
+   "n_videos": 308
+  }
+ },
+ {
+  "fold": "Mannequin",
+  "variant": "V5",
+  "seed": 2023,
+  "latest": {
+   "frame_auc": 0.949115,
+   "video_auc": 0.9723320158102767,
+   "n_frames": 1050,
+   "n_videos": 267
+  }
+ },
+ {
+  "fold": "Replay",
+  "variant": "V5",
+  "seed": 2024,
+  "latest": {
+   "frame_auc": 0.894985,
+   "video_auc": 0.9182122225600486,
+   "n_frames": 1050,
+   "n_videos": 292
+  }
+ },
+ {
+  "fold": "Paper",
+  "variant": "V5",
+  "seed": 2024,
+  "latest": {
+   "frame_auc": 0.946075,
+   "video_auc": 0.9504132231404959,
+   "n_frames": 1050,
+   "n_videos": 308
+  }
+ },
+ {
+  "fold": "Mannequin",
+  "variant": "V5",
+  "seed": 2024,
+  "latest": {
+   "frame_auc": 0.946485,
+   "video_auc": 0.9675324675324676,
+   "n_frames": 1050,
+   "n_videos": 267
+  }
+ },
+ {
+  "fold": "Replay",
+  "variant": "V6",
+  "seed": 2022,
+  "latest": {
+   "frame_auc": 0.84303,
+   "video_auc": 0.875139353400223,
+   "n_frames": 1050,
+   "n_videos": 292
+  }
+ },
+ {
+  "fold": "Replay",
+  "variant": "V7",
+  "seed": 2022,
+  "latest": {
+   "frame_auc": 0.788525,
+   "video_auc": 0.8094658964224182,
+   "n_frames": 1050,
+   "n_videos": 292
+  }
+ },
+ {
+  "fold": "Paper",
+  "variant": "V6",
+  "seed": 2022,
+  "latest": {
+   "frame_auc": 0.958325,
+   "video_auc": 0.9646424721523535,
+   "n_frames": 1050,
+   "n_videos": 308
+  }
+ },
+ {
+  "fold": "Paper",
+  "variant": "V7",
+  "seed": 2022,
+  "latest": {
+   "frame_auc": 0.95119,
+   "video_auc": 0.9570247933884297,
+   "n_frames": 1050,
+   "n_videos": 308
+  }
+ },
+ {
+  "fold": "Mannequin",
+  "variant": "V6",
+  "seed": 2022,
+  "latest": {
+   "frame_auc": 0.917855,
+   "video_auc": 0.9426877470355731,
+   "n_frames": 1050,
+   "n_videos": 267
+  }
+ },
+ {
+  "fold": "Mannequin",
+  "variant": "V7",
+  "seed": 2022,
+  "latest": {
+   "frame_auc": 0.93595,
+   "video_auc": 0.9641445511010729,
+   "n_frames": 1050,
+   "n_videos": 267
+  }
+ },
+ {
+  "fold": "Replay",
+  "variant": "V6",
+  "seed": 2023,
+  "latest": {
+   "frame_auc": 0.912985,
+   "video_auc": 0.9340224992398906,
+   "n_frames": 1050,
+   "n_videos": 292
+  }
+ },
+ {
+  "fold": "Replay",
+  "variant": "V7",
+  "seed": 2023,
+  "latest": {
+   "frame_auc": 0.90406,
+   "video_auc": 0.9233809668592278,
+   "n_frames": 1050,
+   "n_videos": 292
+  }
+ },
+ {
+  "fold": "Paper",
+  "variant": "V6",
+  "seed": 2023,
+  "latest": {
+   "frame_auc": 0.93189,
+   "video_auc": 0.9384117858426159,
+   "n_frames": 1050,
+   "n_videos": 308
+  }
+ },
+ {
+  "fold": "Paper",
+  "variant": "V7",
+  "seed": 2023,
+  "latest": {
+   "frame_auc": 0.935505,
+   "video_auc": 0.9471793029105282,
+   "n_frames": 1050,
+   "n_videos": 308
+  }
+ },
+ {
+  "fold": "Mannequin",
+  "variant": "V6",
+  "seed": 2023,
+  "latest": {
+   "frame_auc": 0.91987,
+   "video_auc": 0.9466403162055336,
+   "n_frames": 1050,
+   "n_videos": 267
+  }
+ },
+ {
+  "fold": "Mannequin",
+  "variant": "V7",
+  "seed": 2023,
+  "latest": {
+   "frame_auc": 0.918795,
+   "video_auc": 0.9491812535290797,
+   "n_frames": 1050,
+   "n_videos": 267
+  }
+ },
+ {
+  "fold": "Replay",
+  "variant": "V6",
+  "seed": 2024,
+  "latest": {
+   "frame_auc": 0.895165,
+   "video_auc": 0.9076720381068207,
+   "n_frames": 1050,
+   "n_videos": 292
+  }
+ },
+ {
+  "fold": "Replay",
+  "variant": "V7",
+  "seed": 2024,
+  "latest": {
+   "frame_auc": 0.919175,
+   "video_auc": 0.946792338096686,
+   "n_frames": 1050,
+   "n_videos": 292
+  }
+ },
+ {
+  "fold": "Paper",
+  "variant": "V6",
+  "seed": 2024,
+  "latest": {
+   "frame_auc": 0.948885,
+   "video_auc": 0.9593244699964067,
+   "n_frames": 1050,
+   "n_videos": 308
+  }
+ },
+ {
+  "fold": "Paper",
+  "variant": "V7",
+  "seed": 2024,
+  "latest": {
+   "frame_auc": 0.9464,
+   "video_auc": 0.9503413582464966,
+   "n_frames": 1050,
+   "n_videos": 308
+  }
+ },
+ {
+  "fold": "Mannequin",
+  "variant": "V6",
+  "seed": 2024,
+  "latest": {
+   "frame_auc": 0.910325,
+   "video_auc": 0.9421230942970074,
+   "n_frames": 1050,
+   "n_videos": 267
+  }
+ },
+ {
+  "fold": "Mannequin",
+  "variant": "V7",
+  "seed": 2024,
+  "latest": {
+   "frame_auc": 0.94786,
+   "video_auc": 0.963579898362507,
+   "n_frames": 1050,
+   "n_videos": 267
+  }
+ },
+ {
+  "fold": "Replay",
+  "variant": "V8",
+  "seed": 2022,
+  "latest": {
+   "frame_auc": 0.924675,
+   "video_auc": 0.9456775108949022,
+   "n_frames": 1050,
+   "n_videos": 292
+  }
+ },
+ {
+  "fold": "Replay",
+  "variant": "V9",
+  "seed": 2022,
+  "latest": {
+   "frame_auc": 0.90381,
+   "video_auc": 0.9308807134894092,
+   "n_frames": 1050,
+   "n_videos": 292
+  }
+ },
+ {
+  "fold": "Paper",
+  "variant": "V8",
+  "seed": 2022,
+  "latest": {
+   "frame_auc": 0.940695,
+   "video_auc": 0.9447358965145526,
+   "n_frames": 1050,
+   "n_videos": 308
+  }
+ },
+ {
+  "fold": "Paper",
+  "variant": "V9",
+  "seed": 2022,
+  "latest": {
+   "frame_auc": 0.93938,
+   "video_auc": 0.9422924901185771,
+   "n_frames": 1050,
+   "n_videos": 308
+  }
+ },
+ {
+  "fold": "Mannequin",
+  "variant": "V8",
+  "seed": 2022,
+  "latest": {
+   "frame_auc": 0.94993,
+   "video_auc": 0.9675324675324676,
+   "n_frames": 1050,
+   "n_videos": 267
+  }
+ },
+ {
+  "fold": "Mannequin",
+  "variant": "V9",
+  "seed": 2022,
+  "latest": {
+   "frame_auc": 0.94741,
+   "video_auc": 0.9632975719932242,
+   "n_frames": 1050,
+   "n_videos": 267
+  }
+ },
+ {
+  "fold": "Replay",
+  "variant": "V8",
+  "seed": 2023,
+  "latest": {
+   "frame_auc": 0.901725,
+   "video_auc": 0.9244957940610115,
+   "n_frames": 1050,
+   "n_videos": 292
+  }
+ },
+ {
+  "fold": "Replay",
+  "variant": "V9",
+  "seed": 2023,
+  "latest": {
+   "frame_auc": 0.848955,
+   "video_auc": 0.8711867842302625,
+   "n_frames": 1050,
+   "n_videos": 292
+  }
+ },
+ {
+  "fold": "Paper",
+  "variant": "V8",
+  "seed": 2023,
+  "latest": {
+   "frame_auc": 0.94,
+   "video_auc": 0.9491196550485088,
+   "n_frames": 1050,
+   "n_videos": 308
+  },
+  "best": {
+   "frame_auc": 0.943565,
+   "video_auc": 0.9555874955084441,
+   "n_frames": 1050,
+   "n_videos": 308
+  }
+ },
+ {
+  "fold": "Paper",
+  "variant": "V9",
+  "seed": 2023,
+  "latest": {
+   "frame_auc": 0.94814,
+   "video_auc": 0.9564498742364355,
+   "n_frames": 1050,
+   "n_videos": 308
+  },
+  "best": {
+   "frame_auc": 0.949395,
+   "video_auc": 0.9604743083003953,
+   "n_frames": 1050,
+   "n_videos": 308
+  }
+ },
+ {
+  "fold": "Mannequin",
+  "variant": "V8",
+  "seed": 2023,
+  "latest": {
+   "frame_auc": 0.92836,
+   "video_auc": 0.9539808018068887,
+   "n_frames": 1050,
+   "n_videos": 267
+  },
+  "best": {
+   "frame_auc": 0.971215,
+   "video_auc": 0.9864483342744212,
+   "n_frames": 1050,
+   "n_videos": 267
+  }
+ },
+ {
+  "fold": "Mannequin",
+  "variant": "V9",
+  "seed": 2023,
+  "latest": {
+   "frame_auc": 0.9773,
+   "video_auc": 0.9881422924901185,
+   "n_frames": 1050,
+   "n_videos": 267
+  },
+  "best": {
+   "frame_auc": 0.978335,
+   "video_auc": 0.9884246188594015,
+   "n_frames": 1050,
+   "n_videos": 267
+  }
+ },
+ {
+  "fold": "Replay",
+  "variant": "V8",
+  "seed": 2024,
+  "latest": {
+   "frame_auc": 0.86988,
+   "video_auc": 0.8858822337083206,
+   "n_frames": 1050,
+   "n_videos": 292
+  },
+  "best": {
+   "frame_auc": 0.85048,
+   "video_auc": 0.8860849295631904,
+   "n_frames": 1050,
+   "n_videos": 292
+  }
+ },
+ {
+  "fold": "Replay",
+  "variant": "V9",
+  "seed": 2024,
+  "latest": {
+   "frame_auc": 0.888585,
+   "video_auc": 0.911827303131651,
+   "n_frames": 1050,
+   "n_videos": 292
+  },
+  "best": {
+   "frame_auc": 0.87028,
+   "video_auc": 0.9024019458802067,
+   "n_frames": 1050,
+   "n_videos": 292
+  }
+ },
+ {
+  "fold": "Paper",
+  "variant": "V8",
+  "seed": 2024,
+  "latest": {
+   "frame_auc": 0.914035,
+   "video_auc": 0.9236076176787639,
+   "n_frames": 1050,
+   "n_videos": 308
+  },
+  "best": {
+   "frame_auc": 0.954635,
+   "video_auc": 0.9629177146963708,
+   "n_frames": 1050,
+   "n_videos": 308
+  }
+ },
+ {
+  "fold": "Paper",
+  "variant": "V9",
+  "seed": 2024,
+  "latest": {
+   "frame_auc": 0.896375,
+   "video_auc": 0.9030542579949694,
+   "n_frames": 1050,
+   "n_videos": 308
+  },
+  "best": {
+   "frame_auc": 0.954365,
+   "video_auc": 0.9620553359683794,
+   "n_frames": 1050,
+   "n_videos": 308
+  }
+ },
+ {
+  "fold": "Mannequin",
+  "variant": "V8",
+  "seed": 2024,
+  "latest": {
+   "frame_auc": 0.954675,
+   "video_auc": 0.9754376058723885,
+   "n_frames": 1050,
+   "n_videos": 267
+  },
+  "best": {
+   "frame_auc": 0.983065,
+   "video_auc": 0.9915302089215132,
+   "n_frames": 1050,
+   "n_videos": 267
+  }
+ },
+ {
+  "fold": "Mannequin",
+  "variant": "V9",
+  "seed": 2024,
+  "latest": {
+   "frame_auc": 0.94997,
+   "video_auc": 0.9706380575945793,
+   "n_frames": 1050,
+   "n_videos": 267
+  },
+  "best": {
+   "frame_auc": 0.97638,
+   "video_auc": 0.98729531338227,
+   "n_frames": 1050,
+   "n_videos": 267
+  }
+ }
+]
