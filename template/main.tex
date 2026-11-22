@@ -100,6 +100,7 @@
 \let\addcontentsline\origaddcontentsline
 \endgroup
 
+\clearpage
 \begingroup
 \let\chapter\section
 \let\clearpage\relax
@@ -107,6 +108,7 @@
 \listoffigures
 \listoftables
 \endgroup
+\clearpage
 
 \chapter*{Bảng thuật ngữ}
 \addcontentsline{toc}{chapter}{Bảng thuật ngữ}
@@ -186,53 +188,50 @@ t-SNE & Phương pháp chiếu đặc trưng nhiều chiều xuống hai chiều
 \clearpage\phantomsection
 \addcontentsline{toc}{chapter}{Tài liệu tham khảo}
 \begin{thebibliography}{99}
+	\footnotesize
 	\input{context-refs}
 \end{thebibliography}
 
 \appendix
 \setchapterstyle{kao}
-\chapter{Phân công và tỷ lệ đóng góp}
+\chapter{Phân công và khai báo sử dụng AI}
 \margintoc
-\section{Bảng phân công đóng góp}
-\begin{table}[htbp]
+\section{Phân công và tỷ lệ đóng góp}
+\begin{table*}[htbp]
 	\centering
 	\refstepcounter{table}
 	\addcontentsline{lot}{table}{\protect\numberline{\thetable}Phân công và tỷ lệ đóng góp}
 	\label{tab:contributions}
 	{\raggedright\textbf{Bảng \thetable. Phân công và tỷ lệ đóng góp của các thành viên.}\par}\medskip
-	\begin{tabular}{l l p{8.2cm} c}
+	\begin{tabular}{l l p{11cm} c}
 		\toprule
-		Thành viên & MSSV & Công việc & Tỷ lệ\\
+		Thành viên & MSSV & Công việc & Tỷ lệ hoàn thành\\
 		\midrule
-		Phạm Phú Hòa & 23122030 & Mục 1.1 (bối cảnh chương 20, dòng thời gian Hình 1.4, bảng thuật ngữ); dựng template \LaTeX{}, quản lý kho mã nguồn; chuẩn bị chạy lại mã nguồn UniDefense ở Seminar 2 & 20\%\\
-		Huỳnh Trung Kiệt & 23122039 & Mục 1.2 (cảm biến MSI ở mục 20.3: cấu trúc dưới da, nguyên lý chiếu sáng, đặc trưng wavelet, phân biệt Fisher và công thức điểm số, kết quả thử nghiệm); bổ sung ISO/IEC 30107-3 và độ phủ mặt nạ DFM ở Chương 4, đo chi phí mô hình ở Chương 5 & 20\%\\
-		Đào Sỹ Duy Minh & 23122041 & Chương 2 (bài toán, bộ tự mã hóa, DFM, SIM, Bảng 2.1 và 2.2); đối chiếu số liệu với bài báo và phụ lục; hoàn thiện bản nộp & 20\%\\
-		Trần Chí Nguyên & 23122044 & Chương 3 (cầu nối Fourier qua Li 2004, Bảng 3.1) và Chương 5 (nhận xét, đề xuất che phổ động) & 20\%\\
-		Nguyễn Lâm Phú Quý & 23122048 & Chương 4 (điểm mạnh, hạn chế, giả định, Bảng 4.1); tài liệu tham khảo theo chuẩn IEEE & 20\%\\
+		Phạm Phú Hòa & 23122030 & Mục 1.1 (bối cảnh chương 20, dòng thời gian Hình 1.4, bảng thuật ngữ); dựng template \LaTeX{}, quản lý kho mã nguồn; chạy thí nghiệm trên SiW-Mv2 và lập Bảng 5.1 ở mục 5.2; chuẩn bị chạy lại mã nguồn UniDefense ở Seminar 2 & 100\%\\
+		Huỳnh Trung Kiệt & 23122039 & Mục 1.2 (cảm biến MSI ở mục 20.3: cấu trúc dưới da, nguyên lý chiếu sáng, đặc trưng wavelet, phân biệt Fisher và cách tính điểm số, kết quả thử nghiệm); bổ sung ISO/IEC 30107-3 ở Chương 4, đo chi phí mô hình ở Chương 5 & 100\%\\
+		Đào Sỹ Duy Minh & 23122041 & Chương 2 (bài toán, bộ tự mã hóa, DFM, SIM, Bảng 2.1 và 2.2); đối chiếu số liệu với bài báo và phụ lục; hoàn thiện bản nộp & 100\%\\
+		Trần Chí Nguyên & 23122044 & Chương 3 (cầu nối Fourier qua Li 2004, Bảng 3.1) và Chương 5 (nhận xét ở mục 5.1; lập luận và hình khối toán tử Fourier ở mục 5.2) & 100\%\\
+		Nguyễn Lâm Phú Quý & 23122048 & Chương 4 (điểm mạnh, hạn chế, giả định, Bảng 4.1); tài liệu tham khảo theo chuẩn IEEE & 100\%\\
 		\bottomrule
 	\end{tabular}
-\end{table}
+\end{table*}
 
-\chapter{Khai báo sử dụng công cụ AI}
-\margintoc
-\section{Công cụ và mục đích sử dụng}
-\begin{table}[htbp]
+\section{Khai báo sử dụng công cụ AI}
+\begin{table*}[htbp]
 	\centering
 	\refstepcounter{table}
 	\addcontentsline{lot}{table}{\protect\numberline{\thetable}Khai báo sử dụng công cụ AI}
 	\label{tab:ai-use}
-	\textbf{Bảng \thetable. Công cụ AI đã dùng, phần sử dụng và cách nhóm kiểm chứng.}\par\medskip
+	{\raggedright\textbf{Bảng \thetable. Công cụ AI đã dùng, phần sử dụng và cách nhóm kiểm chứng.}\par}\medskip
 	\small
-	\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{6.2cm}>{\raggedright\arraybackslash}p{6.2cm}@{}}
+	\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{7.6cm}>{\raggedright\arraybackslash}p{7.6cm}@{}}
 		\toprule
 		Công cụ & Dùng cho phần nào & Nhóm kiểm chứng thế nào\\
 		\midrule
-		Claude (Anthropic), qua Claude Code & (1) Sửa lỗi biên dịch \LaTeX{} và bố cục trang. (2) Đối chiếu tự động số liệu trích từ bài báo (Bảng~\ref{tab:benchmark}, Bảng~\ref{tab:ablation}, các số ICC, HQ-WMCA) với bản PDF gốc. (3) Tìm DOI, số trang qua Crossref và tìm phụ lục của bài báo. (4) Soạn bản nháp Chương~\ref{ch:recommendations}. (5) Đóng vai người chấm theo tiêu chí của môn, chỉ ra chỗ yếu; theo đó gợi ý câu chữ cho các đoạn bổ sung ở Chương~\ref{ch:book-technique} (công thức điểm số, vị trí mục 20.3), Chương~\ref{ch:comparison} (cầu nối qua \cite{li2004}) và Chương~\ref{ch:evaluation} (nội dung từ phụ lục). (6) Đọc mã nguồn UniDefense để tìm chỗ bài báo không nói rõ (bộ giải mã khi suy luận, giá trị $K$, xác suất áp dụng DFM). (7) Gợi ý hướng đề xuất ở mục 5.2 (suy luận đồng thuận dải tần), soạn câu chữ và vẽ hình minh họa cho mục này; kiểm tra bằng cách đọc \texttt{model/fsl.py}. (8) Ở phần do Huỳnh Trung Kiệt bổ sung: gợi ý câu chữ cho khai triển siêu phẳng của điểm số và ghi chú về Fisher ở Chương~\ref{ch:book-technique}, phần ISO/IEC 30107-3 và độ phủ mặt nạ DFM ở Chương~\ref{ch:evaluation}, phần chi phí mô hình ở Chương~\ref{ch:recommendations}; hỗ trợ đọc mã nguồn và viết đoạn mã đếm tham số, FLOPs. & Nhóm đọc lại toàn bộ Chương~\ref{ch:recommendations} và các đoạn bổ sung, chạy lại mã đo chi phí rồi đối chiếu kết quả, sửa theo nhận định của nhóm. Mỗi khẳng định mới được dò lại với nguồn: chương sách \cite{nixon2008} (tr.~413 cho phân tích Fourier khuôn mặt), bài báo \cite{cao2025}, phụ lục \cite{cao2025supp} và tệp \texttt{model/fsl.py}, \texttt{config\_template/ocim/model\_fsl.yml} của mã nguồn \cite{unidefense}; số liệu được dò lại với bảng gốc.\\
+		Claude (Anthropic), qua Claude Code & \vspace{-\baselineskip}\begin{enumerate}\setlength\itemsep{1pt}\setlength\topsep{0pt}\setlength\parsep{0pt}\setlength\leftmargin{1.3em}\item Sửa lỗi biên dịch \LaTeX{} và bố cục trang.\item Đối chiếu số liệu trích từ bài báo (Bảng~\ref{tab:benchmark}, Bảng~\ref{tab:ablation}, các số ICC, HQ-WMCA) với bản PDF gốc; tìm DOI và số trang qua Crossref.\item Đọc mã nguồn UniDefense để biết cấu trúc mạng và đo chi phí mô hình (tham số, FLOPs) ở Chương~\ref{ch:recommendations}.\item Soạn bản nháp câu chữ Chương~\ref{ch:recommendations}, viết mã và chạy thí nghiệm trên SiW-Mv2 cho đề xuất khối toán tử Fourier do nhóm nêu ra; gợi ý câu chữ cho các đoạn bổ sung ở Chương~\ref{ch:book-technique}, \ref{ch:comparison} và \ref{ch:evaluation}.\end{enumerate} & Nhóm đọc lại toàn bộ Chương~\ref{ch:recommendations} và các đoạn bổ sung, chạy lại mã đo chi phí rồi đối chiếu kết quả, sửa theo nhận định của nhóm. Mỗi khẳng định mới được dò lại với nguồn: chương sách \cite{nixon2008} (tr.~413 cho phân tích Fourier khuôn mặt), bài báo \cite{cao2025}, phụ lục \cite{cao2025supp} và mã nguồn công khai \cite{unidefense}; số liệu được dò lại với bảng gốc.\\
 		\bottomrule
 	\end{tabular}
-\end{table}
-
-Nhóm chịu trách nhiệm về toàn bộ nội dung, số liệu và trích dẫn trong báo cáo.
+\end{table*}
 
 \backmatter
 

@@ -1,0 +1,29 @@
+% Hình 5.1 (TC5): (a) lớp Fourier của FNO, cắt từ Hình 2(b) của Li et al. (ICLR 2021), in lại có dẫn nguồn;
+% (b) khối toán tử Fourier của nhóm (TikZ). Hình minh họa kiến trúc, không phải số đo. Cam = miền tần số, xanh = miền không gian.
+\tikzset{
+	fb/.style={draw,rounded corners=1.5pt,minimum height=0.8cm,font=\scriptsize,align=center,inner sep=2pt},
+	fq/.style={fb,fill=orange!22,draw=orange!70!black},
+	sp/.style={fb,fill=blue!12,draw=blue!50!black},
+	dt/.style={fb,fill=black!6,draw=black!50},
+	pl/.style={draw,circle,minimum size=0.5cm,inner sep=0pt,font=\scriptsize},
+	ar/.style={-{Stealth[length=1.6mm]},line width=0.5pt},
+}
+\noindent\begin{tikzpicture}[x=1cm,y=1cm]
+	% ---------- (a) lớp Fourier của FNO (ảnh từ bài báo) ----------
+	\node[anchor=west,font=\small] at (0,2.55) {(a) Lớp Fourier của FNO};
+	\node[anchor=north west,inner sep=0] at (0.2,2.3) {\includegraphics[width=8.8cm]{images/fno-fourier-layer.png}};
+	% ---------- (b) khối của nhóm ----------
+	\def\by{-2.25}
+	\node[anchor=west,font=\small] at (0,\by+1.9) {(b) Khối của nhóm (thay khối $3\times3$ thứ hai của FSL)};
+	\node[dt,minimum width=0.9cm] (b1) at (0.45,\by) {$x$};
+	\node[fq,minimum width=1.3cm] (b2) at (2.05,\by) {rfft2};
+	\node[fq,minimum width=2.4cm] (b3) at (4.35,\by) {$\odot\,G$\\mỗi (kênh, tần số)\\một hệ số phức};
+	\node[fq,minimum width=1.3cm] (b4) at (6.55,\by) {irfft2};
+	\node[sp,minimum width=2.4cm] (b5) at (8.8,\by) {$1{\times}1$ + BN + ReLU\\$1{\times}1$ + BN};
+	\node[pl] (b6) at (10.7,\by) {$+$};
+	\node[sp,minimum width=1.0cm] (b7) at (11.8,\by) {ReLU};
+	\draw[ar] (b1) -- (b2); \draw[ar] (b2) -- (b3); \draw[ar] (b3) -- (b4); \draw[ar] (b4) -- (b5);
+	\draw[ar] (b5) -- (b6); \draw[ar] (b6) -- (b7);
+	\draw[ar] (b1.north) -- ++(0,0.75) -| (b6.north);
+	\node[font=\scriptsize,anchor=south] at (5.6,\by+0.75) {nhánh cộng tắt};
+\end{tikzpicture}

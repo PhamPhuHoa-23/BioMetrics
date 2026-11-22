@@ -20,13 +20,14 @@ chỉ là ba lớp đầu của ResNet-18.
 ảnh RGB, mặt nạ cố định, mặt nạ ngẫu nhiên) đều kém bản đầy đủ, nên lựa chọn ảnh xám và chọn mặt nạ theo mất mát
 đều có tác dụng.
 
-Cuối cùng, phương pháp vẫn tốt hơn ngoài OCIM: ACER trung bình $7{,}9\%$ so với $11{,}7\%$ trên HQ-WMCA (có mặt nạ 3D), và
-AUC cao hơn UDG-FAS 1,65 điểm khi vừa khác miền vừa khác kiểu tấn công \cite{cao2025}, gần với câu hỏi cuối chương sách.
+Cuối cùng, kết quả cũng tốt ở các giao thức kiểm tra khác ngoài OCIM: trên HQ-WMCA (có mặt nạ 3D), ACER trung bình
+$7{,}9\%$ so với $11{,}7\%$; trên giao thức vừa khác bộ dữ liệu vừa khác kiểu tấn công, AUC cao hơn UDG-FAS 1,65 điểm \cite{cao2025}.
+Hai giao thức này gần với câu hỏi cuối chương sách.
 
 \section{Hạn chế, giả định và vấn đề chưa giải quyết}
 \label{sec:eval-limits}
 
-\subsection*{Hạn chế trong bằng chứng}
+\subsection*{Hạn chế trong kết quả}
 
 \begin{margintable}
 	\footnotesize
@@ -67,21 +68,15 @@ buộc mô hình tìm sang dải khác. Thứ hai, thông tin phong cách (\tn{s
 màu sắc, độ bão hòa và sai lệch màu, nên phần mất đi khi bộ giải mã tái tạo ảnh xám được dùng làm thước đo
 phong cách; chính bài báo chỉ nói rằng phép so sánh này đánh giá phong cách ``ở một mức độ nhất định''.
 Thứ ba, các dải tần trong DFM được chia theo khoảng cách $\ell_1$ tới tần số thấp nhất và có năng lượng
-xấp xỉ nhau; cách chia khác có thể cho kết quả khác, và phần chính của bài báo không so sánh các cách chia. Trong
-mã công khai, tám mặt nạ là tám vòng $\ell_1=1,\dots,8$ trên phổ $16\times16$ của đặc trưng, chỉ phủ 142/256 vị trí:
-thành phần một chiều và 113 vị trí có $\ell_1>8$, tức tần số cao nhất, không bao giờ bị che \cite{unidefense}; nếu đường
-tắt nằm ở đó, DFM không loại được.
+xấp xỉ nhau; cách chia khác có thể cho kết quả khác, và phần chính của bài báo không so sánh các cách chia.
 
 \subsection*{Vấn đề chưa giải quyết}
 
-Phụ lục của bài báo tự nêu hai hạn chế:
-\begin{itemize}\setlength\itemsep{2pt}\setlength\topsep{2pt}
-	\item phương pháp có thể không tổng quát hóa khi khác biệt thật/giả ở miền đích khác hẳn những gì có trong dữ liệu nguồn;
-	\item phương pháp vẫn dễ bị tấn công đối kháng như các bộ phân loại ảnh khác \cite{cao2025supp}.
-\end{itemize}
-Nhóm thấy còn ba câu hỏi nữa:
+Bài báo tự nêu hai hạn chế trong phụ lục (mục 1 và 2); nhóm thấy còn ba vấn đề chưa được xét tới (mục 3 đến 5):
 \begin{enumerate}\setlength\itemsep{2pt}\setlength\topsep{2pt}
-	\item \textbf{Chi phí và khả năng tái hiện.} Phụ lục chỉ cho $K=4$, không có thời gian huấn luyện hay khảo sát theo $K$. Mã công khai đặt $K=3$ trong cấu hình OCIM, chỉ áp dụng DFM cho khoảng một nửa số lô (xác suất 0,5, bài báo không nêu), bốc $K$ mặt nạ chung cho cả lô rồi mỗi mẫu chọn một, và không kèm trọng số đã huấn luyện \cite{unidefense}.
-	\item \textbf{Độ bền khi điều kiện thu thay đổi theo hướng khác phong cách.} Ảnh bị đổi cỡ về $256\times256$, trong khi dấu vết tần số cao như vân Moiré thay đổi theo kích thước ảnh, và cả bài lẫn phụ lục không thử độ phân giải hay mức nén khác.
+	\item \textbf{Khác biệt thật/giả ở miền đích.} Phương pháp có thể không tổng quát hóa khi khác biệt thật/giả ở miền đích khác hẳn những gì có trong dữ liệu nguồn \cite{cao2025supp}.
+	\item \textbf{Tấn công đối kháng.} Phương pháp vẫn dễ bị tấn công đối kháng như các bộ phân loại ảnh khác \cite{cao2025supp}.
+	\item \textbf{Chỉ xét đường tắt ở miền tần số.} Phương pháp và phép đo đều nhắm vào đường tắt tần số; những đường tắt khác, như nền ảnh hay đặc điểm riêng của từng camera, không được đo cũng không được xử lý.
+	\item \textbf{Có thể che mất dấu hiệu hữu ích.} DFM che dải tần mô hình đang dựa vào nhiều nhất, nhưng dải đó cũng có thể chứa dấu hiệu thật/giả đúng ở mọi miền. Bài báo chưa tách hai trường hợp này, nên chưa biết việc che có làm mất dấu hiệu tốt hay không.
 	\item \textbf{Phạm vi áp dụng.} Chưa có thử nghiệm triển khai trên thiết bị thật, nên mức tin cậy trước kiểu tấn công thực sự mới vẫn là câu hỏi mở, giống câu hỏi chương 20 nêu ở phần kết.
 \end{enumerate}

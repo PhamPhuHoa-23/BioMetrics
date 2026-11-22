@@ -29,7 +29,7 @@ từng tần số khỏi ảnh bằng biến đổi Fourier và ghi lại mức 
 nhiều nhất. Giữ lại các tần số theo thứ tự đó cho đến khi AUC trên miền nguồn đạt 90\% thì được tập
 tần số trội. Theo bài báo, SSDG, SSAN và SA-FAS chỉ cần từ 4\% đến 26\%
 số tần số (Hình~\ref{fig:cao-shortcut}) để đạt 90\% AUC trên miền nguồn, nhưng AUC trên miền đích thấp hơn nhiều, và dải tần được
-chọn còn thay đổi theo từng mô hình và dữ liệu huấn luyện (Hình~\ref{fig:cao-shortcut}).
+chọn còn thay đổi theo từng mô hình và dữ liệu huấn luyện.
 
 \sidefig{fig:cao-shortcut}{Tần số trội của các phương pháp trước và của bài báo}{Tần số trội mà từng phương pháp học được trên bốn giao thức OCIM. R là tỷ lệ tần số trội trên tổng số tần số, A là AUC trên miền đích khi chỉ giữ các tần số trội. Nguồn: Hình 3 của \cite{cao2025}.}
 \medskip
@@ -121,7 +121,7 @@ Mất mát tổng kết hợp ba thành phần,
 $\mathcal{L}_{\mathrm{Total}}=\mathcal{L}_{\mathrm{CE}}+\lambda_1\mathcal{L}_{\mathrm{FR}}+\lambda_2\mathcal{L}_{\mathrm{ST}}$
 với $\lambda_1=1{,}0$ và $\lambda_2=0{,}1$.
 
-\section{Kết quả và bằng chứng}
+\section{Kết quả}
 \label{sec:paper-results}
 
 \marginnote{\footnotesize\textbf{Hai giao thức khác.} Trên HQ-WMCA, ACER trung bình là $7{,}9\pm10{,}2\%$ so với $11{,}7\pm14{,}8\%$ của phương pháp tốt nhất tiếp theo. Trên giao thức tổng hợp ba bộ dữ liệu CASIA-MFSD, Replay-Attack và MSU-MFSD, AUC trung bình là $94{,}08\pm4{,}60\%$ so với $92{,}43\pm6{,}86\%$ của UDG-FAS \cite{cao2025}.}
@@ -194,10 +194,9 @@ các đường tắt thay đổi trong lúc huấn luyện, và việc chọn m�
 	\end{tabular}}
 \end{margintable}
 
-Bằng chứng trực tiếp cho tác động lên đường tắt nằm ở Hình~\ref{fig:cao-shortcut}: tỷ lệ tần số trội
-của bài báo là 30\% đến 36\% ở bốn giao thức, trong khi các phương pháp trước chỉ từ 4\% đến
-26\%. Nói cách khác, mô hình dựa vào dải tần rộng hơn, và AUC trên miền đích khi chỉ giữ các tần số
-trội cũng cao hơn ở cả bốn giao thức.
+Bài báo lập luận rằng mô hình thường dựa vào một dải tần hẹp để phân loại, gọi là đường tắt tần số. Để kiểm tra, Hình~\ref{fig:cao-shortcut}
+đo tỷ lệ tần số trội: phương pháp của bài báo đạt 30\% đến 36\% ở bốn giao thức, các phương pháp trước chỉ từ 4\% đến 26\%,
+tức mô hình dựa vào dải tần rộng hơn. AUC trên miền đích khi chỉ giữ các tần số trội cũng cao hơn ở cả bốn giao thức.
 
 Biểu đồ t-SNE ở Hình~\ref{fig:cao-tsne} cho thấy sự khác biệt đó ở mức đặc trưng. Với SSDG, mẫu thật và mẫu giả ở các miền nguồn tách
 được, nhưng các mẫu của miền đích nằm lẫn gần ranh giới quyết định. Với phương pháp của bài báo, ranh giới giữa thật và giả rõ hơn ở cả

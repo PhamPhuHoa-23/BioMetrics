@@ -153,15 +153,9 @@ liệu thô, vừa phân tích chính dữ liệu đó để kết luận mẫu 
 \end{marginfigure}
 \medskip
 
-Dữ liệu đa phổ mang hai loại thông tin: về phổ, màu da người nằm trong một khoảng hẹp và hemoglobin hấp thụ ánh sáng khác nhau theo bước sóng; về kết cấu, vật giả mỏng đặt lên ngón tay thật tạo hoa văn chồng chéo bất thường \cite{rowe2008}. Hình~\ref{fig:msi-pipeline} tóm tắt bốn bước xử lý. Chương 20 chỉ nói mỗi ảnh được xử lý bằng \tn{wavelet}; theo bài của cùng nhóm tác giả \cite{rowe2008}, đó là wavelet phức hai cây (\tn{dual-tree complex wavelet}), độ lớn hệ số cộng theo sáu hướng, gom thành histogram cho từng ảnh thô ở từng mức, mỗi histogram tóm tắt bằng phân vị 30 và 70. Toàn bộ các giá trị này tạo thành vector $\boldsymbol{v}$. Một biến thể của phân biệt tuyến tính Fisher (\tn{Fisher's linear discriminant}), huấn luyện trên tập huấn luyện, chiếu $\boldsymbol{v}$ thành tám đặc trưng $\boldsymbol{z}=\boldsymbol{W}^{\top}\boldsymbol{v}\in\mathbb{R}^{8}$, với $\boldsymbol{W}$ chọn sao cho hai lớp tách nhau nhất. Khi kiểm tra, chương dùng hiệu giữa bình phương khoảng cách Euclid tới trung bình lớp vật giả $\boldsymbol{\mu}_s$ và lớp người thật $\boldsymbol{\mu}_p$; nhóm viết lại mô tả bằng lời của chương thành (giả định khoảng cách tính trong không gian $\boldsymbol{z}$)
-\[
-	s(\boldsymbol{v})=\lVert\boldsymbol{z}-\boldsymbol{\mu}_s\rVert_2^2-\lVert\boldsymbol{z}-\boldsymbol{\mu}_p\rVert_2^2,
-	\qquad \text{mẫu được nhận là thật nếu } s(\boldsymbol{v})>\tau .
-\]
-Điểm $s$ càng lớn thì mẫu càng gần lớp người thật. Khai triển
-$s=2\boldsymbol{z}^{\top}(\boldsymbol{\mu}_p-\boldsymbol{\mu}_s)+\lVert\boldsymbol{\mu}_s\rVert_2^2-\lVert\boldsymbol{\mu}_p\rVert_2^2$
-cho thấy $s$ tuyến tính theo $\boldsymbol{v}$: cả bộ phân loại chỉ là một siêu phẳng, nên sức phân biệt của MSI đến chủ yếu từ dữ liệu cảm biến. Ở mỗi ngưỡng $\tau$, \tn{TAR} (người thật được nhận đúng, đại diện sự thuận tiện) và \tn{FAR} (vật giả bị nhận
-nhầm, đại diện mức an toàn) cho một điểm trên đường ROC ở Hình~\ref{fig:msi-roc}; tăng TAR thì FAR cũng tăng.
+Dữ liệu đa phổ mang hai loại thông tin: về phổ, màu da người nằm trong một khoảng hẹp và hemoglobin hấp thụ ánh sáng khác nhau theo bước sóng; về kết cấu, vật giả mỏng đặt lên ngón tay thật tạo hoa văn chồng chéo bất thường \cite{rowe2008}. Hình~\ref{fig:msi-pipeline} tóm tắt bốn bước xử lý. Theo chương 20, mỗi ảnh được xử lý bằng \tn{wavelet} để tạo đặc trưng từ thông tin phổ và kết cấu, rồi một biến thể của phân biệt tuyến tính Fisher (\tn{Fisher's linear discriminant}), huấn luyện trên tập huấn luyện, tạo ra tám đặc trưng để phân loại. Chương không nói rõ loại wavelet; bài của cùng nhóm tác giả \cite{rowe2008} dùng wavelet phức hai cây (\tn{dual-tree complex wavelet}), loại cho biết ảnh có chi tiết ở mức thô hay mịn và theo sáu hướng nào. Ở mỗi mức, độ lớn hệ số của sáu hướng được cộng lại, gom thành histogram cho từng ảnh thô, rồi lấy phân vị 30 và 70 của histogram làm đặc trưng.
+Khi kiểm tra, chương dùng hiệu giữa bình phương khoảng cách Euclid tới trung bình lớp vật giả và tới trung bình lớp người thật làm thước đo: mẫu nằm gần lớp người thật hơn thì hiệu này lớn hơn. Đặt ngưỡng quyết định ở các mức khác nhau trên hiệu này, ta được \tn{TAR} (người thật được nhận đúng, đại diện sự thuận tiện) và \tn{FAR} (vật giả bị nhận
+nhầm, đại diện mức an toàn) ở từng điểm vận hành, tạo thành đường ROC ở Hình~\ref{fig:msi-roc}; tăng TAR thì FAR cũng tăng.
 
 \subsection*{Kết quả đánh giá}
 

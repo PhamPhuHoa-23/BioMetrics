@@ -2,51 +2,47 @@
 \section{Kế thừa và phát triển}
 \label{sec:relation-inherit}
 
-Hai tài liệu cùng giải một bài toán: phân biệt mẫu đến từ người thật với mẫu đến từ vật giả. Bài báo
-\cite{cao2025} không trích dẫn chương 20 \cite{nixon2008} và không dùng phần cứng đa phổ, nên bài báo không kế thừa
-chính cảm biến MSI. Điều được kế thừa là ý tưởng phát hiện vật giả trong miền tần số, và ý tưởng này nối hai bên bằng
-một tài liệu mà cả hai cùng trích.
+Hai tài liệu cùng giải một bài toán: phân biệt mẫu đến từ người thật với mẫu đến từ vật giả (chống giả mạo sinh trắc,
+\tn{presentation attack detection}). Chương 20 \cite{nixon2008} làm với vân tay bằng cảm biến đa phổ và đặc trưng chọn tay, còn bài báo
+\cite{cao2025} làm với khuôn mặt bằng mạng nơ-ron học từ dữ liệu. Vì vậy có thể xem bài báo là một bước phát triển hiện đại
+của cùng bài toán, và hai bên có một điểm chung về kỹ thuật là dùng thông tin ở miền tần số.
 
-\textbf{Cầu nối trực tiếp: phân tích Fourier.} Chương 20 dùng phổ Fourier để lộ cấu trúc chấm in trên mống mắt giả
+\textbf{Điểm chung: phân tích Fourier.} Chương 20 dùng phổ Fourier để lộ cấu trúc chấm in trên mống mắt giả
 (Hình~\ref{fig:iris-fourier}), và ở mục 20.2.3 nêu rằng phân tích Fourier phân biệt được mặt thật với một số loại vật giả
 nhờ cấu trúc mịn của khuôn mặt, dẫn Li và cộng sự (2004) \cite{li2004}. Công trình này phân tích phổ Fourier của ảnh
 khuôn mặt để phát hiện mặt giả. Bài báo trích lại đúng công trình đó (là tài liệu số 35 trong danh sách của bài) làm căn cứ cho tiền
 đề rằng khác biệt thật/giả là nhiễu mịn rõ nhất ở miền tần số, và gắn vân Moiré với công trình của Patel và cộng sự
-\cite{patel2015}. Như vậy chuỗi ý tưởng đi từ chương sách, qua Li 2004, tới bài báo.
+\cite{patel2015}. Như vậy cả hai bên cùng dựa vào ý rằng khác biệt thật/giả thể hiện rõ ở miền tần số.
 
 \textbf{Phát triển: đảo ngược câu hỏi.} Chương và Li 2004 hỏi tần số nào phân biệt thật và giả; bài báo hỏi mô hình đang
 dựa vào tần số nào và tần số đó có còn đúng ở miền khác không.
 
 \textbf{Tương đồng ở kỹ thuật cốt lõi: đặc trưng theo dải tần.} Bộ phát hiện vật giả của MSI (Hình~\ref{fig:msi-pipeline})
-tóm tắt mỗi ảnh bằng độ lớn hệ số wavelet ở từng mức phân rã. Mỗi mức wavelet ứng với một dải tần, nên $\boldsymbol{v}$
-thực chất là thống kê độ lớn hệ số theo từng dải, và phép chiếu Fisher học trọng số cho từng dải. Bài báo cũng làm việc trên dải tần, nhưng là phổ của bản đồ đặc trưng chứ không phải của ảnh, nên đây là tương đồng về ý tưởng chứ không cùng đại lượng: Thuật toán 1 đo mô hình dựa vào dải nào, DFM chia phổ
+tóm tắt mỗi ảnh bằng độ lớn hệ số wavelet ở từng mức phân rã. Mỗi mức wavelet ứng với một dải tần, nên các đặc trưng đầu vào của bộ phân loại
+thực chất là thống kê độ lớn hệ số theo từng dải, và phép chiếu Fisher học trọng số cho từng dải. Bài báo cũng làm việc trên dải tần, nhưng là phổ của bản đồ đặc trưng chứ không phải của ảnh: Thuật toán 1 đo mô hình dựa vào dải nào, DFM chia phổ
 thành các dải $\mathcal{B}_i$. Khác biệt nằm ở vai trò của dải: ở MSI, bộ phân loại được tự do dồn trọng số vào dải
 phân biệt tốt nhất trên dữ liệu huấn luyện; ở bài báo, chính việc dồn trọng số đó bị coi là đường tắt nên dải bị dựa
-vào nhiều nhất bị che đi. Theo nhóm, nếu trọng số Fisher của MSI dồn vào vài mức wavelet, MSI cũng có thể gặp đường tắt
-kiểu này trước vật liệu giả mới; chương không công bố trọng số nên chưa kiểm được.
+vào nhiều nhất bị che đi.
 
-Cuối cùng, bài báo chỉ chạm tới câu hỏi mà chương 20 để ngỏ ở phần kết: các cách chống giả mạo có còn hiệu quả khi
-điều kiện hoặc kiểu tấn công thay đổi hay không. Giao thức OCIM trả lời phần điều kiện thu (thiết bị, ánh sáng, bộ dữ
-liệu) với cùng loại tấn công in và phát lại; giao thức bỏ một kiểu tấn công trên HQ-WMCA và giao thức vừa khác bộ dữ
-liệu vừa khác kiểu tấn công mới gần với phần kiểu tấn công chưa gặp, dù các kiểu này vẫn nằm trong bộ dữ liệu công khai.
+Bài báo cũng hướng tới câu hỏi mà chương 20 để ngỏ ở phần kết: các cách chống giả mạo có còn hiệu quả khi điều kiện hoặc kiểu tấn công thay đổi hay không. Giao thức OCIM kiểm tra phần điều kiện thu (thiết bị, ánh sáng, bộ dữ liệu) với cùng loại tấn công in và phát lại; giao thức bỏ một kiểu tấn công trên HQ-WMCA và giao thức vừa khác bộ dữ liệu vừa khác kiểu tấn công kiểm tra gần hơn phần kiểu tấn công chưa gặp khi huấn luyện.
 
 \section{So sánh cách tiếp cận}
 \label{sec:relation-compare}
 
-\begin{table}[htbp]
+\begin{table*}[htbp]
 	\centering
 	\refstepcounter{table}
 	\addcontentsline{lot}{table}{\protect\numberline{\thetable}So sánh chương sách và bài báo}
 	\label{tab:compare}
 	\textbf{Bảng \thetable. So sánh cách tiếp cận của chương 20 \cite{nixon2008} và bài báo \cite{cao2025}.}\par\medskip
 	\small
-	\begin{tabular}{@{}p{2.6cm}p{5.2cm}p{5.2cm}@{}}
+	\begin{tabular}{@{}p{3.2cm}p{7.2cm}p{7.2cm}@{}}
 		\toprule
 		& Chương 20 (MSI) & Bài báo (Cao \& Ma)\\
 		\midrule
 		Đối tượng & Vân tay (mục 20.3), mống mắt, khuôn mặt (mục 20.2) & Khuôn mặt\\
 		Nguồn dấu hiệu & Đặc trưng chọn tay theo vật lý của da và ảnh in; chỉ bộ phân loại tuyến tính được huấn luyện & Học cả đặc trưng lẫn bộ phân loại từ dữ liệu; phân tích tần số để kiểm tra\\
-		Mô hình đe dọa & Vật giả phải bắt chước tính chất quang học của da ở nhiều bước sóng & Trên OCIM, vật giả chỉ cần giống mặt thật trước camera RGB (bài không nêu kênh dùng ở HQ-WMCA)\\
+		Mô hình đe dọa & Vật giả phải bắt chước tính chất quang học của da ở nhiều bước sóng & Trên OCIM, vật giả chỉ cần giống mặt thật trước camera RGB\\
 		Đầu vào & Nhiều ảnh thô dưới các bước sóng và phân cực khác nhau từ cảm biến chuyên dụng & Ảnh khuôn mặt RGB thông thường\\
 		Tìm đặc trưng & Wavelet, phân vị, phân biệt tuyến tính Fisher & Mạng nơ-ron với bộ tự mã hóa, DFM, SIM\\
 		Vai trò dải tần & Đặc trưng cố định theo mức wavelet & Dải bị dựa nhiều nhất bị che động\\
@@ -54,16 +50,16 @@ liệu vừa khác kiểu tấn công mới gần với phần kiểu tấn côn
 		Kiểm tra tổng quát hóa & Một cảm biến, nhiều loại vật giả & Nhiều miền dữ liệu, giữ một miền làm đích\\
 		\bottomrule
 	\end{tabular}
-\end{table}
+\end{table*}
 
 Bảng~\ref{tab:compare} tóm tắt các khác biệt. Khác biệt đầu tiên là nguồn dấu hiệu: chương 20 chọn trước dấu hiệu từ
 vật lý (ánh sáng xuyên vào da ở các độ sâu khác nhau) và dùng phần cứng riêng để thu, còn bài báo dùng ảnh thường và để
 mạng tự tìm dấu hiệu. Vì vậy yêu cầu đặt ra cho kẻ tấn công cũng khác: với MSI, vật giả phải giống da về quang học ở nhiều
 bước sóng; với bài báo, chỉ cần trông giống mặt thật trước camera RGB, đổi lại không cần phần cứng riêng.
 
-Khác biệt thứ hai là điều mỗi bên lo ngại. Chương 20 lo một loại vật giả mới sẽ lọt qua, trong khi đường ROC tính chung cho
-mọi loại vật giả nên không cho thấy điều đó. Bài báo lo mạng học "đường tắt", tức dấu hiệu dễ nhận nhưng chỉ đúng trên dữ
-liệu huấn luyện. Hai nỗi lo này cùng một ý: kết quả tốt trên dữ liệu đã thấy chưa chắc còn tốt khi điều kiện thay đổi.
+Khác biệt thứ hai là vấn đề mỗi bên muốn tránh. Chương 20 muốn tránh việc một loại vật giả mới lọt qua mà đường ROC, tính chung cho
+mọi loại vật giả, không cho thấy. Bài báo muốn tránh việc mạng học "đường tắt", tức dấu hiệu dễ nhận nhưng chỉ đúng trên dữ
+liệu huấn luyện. Hai vấn đề này cùng một ý: kết quả tốt trên dữ liệu đã thấy chưa chắc còn tốt khi điều kiện thay đổi.
 
 Khác biệt thứ ba là cách kiểm tra. Chương 20 dùng một loại cảm biến và nhiều loại vật giả. Bài báo đổi cả camera, ánh sáng
 và bộ dữ liệu. Hai bên cũng dùng thước đo khác nhau (TAR tại FAR so với HTER và AUC), nên không thể so sánh trực tiếp số liệu.

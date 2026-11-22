@@ -35,5 +35,10 @@
 	\refstepcounter{figure}\label{#2}%
 	\addcontentsline{lof}{figure}{\protect\numberline{\thefigure}#3}%
 	\marginnote[#1]{\footnotesize\textbf{Hình~\thefigure.}\enspace #4}}
+% Bảng đặt ở cột chữ, chú thích ở lề phải. \sidetab{nhãn}{tên ngắn cho danh sách bảng}{chú thích}
+\newcommand{\sidetab}[4][0pt]{%
+	\refstepcounter{table}\label{#2}%
+	\addcontentsline{lot}{table}{\protect\numberline{\thetable}#3}%
+	\marginnote[#1]{\footnotesize\textbf{Bảng~\thetable.}\enspace #4}}
 \definecolor{bestcell}{HTML}{CDEBC5}
 \definecolor{ourrow}{HTML}{E4EEF8}
