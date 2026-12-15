@@ -1,6 +1,6 @@
 # Ảnh cho phần "Bối cảnh chương sách"
 
-Đặt file vào `template/images/` đúng tên bên dưới. Chưa có file thì `main.tex` / `context_b4.tex` hiện khung xám nhắc việc. Ảnh nào đã có sẵn trong `images/` thì dùng luôn.
+Đặt file vào `seminar1/report/images/` đúng tên bên dưới. Chưa có file thì `main.tex` / `context_b4.tex` hiện khung xám nhắc việc. Ảnh nào đã có sẵn trong `images/` thì dùng luôn.
 
 ## Đã có (ảnh thật, lấy từ chương sách và bài báo; đã ghi nguồn trong caption)
 | File | Nguồn | Dùng ở |

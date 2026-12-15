@@ -11,17 +11,15 @@ Trần Chí Nguyên (23122044), Nguyễn Lâm Phú Quý (23122048).
 
 | Thư mục | Nội dung |
 |---|---|
-| `submission/` | **Bản nộp Seminar 1**: `Nhom01_..._Seminar1.pdf` |
-| `template/` | Mã LaTeX của báo cáo Seminar 1 (kaobook), mỗi chương một file `tc*.tex` |
-| `seminar2/` | **Seminar 2**: chạy lại bài báo, demo, kết quả. Đọc `seminar2/README.md` trước |
-| `analysis/` | Phân tích phục vụ báo cáo: đo chi phí mô hình (`fsl_cost.py`); `toy_channel_dfm/` là thí nghiệm tổng hợp cũ, không còn dùng trong báo cáo |
-| `docs/` | Đề bài (`seminar1.txt`), chương sách, bài báo, mã gốc (submodule), ảnh dùng trong báo cáo |
-| `reports/`, `research_notes/` | Ghi chú nghiên cứu của nhóm |
-| `STATE.md` | Tình trạng hiện tại, việc đang chạy, các bước tiếp theo |
+| `seminar1/` | **Seminar 1**: bản nộp chính thức (`submission/`), mã LaTeX (`report/`), ghi chú nghiên cứu (`notes/`). Xem `seminar1/README.md` |
+| `seminar2/` | **Seminar 2**: tái lập bài báo, kết quả thực nghiệm, slide, web demo LiveCheck. Đọc `seminar2/README.md` trước |
+| `analysis/` | Phân tích chi phí mô hình (`fsl_cost.py`, dùng chung cho báo cáo và kernel smoke) |
+| `docs/` | Đề bài (`seminar1.txt`), bài báo gốc, mã nguồn chính thức (submodule `docs/UniDefense`), ảnh nguồn |
+| `STATE.md` | Tình trạng dự án và nhật ký quyết định của nhóm |
 
 ## Build báo cáo Seminar 1
 
-    cd template && pdflatex main && pdflatex main && pdflatex main
+    cd seminar1/report && pdflatex main && pdflatex main && pdflatex main
 
 Ba lượt là để số trang mục lục ổn định. Trên TeX Live cần `babel` có `english` (đã cấu hình trong `main.tex`).
 
@@ -42,10 +40,13 @@ Giao diện tự thiết kế (HTML, CSS, JavaScript) với backend FastAPI: t�
     python3 seminar2/patches/apply_compat.py docs/UniDefense
     pip install -r seminar2/demo/web/requirements.txt
     pip install --no-deps facenet-pytorch   # bộ dò mặt MTCNN; thiếu thì demo dùng Haar, bỏ sót mặt cắt sát
+    # Cách nhanh (tự tải & kiểm SHA-256 checkpoint, warmup sẵn):
+    python seminar2/demo/run_demo.py --check         # tự kiểm nhanh API rồi thoát
+    python seminar2/demo/run_demo.py --device auto   # mở http://127.0.0.1:8000 (webcam chạy trên localhost/HTTPS)
+    # Hoặc tải thủ công từ Release và chạy trực tiếp server:
     gh release download checkpoints-nuaa-20261113 -R PhamPhuHoa-23/BioMetrics -p v1_fsl_best_s2022.bin -p SHA256SUMS.txt
     shasum -a 256 -c SHA256SUMS.txt --ignore-missing
-    python seminar2/demo/web/server.py --repo docs/UniDefense --ckpt v1_fsl_best_s2022.bin
-    # mở http://127.0.0.1:8000  (webcam chỉ chạy trên localhost hoặc HTTPS)
+    python seminar2/demo/web/server.py --repo docs/UniDefense --ckpt v1_fsl_best_s2022.bin --device auto
 
 Xem giao diện không cần mô hình: `python3 -m http.server 8765 --directory seminar2/demo/web` rồi mở
 `http://127.0.0.1:8765/static/index.html?mock=1` (kết quả ngẫu nhiên, chỉ để xem giao diện).

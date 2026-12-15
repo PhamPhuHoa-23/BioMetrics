@@ -42,34 +42,34 @@ ap.add_argument("--data", help="private Kaggle dataset owner/slug with the prepa
 a = ap.parse_args()
 out = Path(a.out)
 out.mkdir(parents=True, exist_ok=True)
-bundle = {k: v.read_text() for k, v in FILES.items()}
+bundle = {k: v.read_text(encoding="utf-8") for k, v in FILES.items()}
 CROSS = ["tapakah68/anti-spoofing", "trainingdatapro/anti-spoofing-live", "tapakah68/monitors-replay-attacks-dataset",
          "axondata/liveness-detection-real-and-display-attacks-5k", "axondata/3d-mannequin-dataset-for-liveness-detection"]
 if a.crossdata:
-    body = (Path(__file__).parent / "crossdata_main.py").read_text()
+    body = (Path(__file__).parent / "crossdata_main.py").read_text(encoding="utf-8")
     head = ""
 elif a.webui_check:
-    nid = (ROOT / "seminar2/data/.nuaa_drive_id").read_text().strip()
-    body = (Path(__file__).parent / "webui_check_main.py").read_text()
+    nid = (ROOT / "seminar2/data/.nuaa_drive_id").read_text(encoding="utf-8").strip()
+    body = (Path(__file__).parent / "webui_check_main.py").read_text(encoding="utf-8")
     head = f"NUAA_ID = {nid!r}\n"
 elif a.demo_check:
-    nid = (ROOT / "seminar2/data/.nuaa_drive_id").read_text().strip()
-    body = (Path(__file__).parent / "demo_check_main.py").read_text()
+    nid = (ROOT / "seminar2/data/.nuaa_drive_id").read_text(encoding="utf-8").strip()
+    body = (Path(__file__).parent / "demo_check_main.py").read_text(encoding="utf-8")
     head = f"NUAA_ID = {nid!r}\n"
 elif a.nuaa:
-    nid = (ROOT / "seminar2/data/.nuaa_drive_id").read_text().strip()
-    body = (Path(__file__).parent / "nuaa_main.py").read_text()
+    nid = (ROOT / "seminar2/data/.nuaa_drive_id").read_text(encoding="utf-8").strip()
+    body = (Path(__file__).parent / "nuaa_main.py").read_text(encoding="utf-8")
     head = f"NUAA_ID = {nid!r}\nONLY_SEED = {a.only_seed!r}\nONLY_MODEL = {a.only_model!r}\nCPU = {a.cpu!r}\nMC_STEPS = {a.mc_steps!r}\nSAVE_ALL = {bool(a.only_seed)!r}\nLAMBDA_LF = {a.lambda_lf!r}\n"
 elif a.protocol:
     assert a.data, "--data is required with --protocol"
-    body = (Path(__file__).parent / "full_main.py").read_text()
+    body = (Path(__file__).parent / "full_main.py").read_text(encoding="utf-8")
     head = f"PROTOCOL = {a.protocol!r}\nDATA_SLUG = {a.data!r}\nMC_STEPS = {a.mc_steps!r}\nSEED_OVERRIDE = {a.seed!r}\n"
 else:
-    body = (Path(__file__).parent / "smoke_main.py").read_text()
+    body = (Path(__file__).parent / "smoke_main.py").read_text(encoding="utf-8")
     head = ""
-(out / "kernel.py").write_text(head + "BUNDLE = " + json.dumps(bundle) + "\n\n" + body)
+(out / "kernel.py").write_text(head + "BUNDLE = " + json.dumps(bundle) + "\n\n" + body, encoding="utf-8")
 meta = {"id": f"{a.owner}/{a.slug}", "title": a.slug, "code_file": "kernel.py", "language": "python",
         "kernel_type": "script", "is_private": True, "enable_gpu": not a.cpu, "enable_internet": True,
         "dataset_sources": [a.data] if a.protocol else ([a.ckpt_dataset] if a.ckpt_dataset else []) + (CROSS if a.crossdata else []), "competition_sources": [], "kernel_sources": [a.demo_check] if (a.demo_check and not a.ckpt_dataset) else []}
-(out / "kernel-metadata.json").write_text(json.dumps(meta))
-print("built", out / "kernel.py", len((out / "kernel.py").read_text()), "bytes")
+(out / "kernel-metadata.json").write_text(json.dumps(meta), encoding="utf-8")
+print("built", out / "kernel.py", len((out / "kernel.py").read_text(encoding="utf-8")), "bytes")
