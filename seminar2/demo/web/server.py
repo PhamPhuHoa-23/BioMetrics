@@ -1,7 +1,7 @@
 """Web demo backend: FastAPI serving the custom front end and a JSON API.
 
   pip install -r seminar2/demo/web/requirements.txt
-  python seminar2/demo/web/server.py --repo docs/UniDefense --ckpt fsl_nuaa_best_s2022.bin
+  python seminar2/demo/web/server.py --repo docs/UniDefense --ckpt v1_fsl_best_s2022.bin [--device auto|cpu|cuda]
   # open http://127.0.0.1:8000
 
 API
@@ -43,10 +43,15 @@ INFO = {
 }
 
 
-def create_app(model, dev):
+def create_app(model, dev, ckpt_name=None, warmup=True):
     app = FastAPI(title="FSL anti-spoofing demo")
     det = infer.make_detector()
     INFO["detector"] = type(det).__name__
+    INFO["device"] = str(dev)
+    if ckpt_name:
+        INFO["checkpoint"] = ckpt_name
+    if warmup:
+        infer.spoof_prob(model, np.zeros((256, 256, 3), dtype=np.uint8), dev)
     app.mount("/static", StaticFiles(directory=os.path.join(HERE, "static")), name="static")
 
     @app.get("/")
@@ -88,9 +93,14 @@ def main():
     ap.add_argument("--ckpt", required=True)
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8000)
+    ap.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto")
+    ap.add_argument("--no-warmup", action="store_true", help="skip the startup warmup pass")
     a = ap.parse_args()
-    dev = "cuda" if torch.cuda.is_available() else "cpu"
-    uvicorn.run(create_app(infer.load(a.repo, a.ckpt, dev), dev), host=a.host, port=a.port, log_level="warning")
+    dev = ("cuda" if torch.cuda.is_available() else "cpu") if a.device == "auto" else a.device
+    ckpt_name = os.path.basename(a.ckpt) if a.ckpt else None
+    app = create_app(infer.load(a.repo, a.ckpt, dev), dev, ckpt_name=ckpt_name, warmup=not a.no_warmup)
+    print(f"LiveCheck ready on http://{a.host}:{a.port} (device={dev}, detector={INFO['detector']}, ckpt={INFO['checkpoint']})", flush=True)
+    uvicorn.run(app, host=a.host, port=a.port, log_level="warning")
 
 
 if __name__ == "__main__":

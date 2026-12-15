@@ -3,7 +3,7 @@
 Bài báo: J. Cao and C. Ma, "Towards generalized face anti-spoofing from a frequency shortcut view," WACV 2025.
 Mã gốc: https://github.com/VISION-SJTU/UniDefense, cố định ở commit `6213c4e` (submodule `docs/UniDefense`).
 
-## Tình trạng (cập nhật 2026-11-13)
+## Tình trạng (cập nhật 2026-12-15)
 
 | Hạng mục | Trạng thái |
 |---|---|
@@ -17,7 +17,8 @@ Mã gốc: https://github.com/VISION-SJTU/UniDefense, cố định ở commit `6
 | Kiểm tra khác bộ dữ liệu | **Xong**, 6 seed mỗi mô hình, trên mẫu Unidata và Axon (giấy phép phi thương mại, chủ sở hữu tự đăng): AUC gộp FSL 0,475 (khoảng tin cậy 95% 0,37 đến 0,58), ResNet-18 0,521; FSL không hơn ở seed nào. Ảnh in A4 0,88, phát lại 0,61, ma-nơ-canh 3D 0,10 và lọt qua 100% ở ngưỡng 0,5. Đúng cảnh báo "ROC gộp che một vật liệu" của chương 20. `results/crossdata_allseeds_20261113/RESULTS.md` |
 | Thư xin dữ liệu | Soạn sẵn từng bộ trong `data/emails/` (tin nhắn cho giảng viên, TA và 5 thư tiếng Anh) |
 | Slide thuyết trình | **Xong:** `slides/seminar2_slides.pdf` (27 slide nội dung + tài liệu tham khảo + phân công và khai báo AI; khung make-slides: mỗi slide một kết luận và một bằng chứng, kiểm tràn tự động) và kịch bản `slides/seminar2_script.pdf` (mốc phút, người trình bày từng phần, các bước demo, 6 câu hỏi vấn đáp). Build: `cd slides && python3 make_numbers.py && ./checkslides.sh seminar2_slides.tex` (lualatex) |
-| Demo | **Web demo LiveCheck** (`demo/web/`, FastAPI + HTML/CSS/JS; tải ảnh, webcam trực tiếp, đồng hồ xác suất, ngưỡng, lịch sử, sáng/tối). Đã kiểm trên Kaggle với model thật: trang và file tĩnh trả 200, 20/20 ảnh test đúng, kết quả API trùng gọi trực tiếp, khoảng 70–110 ms mỗi ảnh trên CPU, chụp màn hình bằng Chromium headless khớp (`results/webui_check_20261112/`). Kiểm dòng lệnh: `results/democheck_20261112/`. **Bộ dò mặt:** bản đầu dùng Haar (OpenCV) bỏ sót 3/6 ảnh NUAA cắt sát; đã đổi sang MTCNN có đệm viền, dò được 6/6 và gán nhãn đúng 6/6 (`results/webui_check_20261112_mtcnn/`). Webcam thật với mô hình FSL (13/11, MacBook): 10/10 khung người thật được gọi đúng, xác suất giả 0,001 đến 0,004 (`results/webcam_20261113/`); chưa thử vật giả trước webcam |
+| Demo | **Web demo LiveCheck** (`demo/web/`, FastAPI + HTML/CSS/JS; tải ảnh, webcam trực tiếp, đồng hồ xác suất, ngưỡng, lịch sử, sáng/tối; khởi chạy một lệnh qua `demo/run_demo.py`, có warmup sẵn lúc bật và chọn `--device auto\|cpu\|cuda`). Đã kiểm trên Kaggle với model thật: trang và file tĩnh trả 200, 20/20 ảnh test đúng, kết quả API trùng gọi trực tiếp, khoảng 70–110 ms mỗi ảnh trên CPU, chụp màn hình bằng Chromium headless khớp (`results/webui_check_20261112/`). Kiểm dòng lệnh: `results/democheck_20261112/`. **Bộ dò mặt:** bản đầu dùng Haar (OpenCV) bỏ sót 3/6 ảnh NUAA cắt sát; đã đổi sang MTCNN có đệm viền, dò được 6/6 và gán nhãn đúng 6/6 (`results/webui_check_20261112_mtcnn/`). Webcam thật với mô hình FSL (13/11, MacBook): 10/10 khung người thật được gọi đúng, xác suất giả 0,001 đến 0,004 (`results/webcam_20261113/`); chưa thử vật giả trước webcam |
+| Thử nghiệm cải tiến trên SiW-Mv2 | **Xong pilot (22/11)**, 3 seed × 3 lượt bỏ một loại tấn công (Replay, Paper, Mannequin), chạy cục bộ (`local/`): so sánh FSL gốc với các biến thể khối toán tử Fourier nhẹ 0,57M tham số thay `ResBlock2` 4,7M tham số (`results/siw_cross_spoof_pilot_20261118/RESULTS.md`, `results/siw_consensus_pilot_20261118/RESULTS.md`). Khối nhẹ đạt AUC khung hình 92,95% so với 91,88% của bản gốc (nằm trong nhiễu seed; các biến thể hiệu chỉnh cũng tương đương) |
 
 Không số nào từ dữ liệu tổng hợp là kết quả tái lập. Dữ liệu tổng hợp chỉ để chứng minh quy trình chạy từ đầu tới cuối.
 
@@ -50,7 +51,7 @@ gặp đúng trường hợp này (AUC 1,0, HTER 0,5), nên con số smoke khôn
 
 Khác biệt cấu hình đã ghi trong báo cáo Seminar 1: mã đặt `mc_steps: 3` (phụ lục bài báo ghi K = 4), DFM chỉ
 áp dụng với xác suất 0,5 mỗi lô, mã không kèm trọng số đã huấn luyện. Lần chạy chính dùng đúng cấu hình
-của mã (`model_fsl.yml`). Kernel có sẵn tùy chọn `--mc-steps 4` để chạy K = 4 khi có OCIM; **chưa chạy**.
+của mã (`model_fsl.yml`). Kernel có sẵn tùy chọn `--mc-steps 4` để chạy K = 4: nhánh NUAA đã chạy đủ 8 seed (`results/nuaa_ablation_20261118/RESULTS.md`), còn OCIM chờ dữ liệu.
 Seed: mã gốc cố định seed ở hai chỗ: `seed=2022` trong bộ đọc dữ liệu (quyết định khởi tạo mô hình) và
 `fixed_randomness(seed=42)` gọi sau khi dựng mô hình (quyết định lấy mẫu, tăng cường dữ liệu, mặt nạ DFM). Kernel
 đổi cả hai theo `--seed`. Lần chạy NUAA ngày 11/11 mới đổi chỗ đầu (xem `results/nuaa_20261111/RESULTS.md`); lần 2 ngày 12/11 đổi cả hai (`results/nuaa_v2_20261112/`).
@@ -125,12 +126,15 @@ như Seminar 1. Mỗi người phải trả lời được câu hỏi vấn đá
 | `kaggle/smoke_main.py` | Kernel smoke: mã gốc nguyên bản, mã đã vá, huấn luyện ngắn, test, đo chi phí |
 | `kaggle/full_main.py` | Kernel chạy thật một giao thức (8000 bước), xuất `result_<P>.json` và checkpoint |
 | `demo/infer.py` | Demo dòng lệnh thật/giả trên ảnh hoặc webcam |
+| `demo/run_demo.py` | Khởi chạy LiveCheck một lệnh: kiểm gói, tự tải & kiểm SHA-256 checkpoint từ Release, warmup sẵn (`--check`, `--device`) |
 | `demo/web/` | Web demo LiveCheck: `server.py` (FastAPI), `static/` (HTML, CSS, JS), `requirements.txt` |
+| `local/` | Mã chạy thử cục bộ trên SiW-Mv2 cho các biến thể khối toán tử Fourier (`make_variants.py`, `run_siw_types.py`, `eval_frames.py`, `filter_profile.py`) |
 | `slides/` | Slide Seminar 2 (`seminar2_slides.tex`), kịch bản (`seminar2_script.tex`), `make_numbers.py` sinh `numbers.tex` từ kết quả |
 | `results/smoke_20261111/` | Kết quả smoke tải về từ Kaggle: báo cáo JSON, log từng bước |
 | `results/nuaa_ablation_20261118/` | Ablation bỏ loss tần số và K=4, 8 seed mỗi nhánh, đăng ký trước (`PREREG.md`, `RESULTS.md`) |
 | `results/nuaa_seeds_20261113/` | **Kết quả NUAA chính thức**: 8 seed mỗi mô hình, nhánh K=4 (`RESULTS.md`, `summary.json`) |
 | `results/crossdata_allseeds_20261113/` | **Thử khác bộ chính thức**: 6 seed mỗi mô hình, khoảng tin cậy bootstrap |
+| `results/siw_cross_spoof_pilot_20261118/`, `siw_consensus_pilot_20261118/` | Kết quả pilot trên SiW-Mv2 cho đề xuất khối toán tử Fourier (V0-V9) và đối chứng đồng thuận dải tần |
 | `results/nuaa_20261111/`, `nuaa_v2_20261112/`, `crossdata_20261112/`, `crossdata_v2_20261112/` | Các lần chạy trước, giữ lại để truy vết (lần 1 có baseline chưa công bằng) |
 | `results/webcam_20261113/` | Thử webcam thật với mô hình FSL (chỉ điểm số, không ảnh) |
 
@@ -165,7 +169,11 @@ Web demo (mở http://127.0.0.1:8000):
 
     pip install -r seminar2/demo/web/requirements.txt
     pip install --no-deps facenet-pytorch
-    python seminar2/demo/web/server.py --repo docs/UniDefense --ckpt v1_fsl_best_s2022.bin   # tải từ GitHub Release, xem mục Chạy lại
+    # Cách nhanh (tự tải & kiểm SHA-256 checkpoint v1_fsl_best_s2022.bin vào cache gitignore, warmup sẵn):
+    python seminar2/demo/run_demo.py --check         # tự kiểm nhanh API rồi thoát
+    python seminar2/demo/run_demo.py --device auto   # hoặc --device cpu
+    # Hoặc gọi trực tiếp server:
+    python seminar2/demo/web/server.py --repo docs/UniDefense --ckpt <path-to-.bin> --device auto
 
 Demo dòng lệnh:
 
