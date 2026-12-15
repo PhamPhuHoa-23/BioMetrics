@@ -1,0 +1,26 @@
+# Bộ 5 chỉ số đánh giá thống nhất (`seminar2/eval/`)
+
+Module chấm chuẩn cho mọi thực nghiệm sắp tới (OCIM, SynthASpoof, SiW-Mv2 và kiểm tra chéo), khắc phục 3 điểm yếu đã ghi nhận ở bộ chấm gốc của `UniDefense` (`threshold='auto'` chọn trên tập test, chọn checkpoint trên tập test, và chỉ báo `APCER` gộp).
+
+## 5 chỉ số bắt buộc
+1. **AUC:** `roc_auc_exact` (gộp toàn bộ và tách riêng từng loại tấn công `per_attack_auc`).
+2. **HTER tại ngưỡng tập `dev`:** chọn ngưỡng bằng `select_dev_threshold` (mặc định EER trên `dev`, xử lý an toàn khi `EER = 0` không bị `NaN`), áp cố định lên tập test. `HTER@test-EER` được tách riêng trong khóa `table1_parity_optimistic` chỉ dùng khi đối chiếu ngang Bảng 1 bài báo.
+3. **Điểm vận hành `TPR @ FPR = 5%` và `1%`:** dùng chặn chặt `FPR <= target`, báo đồng thời tỷ lệ chấp nhận người thật tại mức lọt giả `5%/1%` (`tpr_at_fpr_5pct`, `tpr_at_fpr_1pct`) và tỷ lệ bắt giả tại mức chặn nhầm người thật `5%/1%` (`spoof_tpr_at_bpcer_5pct`, `1pct`).
+4. **Chuẩn ISO/IEC 30107-3:** `APCER` tách riêng theo từng loại vật giả (`per_attack_apcer`), giá trị xấu nhất `worst_case_apcer` kèm tên loại tệ nhất `worst_attack_type`, `BPCER`, và `ISO ACER = (worst_case_apcer + BPCER) / 2`.
+5. **Chi phí mô hình:** `measure_model_cost` đo số tham số (`params_m`), `gflops` và độ trễ trung vị `ms/ảnh` trên CPU/GPU.
+
+Kèm thống kê ghép cặp nhiều seed (`paired_bootstrap_ci`) cho khoảng tin cậy 95% của hiệu số giữa hai mô hình trên cùng seed.
+
+## Cách dùng nhanh
+
+Chạy thử trên file kết quả khác bộ hiện có (6 seed):
+
+```bash
+python seminar2/eval/metrics.py --crossdata seminar2/results/crossdata_allseeds_20261113/crossdata_results.json --threshold 0.5
+```
+
+Chạy bộ kiểm thử đơn vị:
+
+```bash
+pytest seminar2/eval/test_metrics.py -v
+```

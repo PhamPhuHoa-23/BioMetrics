@@ -1,0 +1,135 @@
+"""Unit and real-data regression tests for seminar2/eval/metrics.py."""
+from __future__ import annotations
+
+import json
+import math
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT))
+
+from seminar2.eval.metrics import (
+    evaluate_predictions,
+    measure_model_cost,
+    paired_bootstrap_ci,
+    roc_auc_exact,
+    select_dev_threshold,
+    summarize_crossdata_json,
+    tpr_at_fpr_strict,
+)
+
+
+def test_roc_auc_exact_with_ties_and_polarity():
+    y = [0, 0, 1, 1]
+    spoof_scores = [0.1, 0.4, 0.4, 0.9]
+    # Pairs: (0.4>0.1)=1, (0.4==0.4)=0.5, (0.9>0.1)=1, (0.9>0.4)=1 -> 3.5/4 = 0.875
+    assert math.isclose(roc_auc_exact(y, spoof_scores, score_is_spoof=True), 0.875)
+    # UniDefense live-score polarity (1 - spoof_score) must match identically
+    live_scores = [1.0 - x for x in spoof_scores]
+    assert math.isclose(roc_auc_exact(y, live_scores, score_is_spoof=False), 0.875)
+
+
+def test_dev_threshold_perfect_separation_has_no_nan():
+    dev_y = [0, 0, 0, 1, 1, 1]
+    dev_s = [0.05, 0.10, 0.20, 0.80, 0.90, 0.95]
+    sel = select_dev_threshold(dev_y, dev_s, criterion="eer")
+    assert sel["dev_eer"] == 0.0
+    assert math.isfinite(sel["threshold"])
+    assert 0.20 < sel["threshold"] < 0.80
+    rep = evaluate_predictions(dev_y, dev_s, threshold=sel["threshold"], threshold_source="dev_eer")
+    assert rep["hter"] == 0.0
+    assert rep["table1_parity_optimistic"]["hter_at_test_eer"] == 0.0
+    assert math.isfinite(rep["table1_parity_optimistic"]["test_eer_threshold"])
+
+
+def test_iso_worst_case_apcer_exposes_masked_species():
+    # 10 live samples (all < 0.5 => BPCER = 0%),
+    # 9 print spoofs (all >= 0.5 => APCER = 0%),
+    # 1 mannequin spoof (< 0.5 => APCER = 100%).
+    # Pooled APCER is only 10%, but ISO worst-case APCER MUST be 100%.
+    y = [0] * 10 + [1] * 9 + [1]
+    s = [0.1] * 10 + [0.9] * 9 + [0.02]
+    types = ["live"] * 10 + ["print_a4"] * 9 + ["mask_3d_mannequin"]
+    rep = evaluate_predictions(y, s, threshold=0.5, attack_types=types)
+    iso = rep["iso_30107_3"]
+    assert math.isclose(iso["bpcer"], 0.0)
+    assert math.isclose(iso["pooled_apcer"], 0.1)
+    assert math.isclose(iso["per_attack_apcer"]["print_a4"], 0.0)
+    assert math.isclose(iso["per_attack_apcer"]["mask_3d_mannequin"], 1.0)
+    assert math.isclose(iso["worst_case_apcer"], 1.0)
+    assert iso["worst_attack_type"] == "mask_3d_mannequin"
+    assert math.isclose(iso["iso_acer"], 0.5)
+
+
+def test_tpr_at_fpr_strict_never_exceeds_budget():
+    pos = np.array([0.9, 0.8, 0.6, 0.4, 0.2])
+    neg = np.array([0.7, 0.5, 0.3, 0.1] + [0.05] * 16)  # 20 negatives => 1 FP = 5%
+    res5 = tpr_at_fpr_strict(pos, neg, 0.05)
+    assert res5["actual_fpr"] <= 0.05 + 1e-12
+    assert math.isclose(res5["tpr"], 0.6)  # 0.9, 0.8, 0.6 >= 0.6 with only 0.7 as FP (1/20 = 5%)
+    res1 = tpr_at_fpr_strict(pos, neg, 0.01)
+    assert res1["actual_fpr"] <= 0.01 + 1e-12
+    assert math.isclose(res1["tpr"], 0.4)  # 0.9, 0.8 >= 0.8 with 0 FPs
+
+
+def test_dev_threshold_criteria_bpcer_and_apcer():
+    y = [0] * 20 + [1] * 20
+    s = np.linspace(0.0, 0.6, 20).tolist() + np.linspace(0.4, 1.0, 20).tolist()
+    sel_b = select_dev_threshold(y, s, criterion="bpcer", target_rate=0.05)
+    assert sel_b["dev_bpcer"] <= 0.05 + 1e-12
+    sel_a = select_dev_threshold(y, s, criterion="apcer", target_rate=0.05)
+    assert sel_a["dev_apcer"] <= 0.05 + 1e-12
+
+
+def test_paired_bootstrap_ci_detects_consistent_gain():
+    a = [0.92, 0.93, 0.91, 0.94, 0.90, 0.95]
+    b = [0.85, 0.86, 0.84, 0.87, 0.83, 0.88]
+    res = paired_bootstrap_ci(a, b, n_boot=1000, seed=42, higher_is_better=True)
+    assert res["wins_a_over_b"] == 6
+    assert math.isclose(res["mean_diff"], 0.07, abs_tol=1e-9)
+    assert res["significant_95"] is True
+    assert res["ci95"][0] > 0.0
+
+
+def test_measure_model_cost_runs_on_tiny_cnn():
+    torch = pytest.importorskip("torch")
+    net = torch.nn.Sequential(
+        torch.nn.Conv2d(3, 8, kernel_size=3, padding=1),
+        torch.nn.AdaptiveAvgPool2d(1),
+        torch.nn.Flatten(),
+        torch.nn.Linear(8, 2),
+    )
+    cost = measure_model_cost(net, input_shape=(1, 3, 32, 32), warmup=1, runs=3, device="cpu")
+    assert cost["params"] > 0
+    assert cost["flops"] > 0
+    assert cost["median_ms_per_image"] > 0.0
+
+
+def test_regression_against_real_crossdata_allseeds_json():
+    cd_path = REPO_ROOT / "seminar2/results/crossdata_allseeds_20261113/crossdata_results.json"
+    ci_path = REPO_ROOT / "seminar2/results/crossdata_allseeds_20261113/bootstrap_ci.json"
+    if not cd_path.exists() or not ci_path.exists():
+        pytest.skip("Cross-data result JSONs not present")
+
+    ref = json.loads(ci_path.read_text(encoding="utf-8"))
+    summary = summarize_crossdata_json(cd_path, threshold=0.5)
+
+    # Exact match against committed bootstrap_ci.json AUC and 0.5-threshold APCER/BPCER
+    assert math.isclose(summary["arms"]["fsl_nuaa_best"]["auc_mean"], ref["arms"]["fsl_best"]["all_attacks"]["mean"], abs_tol=0.001)
+    assert math.isclose(summary["arms"]["erm_nuaa_best"]["auc_mean"], ref["arms"]["erm_best"]["all_attacks"]["mean"], abs_tol=0.001)
+    assert math.isclose(summary["arms"]["fsl_nuaa_best"]["worst_case_apcer_mean"], 1.0, abs_tol=1e-9)
+    assert "mask_3d_mannequin" in summary["arms"]["fsl_nuaa_best"]["worst_attack_types"]
+    assert all(
+        math.isclose(r["iso_30107_3"]["per_attack_apcer"]["mask_3d_mannequin"], 1.0, abs_tol=1e-9)
+        for m, r in summary["per_model"].items()
+        if m.startswith("fsl_nuaa_best_")
+    )
+
+    for name, ref_at in ref["at_0.5"].items():
+        got = summary["per_model"][name]["iso_30107_3"]
+        assert abs(got["pooled_apcer"] * 100.0 - ref_at["apcer"]) <= 0.11
+        assert abs(got["bpcer"] * 100.0 - ref_at["bpcer"]) <= 0.11
