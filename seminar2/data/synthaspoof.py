@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import glob
+import gzip
 import io
 import json
 import random
@@ -211,6 +212,57 @@ def _decode_rgb_bytes(raw: bytes) -> np.ndarray:
         return np.asarray(img.convert("RGB"), dtype=np.uint8)
 
 
+def crop_face_square(
+    rgb: np.ndarray,
+    box: Sequence[float],
+    *,
+    scale: float = 1.3,
+) -> np.ndarray:
+    """Enlarge face bounding box [x1, y1, x2, y2] into a square scaled by `scale`.
+
+    Matches `seminar2/data/prepare_ocim.py` and Cao & Ma (WACV 2025) supplementary
+    (scale=1.3 around the face center). Set scale=1.0 for tight box ablation.
+    """
+    h, w = rgb.shape[:2]
+    x1, y1, x2, y2 = float(box[0]), float(box[1]), float(box[2]), float(box[3])
+    if scale <= 1.0:
+        a = int(max(0, round(x1)))
+        b = int(max(0, round(y1)))
+        c = int(min(w, round(x2)))
+        d = int(min(h, round(y2)))
+    else:
+        cx = 0.5 * (x1 + x2)
+        cy = 0.5 * (y1 + y2)
+        half = 0.5 * max(x2 - x1, y2 - y1) * float(scale)
+        a = int(max(0, cx - half))
+        b = int(max(0, cy - half))
+        c = int(min(w, cx + half))
+        d = int(min(h, cy + half))
+    if c <= a or d <= b:
+        return rgb
+    return rgb[b:d, a:c]
+
+
+def load_face_boxes(boxes_path: str | Path) -> dict[str, list[float] | None]:
+    """Load precomputed MTCNN face boxes ({member: [x1,y1,x2,y2] or None}) from .json/.json.gz/.jsonl."""
+    p = Path(boxes_path)
+    if p.suffix == ".gz":
+        raw = gzip.open(p, "rt", encoding="utf-8").read()
+        data = json.loads(raw)
+        return data.get("boxes", data) if isinstance(data, dict) else {}
+    if p.suffix == ".jsonl":
+        out: dict[str, list[float] | None] = {}
+        with p.open("r", encoding="utf-8") as fh:
+            for line in fh:
+                if not line.strip():
+                    continue
+                row = json.loads(line)
+                out[row["member"]] = row.get("box")
+        return out
+    data = json.loads(p.read_text(encoding="utf-8"))
+    return data.get("boxes", data) if isinstance(data, dict) else {}
+
+
 class SynthASpoofZipDataset:
     """Lazy multi-worker PyTorch-compatible Dataset reading straight from SynthASpoof.zip."""
 
@@ -223,14 +275,25 @@ class SynthASpoofZipDataset:
         transform: Callable[[np.ndarray], Any] | None = None,
         return_metadata: bool = False,
         normalize_minus_one_to_one: bool = True,
+        face_boxes: dict[str, list[float] | None] | None = None,
+        boxes_path: str | Path | None = None,
+        crop_scale: float = 1.3,
+        drop_missing_faces: bool = True,
     ) -> None:
         self.zip_path = str(Path(zip_path))
-        self.records = list(records)
         self.image_size = int(image_size)
         self.transform = transform
         self.return_metadata = return_metadata
         self.normalize_minus_one_to_one = normalize_minus_one_to_one
+        self.crop_scale = float(crop_scale)
         self._zf: zipfile.ZipFile | None = None
+
+        boxes = face_boxes if face_boxes is not None else (load_face_boxes(boxes_path) if boxes_path else None)
+        self.face_boxes = boxes
+        if boxes is not None and drop_missing_faces:
+            self.records = [r for r in records if boxes.get(r.member) is not None]
+        else:
+            self.records = list(records)
 
     def _get_zf(self) -> zipfile.ZipFile:
         if self._zf is None:
@@ -271,6 +334,10 @@ class SynthASpoofZipDataset:
         rec = self.records[idx]
         raw = self._get_zf().read(rec.member)
         rgb = _decode_rgb_bytes(raw)
+        if self.face_boxes is not None:
+            box = self.face_boxes.get(rec.member)
+            if box is not None:
+                rgb = crop_face_square(rgb, box, scale=self.crop_scale)
         img = self.transform(rgb) if self.transform is not None else self._default_to_tensor(rgb)
         if self.return_metadata:
             return img, rec.label, rec.species, rec.identity_id

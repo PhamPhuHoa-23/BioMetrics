@@ -16,8 +16,10 @@ sys.path.insert(0, str(REPO_ROOT))
 from seminar2.data.synthaspoof import (
     SynthASpoofZipDataset,
     compute_species_balanced_weights,
+    crop_face_square,
     index_synthaspoof_zip,
     inspect_archive,
+    load_face_boxes,
     split_by_identity,
 )
 
@@ -104,3 +106,38 @@ def test_dataset_and_inspect_archive_with_pytorch_dataloader(tmp_path: Path):
     assert -1.01 <= float(x.min()) and float(x.max()) <= 1.01
     assert y in (0, 1)
     ds.close()
+
+
+def test_mtcnn_square_crop_1_3x_and_box_cache_filtering(tmp_path: Path):
+    import gzip
+    import json
+
+    torch = pytest.importorskip("torch")
+    # 100x100 image, face box [30, 30, 70, 70] -> side 40, scaled 1.3 => side 52 -> [24:76, 24:76]
+    rgb = np.zeros((100, 100, 3), dtype=np.uint8)
+    rgb[24:76, 24:76] = 200
+    cropped = crop_face_square(rgb, [30.0, 30.0, 70.0, 70.0], scale=1.3)
+    assert cropped.shape == (52, 52, 3)
+    assert int(cropped.min()) == 200
+
+    # Tight scale=1.0 ablation
+    tight = crop_face_square(rgb, [30.0, 30.0, 70.0, 70.0], scale=1.0)
+    assert tight.shape == (40, 40, 3)
+
+    # Box cache (.json.gz) drops missing-face entries cleanly and crops on the fly
+    zp = _make_fake_synthaspoof_zip(tmp_path / "SynthASpoof.zip", n_ids=6)
+    records, _ = index_synthaspoof_zip(zp)
+    boxes = {r.member: ([8.0, 8.0, 40.0, 56.0] if i % 2 == 0 else None) for i, r in enumerate(records)}
+    box_file = tmp_path / "boxes.json.gz"
+    with gzip.open(box_file, "wt", encoding="utf-8") as fh:
+        json.dump({"boxes": boxes}, fh)
+
+    loaded = load_face_boxes(box_file)
+    assert len(loaded) == len(records)
+
+    ds = SynthASpoofZipDataset(zp, records, image_size=256, boxes_path=box_file, crop_scale=1.3, drop_missing_faces=True)
+    assert len(ds) == sum(1 for v in boxes.values() if v is not None)
+    x, _y = ds[0]
+    assert isinstance(x, torch.Tensor) and tuple(x.shape) == (3, 256, 256)
+    ds.close()
+
