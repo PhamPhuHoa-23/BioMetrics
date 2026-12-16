@@ -130,7 +130,8 @@ như Seminar 1. Mỗi người phải trả lời được câu hỏi vấn đá
 | `demo/infer.py` | Demo dòng lệnh thật/giả trên ảnh hoặc webcam |
 | `demo/run_demo.py` | Khởi chạy LiveCheck một lệnh: kiểm gói, tự tải & kiểm SHA-256 checkpoint từ Release, warmup sẵn (`--check`, `--device`) |
 | `demo/web/` | Web demo LiveCheck: `server.py` (FastAPI), `static/` (HTML, CSS, JS), `requirements.txt` |
-| `eval/` | Bộ 5 chỉ số chấm thống nhất (`metrics.py`, `test_metrics.py`): AUC, HTER@dev, TPR@FPR=5%/1%, ISO worst-case APCER/BPCER, chi phí & paired bootstrap |
+| `eval/` | Bộ 5 chỉ số chấm thống nhất (`metrics.py`, `test_metrics.py`) và vẽ đường cong ROC/DET (`plots.py`): AUC, HTER@dev, TPR@FPR=5%/1%, ISO worst-case APCER/BPCER, chi phí & paired bootstrap |
+| `report/` | Báo cáo Seminar 2 bằng LaTeX (cùng template Kaobook B4 với Seminar 1, chuẩn 4-6 trang nội dung) |
 | `local/` | Mã chạy thử cục bộ trên SiW-Mv2 cho các biến thể khối toán tử Fourier (`make_variants.py`, `run_siw_types.py`, `eval_frames.py`, `filter_profile.py`) |
 | `slides/` | Slide Seminar 2 (`seminar2_slides.tex`), kịch bản (`seminar2_script.tex`), `make_numbers.py` sinh `numbers.tex` từ kết quả |
 | `results/smoke_20261111/` | Kết quả smoke tải về từ Kaggle: báo cáo JSON, log từng bước |

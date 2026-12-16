@@ -13,11 +13,16 @@ Kèm thống kê ghép cặp nhiều seed (`paired_bootstrap_ci`) cho khoảng t
 
 ## Cách dùng nhanh
 
-Chạy thử trên file kết quả khác bộ hiện có (6 seed):
+Chạy thử trên file kết quả khác bộ hiện có (6 seed) và xuất biểu đồ đường cong ROC, DET và ROC theo từng loại tấn công (300 DPI PNG):
 
 ```bash
-python seminar2/eval/metrics.py --crossdata seminar2/results/crossdata_allseeds_20261113/crossdata_results.json --threshold 0.5
+python seminar2/eval/metrics.py \
+  --crossdata seminar2/results/crossdata_allseeds_20261113/crossdata_results.json \
+  --threshold 0.5 \
+  --plot-dir tmp/eval_plots
 ```
+
+Các hàm vẽ đồ thị độc lập nằm trong `seminar2/eval/plots.py` (`compute_roc_det_curves`, `plot_roc_curves`, `plot_det_curves`, `plot_crossdata_curves`).
 
 Chạy bộ kiểm thử đơn vị:
 

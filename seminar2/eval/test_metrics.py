@@ -133,3 +133,44 @@ def test_regression_against_real_crossdata_allseeds_json():
         got = summary["per_model"][name]["iso_30107_3"]
         assert abs(got["pooled_apcer"] * 100.0 - ref_at["apcer"]) <= 0.11
         assert abs(got["bpcer"] * 100.0 - ref_at["bpcer"]) <= 0.11
+
+
+def test_roc_and_det_curve_plots_generate_valid_pngs(tmp_path: Path):
+    pytest.importorskip("matplotlib")
+    pytest.importorskip("scipy")
+    from seminar2.eval.plots import (
+        compute_roc_det_curves,
+        plot_crossdata_curves,
+        plot_det_curves,
+        plot_roc_curves,
+    )
+
+    y = [0] * 15 + [1] * 15
+    s_good = np.linspace(0.05, 0.45, 15).tolist() + np.linspace(0.55, 0.95, 15).tolist()
+    s_noisy = np.linspace(0.10, 0.70, 15).tolist() + np.linspace(0.35, 0.90, 15).tolist()
+    c1 = compute_roc_det_curves(y, s_good, score_is_spoof=True)
+    c2 = compute_roc_det_curves(y, s_noisy, score_is_spoof=True)
+    assert math.isclose(c1["auc"], 1.0)
+    assert math.isclose(c1["eer"], 0.0)
+    assert 0.5 < c2["auc"] < 1.0
+
+    roc_png = plot_roc_curves(
+        [{"label": "Model A", **c1}, {"label": "Model B", **c2}],
+        tmp_path / "roc.png",
+    )
+    det_png = plot_det_curves(
+        [{"label": "Model A", **c1}, {"label": "Model B", **c2}],
+        tmp_path / "det.png",
+    )
+    for p in (roc_png, det_png):
+        assert p.exists()
+        raw = p.read_bytes()
+        assert len(raw) > 5000
+        assert raw[:8] == b"\x89PNG\r\n\x1a\n"
+
+    cd_path = REPO_ROOT / "seminar2/results/crossdata_allseeds_20261113/crossdata_results.json"
+    if cd_path.exists():
+        outs = plot_crossdata_curves(cd_path, tmp_path / "crossdata_plots")
+        assert set(outs.keys()) == {"roc_models", "det_models", "roc_per_attack"}
+        for p in outs.values():
+            assert p.exists() and p.stat().st_size > 5000

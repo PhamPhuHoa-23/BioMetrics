@@ -7,11 +7,21 @@ from .metrics import (
     select_dev_threshold,
     tpr_at_fpr_strict,
 )
+from .plots import (
+    compute_roc_det_curves,
+    plot_crossdata_curves,
+    plot_det_curves,
+    plot_roc_curves,
+)
 
 __all__ = [
+    "compute_roc_det_curves",
     "evaluate_predictions",
     "measure_model_cost",
     "paired_bootstrap_ci",
+    "plot_crossdata_curves",
+    "plot_det_curves",
+    "plot_roc_curves",
     "roc_auc_exact",
     "select_dev_threshold",
     "tpr_at_fpr_strict",

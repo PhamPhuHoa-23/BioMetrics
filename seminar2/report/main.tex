@@ -1,0 +1,381 @@
+% Báo cáo Seminar 2: Chuẩn bị thực nghiệm - Môn Sinh trắc học (HCMUS, Nhóm 01).
+% Giữ nguyên template kaobook B4 10pt và tiếng Việt như Seminar 1.
+% Quy định độ dài: 4-6 trang nội dung (không tính trang bìa, tài liệu tham khảo và phụ lục).
+\PassOptionsToPackage{T5}{fontenc}
+\documentclass[
+	b4paper,
+	fontsize=10pt,
+	twoside=false,
+	secnumdepth=2,
+]{kaobook}
+
+\usepackage[english,vietnamese]{babel}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{needspace}
+\usepackage{xcolor}
+\AtBeginDocument{\captionsetup{labelsep=space}}
+
+\DeclareFontFamilySubstitution{T5}{zpllf}{ppl}
+\DeclareFontFamilySubstitution{T5}{fvm}{pcr}
+
+\definecolor{hcmublue}{RGB}{0,51,102}
+\definecolor{ourrow}{HTML}{E4EEF8}
+\definecolor{notebg}{HTML}{F4F6FA}
+\definecolor{warnbg}{HTML}{FFF8E6}
+\definecolor{warnbd}{HTML}{C98A1A}
+
+\newcommand{\tn}[1]{\textit{#1}}
+\newcommand{\code}[1]{{\ttfamily\footnotesize\def\_{\textunderscore\allowbreak}#1}}
+\newcommand{\tcode}[1]{{\ttfamily\scriptsize\def\_{\textunderscore\allowbreak}#1}}
+\newcommand{\fullwidth}{\dimexpr\textwidth+\marginparsep+\marginparwidth\relax}
+\RedeclareSectionCommand[beforeskip=-1.6ex plus -0.4ex minus -0.2ex, afterskip=0.6ex plus 0.2ex]{section}
+\newenvironment{fulltab}{%
+	\par\smallskip\noindent
+	\begin{addmargin}[0pt]{-\dimexpr\marginparwidth+\marginparsep\relax}%
+	\noindent\begin{minipage}{\linewidth}%
+}{%
+	\end{minipage}%
+	\end{addmargin}\par\smallskip%
+}
+\newcommand{\chapternobreak}[2]{%
+	\Needspace{3.2cm}\vspace{0.1cm}%
+	\begingroup\let\clearpage\relax\let\cleardoublepage\relax\let\newpage\relax%
+	\chapter{#1}\label{#2}\endgroup%
+}
+
+\ihead{\small Seminar 2: Chuẩn bị thực nghiệm (Sinh trắc học)}
+\ohead{\small Nhóm 01, HCMUS}
+\cfoot{\pagemark}
+
+\hypersetup{
+	hidelinks,
+	pdftitle={Báo cáo Seminar 2 - Chuẩn bị thực nghiệm - Nhóm 01},
+	pdfauthor={Nhóm 01 - HCMUS},
+	bookmarksnumbered=true,
+}
+
+\title[Seminar 2]{Chuẩn bị thực nghiệm cho phương pháp chống giả mạo khuôn mặt từ góc nhìn đường tắt tần số}
+\author[Nhóm 01]{Nhóm 01}
+\date{TP. Hồ Chí Minh, tháng 12 năm 2026}
+
+\begin{document}
+
+% =========================================================================
+% 1. TRANG BÌA (không tính vào giới hạn 4-6 trang nội dung)
+% =========================================================================
+\frontmatter
+\begin{titlepage}
+	\thispagestyle{empty}
+	\begin{addmargin}[-\dimexpr1in+\hoffset+\oddsidemargin-1.5cm\relax]{-\dimexpr\paperwidth-2in-2\hoffset-2\oddsidemargin-\textwidth+\dimexpr1in+\hoffset+\oddsidemargin-1.5cm\relax\relax}
+	\centering
+	\vspace*{0.4cm}
+
+	{\large\bfseries ĐẠI HỌC QUỐC GIA TP. HỒ CHÍ MINH}\\[0.2cm]
+	{\large\bfseries TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN}\\[0.2cm]
+	{\large\bfseries KHOA CÔNG NGHỆ THÔNG TIN}\\[0.8cm]
+
+	\includegraphics[width=0.35\textwidth]{logo.png}
+
+	\vspace{0.8cm}
+	{\color{hcmublue}\rule{\linewidth}{0.8pt}}\\[0.35cm]
+	{\LARGE\bfseries BÁO CÁO SEMINAR 2}\\[0.25cm]
+	{\Large\bfseries Chuẩn bị thực nghiệm}\\[0.15cm]
+	{\large Môn Sinh trắc học (CSC14112)}\\[0.35cm]
+	{\color{hcmublue}\rule{\linewidth}{0.8pt}}
+
+	\vspace{0.8cm}
+	\begin{tabular}{@{}rp{13.0cm}@{}}
+		\textbf{Nhóm:} & 01\\[0.2cm]
+		\textbf{Chương sách phân công:} & Chapter 20: \textit{Spoof Detection Schemes}, K. A. Nixon, V. Aimale, and R. K. Rowe, trong \textit{Handbook of Biometrics} (Springer, 2008)\\[0.2cm]
+		\textbf{Bài báo tái lập:} & J. Cao and C. Ma, ``Towards generalized face anti-spoofing from a frequency shortcut view,'' \textit{Proc. IEEE/CVF WACV}, 2025, pp. 1005--1015.\\
+		& DOI: \url{https://doi.org/10.1109/WACV61041.2025.00107}\\[0.2cm]
+		\textbf{Mã nguồn bài báo:} & \url{https://github.com/VISION-SJTU/UniDefense} (commit \texttt{6213c4e})\\[0.2cm]
+		\textbf{Kho GitHub của nhóm:} & \url{https://github.com/PhamPhuHoa-23/BioMetrics}
+	\end{tabular}
+
+	\vfill
+	\textbf{Thành viên nhóm}\\[0.2cm]
+	\begin{tabular}{@{}rlll@{}}
+		1. & Phạm Phú Hòa (Trưởng nhóm) & MSSV: 23122030 & GitHub: \texttt{PhamPhuHoa-23}\\
+		2. & Huỳnh Trung Kiệt & MSSV: 23122039 & GitHub: \texttt{trungkiet2005}\\
+		3. & Đào Sỹ Duy Minh & MSSV: 23122041 & GitHub: \texttt{technoob05}\\
+		4. & Trần Chí Nguyên & MSSV: 23122044 & GitHub: \texttt{chisngyen}\\
+		5. & Nguyễn Lâm Phú Quý & MSSV: 23122048 & GitHub: \texttt{NLPQuy}
+	\end{tabular}
+
+	\vfill
+	{\large TP. Hồ Chí Minh, tháng 12 năm 2026}
+	\end{addmargin}
+\end{titlepage}
+
+% =========================================================================
+% PHẦN NỘI DUNG CHÍNH (Bắt buộc 4-6 trang nội dung)
+% =========================================================================
+\mainmatter
+\setchapterstyle{kao}
+
+% -------------------------------------------------------------------------
+% CHƯƠNG 1: THIẾT LẬP THỰC NGHIỆM
+% -------------------------------------------------------------------------
+\chapter{Thiết lập thực nghiệm}
+\label{ch:setup}
+
+\section{Tóm tắt phương pháp của bài báo}
+\label{sec:summary}
+
+Cao và Ma \cite{cao2025} giải bài toán tổng quát hóa miền cho chống giả mạo khuôn mặt (\tn{face anti-spoofing}, FAS): huấn luyện bộ phân loại nhị phân trên nhiều miền nguồn để phát hiện vật giả (ảnh in, video phát lại, mặt nạ) trên miền đích chưa từng gặp mà không cần nhãn miền. Bài báo lập luận rằng mạng học sâu thường học \emph{đường tắt tần số} (\tn{frequency shortcut}): chỉ dựa vào một dải tần hẹp (4\% đến 26\% số tần số ở các phương pháp trước) để đạt AUC cao trên miền nguồn nhưng suy giảm mạnh khi đổi cảm biến hoặc điều kiện chụp. Để khắc phục, phương pháp \textbf{FSL} gắn thêm ba thành phần vào mạng cơ sở dùng ba tầng đầu của ResNet-18 \cite{he2016}: (1) \emph{bộ tự mã hóa nhận biết tần số} tái tạo ảnh xám đầu vào và tối ưu hàm mất mát trên phổ biến đổi Fourier theo mảnh ảnh $16\times16$ kèm mất mát bộ ba lề mềm (\tn{soft-margin triplet}) để bảo toàn thông tin đa tần số; (2) \emph{che tần số động} (\tn{Dynamic Frequency Masking}, DFM) chỉ bật lúc huấn luyện, chọn ngẫu nhiên $K$ mặt nạ dải tần, đánh giá mất mát phân loại từng mặt nạ và che đúng dải gây tăng mất mát lớn nhất nhằm buộc mô hình khai thác các dải tần còn lại; và (3) \emph{điều biến ức chế phong cách} (\tn{Style Inhibited Modulation}, SIM) so sánh đặc trưng phổ của nhánh mã hóa (ảnh màu) và nhánh giải mã (ảnh xám) để giảm trọng số các kênh mang nhiều đặc trưng màu sắc/phong cách miền. Trên giao thức OCIM \cite{shao2019}, tác giả báo cáo HTER trung bình 7,40\% và AUC 97,86\%.
+
+\section{Phạm vi tái lập và cách thực hiện}
+\label{sec:scope}
+
+\textbf{Phạm vi đã chọn: cốt lõi kết hợp mở rộng kiểm chứng.} Bài báo đánh giá trên ba giao thức (OCIM bốn chiều, HQ-WMCA đa kênh và giao thức tổng hợp khác kiểu tấn công). Do các bộ dữ liệu gốc của OCIM và HQ-WMCA yêu cầu giảng viên ký thỏa thuận sử dụng và thời gian cấp quyền kéo dài nhiều tuần, nhóm chọn phạm vi \textbf{cốt lõi}: tái lập đầy đủ nhánh so sánh trung tâm giữa FSL và mạng cơ sở ResNet-18 trên dữ liệu mở quy mô lớn có đủ cả ảnh in lẫn phát lại màn hình (\texttt{SynthASpoof}) kèm kiểm thử khác bộ dữ liệu trên ảnh thật (\texttt{NUAA} và \texttt{Unidata/Axon}), đồng thời giữ sẵn kịch bản tái lập đầy đủ 4 chiều OCIM ngay khi nhận được dữ liệu có chữ ký giảng viên.
+
+\textbf{Cách thực hiện song song hai nhánh.} Nhóm vừa (a) \emph{chạy mã nguồn chính thức} \texttt{VISION-SJTU/UniDefense} \cite{unidefense} sau khi áp dụng đúng 4 bản vá tương thích tối thiểu (để có mốc đối chiếu trung thực với tác giả), vừa (b) \emph{tự cài đặt phần cốt lõi cải tiến} (tối ưu nhánh suy luận cắt bỏ hai khối giải mã thừa, mở rộng vùng phủ mặt nạ tần số DFM và thử nghiệm khối lọc phổ toàn cục gọn nhẹ thay cho \code{ResBlock2} theo đề xuất ở Seminar 1). Toàn bộ phần mã nhóm tự viết được tách rõ khỏi submodule \code{docs/UniDefense} trong kho GitHub.
+
+\section{Bộ dữ liệu và giao thức đánh giá sinh trắc}
+\label{sec:datasets}
+
+\marginnote{\footnotesize\textbf{Nguyên tắc không rò rỉ.} Tập huấn luyện và tập kiểm thử tuyệt đối không trùng đối tượng/danh tính. Ngưỡng quyết định chỉ chọn trên tập phát triển (\code{dev}) rồi áp cố định lên tập kiểm thử, khắc phục lỗi chọn ngưỡng EER trên tập đích của mã gốc.}
+Mọi bộ dữ liệu nhóm sử dụng đều có nguồn gốc học thuật công khai, tuân thủ đúng giấy phép nghiên cứu và tuyệt đối không đẩy ảnh sinh trắc lên GitHub. Trong buổi trao đổi tiến độ ngày 16/12/2026, giảng viên hướng dẫn đã xác nhận hai phương án song song: nộp đơn xin giảng viên ký thỏa thuận sử dụng các bộ OCIM vào buổi học trực tiếp ngày 22/12/2026, đồng thời được phép dùng bộ dữ liệu mở thay thế đúng giao thức để bảo đảm tiến độ đồ án. Bảng~\ref{tab:datasets} tổng hợp các bộ dữ liệu và cách chia tập không trùng đối tượng.
+
+\begin{fulltab}
+\captionof{table}{Tổng hợp các bộ dữ liệu, giấy phép, quy mô và giao thức đánh giá không trùng đối tượng.}
+\label{tab:datasets}
+\scriptsize\renewcommand{\arraystretch}{0.92}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{2.9cm}X@{}}
+\toprule
+\textbf{Bộ dữ liệu} & \textbf{Nguồn và giấy phép} & \textbf{Quy mô} & \textbf{Loại tấn công} & \textbf{Giao thức chia tập và vai trò} \\
+\midrule
+\textbf{OCIM} (OULU-NPU, CASIA-MFSD, Replay-Attack, MSU-MFSD) \cite{shao2019} & Yêu cầu thỏa thuận nghiên cứu có chữ ký giảng viên (đang chờ ký 22/12) & 4 bộ chuẩn (O: 55 người; C: 50 người; I: 50 người; M: 35 người) & Ảnh in, ảnh cắt, phát lại màn hình (laptop, điện thoại, máy tính bảng) & Giao thức bỏ một miền làm đích (3 nguồn $\to$ 1 đích); chuẩn bị LMDB cắt mặt MTCNN phóng $1{,}3\times$ bằng \tcode{prepare\_ocim.py}. \\
+\addlinespace[2pt]
+\textbf{SynthASpoof} \cite{fang2023synthaspoof} & Nguồn mở học thuật, giấy phép CC BY-NC-SA 4.0 (khuôn mặt tổng hợp) & 103.797 ảnh PNG sạch; 25.000 danh tính tổng hợp (ID) & Ảnh in (3.800), phát lại Webcam (25.000), Samsung (24.999), iPad (24.998) & Chia \tcode{train/dev} theo ID không chồng lấn (88.224 / 15.573 ảnh, 0 trùng ID) qua \tcode{synthaspoof.py}; đóng vai trò tập huấn luyện đa tấn công chính khi chưa có OCIM. \\
+\addlinespace[2pt]
+\textbf{NUAA Photograph Imposter} \cite{tan2010} & Đại học Nam Kinh, nghiên cứu phi thương mại (không phát tán link) & 12.614 ảnh; 15 đối tượng thật & Ảnh in trên giấy ảnh và giấy thường & Chia theo danh sách chuẩn không trùng người (\tcode{train}: 9 người, \tcode{test}: 6 người); dùng cho đánh giá độ ổn định 8 seed và kiểm thử chéo. \\
+\addlinespace[2pt]
+\textbf{Unidata và Axon Labs} & Mẫu công khai phi thương mại trên Kaggle & 137 ảnh (75 người thật, 62 vật giả) & Ảnh in A4, màn hình phát lại, ma-nơ-canh 3D & Chỉ dùng làm tập kiểm thử khác bộ dữ liệu (\tn{cross-dataset}) để đo tách riêng từng loại vật giả theo ISO/IEC 30107-3. \\
+\bottomrule
+\end{tabularx}
+\end{fulltab}
+
+Trong bài toán chống giả mạo khuôn mặt (tác vụ phân loại xác thực độ sống 1:1), các mẫu người sống (\tn{bona fide}, nhãn 0) tương ứng lớp \tn{genuine} và các mẫu tấn công trình diễn (\tn{presentation attack}, nhãn 1) tương ứng lớp \tn{impostor}. Trên \texttt{SynthASpoof}, một danh tính tổng hợp có thể xuất hiện đồng thời trong \code{BonaFide} và nhiều nhánh tấn công \code{PAs/*}; bộ nạp \code{seminar2/data/synthaspoof.py} của nhóm phân nhóm chặt theo mã danh tính trước khi tách \code{train/dev} (tỷ lệ 85\%/15\%), bảo đảm 0 trùng lặp danh tính giữa hai tập và lấy mẫu cân bằng 50/50 giữa người thật và các loại vật giả trong mỗi lô huấn luyện.
+
+\section{Độ đo sinh trắc, baseline, môi trường và thay đổi so với bài báo}
+\label{sec:metrics-env}
+
+\textbf{Bộ 5 độ đo sinh trắc thống nhất (\code{seminar2/eval/}).} Để khắc phục ba lỗ hổng của bộ đánh giá gốc (chọn ngưỡng trên tập kiểm thử, chọn checkpoint trên tập kiểm thử, và chỉ báo lỗi gộp chung), nhóm chuẩn hóa 5 nhóm chỉ số theo chuẩn ISO/IEC 19795-1 \cite{iso19795} và ISO/IEC 30107-3 \cite{iso30107}:
+\begin{enumerate}\setlength\itemsep{1pt}\setlength\topsep{2pt}
+	\item \textbf{AUC (gộp và theo từng loại tấn công):} đo năng lực tách lớp không phụ thuộc ngưỡng, dùng công thức Mann-Whitney U chính xác xử lý đúng các điểm hòa.
+	\item \textbf{HTER tại ngưỡng chọn trên tập \code{dev}:} ngưỡng quyết định được cố định tại điểm EER của tập \code{dev} (xử lý an toàn không sinh \code{NaN} khi tách hoàn hảo) rồi áp lên tập kiểm thử; HTER tại test-EER được tách riêng và dán nhãn chỉ dùng khi đối chiếu ngang Bảng 1 của bài báo.
+	\item \textbf{Điểm vận hành \tn{TAR@FAR} tại FAR = 5\% và 1\%:} phản ánh trực tiếp bài toán mở khóa thiết bị thực tế với ràng buộc chặt $\mathrm{FAR} \le \text{mức cho phép}$, kèm tỷ lệ bắt giả tại $\mathrm{BPCER} \le 5\%, 1\%$.
+	\item \textbf{Đường cong ROC/DET và ISO/IEC 30107-3:} vẽ trực tiếp đường ROC và đường DET trên thang phân vị chuẩn (\code{seminar2/eval/plots.py}), đồng thời tính \code{APCER} riêng cho từng loại vật giả, báo cáo \code{worst-case APCER} (giá trị lớn nhất), \code{BPCER} và $\mathrm{ISO\ ACER} = (\text{worst-case APCER} + \mathrm{BPCER})/2$. Cách đo này hiện thực trực tiếp cảnh báo của Chương 20 \cite{nixon2008} rằng ROC gộp có thể che khuất hoàn toàn lỗi ở một vật liệu giả cụ thể.
+	\item \textbf{Chi phí mô hình và kiểm định nhiều seed:} đo tham số (triệu), GFLOPs và độ trễ trung vị (ms/ảnh) trên CPU/GPU; so sánh hai phương pháp cùng tập seed bằng khoảng tin cậy \tn{paired bootstrap} 95\%.
+\end{enumerate}
+
+\textbf{Baseline công bằng.} Nhóm cài đặt \code{ResNet-18} huấn luyện trực tiếp bằng \tn{cross-entropy} (\code{seminar2/baseline/erm\_resnet18.py}), sử dụng chính xác cùng dữ liệu đầu vào, phép tăng cường ảnh, bộ tối ưu AdamW ($\mathrm{lr}=10^{-4}$, $\mathrm{weight\_decay}=5\times10^{-5}$, \code{amsgrad=True}), số bước huấn luyện và bộ đánh giá 5 chỉ số như FSL. Việc giữ công bằng bộ tối ưu là bắt buộc vì thử nghiệm sớm của nhóm trên NUAA cho thấy chênh lệch giữa FSL và baseline từng bị phóng đại chủ yếu do khác cấu hình tối ưu.
+
+\textbf{Môi trường chạy và cố định \tn{random seed}.} \marginnote{\footnotesize\textbf{Đồng bộ 2 điểm seed.} Mã gốc đặt \tcode{seed=2022} ở \tcode{AbstractDataset} (khởi tạo mô hình) rồi ghi đè \tcode{fixed\_randomness(42)} ở \tcode{AbstractEngine} (lấy mẫu, DFM). Script nhóm đồng bộ cả hai theo \tcode{-{-}seed} với bộ 3 seed \tcode{2022..2024} (NUAA: 8 seed \tcode{2022..2029}).}Huấn luyện chạy trên Kaggle GPU Tesla T4 (16 GB VRAM) và CPU 4 nhân (Python 3.12, PyTorch 2.11, CUDA 13, \code{timm 0.9.16}, \code{albumentations 1.4.2}, \code{lmdb 1.4.1}, \code{facenet-pytorch} cài với \code{-{-}no-deps} cho MTCNN); mọi gói được khóa tại \code{requirements.txt}.
+
+\textbf{Các thay đổi so với bài báo và lý do.} (1) Áp dụng 4 bản vá tương thích tối thiểu trong \code{apply\_compat.py} (Chương~\ref{ch:code}) để mã gốc chạy được trên PyTorch hiện đại và ổ đĩa chỉ đọc Kaggle. (2) Bổ sung nhánh dữ liệu mở \texttt{SynthASpoof}, \texttt{NUAA} và \texttt{Unidata-Axon} đã được giảng viên phê duyệt trong lúc chờ ký thỏa thuận OCIM; dùng bộ nạp \code{ZIP\_STORED} không cần giải nén kèm hộp mặt MTCNN phóng $1{,}3\times$ để khớp tiền xử lý bài báo. (3) Khảo sát song song cấu hình mã nguồn (\code{mc\_steps=3}) và phụ lục bài báo ($K=4$). (4) Bổ sung đánh giá ngưỡng cố định từ tập \code{dev} và \code{worst-case APCER}.
+
+\section{Phản hồi góp ý của TA ở Seminar 1}
+\label{sec:s1-feedback}
+
+\begin{fulltab}
+\noindent\fcolorbox{warnbd}{warnbg}{%
+\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\footnotesize
+\textbf{Ghi chú cập nhật trước hạn nộp 31/12/2026:} Vì bài nộp Seminar 1 trên Moodle thuộc tài khoản trưởng nhóm (Phạm Phú Hòa, MSSV 23122030), các thành viên khác không truy cập được hộp bình luận chấm điểm của TA. Trưởng nhóm đang đối chiếu toàn bộ nhận xét của TA trên Moodle để hoàn thiện bảng phản hồi bên dưới trước khi xuất bản PDF chính thức.
+}}\par\smallskip
+\captionof{table}{Khung theo dõi và phản hồi góp ý của TA từ Seminar 1 (cập nhật nguyên văn trước 31/12/2026).}
+\label{tab:ta-feedback}
+\footnotesize\renewcommand{\arraystretch}{0.94}
+\begin{tabularx}{\linewidth}{@{}p{0.8cm}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{6.2cm}X@{}}
+\toprule
+\textbf{STT} & \textbf{Góp ý của TA (Seminar 1)} & \textbf{Cách nhóm đã chỉnh sửa / phản hồi} & \textbf{Vị trí trong Seminar 2} \\
+\midrule
+1 & \textit{[Trưởng nhóm điền nguyên văn góp ý từ Moodle Seminar 1]} & \textit{[Ghi rõ phần đã bổ sung/điều chỉnh tương ứng]} & Chương 1 / Chương 3 \\
+2 & Chuẩn hóa đánh giá tách theo từng loại vật giả (liên hệ Chương 20 và ISO/IEC 30107-3) & Đã hoàn thiện mô-đun \tcode{seminar2/eval/metrics.py} và \tcode{plots.py} tính đủ \tcode{worst-case APCER}, ROC/DET và tách từng loại vật giả & Mục~\ref{sec:metrics-env} và kho mã \\
+\bottomrule
+\end{tabularx}
+\end{fulltab}
+
+% -------------------------------------------------------------------------
+% CHƯƠNG 2: ĐỌC HIỂU MÃ NGUỒN GỐC
+% -------------------------------------------------------------------------
+\chapternobreak{Đọc hiểu mã nguồn gốc}{ch:code}
+
+Nhóm cố định mã nguồn chính thức \texttt{VISION-SJTU/UniDefense} \cite{unidefense} ở commit \code{6213c4e} thông qua git submodule \code{docs/UniDefense}. Kho mã này đồng thời chứa hai phương pháp khác nhau của nhóm tác giả (UniDefense và FSL); việc đọc sâu từng tệp nguồn cho phép ánh xạ chính xác các công thức trong bài báo \cite{cao2025} và phát hiện nhiều chi tiết cài đặt không được nêu trong bài.
+
+\section{Bảng đối chiếu thành phần mã nguồn với bài báo}
+\label{sec:code-map}
+
+Bảng~\ref{tab:code-mapping} đối chiếu trực tiếp từng tệp, lớp và hàm trong \code{docs/UniDefense} với công thức và thành phần kiến trúc mô tả trong bài báo và phụ lục \cite{cao2025,cao2025supp}.
+
+\begin{fulltab}
+\captionof{table}{Đối chiếu các thành phần chính trong mã nguồn \texttt{docs/UniDefense} (commit \texttt{6213c4e}) với bài báo Cao \& Ma (WACV 2025).}
+\label{tab:code-mapping}
+\scriptsize\renewcommand{\arraystretch}{0.88}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{3.2cm}X@{}}
+\toprule
+\textbf{Thành phần} & \textbf{Tệp và lớp / hàm trong mã gốc} & \textbf{Mục / Công thức bài báo} & \textbf{Hoạt động thực tế trong mã nguồn} \\
+\midrule
+Tiền xử lý và nạp dữ liệu OCIM & \tcode{dataset/abstract\_dataset.py}: \tcode{AbstractDataset.load\_item}, \tcode{\_add\_face\_margin}, \tcode{\_resample}; \tcode{dataset/ocim.py}: \tcode{OCIMSubDataset}, \tcode{OCIMDataset}; \tcode{config\_template/ocim/data\_m.yml} & Mục 4.1 \& Phụ lục (cắt mặt MTCNN $1{,}3\times$, đổi cỡ $256\times256$, chuẩn hóa $[-1,1]$) & Đọc ảnh từ LMDB theo từng cặp (miền $\times$ lớp thật/giả), mỗi lô lấy 10 ảnh/nhánh ($3\times2\times10=60$ ảnh/bước). Áp \tcode{RandomResizedCrop(scale=[0.2,1.0])} nội suy bậc 3 và \tcode{HorizontalFlip(0.5)}. Cấu hình đặt \tcode{crop: nocrop}, giả định ảnh LMDB đã được cắt mặt trước. \\
+\addlinespace[1.5pt]
+Bộ mã hóa đặc trưng ($\boldsymbol{F}$, $\boldsymbol{E}_{\mathrm{enc}}$) & \tcode{model/modules.py}: \tcode{ResExtractor}, \tcode{CustomInstanceNorm}; \tcode{model/fsl.py}: \tcode{FSL.extractor} & Mục 3.2 (ba tầng đầu của ResNet-18, nạp trọng số ImageNet) & Gồm \tcode{conv1} đến \tcode{layer3} của \tcode{timm} ResNet-18, trả về đồng thời \tcode{ext\_feat2} ($\boldsymbol{E}_{\mathrm{enc}}$, 128 kênh) và \tcode{ext\_feat3} ($\boldsymbol{F}$, $256\times16\times16$). Khi nạp trọng số \tcode{pretrained}, lọc bỏ \tcode{running\_mean}/\tcode{running\_var}. \\
+\addlinespace[1.5pt]
+Bộ tự mã hóa nhận biết tần số ($\mathcal{L}_{\mathrm{FR}}$) & \tcode{model/fsl.py}: \tcode{FSL.dec\_block1..3}, \tcode{FSL.patchify}, \tcode{FSL.forward} (dòng 284--325) & Mục 3.2, Công thức tái tạo tần số mảnh $P\times P$ ($P=16$) & Ba khối giải mã (\tcode{Conv2d}--\tcode{InstanceNorm2d}--\tcode{ConvTranspose2d}--\tcode{Conv2d}, khối 3 kết bằng \tcode{Tanh}) tái tạo ảnh xám $\hat{\boldsymbol{X}}$. Tách mảnh $16\times16$, biến đổi \tcode{fft2(norm="ortho")}, tính hiệu $\ell_1$ trên phần thực + ảo và nhân $(1+\boldsymbol{W})$. \\
+\addlinespace[1.5pt]
+Mất mát bộ ba lề mềm ($\mathcal{L}_{\mathrm{ST}}$) & \tcode{loss/triplet\_loss.py}: \tcode{OriginalTripletLoss}, \tcode{original\_triplet\_mining}, \tcode{euclidean\_dist} & Mục 3.2, Công thức mất mát $\mathcal{L}_{\mathrm{ST}}$ & Tính khoảng cách Euclid trên đặc trưng trung bình không gian \tcode{ext\_feat3.mean([-2,-1])} (không chuẩn hóa $\ell_2$), lấy tổng khoảng cách cùng lớp và khác lớp rồi đưa vào \tcode{nn.SoftMarginLoss()}. \\
+\addlinespace[1.5pt]
+Che tần số động (DFM) & \tcode{model/modules.py}: \tcode{generate\_disc}; \tcode{model/fsl.py}: \tcode{FSL.discs}, \tcode{FSL.mc\_mask}, \tcode{FSL.forward} (dòng 327--335) & Mục 3.3, Hình 4 (chọn $K$ mặt nạ dải tần, che mặt nạ gây mất mát cao nhất) & Khởi tạo sẵn 8 mặt nạ theo khoảng cách $\ell_1 \in \{1,\dots,8\}$ trên lưới $16\times16$. Khi huấn luyện (với xác suất $0{,}5$), chọn ngẫu nhiên \tcode{mc\_steps=3} mặt nạ, chạy nhánh sau ở chế độ \tcode{eval()} không lưu đạo hàm, chọn \tcode{argmax} mất mát cross-entropy riêng từng mẫu rồi nhân phổ bằng \tcode{fftshift}/\tcode{ifft2}. \\
+\addlinespace[1.5pt]
+Điều biến ức chế phong cách (SIM) & \tcode{model/modules.py}: \tcode{RFFT2}, \tcode{IRFFT2}; \tcode{model/fsl.py}: \tcode{FSL.theta}, \tcode{FSL.phi}, \tcode{FSL.attention\_corr}, \tcode{FSL.attention\_head} & Mục 3.4, Công thức tính $\boldsymbol{r}$, $\tilde{\boldsymbol{r}}$ và $\boldsymbol{F}''$ & Nội suy \tcode{ext\_feat2} và \tcode{dec\_feat1} về $16\times16$ (có \tcode{detach()}), chiếu qua tích chập $1\times1$ (\tcode{theta}, \tcode{phi}), đổi sang phổ thực \tcode{RFFT2} (512 kênh thực+ảo), tính sai khác trung bình, chuẩn hóa \tcode{softmax} chia cho cực đại toàn lô, lấy $1 - \text{style\_resi}$, nhân phổ và cộng dư $\boldsymbol{F}' + \alpha\cdot\mathrm{IRFFT2}(\cdot)$. \\
+\addlinespace[1.5pt]
+Bộ phân loại và vòng huấn luyện & \tcode{model/fsl.py}: \tcode{ResBlock1}, \tcode{ResBlock2}, \tcode{FSL.bottleneck}, \tcode{Classifier}; \tcode{engine/abstract\_engine.py}: \tcode{train\_fsl\_model}; \tcode{config\_template/ocim/model\_fsl.yml} & Mục 3.5 ($\mathcal{L}_{\mathrm{Total}} = \mathcal{L}_{\mathrm{CE}} + \lambda_1\mathcal{L}_{\mathrm{FR}} + \lambda_2\mathcal{L}_{\mathrm{ST}}$) & Hai khối dư 512 kênh + trung bình toàn cục + \tcode{BatchNorm1d(512)} + \tcode{Dropout(0.5)} + lớp tuyến tính 2 lớp. Hàm \tcode{train\_fsl\_model} cộng $\mathcal{L}_{\mathrm{CE}} + 0{,}1\mathcal{L}_{\mathrm{ST}} + 1{,}0\mathcal{L}_{\mathrm{FR}}^{\mathrm{real}} + 1{,}0\mathcal{L}_{\mathrm{FR}}^{\mathrm{fake}}$, tối ưu bằng AdamW ($\mathrm{lr}=10^{-4}$, \tcode{amsgrad=True}) trong 8.000 bước. \\
+\addlinespace[1.5pt]
+Hàm tính điểm và đánh giá & \tcode{engine/ocim\_engine.py}: \tcode{validate}, \tcode{test}; \tcode{utils/statistic.py}: \tcode{cal\_metrics}, \tcode{get\_tpr\_at\_fpr} & Mục 4.1 (tính HTER, AUC, TPR@FPR=5\% mức video) & Lấy xác suất lớp thật \tcode{softmax(cls\_out)[:, 0]}, trung bình theo từng thư mục video (\tcode{test\_fpv=10} khung/video), rồi gọi \tcode{cal\_metrics(..., threshold="auto")} nội suy điểm EER bằng \tcode{brentq} trên tập đích. \\
+\bottomrule
+\end{tabularx}
+\end{fulltab}
+
+\section{Chi tiết cài đặt bài báo không nêu, lỗi bản phát hành và lý do thiết kế}
+\label{sec:undisclosed}
+
+Quá trình kiểm toán mã nguồn và chạy kiểm chứng từng bước trên Kaggle GPU T4 (báo cáo thực nghiệm tại \code{seminar2/results/smoke\_20261111/}) cho thấy hai nhóm phát hiện quan trọng ảnh hưởng trực tiếp tới khả năng tái lập:
+
+\textbf{1. Bốn lỗi khiến mã gốc không chạy được như phát hành (\code{apply\_compat.py}):}
+\begin{itemize}\setlength\itemsep{1pt}\setlength\topsep{2pt}
+	\item \emph{Định tuyến sai hàm huấn luyện (lỗi logic bản phát hành):} hàm \code{OCIMEngine.train} (dòng 267) luôn gọi \code{train\_unidefense\_model}, hàm này đòi khóa \code{factorization} vốn không có ở FSL và không truyền \code{sum\_real}, \code{sum\_fake} gây lỗi \code{TypeError}, trong khi hàm đúng \code{train\_fsl\_model} đã viết sẵn ở \code{abstract\_engine.py} (dòng 383) nhưng không được gọi.
+	\item \emph{Ba lỗi tương thích môi trường mới:} \code{iterator.next()} (dòng 241 của \code{ocim\_engine.py}) đổi thành \code{next()}; \code{main.py} đọc rank từ biến môi trường \code{LOCAL\_RANK} cho \code{torchrun}; hai lệnh \code{lmdb.open} trong \code{abstract\_dataset.py} bổ sung \code{lock=False} để đọc ổ dataset chỉ đọc trên Kaggle.
+\end{itemize}
+
+\textbf{2. Các chi tiết cài đặt ẩn trong mã nguồn và cơ sở thiết kế:}
+\begin{enumerate}\setlength\itemsep{1pt}\setlength\topsep{2pt}
+	\item \textbf{Vùng phủ và xác suất kích hoạt DFM:} Bài báo (phụ lục) ghi $K=4$, nhưng cấu hình phát hành \code{model\_fsl.yml} đặt \code{mc\_steps=3}, và dòng 327 của \code{fsl.py} chỉ bật DFM với xác suất $0{,}5$ mỗi bước (giữ cân bằng giữa học trên phổ nguyên vẹn và phổ bị che, đồng thời giảm một nửa chi phí 3 lượt chạy giả lập). Quan trọng hơn, 8 mặt nạ hình thoi \code{generate\_disc(16, 1..8)} trên phổ $16\times16$ chỉ phủ đúng \textbf{142/256 ô tần số} (55,5\%): giữ nguyên tâm DC $(8,8)$ (tránh phá vỡ độ sáng trung bình) nhưng vô tình bỏ sót toàn bộ 113 ô góc tần số cao ($\ell_1 \ge 9$). Việc chuyển \code{self.eval()} bên trong \code{mc\_mask} có cơ sở hợp lý: tránh làm lệch thống kê trung bình/phương sai chạy của \code{BatchNorm} và loại nhiễu ngẫu nhiên từ \code{Dropout} khi so sánh mất mát giữa các mặt nạ ứng viên.
+	\item \textbf{Khởi động mềm SIM, tách kênh thực/ảo và chuẩn hóa theo lô:} \code{attention\_head} nhân nhánh điều biến với hệ số cosine $\alpha(t) = \frac{1 - \cos(\pi t / 500)}{2} + 10^{-3}$ trong 500 bước đầu để tránh làm nhiễu đặc trưng khi bộ giải mã chưa hội tụ; \code{ext\_feat2} và \code{dec\_feat1} được gọi \code{detach()} để nhánh SIM không kéo ngược đạo hàm phá vỡ nhiệm vụ tái tạo ảnh xám. Tuy nhiên, do \code{RFFT2} ghép phần thực và ảo thành 512 kênh, SIM gán hai trọng số khác nhau cho phần thực và phần ảo của cùng một kênh phổ (làm thay đổi cả pha thay vì chỉ giảm biên độ), và phép chia \code{style\_resi / style\_resi.max()} lấy cực đại trên toàn lô nên giá trị suy luận có thể lệch nhẹ giữa kích thước lô 1 ảnh (demo) và 96 ảnh (test).
+	\item \textbf{Công thức mất mát thực tế và nhánh giải mã chạy thừa khi suy luận:} Trong \code{forward}, mất mát tần số tính theo dạng $(1+\boldsymbol{W})\cdot(|\Delta\mathrm{Re}| + |\Delta\mathrm{Im}|)$ với $\boldsymbol{W}$ được chuẩn hóa $[0,1]$ và ngắt đạo hàm (ổn định hơn tích thuần túy $\boldsymbol{W}\cdot\mathcal{L}$ ở Công thức bài báo), sau đó \code{train\_fsl\_model} cộng riêng trung bình của nửa lô thật và nửa lô giả (tương đương hệ số hiệu dụng $2\lambda_1$ trên lô cân bằng). Ngoài ra, cả ba khối \code{dec\_block1..3} đều chạy ở chế độ suy luận dù SIM chỉ cần \code{dec\_feat1}; nhóm đã đo độc lập trên Kaggle T4 (\code{analysis/fsl\_cost.py}) thấy cắt \code{dec\_block2..3} lúc suy luận giảm chi phí từ \textbf{6,42 xuống 5,35 GFLOPs} (-16,7\%) với sai lệch logit bằng 0. Một chi tiết phụ khác: dòng 94 truyền nhầm \code{mid\_depth=256} vào vị trí tham số \code{bias} của \code{ResBlock2} (vô tình bật bias ở khối cuối), và \code{autocast(enabled=False)} giữ toàn bộ tính toán ở FP32 nhằm tránh sai số tràn số khi biến đổi FFT.
+	\item \textbf{Rò rỉ ngưỡng và chọn checkpoint trên tập đích:} Tệp \code{data\_m.yml} gán \code{dev\_dataset} trùng \code{test\_dataset}, còn \code{OCIMEngine.validate} chọn \code{best\_model.bin} theo cực đại $\mathrm{AUC} - \mathrm{HTER}$ và gọi \code{cal\_metrics(..., threshold="auto")} chọn ngưỡng tại điểm EER của chính tập kiểm thử. Ngoài tính lạc quan so với thực tế, hàm \code{brentq} trả về ngưỡng \code{NaN} khi hai lớp tách hoàn hảo ($\mathrm{EER}=0$). Đây là lý do trực tiếp nhóm xây dựng bộ đánh giá riêng trong \code{seminar2/eval/metrics.py}.
+\end{enumerate}
+
+% -------------------------------------------------------------------------
+% CHƯƠNG 3: KẾ HOẠCH ĐẾN CUỐI KỲ
+% -------------------------------------------------------------------------
+\chapternobreak{Kế hoạch đến đồ án cuối kỳ}{ch:plan}
+
+\section{Hạn chế kiểm chứng được và hướng cải tiến đề xuất}
+\label{sec:limits-improve}
+
+Phát triển trực tiếp từ các phân tích ở Chương 4 và Chương 5 của Seminar 1 cùng kết quả kiểm toán mã nguồn ở Chương~\ref{ch:code}, nhóm xác định ba hạn chế có thể kiểm chứng định lượng bằng thí nghiệm và gắn hướng cải tiến trực tiếp vào hạn chế kỹ thuật cốt lõi:
+
+\begin{enumerate}\setlength\itemsep{2pt}\setlength\topsep{2pt}
+	\item \textbf{Hạn chế 1 (Bất nhất giữa tiền xử lý miền tần số và bộ phân loại không gian nặng nề):} Dù FSL dùng phổ cho DFM và SIM, phần trích đặc trưng quyết định cuối cùng vẫn là hai khối tích chập $3\times3$ (\code{ResBlock2} chiếm 4,7 triệu trong tổng số 12,0 triệu tham số), đồng thời nhánh giải mã chạy thừa \code{dec\_block2..3} khi suy luận (tốn thêm 1,07 GFLOPs). \emph{Kiểm chứng:} đo tham số, GFLOPs, độ trễ CPU/GPU và độ chính xác khi cắt nhánh giải mã thừa và khi thay \code{ResBlock2} bằng khối lọc phổ toàn cục gọn nhẹ.
+	\item \textbf{Hạn chế 2 (DFM bỏ sót vùng tần số cao góc ngoài và giao thức gốc chọn ngưỡng lạc quan):} 8 mặt nạ \code{generate\_disc(16, 1..8)} bỏ qua 113 ô tần số cao ở góc phổ ($44{,}1\%$ không gian phổ không DC), nơi nhiều dấu vết vân Moiré xuất hiện; bên cạnh đó việc dùng ngưỡng test-EER và ROC gộp che lấp sự sụp đổ ở từng loại vật giả. \emph{Kiểm chứng:} (a) nghiên cứu cắt bỏ mở rộng mặt nạ che phủ đủ toàn lưới phổ (giữ nguyên DC) kết hợp khảo sát $K=3$ so với $K=4$; (b) đánh giá toàn bộ mô hình bằng ngưỡng cố định trên \code{dev} và \code{worst-case APCER} theo ISO/IEC 30107-3.
+	\item \textbf{Hạn chế 3 (Tổng quát hóa kém sang vật giả 3D chưa gặp khi huấn luyện hẹp):} Thử nghiệm chéo sơ bộ trên 6 seed huấn luyện từ NUAA (chỉ có ảnh in) cho thấy AUC gộp của FSL chỉ đạt 0,475 trên \texttt{Unidata/Axon}, với ảnh in A4 đạt AUC 0,88 nhưng ma-nơ-canh 3D tụt xuống 0,10 và lọt 100\% ở ngưỡng 0,5. \emph{Kiểm chứng:} mở rộng tập huấn luyện sang \texttt{SynthASpoof} đa loại tấn công (ảnh in + 3 thiết bị phát lại) và đánh giá tách riêng theo từng loại vật giả trên ảnh thật.
+\end{enumerate}
+
+\textbf{Hướng cải tiến tự cài đặt phần cốt lõi (gắn với Hạn chế 1 và 2, phát triển từ Mục 5.2 của Seminar 1):} Ở thử nghiệm thăm dò trên SiW-Mv2 \cite{guo2022} trong Seminar 1, việc thay \code{ResBlock2} bằng khối lọc tần số toàn cục (lấy cảm hứng từ FNO \cite{li2021fno} và GFNet \cite{rao2021gfnet}) đã giảm tham số khối từ 4,7M xuống 0,57M và tăng nhẹ AUC khung hình từ 91,9\% lên 92,9\%, nhưng bộ lọc phức $G$ chậm rời giá trị khởi tạo. Trong Đồ án cuối kỳ, nhóm tự cài đặt lại phần cốt lõi FSL cải tiến gồm bốn điểm gọn, đo được độc lập qua ablation: (a) \emph{cắt \code{dec\_block2..3} khi suy luận} (tiết kiệm 16,7\% GFLOPs không giảm độ chính xác); (b) \emph{sửa SIM tính trên biên độ phổ chuẩn hóa theo từng mẫu} (\code{max} theo \code{dim=-1} thay vì toàn lô) để loại bỏ phụ thuộc batch-size và không méo pha; (c) \emph{mở rộng tập mặt nạ DFM phủ hết vùng tần số cao góc ngoài}; và (d) \emph{khối lọc tần số toàn cục có hệ số học riêng cho tham số phổ $G$} kết hợp hiệu chỉnh ngưỡng cố định trên tập \code{dev}.
+
+\section{Danh sách thí nghiệm, kịch bản video demo và kế hoạch triển khai}
+\label{sec:exp-video-schedule}
+
+\textbf{Các thí nghiệm sẽ thực hiện cho Đồ án cuối kỳ (tương ứng phần chính và điểm thưởng):}
+\begin{itemize}\setlength\itemsep{1pt}\setlength\topsep{2pt}
+	\item \textbf{E1 (Tái lập cốt lõi):} Huấn luyện 3 seed (\code{2022, 2023, 2024}) so sánh FSL gốc (đã vá) và baseline công bằng ResNet-18 trên \texttt{SynthASpoof} (cắt mặt MTCNN $1{,}3\times$), đánh giá trên tập \code{dev} không trùng ID và kiểm thử khác bộ dữ liệu trên \texttt{NUAA} + \texttt{Unidata/Axon} (và chạy bổ sung 4 giao thức OCIM nếu có phê duyệt dữ liệu kịp).
+	\item \textbf{E2 (Nghiên cứu cắt bỏ và khảo sát siêu tham số):} So sánh tắt $\mathcal{L}_{\mathrm{FR}}$, tắt DFM, tắt SIM, khảo sát $K \in \{3, 4\}$ và độ phủ mặt nạ DFM toàn phổ trên cùng 3 seed; đo mức độ phụ thuộc đường tắt tần số (Thuật toán 1).
+	\item \textbf{E3 (Đánh giá bản tự cài đặt cải tiến):} So sánh ghép cặp (\tn{paired bootstrap} 95\% CI) giữa bản cải tiến cốt lõi và FSL gốc về AUC, HTER@dev, TAR@FAR 5\%/1\%, \code{worst-case APCER}, đường ROC/DET và tốc độ suy luận trên CPU/GPU.
+\end{itemize}
+
+\textbf{Kịch bản video demo dự kiến (5--10 phút, 1080p, thuyết minh tiếng Việt).} \marginnote{\footnotesize\textbf{Bảo vệ dữ liệu sinh trắc.} Video chỉ dùng mẫu công khai đúng giấy phép (\texttt{SynthASpoof} tổng hợp không gắn danh tính thật, \texttt{Unidata/Axon}) hoặc thành viên nhóm đồng ý bằng văn bản; làm mờ vùng nhận diện khi trình chiếu bảng mẫu; chia sẻ riêng giảng viên/TA qua \tcode{url.txt}, không đăng mạng xã hội.}Quay trên đúng commit nộp cuối kỳ (hiển thị \code{git rev-parse HEAD} ở màn hình mở đầu):
+\begin{enumerate}\setlength\itemsep{1pt}\setlength\topsep{2pt}
+	\item \emph{0:00--0:50 (Giới thiệu):} hiển thị commit nộp bài, nêu ngắn gọn bài toán FAS, ý tưởng đường tắt tần số và ba thành phần của FSL.
+	\item \emph{0:50--1:50 (Môi trường và cài đặt):} hiển thị cấu hình máy/Kaggle, chạy cài đặt theo \code{README.md}, áp bản vá \code{apply\_compat.py} và chạy kiểm thử tự động \code{pytest}.
+	\item \emph{1:50--4:00 (Chạy thực nghiệm chính):} chạy lệnh huấn luyện và đánh giá trên terminal với log thực tế (đoạn huấn luyện dài tua nhanh kèm chú thích khoảng thời gian đã bỏ qua; không chỉnh sửa kết quả).
+	\item \emph{4:00--5:40 (Kết quả và biểu đồ ROC/DET):} chạy \code{metrics.py -{-}plot-dir} xuất bảng 5 chỉ số và 3 biểu đồ (ROC so sánh mô hình, DET thang chuẩn, ROC tách từng loại tấn công), đối chiếu trực tiếp với báo cáo và bài báo gốc.
+	\item \emph{5:40--7:40 (Demo xác thực sống trên LiveCheck):} trình diễn trên web demo \code{LiveCheck} đủ ba nhóm mẫu bắt buộc: (i) ít nhất 1 mẫu người thật (\tn{genuine}, nhận đúng), (ii) ít nhất 1 mẫu giả mạo (\tn{impostor} ảnh in hoặc phát lại, chặn đúng), và (iii) ít nhất 1 \emph{trường hợp quyết định sai} (ma-nơ-canh 3D hoặc ảnh ngược sáng nặng) kèm giải thích nguyên nhân theo phổ tần số.
+	\item \emph{7:40--8:40 (Phần mở rộng / điểm thưởng):} minh họa tốc độ và kết quả bản tự cài đặt cải tiến so với FSL gốc.
+\end{enumerate}
+
+\begin{fulltab}
+\captionof{table}{Kế hoạch triển khai theo tuần đến hạn nộp Đồ án cuối kỳ (15/01/2027) và quản trị rủi ro.}
+\label{tab:schedule-risk}
+\scriptsize\renewcommand{\arraystretch}{0.90}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{2.9cm}X@{}}
+\toprule
+\textbf{Giai đoạn} & \textbf{Công việc và sản phẩm bàn giao} & \textbf{Phụ trách chính} & \textbf{Rủi ro chính và phương án dự phòng} \\
+\midrule
+\textbf{Tuần 1} \newline (16/12--22/12) & In và xin giảng viên ký bộ đơn OCIM (22/12); kiểm tra góp ý TA Seminar 1 trên Moodle; hoàn thiện bản dựng tiền xử lý hộp mặt MTCNN $1{,}3\times$ cho \texttt{SynthASpoof}; chạy pilot 1 seed FSL vs ResNet-18. & Hòa (ký đơn, góp ý TA), Nguyên (dữ liệu, pilot), Minh (báo cáo) & \emph{Rủi ro dữ liệu OCIM cấp chậm:} Đã có \texttt{SynthASpoof} (103.797 ảnh sạch) trên Kaggle riêng tư + \texttt{NUAA}/\texttt{Unidata-Axon} được giảng viên duyệt làm nhánh chính. \\
+\addlinespace[2pt]
+\textbf{Tuần 2} \newline (23/12--31/12) & Bổ sung phản hồi góp ý TA, rà soát bảng phân công khớp lịch sử commit của cả 5 thành viên (mọi thành viên đều có commit), xuất và nộp \textbf{Seminar 2} trước \textbf{31/12/2026 23:59}; chạy đủ 3 seed E1 (\texttt{SynthASpoof}). & Minh, Quý (hoàn thiện S2, commit), Hòa (nộp bài), Kiệt (đo chi phí) & \emph{Rủi ro giới hạn quota GPU / timeout Kaggle:} Lưu checkpoint định kỳ và tách mỗi seed thành 1 kernel độc lập; dự phòng chạy CPU cho đánh giá và demo. \\
+\addlinespace[2pt]
+\textbf{Tuần 3} \newline (01/01--08/01) & Triển khai và chạy đủ 3 seed E2 (ablation $K$, độ phủ DFM, tắt $\mathcal{L}_{\mathrm{FR}}$) và E3 (bản tự cài đặt cải tiến cốt lõi); bổ sung OCIM nếu đã nhận được dữ liệu; xuất toàn bộ bảng 5 chỉ số và đường ROC/DET. & Nguyên (cải tiến cốt lõi), Quý (ablation), Kiệt (ISO 30107-3, ROC/DET) & \emph{Rủi ro cải tiến không vượt ngưỡng nhiễu seed:} Thiết kế cải tiến gồm cả tối ưu chi phí suy luận đo được chắc chắn (-16,7\% GFLOPs, giảm 4,1M tham số) và phân tích trung thực lý do sai khác. \\
+\addlinespace[2pt]
+\textbf{Tuần 4} \newline (09/01--15/01) & Hoàn thiện báo cáo Đồ án cuối kỳ (kế thừa S1, S2 + kết quả mới + chữ ký xác nhận phân công 5 thành viên), quay và dựng video demo 1080p từ đúng commit cuối, kiểm tra chéo và nộp trước \textbf{15/01/2027 23:59}. & Cả nhóm (Quý dựng video, Minh \& Hòa biên tập cuối, Kiệt \& Nguyên kiểm số) & \emph{Rủi ro sai lệch giữa mã, video và báo cáo:} Sinh trực tiếp toàn bộ bảng và đồ thị ROC/DET từ JSON kết quả ở commit đóng băng trước khi quay video. \\
+\bottomrule
+\end{tabularx}
+\end{fulltab}
+
+% =========================================================================
+% TÀI LIỆU THAM KHẢO CHUẨN IEEE (không tính vào giới hạn 4-6 trang nội dung)
+% =========================================================================
+\setchapterstyle{plain}
+\clearpage\phantomsection
+\addcontentsline{toc}{chapter}{Tài liệu tham khảo}
+\begin{thebibliography}{99}
+	\footnotesize
+	\input{refs}
+\end{thebibliography}
+
+% =========================================================================
+% PHỤ LỤC (không tính vào giới hạn 4-6 trang nội dung)
+% =========================================================================
+\appendix
+\setchapterstyle{kao}
+\chapter{Phân công đóng góp và khai báo công cụ AI}
+\label{app:admin}
+
+\section{Bảng phân công và tỷ lệ đóng góp của thành viên}
+\label{sec:contrib}
+
+Toàn bộ thành viên thống nhất thực hiện commit bằng tài khoản GitHub cá nhân tương ứng phần phụ trách (không viết lại lịch sử commit) và chịu trách nhiệm nắm vững phần việc của mình khi vấn đáp.
+
+\begin{fulltab}
+\captionof{table}{Phân công công việc Seminar 2 và tỷ lệ đóng góp dự kiến khớp lịch sử kho mã GitHub.}
+\label{tab:contributions}
+\footnotesize\renewcommand{\arraystretch}{0.94}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}p{1.6cm}p{2.5cm}Xp{1.4cm}@{}}
+\toprule
+\textbf{Thành viên} & \textbf{MSSV} & \textbf{GitHub} & \textbf{Nhiệm vụ phụ trách trong Seminar 2} & \textbf{Tỷ lệ} \\
+\midrule
+Phạm Phú Hòa & 23122030 & \texttt{PhamPhuHoa-23} & Quản trị kho mã nhóm, kiểm tra góp ý TA Seminar 1, chạy mã gốc UniDefense + 4 bản vá tương thích, chuẩn bị đơn xin dữ liệu OCIM, nộp bài & 20\% \\
+Huỳnh Trung Kiệt & 23122039 & \texttt{trungkiet2005} & Chuẩn hóa chỉ số sinh trắc ISO/IEC 30107-3 và ISO/IEC 19795-1, đo độc lập chi phí mô hình (\tcode{analysis/fsl\_cost.py}), kiểm tra chéo số liệu & 20\% \\
+Đào Sỹ Duy Minh & 23122041 & \texttt{technoob05} & Đọc hiểu chuyên sâu mã nguồn gốc (\tcode{model/fsl.py}, \tcode{ocim\_engine.py}), đối chiếu công thức bài báo, thiết lập thực nghiệm và tổng hợp báo cáo & 20\% \\
+Trần Chí Nguyên & 23122044 & \texttt{chisngyen} & Xây dựng bộ nạp \texttt{SynthASpoof} không rò rỉ danh tính + cắt mặt MTCNN $1{,}3\times$, bộ đánh giá 5 chỉ số + vẽ ROC/DET (\tcode{seminar2/eval/}), nâng cấp web demo LiveCheck & 20\% \\
+Nguyễn Lâm Phú Quý & 23122048 & \texttt{NLPQuy} & Tổng hợp hạn chế kiểm chứng được, thiết kế danh sách thí nghiệm ablation, chuẩn hóa tài liệu tham khảo IEEE và kịch bản video demo & 20\% \\
+\bottomrule
+\end{tabularx}
+\end{fulltab}
+
+\section{Khai báo sử dụng công cụ AI}
+\label{sec:ai-use}
+
+Nhóm tuân thủ quy định về liêm chính học thuật: chỉ sử dụng công cụ AI để hỗ trợ gỡ lỗi, đọc rà mã nguồn và viết mã phụ trợ; mọi kết quả số liệu, đối chiếu mã và nhận định đều được nhóm kiểm chứng độc lập trên mã chạy thật và chịu hoàn toàn trách nhiệm.
+
+\begin{fulltab}
+\captionof{table}{Khai báo công cụ AI đã sử dụng trong Seminar 2 và quy trình kiểm chứng của nhóm.}
+\label{tab:ai-disclosure}
+\footnotesize\renewcommand{\arraystretch}{0.94}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{6.8cm}X@{}}
+\toprule
+\textbf{Công cụ AI} & \textbf{Phạm vi và mục đích sử dụng} & \textbf{Cách nhóm kiểm chứng} \\
+\midrule
+Claude (Anthropic) và Gemini (Google) & Hỗ trợ rà soát từng tệp mã nguồn \texttt{UniDefense} để phát hiện 4 lỗi tương thích và các chi tiết cài đặt ẩn; viết khung mã phụ trợ (bộ nạp \texttt{SynthASpoof}, bộ đánh giá 5 chỉ số + vẽ đường ROC/DET, kịch bản kiểm thử tự động \tcode{pytest}, web demo LiveCheck); hỗ trợ biên tập cấu trúc \LaTeX{} theo template Kaobook B4. & Mọi tên tệp, tên lớp/hàm và số dòng trong Bảng~\ref{tab:code-mapping} được đối chiếu trực tiếp trên commit \tcode{6213c4e} của \tcode{docs/UniDefense}. Toàn bộ mã phụ trợ vượt qua kiểm thử đơn vị \tcode{pytest} và chạy thật trên Kaggle (\tcode{smoke\_20261111}, smoke offline \texttt{SynthASpoof} 103.797 ảnh, đo chi phí \tcode{fsl\_cost.py}). Nhóm tự đọc lại toàn bộ báo cáo, hiệu chỉnh văn phong và chịu trách nhiệm cho mọi nội dung đã nộp. \\
+\bottomrule
+\end{tabularx}
+\end{fulltab}
+
+\backmatter
+\end{document}

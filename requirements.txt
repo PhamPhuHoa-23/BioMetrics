@@ -1,0 +1,31 @@
+# Root dependencies for Group 01 Biometrics (Seminar 2 & Final Project)
+# Recommended Python: 3.10 - 3.12 (tested on Python 3.12 + PyTorch 2.11 / CUDA 13 on Kaggle)
+
+# Core deep learning & vision
+torch>=2.0
+torchvision>=0.15
+timm==0.9.16
+albumentations==1.4.2
+opencv-python-headless>=4.8
+Pillow>=10.0
+
+# Data loading, scientific computing & evaluation (5-metric suite + ROC/DET curves)
+lmdb==1.4.1
+numpy>=1.24,<2.3
+scipy>=1.11
+scikit-learn>=1.3
+matplotlib>=3.7
+PyYAML>=6.0
+tqdm>=4.66
+
+# LiveCheck web demo (FastAPI backend)
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9
+
+# Testing
+pytest>=7.4
+
+# Optional / install separately to avoid torch version conflict:
+#   pip install --no-deps facenet-pytorch
+# (MTCNN face detector for 1.3x face cropping and LiveCheck; without it LiveCheck falls back to OpenCV Haar)

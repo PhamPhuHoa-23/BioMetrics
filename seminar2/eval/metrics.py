@@ -522,6 +522,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     ap.add_argument("--crossdata", type=Path, help="Path to crossdata_results.json")
     ap.add_argument("--threshold", type=float, default=0.5, help="Operating threshold (default 0.5)")
     ap.add_argument("--json-out", type=Path, help="Optional path to save full JSON summary")
+    ap.add_argument("--plot-dir", type=Path, help="Optional directory to export ROC and DET PNG curves")
     args = ap.parse_args(argv)
     if not args.crossdata:
         ap.error("--crossdata is required when invoked from CLI")
@@ -531,6 +532,17 @@ def main(argv: Sequence[str] | None = None) -> int:
         args.json_out.parent.mkdir(parents=True, exist_ok=True)
         args.json_out.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"Saved JSON summary to {args.json_out}")
+    if args.plot_dir:
+        if __package__:
+            from .plots import plot_crossdata_curves
+        else:
+            import sys
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
+            from plots import plot_crossdata_curves
+
+        plotted = plot_crossdata_curves(args.crossdata, args.plot_dir)
+        for key, out_path in plotted.items():
+            print(f"Saved {key} plot to {out_path}")
     return 0
 
 
