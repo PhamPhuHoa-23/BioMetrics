@@ -119,6 +119,7 @@ như Seminar 1. Mỗi người phải trả lời được câu hỏi vấn đá
 | `data/emails/` | Tin nhắn tiếng Việt cho giảng viên, TA; thư tiếng Anh đã điền sẵn cho từng bộ |
 | `data/PUBLIC_ALTERNATIVES.md` | Bộ dữ liệu công khai chính thức và vì sao chọn NUAA |
 | `data/prepare_nuaa.py` | Chuyển NUAA sang định dạng của mã gốc (mỗi ảnh là một "video" để chỉ số tính theo ảnh) |
+| `data/synthaspoof.py` | Bộ nạp không cần giải nén (`ZIP_STORED`) cho `SynthASpoof.zip`: tách `train/dev` theo ID không rò rỉ danh tính, cân bằng lớp theo từng loại tấn công, kiểm nhanh tốc độ đọc |
 | `baseline/erm_resnet18.py` | Mốc so sánh: ResNet-18 thường, cùng dữ liệu, cùng cài đặt, cùng cách chấm |
 | `kaggle/nuaa_main.py` | Kernel nhánh dữ liệu mở: NUAA, FSL và ResNet-18; một hoặc nhiều seed (`--only-seed`, `--only-model`, `--mc-steps`) |
 | `kaggle/crossdata_main.py` | Kernel thử khác bộ: nạp mọi checkpoint trong dataset, chấm trên mẫu Unidata và Axon |
