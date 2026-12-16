@@ -140,3 +140,31 @@ def test_exact_logit_parity_with_official_unidefense_fsl():
         y_ours = ours(x)["cls_out"]
     max_diff = float((y_off - y_ours).abs().max().item())
     assert max_diff < 1e-5, f"Logit mismatch vs official UniDefense FSL: max_abs_diff={max_diff}"
+
+
+@pytest.mark.parametrize("variant", ["fsl_chroma", "fsl_ampmix", "fsl_cdc", "fsl_ibn_sam", "fsl_patchspec"])
+def test_method_hunt_variants_batch_invariant_and_trainable(variant: str):
+    from seminar2.models import build_fsl_variant
+
+    torch.manual_seed(7)
+    m = build_fsl_variant(variant).eval()
+    x1 = torch.randn(1, 3, 256, 256)
+    x_other = torch.randn(3, 3, 256, 256)
+    with torch.no_grad():
+        y_single = m(x1)["cls_out"]
+        y_batch = m(torch.cat([x1, x_other], dim=0))["cls_out"][:1]
+    assert torch.allclose(y_single, y_batch, atol=1e-4), f"{variant} is not batch-size invariant!"
+
+    m.train()
+    x = torch.randn(4, 3, 256, 256)
+    y = torch.tensor([0, 0, 1, 1], dtype=torch.long)
+    out = m(x, targets=y)
+    loss = torch.nn.functional.cross_entropy(out["cls_out"], y)
+    if out["loss_dict"].get("freq") is not None:
+        loss = loss + out["loss_dict"]["freq"].mean()
+    if out["loss_dict"].get("aux") is not None:
+        loss = loss + out["loss_dict"]["aux"]
+    assert torch.isfinite(loss)
+    loss.backward()
+    grads = [p.grad for p in m.parameters() if p.requires_grad and p.grad is not None]
+    assert len(grads) > 10 and all(torch.isfinite(g).all() for g in grads)

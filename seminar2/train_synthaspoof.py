@@ -58,6 +58,7 @@ from seminar2.eval.metrics import (
 )
 from seminar2.eval.plots import compute_roc_det_curves, plot_det_curves, plot_roc_curves
 from seminar2.models.fsl_core import SoftMarginTripletLoss, build_fsl_model
+from seminar2.models.fsl_variants import VARIANT_REGISTRY, build_fsl_variant
 
 
 def seed_everything(seed: int) -> None:
@@ -205,9 +206,14 @@ def build_model_and_losses(
         meta["triplet_fn"] = OriginalTripletLoss()
         return net, meta
 
-    net = build_fsl_model(model_name, pretrained_path=pretrained_path)
+    if model_name in VARIANT_REGISTRY:
+        net = build_fsl_variant(model_name, pretrained_path=pretrained_path)
+    else:
+        net = build_fsl_model(model_name, pretrained_path=pretrained_path)
     meta["kind"] = "fsl_core"
     meta["triplet_fn"] = SoftMarginTripletLoss(mode=net.cfg.triplet_mode)
+    meta["use_sam"] = bool(getattr(net, "prefers_sam", False))
+    meta["sam_rho"] = float(getattr(net, "sam_rho", 0.05))
     return net, meta
 
 
@@ -676,6 +682,33 @@ def train_and_evaluate(args: argparse.Namespace) -> dict[str, Any]:
     final_ckpt_path = out_dir / f"{args.model}_final_s{args.seed}.pt"
 
     half = args.batch_size // 2
+    def _forward_and_loss(batch_imgs: torch.Tensor, batch_labels: torch.Tensor):
+        if kind == "erm":
+            logits_ = model(batch_imgs)
+            l_ce = ce_loss_fn(logits_, batch_labels)
+            l_lf = torch.tensor(0.0, device=device)
+            l_tri = torch.tensor(0.0, device=device)
+            l_aux = torch.tensor(0.0, device=device)
+            return l_ce, l_ce, l_lf, l_tri, l_aux
+        if kind == "fsl_official":
+            out_ = model(batch_imgs, sum_real=half, sum_fake=half)
+            ld_ = out_.get("loss_dict", {})
+            l_ce = ce_loss_fn(out_["cls_out"], batch_labels)
+            l_lf = (ld_["freq"][:half].mean() + ld_["freq"][half:].mean()) if ld_.get("freq") is not None else torch.tensor(0.0, device=device)
+            l_tri = sum(meta["triplet_fn"](f, batch_labels) for f in ld_["triplet"]) if ld_.get("triplet") is not None else torch.tensor(0.0, device=device)
+            l_aux = torch.tensor(0.0, device=device)
+            return l_ce + args.lambda_lf * l_lf + args.lambda_triplet * l_tri, l_ce, l_lf, l_tri, l_aux
+        out_ = model(batch_imgs, targets=batch_labels)
+        ld_ = out_["loss_dict"]
+        l_ce = ce_loss_fn(out_["cls_out"], batch_labels)
+        l_lf = (ld_["freq"][:half].mean() + ld_["freq"][half:].mean()) if ld_.get("freq") is not None else torch.tensor(0.0, device=device)
+        l_tri = meta["triplet_fn"](ld_["triplet_feat"], batch_labels) if ld_.get("triplet_feat") is not None else torch.tensor(0.0, device=device)
+        l_aux = ld_["aux"] if ld_.get("aux") is not None else torch.tensor(0.0, device=device)
+        return l_ce + args.lambda_lf * l_lf + args.lambda_triplet * l_tri + l_aux, l_ce, l_lf, l_tri, l_aux
+
+    use_sam = bool(meta.get("use_sam", False))
+    sam_rho = float(meta.get("sam_rho", 0.05))
+
     t_train_start = time.perf_counter()
     model.train()
     for step, (imgs, labels) in enumerate(train_loader, 1):
@@ -683,32 +716,32 @@ def train_and_evaluate(args: argparse.Namespace) -> dict[str, Any]:
         labels = labels.to(device, non_blocking=True)
         optimizer.zero_grad(set_to_none=True)
 
-        if kind == "erm":
-            logits = model(imgs)
-            loss_ce = ce_loss_fn(logits, labels)
-            loss_lf = torch.tensor(0.0, device=device)
-            loss_tri = torch.tensor(0.0, device=device)
-            total_loss = loss_ce
-        elif kind == "fsl_official":
-            out = model(imgs, sum_real=half, sum_fake=half)
-            logits = out["cls_out"]
-            ld = out.get("loss_dict", {})
-            loss_ce = ce_loss_fn(logits, labels)
-            loss_lf = (ld["freq"][:half].mean() + ld["freq"][half:].mean()) if ld.get("freq") is not None else torch.tensor(0.0, device=device)
-            loss_tri = sum(meta["triplet_fn"](f, labels) for f in ld["triplet"]) if ld.get("triplet") is not None else torch.tensor(0.0, device=device)
-            total_loss = loss_ce + args.lambda_lf * loss_lf + args.lambda_triplet * loss_tri
-        else:
-            out = model(imgs, targets=labels)
-            logits = out["cls_out"]
-            ld = out["loss_dict"]
-            loss_ce = ce_loss_fn(logits, labels)
-            loss_lf = (ld["freq"][:half].mean() + ld["freq"][half:].mean()) if ld.get("freq") is not None else torch.tensor(0.0, device=device)
-            loss_tri = meta["triplet_fn"](ld["triplet_feat"], labels) if ld.get("triplet_feat") is not None else torch.tensor(0.0, device=device)
-            total_loss = loss_ce + args.lambda_lf * loss_lf + args.lambda_triplet * loss_tri
-
+        total_loss, loss_ce, loss_lf, loss_tri, _loss_aux = _forward_and_loss(imgs, labels)
         if not torch.isfinite(total_loss):
             raise RuntimeError(f"Non-finite loss at step {step}: {total_loss.item()}")
         total_loss.backward()
+
+        if use_sam:
+            # First SAM ascent step: perturb weights along gradient norm direction
+            grad_norms = [p.grad.norm(p=2) for p in model.parameters() if p.grad is not None]
+            if grad_norms:
+                g_norm = torch.norm(torch.stack(grad_norms), p=2).clamp(min=1e-12)
+                scale = sam_rho / g_norm
+                eps_map: list[tuple[torch.Tensor, torch.Tensor]] = []
+                with torch.no_grad():
+                    for p in model.parameters():
+                        if p.grad is not None:
+                            e_w = p.grad * scale
+                            p.add_(e_w)
+                            eps_map.append((p, e_w))
+                optimizer.zero_grad(set_to_none=True)
+                sam_loss, _, _, _, _ = _forward_and_loss(imgs, labels)
+                if not torch.isfinite(sam_loss):
+                    raise RuntimeError(f"Non-finite SAM loss at step {step}: {sam_loss.item()}")
+                sam_loss.backward()
+                with torch.no_grad():
+                    for p, e_w in eps_map:
+                        p.sub_(e_w)
         optimizer.step()
 
         if step == 1 or step % args.log_every == 0:

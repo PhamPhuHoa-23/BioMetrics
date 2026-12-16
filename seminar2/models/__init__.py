@@ -16,12 +16,28 @@ from .fsl_core import (
     build_fsl_model,
     patch_frequency_loss,
 )
+from .fsl_variants import (
+    VARIANT_REGISTRY,
+    AmpMixFSL,
+    ChromaLumaFSL,
+    EarlyCDCFSL,
+    IBNFlatFSL,
+    PatchSpecFSL,
+    build_fsl_variant,
+)
 
 __all__ = [
+    "AmpMixFSL",
+    "ChromaLumaFSL",
+    "EarlyCDCFSL",
     "FSLConfig",
     "FSLCore",
+    "IBNFlatFSL",
+    "PatchSpecFSL",
     "SoftMarginTripletLoss",
+    "VARIANT_REGISTRY",
     "build_dfm_discs",
     "build_fsl_model",
+    "build_fsl_variant",
     "patch_frequency_loss",
 ]
