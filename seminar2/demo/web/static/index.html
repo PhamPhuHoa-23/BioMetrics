@@ -6,7 +6,7 @@
   <title>LiveCheck - Chống giả mạo khuôn mặt</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/style.css?v=4">
+  <link rel="stylesheet" href="/static/style.css?v=5">
 </head>
 <body>
   <div class="shell">
@@ -76,8 +76,8 @@
 
           <div id="samples-wrap" class="samples-wrap" hidden>
             <div class="samples-head">
-              <span class="samples-title">Mẫu thử nhanh</span>
-              <span class="muted small">5 kịch bản tổng hợp (không dùng ảnh người thật)</span>
+              <span class="samples-title">Mẫu thử thực tế</span>
+              <span class="muted small">Unidata và Axon Labs (lưu cục bộ, không lên Git)</span>
             </div>
             <div id="samples-grid" class="samples-grid"></div>
           </div>
@@ -111,7 +111,7 @@
               <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 19c1.2-3 3.4-4.5 6-4.5s4.8 1.5 6 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
             </div>
             <div class="empty-title">Chưa có kết quả</div>
-            <p class="muted small">Chọn một mẫu thử bên trái, tải ảnh hoặc bật webcam.</p>
+            <p class="muted small">Chọn mẫu thử bên trái, tải ảnh hoặc bật webcam.</p>
           </div>
 
           <div id="result" hidden>
@@ -122,20 +122,20 @@
                   <div class="verdict-sub" id="verdict-sub">Người thật</div>
                 </div>
                 <div class="verdict-score">
-                  <div class="score-num mono" id="prob">0.000</div>
-                  <div class="verdict-sub">Xác suất giả</div>
+                  <div class="score-num mono" id="prob">99.1%</div>
+                  <div class="verdict-sub" id="prob-sub">Độ tin cậy LIVE</div>
                 </div>
               </div>
 
-              <div class="meter-wrap" aria-label="Thanh xác suất giả">
+              <div class="meter-wrap" aria-label="Thang xác suất giả">
                 <div class="meter-track">
                   <div id="meter-fill" class="meter-fill"></div>
                   <div id="meter-thr" class="meter-thr" title="Ngưỡng quyết định"></div>
                 </div>
                 <div class="meter-scale mono">
-                  <span>0.00</span>
-                  <span id="meter-thr-label">Ngưỡng 0.057</span>
-                  <span>1.00</span>
+                  <span>0% Thật</span>
+                  <span id="meter-thr-label">Ngưỡng 5.7%</span>
+                  <span>100% Giả</span>
                 </div>
               </div>
             </div>
@@ -144,8 +144,8 @@
               <img id="face" class="face-thumb" alt="Khuôn mặt đã cắt">
               <div class="facts">
                 <div class="fact-row" id="r-expected-row" hidden><span class="muted">Nhãn mẫu</span><span id="r-expected">-</span></div>
+                <div class="fact-row"><span class="muted">Xác suất giả</span><span class="mono" id="r-spoof-pct">0.9%</span></div>
                 <div class="fact-row"><span class="muted">Tiền xử lý</span><span id="r-prep">MTCNN 1.3x, 256px</span></div>
-                <div class="fact-row"><span class="muted">Ngưỡng</span><span class="mono" id="r-thr">0.057</span></div>
                 <div class="fact-row"><span class="muted">Ảnh gốc</span><span class="mono" id="r-size">-</span></div>
               </div>
             </div>
@@ -154,29 +154,30 @@
           <div id="nofaceMsg" class="notice" hidden>Không tìm thấy khuôn mặt. Thử ảnh chính diện hơn hoặc bật "Ảnh đã cắt sẵn mặt".</div>
         </section>
 
-        <section class="card controls-card" aria-label="Phương pháp và tùy chỉnh">
+        <section class="card controls-card" aria-label="Tùy chỉnh mô hình và ngưỡng">
           <div class="card-head">
-            <h2>Phương pháp</h2>
+            <h2>Tùy chỉnh</h2>
             <button id="thr-reset" class="pill btn-subtle reset-pill" type="button" hidden>Mặc định</button>
           </div>
 
-          <div id="model-list" class="model-list" role="radiogroup" aria-label="Chọn phương pháp chạy"></div>
-          <div id="model-note" class="muted small"></div>
+          <div class="method-block">
+            <div id="model-seg" class="segmented full-seg" role="radiogroup" aria-label="Chọn phương pháp"></div>
+            <div class="method-status">
+              <span id="model-specs" class="mono muted small">12.02M, 6.42 GFLOPs</span>
+              <span id="model-state" class="state-tag ready">Sẵn sàng</span>
+            </div>
+          </div>
 
           <div class="slider-group">
             <div class="control-row">
-              <label for="thr">Ngưỡng quyết định</label>
-              <span class="mono val" id="thr-val">0.057</span>
+              <label for="thr">Ngưỡng cắt SPOOF</label>
+              <span class="mono val" id="thr-val">5.7%</span>
             </div>
             <input id="thr" class="range-input" type="range" min="0" max="1" step="0.001" value="0.057">
-            <div class="muted small">Từ ngưỡng trở lên xếp là SPOOF. Mặc định 0.057 (EER tập huấn luyện).</div>
           </div>
 
           <label class="switch-row">
-            <span class="switch-copy">
-              <span class="switch-title">Ảnh đã cắt sẵn mặt</span>
-              <span class="muted small">Bỏ qua bước dò mặt tự động</span>
-            </span>
+            <span class="switch-title">Ảnh đã cắt sẵn mặt</span>
             <input id="cropped" class="toggle-input" type="checkbox">
             <span class="toggle-track" aria-hidden="true"></span>
           </label>
@@ -265,11 +266,11 @@
             <div class="spec-list">
               <div class="fact-row"><span class="muted">Trọng số</span><span class="mono" id="spec-ckpt">v1_fsl_best_s2022.bin</span></div>
               <div class="fact-row"><span class="muted">Tập huấn luyện</span><span id="spec-data">NUAA (ảnh in, 9 người)</span></div>
-              <div class="fact-row"><span class="muted">Ngưỡng EER</span><span class="mono" id="spec-thr">0.057</span></div>
+              <div class="fact-row"><span class="muted">Ngưỡng EER</span><span class="mono" id="spec-thr">5.7%</span></div>
             </div>
             <ul id="limits" class="limit-list">
               <li>Trọng số NUAA hiện chỉ học ảnh in, chưa bao phủ màn hình hay mặt nạ 3D (đang huấn luyện SynthASpoof).</li>
-              <li>Đổi camera hoặc ánh sáng có thể làm lệch ngưỡng 0.057; ảnh chỉ xử lý cục bộ, không lưu trữ.</li>
+              <li>Đổi camera hoặc ánh sáng có thể làm lệch ngưỡng 5.7%; ảnh chỉ xử lý cục bộ, không lưu trữ.</li>
             </ul>
           </div>
         </div>
@@ -277,6 +278,6 @@
     </main>
   </div>
 
-  <script src="/static/app.js?v=4"></script>
+  <script src="/static/app.js?v=5"></script>
 </body>
 </html>

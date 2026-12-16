@@ -1,4 +1,4 @@
-/* LiveCheck UI: flat iPhone surface hierarchy, dark default + light toggle, semantic colors only. */
+/* LiveCheck UI: flat iPhone surface hierarchy, airy controls, crisp tight facebox. */
 :root,
 :root[data-theme="dark"] {
   --bg: #000000;
@@ -163,7 +163,7 @@ h3 {
   flex: none;
 }
 
-/* Team floating popover (right side of topbar) */
+/* Team floating popover */
 .team-wrap {
   position: relative;
 }
@@ -354,7 +354,7 @@ h3 {
 .card {
   background: var(--surface);
   border-radius: var(--r-card);
-  padding: 13px 14px;
+  padding: 14px;
   min-width: 0;
 }
 
@@ -385,6 +385,13 @@ h3 {
   background: var(--raised);
 }
 
+.full-seg {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  padding: 3px;
+}
+
 .seg {
   border: 0;
   background: transparent;
@@ -396,6 +403,14 @@ h3 {
   font-weight: 500;
   cursor: pointer;
   transition: background 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.full-seg .seg {
+  height: 28px;
+  padding: 0 8px;
 }
 
 .seg:hover {
@@ -484,12 +499,12 @@ h3 {
   max-height: 390px;
 }
 
+/* Tight, clean face bounding box with always-visible pill */
 .facebox {
   position: absolute;
   border: 2px solid var(--live);
   border-radius: 10px;
-  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.28);
-  transition: all 0.18s ease;
+  transition: left 0.15s ease, top 0.15s ease, width 0.15s ease, height 0.15s ease, border-color 0.15s ease;
   pointer-events: none;
 }
 
@@ -501,22 +516,22 @@ h3 {
   content: attr(data-label);
   position: absolute;
   left: -2px;
-  top: -26px;
-  font: 600 11.5px "JetBrains Mono", ui-monospace, monospace;
+  top: -24px;
+  font: 600 11px "JetBrains Mono", ui-monospace, monospace;
   color: #000000;
   background: var(--live);
-  padding: 3px 9px;
+  padding: 2px 8px;
   border-radius: var(--r-pill);
   white-space: nowrap;
 }
 
-:root[data-theme="light"] .facebox::after {
-  color: #ffffff;
+.facebox.label-inside::after {
+  left: 6px;
+  top: 6px;
 }
 
-.facebox.label-inside::after {
-  left: 8px;
-  top: 8px;
+:root[data-theme="light"] .facebox::after {
+  color: #ffffff;
 }
 
 .facebox.spoof::after {
@@ -574,7 +589,7 @@ h3 {
   background: var(--raised);
   cursor: pointer;
   text-align: left;
-  transition: background 0.14s ease, outline-color 0.14s ease;
+  transition: background 0.14s ease;
 }
 
 .sample-btn:hover {
@@ -608,7 +623,7 @@ h3 {
 
 /* Result card */
 .result-empty {
-  min-height: 146px;
+  min-height: 154px;
   padding: 12px 10px;
   display: flex;
   flex-direction: column;
@@ -777,100 +792,42 @@ h3 {
   font-size: 12.5px;
 }
 
-/* Controls & Method selector card */
+/* Airy Controls card */
 .controls-card {
   display: grid;
-  gap: 12px;
+  gap: 14px;
 }
 
 .controls-card .card-head {
   margin-bottom: 0;
 }
 
-.model-list {
+.method-block {
   display: grid;
-  gap: 6px;
+  gap: 7px;
 }
 
-.model-opt {
+.method-status {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  width: 100%;
-  padding: 8px 10px;
-  border: 0;
-  border-radius: var(--r-inner);
-  background: var(--raised);
-  color: var(--text);
-  text-align: left;
-  cursor: pointer;
-  transition: background 0.14s ease;
+  gap: 8px;
+  padding: 0 2px;
 }
 
-.model-opt:hover {
-  background: var(--raised-hover);
-}
-
-.model-opt.active {
-  background: var(--accent);
-  color: var(--accent-ink);
-}
-
-.model-opt.active .model-meta,
-.model-opt.active .model-badge {
-  color: var(--accent-ink);
-  opacity: 0.88;
-}
-
-.model-opt.pending {
-  background: #1d1d20;
-}
-
-:root[data-theme="light"] .model-opt.pending {
-  background: #f0f0f4;
-}
-
-.model-main {
-  display: grid;
-  gap: 2px;
-  min-width: 0;
-}
-
-.model-name {
-  font-size: 12.5px;
-  font-weight: 600;
-}
-
-.model-meta {
-  font-size: 12px;
-  color: #b5b5bc;
-}
-
-:root[data-theme="light"] .model-meta,
-:root[data-theme="light"] .model-badge {
-  color: #45454d;
-}
-
-.model-badge {
+.state-tag {
   font-size: 12px;
   font-weight: 500;
-  color: #b5b5bc;
-  white-space: nowrap;
-  flex: none;
+  color: var(--sub);
 }
 
-.model-badge.ready {
+.state-tag.ready {
   color: var(--live);
-}
-
-.model-opt.active .model-badge.ready {
-  color: var(--accent-ink);
 }
 
 .slider-group {
   display: grid;
-  gap: 5px;
+  gap: 4px;
 }
 
 .control-row {
@@ -894,7 +851,7 @@ h3 {
   border-radius: var(--r-pill);
   background: var(--track);
   outline: none;
-  margin: 6px 0;
+  margin: 6px 0 2px;
   cursor: pointer;
 }
 
@@ -929,11 +886,6 @@ h3 {
   justify-content: space-between;
   gap: 12px;
   cursor: pointer;
-}
-
-.switch-copy {
-  display: grid;
-  gap: 2px;
 }
 
 .switch-title {
@@ -1019,14 +971,14 @@ h3 {
   position: absolute;
   bottom: 3px;
   right: 3px;
-  font: 600 11px "JetBrains Mono", ui-monospace, monospace;
+  font: 600 10.5px "JetBrains Mono", ui-monospace, monospace;
   background: rgba(0, 0, 0, 0.84);
   color: #ededed;
   border-radius: 5px;
   padding: 1px 4px;
 }
 
-/* Calm, neutral 4-tile benchmark strip */
+/* Neutral 4-tile KPI strip */
 .kpi-row {
   grid-column: 1 / -1;
   display: grid;
@@ -1191,7 +1143,6 @@ h3 {
   gap: 5px;
 }
 
-/* Focus visibility */
 button:focus-visible,
 .dropzone:focus-visible,
 summary:focus-visible,

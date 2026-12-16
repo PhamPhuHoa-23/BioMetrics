@@ -21,11 +21,11 @@ import torch
 import torchvision
 import uvicorn
 from fastapi import FastAPI, File, Form, UploadFile
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REPO_ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+REPO_ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
 sys.path.insert(0, os.path.dirname(HERE))
@@ -52,16 +52,16 @@ SAMPLE_SPECS = [
         "file": "live_natural.jpg",
         "label": "Người thật",
         "expected": "live",
-        "attack": "Chân dung tự nhiên",
-        "note": "Mẫu tổng hợp minh họa (không dùng ảnh người thật)",
+        "attack": "Selfie thật",
+        "note": "Unidata anti-spoofing (CC BY-NC-ND 4.0)",
     },
     {
         "id": "spoof_print_paper",
         "file": "spoof_print_paper.jpg",
-        "label": "Ảnh in giấy",
+        "label": "Ảnh in A4",
         "expected": "spoof",
-        "attack": "Ảnh in A4",
-        "note": "Tấn công in giấy có độ cong và bóng đèn nhẹ",
+        "attack": "Ảnh in giấy A4",
+        "note": "Unidata printouts (CC BY-NC-ND 4.0)",
     },
     {
         "id": "spoof_print_cutout",
@@ -69,7 +69,7 @@ SAMPLE_SPECS = [
         "label": "In cắt rời",
         "expected": "spoof",
         "attack": "Ảnh in cắt mắt",
-        "note": "Tấn công mặt nạ giấy cắt viền và khoét mắt",
+        "note": "Unidata cut-out printouts (CC BY-NC-ND 4.0)",
     },
     {
         "id": "spoof_screen_replay",
@@ -77,15 +77,15 @@ SAMPLE_SPECS = [
         "label": "Màn hình",
         "expected": "spoof",
         "attack": "Phát lại màn hình",
-        "note": "Tấn công phát lại qua màn hình có viền và moire",
+        "note": "Unidata replay (CC BY-NC-ND 4.0)",
     },
     {
         "id": "spoof_3d_mask",
         "file": "spoof_3d_mask.jpg",
         "label": "Mặt nạ 3D",
         "expected": "spoof",
-        "attack": "Ma-nơ-canh / 3D",
-        "note": "Tấn công vật thể 3D bề mặt nhựa / silicon",
+        "attack": "Ma-nơ-canh 3D",
+        "note": "Axon Labs 3D Mannequin (CC BY-NC 4.0)",
     },
 ]
 
@@ -194,8 +194,13 @@ def _discover_models(default_model, default_ckpt: str, dev: str):
     return loaded, catalog
 
 
-def _list_samples(static_dir: str) -> list[dict]:
-    samples_dir = Path(static_dir) / "samples"
+def _samples_dir() -> Path:
+    """Local gitignored directory for real licensed demo samples (never committed to GitHub)."""
+    return Path(REPO_ROOT) / "seminar2" / "results" / ".demo_samples"
+
+
+def _list_samples() -> list[dict]:
+    samples_dir = _samples_dir()
     out = []
     for spec in SAMPLE_SPECS:
         p = samples_dir / spec["file"]
@@ -207,7 +212,7 @@ def _list_samples(static_dir: str) -> list[dict]:
                     "expected": spec["expected"],
                     "attack": spec["attack"],
                     "note": spec["note"],
-                    "url": f"/static/samples/{spec['file']}",
+                    "url": f"/api/sample-image/{spec['file']}",
                 }
             )
     return out
@@ -262,9 +267,19 @@ def create_app(model, dev, ckpt_name=None, warmup=True):
         payload = dict(INFO)
         payload["active_model"] = "fsl_paper"
         payload["models"] = model_catalog
-        payload["samples"] = _list_samples(static_dir)
+        payload["samples"] = _list_samples()
         payload["team"] = TEAM_INFO
         return JSONResponse(payload, headers={"Cache-Control": "no-store, max-age=0"})
+
+    @app.get("/api/sample-image/{filename}")
+    def sample_image(filename: str):
+        allowed = {s["file"] for s in SAMPLE_SPECS}
+        if filename not in allowed:
+            return JSONResponse({"error": "not found"}, status_code=404)
+        p = _samples_dir() / filename
+        if not p.is_file():
+            return JSONResponse({"error": "sample not downloaded locally"}, status_code=404)
+        return FileResponse(str(p), media_type="image/jpeg", headers={"Cache-Control": "no-store, max-age=0"})
 
     @app.post("/api/predict")
     async def predict(
@@ -279,9 +294,9 @@ def create_app(model, dev, ckpt_name=None, warmup=True):
             return JSONResponse({"error": "cannot decode image"}, status_code=400)
         h, w = img.shape[:2]
         if cropped == "1":
-            face, box = img, [0, 0, w, h]
+            face, crop_box, tight_box = img, [0, 0, w, h], [0, 0, w, h]
         else:
-            face, box = infer.crop(img, det)
+            face, crop_box, tight_box = infer.crop_with_face_box(img, det)
             if face is None:
                 return {"found": False, "size": [w, h], "latency_ms": round((time.perf_counter() - t0) * 1000, 1)}
         chosen_id = model_id if model_id in loaded_models else "fsl_paper"
@@ -294,7 +309,8 @@ def create_app(model, dev, ckpt_name=None, warmup=True):
             "spoof_prob": round(float(p), 4),
             "threshold": threshold,
             "label": "spoof" if p >= threshold else "live",
-            "box": [int(v) for v in box],
+            "box": [int(v) for v in tight_box],
+            "crop_box": [int(v) for v in crop_box],
             "size": [w, h],
             "face_jpeg_b64": base64.b64encode(buf.tobytes()).decode(),
             "latency_ms": round((time.perf_counter() - t0) * 1000, 1),

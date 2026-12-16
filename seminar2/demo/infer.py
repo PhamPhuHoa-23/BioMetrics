@@ -46,19 +46,27 @@ def _boxes(frame, det):
     return [(x1, y1, x2 - x1, y2 - y1) for (x1, y1, x2, y2), q in zip(b, p) if q > 0.9]
 
 
-def crop(frame, det, scale=1.3):
+def crop_with_face_box(frame, det, scale=1.3):
+    """Return (crop_1_3x, crop_box_1_3x, tight_face_box) or (None, None, None)."""
     H0, W0 = frame.shape[:2]
     pad = int(0.25 * max(H0, W0))  # a face that fills the image (already cropped) is found only with a margin
     padded = cv2.copyMakeBorder(frame, pad, pad, pad, pad, cv2.BORDER_REPLICATE)
     faces = _boxes(padded, det)
     if len(faces) == 0:
-        return None, None
+        return None, None, None
     x, y, w, h = max(faces, key=lambda f: f[2] * f[3])
     x, y = x - pad, y - pad
-    cx, cy, s = x + w / 2, y + h / 2, max(w, h) * scale / 2
     H, W = frame.shape[:2]
+    tx1, ty1 = int(max(0, x)), int(max(0, y))
+    tx2, ty2 = int(min(W, x + w)), int(min(H, y + h))
+    cx, cy, s = x + w / 2, y + h / 2, max(w, h) * scale / 2
     a, b, c, d = int(max(0, cx - s)), int(max(0, cy - s)), int(min(W, cx + s)), int(min(H, cy + s))
-    return frame[b:d, a:c], (a, b, c, d)
+    return frame[b:d, a:c], (a, b, c, d), (tx1, ty1, tx2, ty2)
+
+
+def crop(frame, det, scale=1.3):
+    face, crop_box, _ = crop_with_face_box(frame, det, scale=scale)
+    return face, crop_box
 
 
 @torch.no_grad()

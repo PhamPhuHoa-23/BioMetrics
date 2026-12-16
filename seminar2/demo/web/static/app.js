@@ -8,6 +8,7 @@ let defaultThreshold = 0.057;
 let threshold = 0.057;
 let detectorName = "MTCNN";
 let activeModelId = "fsl_paper";
+let viewedModelId = "fsl_paper";
 let modelCatalog = [];
 let sampleCatalog = [];
 let activeSample = null;
@@ -93,46 +94,53 @@ function formatDetectorLabel(rawName) {
   return String(rawName);
 }
 
+function pctStr(val) {
+  return (val * 100).toFixed(1) + "%";
+}
+
 function renderModels() {
-  const el = $("model-list");
+  const el = $("model-seg");
   el.innerHTML = modelCatalog
     .map((m) => {
-      const isAct = m.id === activeModelId;
-      const badge = m.ready ? "Sẵn sàng" : "Chờ trọng số";
+      const isAct = m.id === viewedModelId;
       return (
-        `<button type="button" class="model-opt ${isAct ? "active" : ""} ${m.ready ? "" : "pending"}" ` +
-        `data-id="${m.id}" role="radio" aria-checked="${isAct}">` +
-        `<span class="model-main"><span class="model-name">${m.name}</span>` +
-        `<span class="model-meta mono">${m.params}, ${m.flops}</span></span>` +
-        `<span class="model-badge ${m.ready ? "ready" : ""}">${badge}</span></button>`
+        `<button type="button" class="seg ${isAct ? "active" : ""}" ` +
+        `data-id="${m.id}" role="radio" aria-checked="${isAct}">${m.short}</button>`
       );
     })
     .join("");
 
-  const cur = modelCatalog.find((m) => m.id === activeModelId) || modelCatalog[0];
-  if (cur) {
-    $("active-model-pill").textContent = cur.short;
-    $("model-note").textContent = cur.summary;
-    $("spec-ckpt").textContent = cur.checkpoint;
-    $("spec-data").textContent = cur.dataset;
-    $("spec-thr").textContent = cur.default_threshold.toFixed(3);
+  const viewed = modelCatalog.find((m) => m.id === viewedModelId) || modelCatalog[0];
+  const running = modelCatalog.find((m) => m.id === activeModelId) || modelCatalog[0];
+  if (viewed) {
+    $("model-specs").textContent = viewed.params + ", " + viewed.flops;
+    const st = $("model-state");
+    st.textContent = viewed.ready ? "Sẵn sàng" : "Chờ trọng số SynthASpoof";
+    st.className = "state-tag" + (viewed.ready ? " ready" : "");
+  }
+  if (running) {
+    $("active-model-pill").textContent = running.short;
+    $("spec-ckpt").textContent = running.checkpoint;
+    $("spec-data").textContent = running.dataset;
+    $("spec-thr").textContent = pctStr(running.default_threshold);
   }
 }
 
-$("model-list").onclick = (e) => {
-  const btn = e.target.closest(".model-opt");
+$("model-seg").onclick = (e) => {
+  const btn = e.target.closest(".seg");
   if (!btn) return;
   const chosen = modelCatalog.find((m) => m.id === btn.dataset.id);
   if (!chosen) return;
-  if (!chosen.ready) {
-    $("model-note").textContent = chosen.name + " đang chờ trọng số huấn luyện SynthASpoof. Hiện chạy suy luận bằng FSL gốc (NUAA).";
-    return;
+  viewedModelId = chosen.id;
+  if (chosen.ready) {
+    activeModelId = chosen.id;
+    defaultThreshold = chosen.default_threshold;
+    applyThreshold(defaultThreshold);
+    renderModels();
+    if (!camStream && lastBlob) runUpload(false);
+  } else {
+    renderModels();
   }
-  activeModelId = chosen.id;
-  defaultThreshold = chosen.default_threshold;
-  applyThreshold(defaultThreshold);
-  renderModels();
-  if (!camStream && lastBlob) runUpload(false);
 };
 
 function renderSamples() {
@@ -178,6 +186,7 @@ async function loadInfo() {
     $("thr").value = threshold;
     detectorName = formatDetectorLabel(info.detector);
     activeModelId = info.active_model || "fsl_paper";
+    viewedModelId = activeModelId;
     modelCatalog = info.models || [];
     sampleCatalog = info.samples || [];
     renderTeam(info.team);
@@ -219,9 +228,9 @@ async function mockPredict(blob) {
   const bmp = await createImageBitmap(blob);
   const c = document.createElement("canvas");
   c.width = c.height = 224;
-  const s = Math.min(bmp.width, bmp.height) * 0.7;
+  const s = Math.min(bmp.width, bmp.height) * 0.6;
   const x = (bmp.width - s) / 2;
-  const y = (bmp.height - s) / 2.4;
+  const y = (bmp.height - s) / 2.2;
   c.getContext("2d").drawImage(bmp, x, y, s, s, 0, 0, 224, 224);
   const p = Math.round(Math.random() ** 2 * 1000) / 1000;
   await new Promise((r) => setTimeout(r, 200));
@@ -262,17 +271,18 @@ function placeBox(boxEl, media, res) {
     height: (y2 - y1) * sy + "px",
   });
   const isSpoof = res.spoof_prob >= threshold;
+  const conf = isSpoof ? res.spoof_prob : 1 - res.spoof_prob;
   boxEl.classList.toggle("spoof", isSpoof);
-  boxEl.classList.toggle("label-inside", boxTop < 30);
-  boxEl.dataset.label = (isSpoof ? "SPOOF " : "LIVE ") + res.spoof_prob.toFixed(2);
+  boxEl.classList.toggle("label-inside", boxTop < 28);
+  boxEl.dataset.label = (isSpoof ? "SPOOF " : "LIVE ") + pctStr(conf);
   boxEl.hidden = false;
 }
 
 function updateThresholdUI() {
   const pct = Math.max(0, Math.min(100, threshold * 100));
   $("meter-thr").style.left = pct.toFixed(2) + "%";
-  $("meter-thr-label").textContent = "Ngưỡng " + threshold.toFixed(3);
-  $("thr-val").textContent = threshold.toFixed(3);
+  $("meter-thr-label").textContent = "Ngưỡng " + pctStr(threshold);
+  $("thr-val").textContent = pctStr(threshold);
   $("thr-reset").hidden = Math.abs(threshold - defaultThreshold) < 0.0005;
 }
 
@@ -292,10 +302,12 @@ function render(res) {
   $("result").hidden = false;
 
   const spoof = res.spoof_prob >= threshold;
+  const conf = spoof ? res.spoof_prob : 1 - res.spoof_prob;
   $("verdict").classList.toggle("spoof", spoof);
   $("verdict-label").textContent = spoof ? "SPOOF" : "LIVE";
   $("verdict-sub").textContent = spoof ? "Nghi giả mạo" : "Người thật";
-  $("prob").textContent = res.spoof_prob.toFixed(3);
+  $("prob").textContent = pctStr(conf);
+  $("prob-sub").textContent = spoof ? "Độ tin cậy SPOOF" : "Độ tin cậy LIVE";
   $("meter-fill").style.width = Math.max(0, Math.min(100, res.spoof_prob * 100)).toFixed(2) + "%";
   updateThresholdUI();
 
@@ -307,9 +319,9 @@ function render(res) {
   } else {
     $("r-expected-row").hidden = true;
   }
+  $("r-spoof-pct").textContent = pctStr(res.spoof_prob);
   const isCropped = Boolean(res._cropped);
   $("r-prep").textContent = isCropped ? "Cắt sẵn, 256px" : detectorName + " 1.3x, 256px";
-  $("r-thr").textContent = threshold.toFixed(3);
   $("r-size").textContent = res.size[0] + "x" + res.size[1];
 }
 
@@ -321,11 +333,14 @@ function renderHistory() {
   }
   $("history-card").hidden = false;
   $("history").innerHTML = history
-    .map(
-      (h, idx) =>
-        `<button type="button" class="hist ${h.spoof_prob >= threshold ? "spoof" : ""}" data-idx="${idx}" title="Xác suất giả ${h.spoof_prob.toFixed(3)}">` +
-        `<img src="data:image/jpeg;base64,${h.face_jpeg_b64}" alt=""><span>${h.spoof_prob.toFixed(2)}</span></button>`
-    )
+    .map((h, idx) => {
+      const isSpoof = h.spoof_prob >= threshold;
+      const conf = isSpoof ? h.spoof_prob : 1 - h.spoof_prob;
+      return (
+        `<button type="button" class="hist ${isSpoof ? "spoof" : ""}" data-idx="${idx}" title="Xác suất giả ${pctStr(h.spoof_prob)}">` +
+        `<img src="data:image/jpeg;base64,${h.face_jpeg_b64}" alt=""><span>${Math.round(conf * 100)}%</span></button>`
+      );
+    })
     .join("");
 }
 
@@ -359,7 +374,7 @@ async function handleFile(file, sampleSpec = null) {
   document.querySelector(".drop-empty").hidden = true;
   document.querySelector("#drop .stage").hidden = false;
   $("upload-actions").hidden = false;
-  $("sample-meta").textContent = sampleSpec ? sampleSpec.attack + ": " + sampleSpec.note : "Thả ảnh mới hoặc nhấn Ctrl+V";
+  $("sample-meta").textContent = sampleSpec ? sampleSpec.attack + ", " + sampleSpec.note : "Thả ảnh mới hoặc nhấn Ctrl+V";
   await new Promise((r) => ($("preview").onload = r));
   await runUpload(true);
 }
@@ -460,9 +475,9 @@ async function grabFrame() {
 $("cam-toggle").onclick = () => (camStream ? stopCam() : startCam());
 
 // ---------- mode switch, threshold, disclosure ----------
-document.querySelectorAll(".seg").forEach((b) => {
+document.querySelectorAll(".seg[data-mode]").forEach((b) => {
   b.onclick = () => {
-    document.querySelectorAll(".seg").forEach((x) => {
+    document.querySelectorAll(".seg[data-mode]").forEach((x) => {
       const on = x === b;
       x.classList.toggle("active", on);
       x.setAttribute("aria-selected", on ? "true" : "false");
