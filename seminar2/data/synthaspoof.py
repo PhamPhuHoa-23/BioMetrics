@@ -177,6 +177,68 @@ def split_by_identity(
     return train_recs, dev_recs
 
 
+def split_train_dev_test_by_identity(
+    records: Sequence[SampleRecord],
+    *,
+    train_ratio: float = 0.70,
+    dev_ratio: float = 0.15,
+    test_ratio: float = 0.15,
+    seed: int = 2022,
+) -> tuple[list[SampleRecord], list[SampleRecord], list[SampleRecord]]:
+    """Split records into (train, dev, test) with ZERO identity overlap across all 3 splits.
+
+    Stratifies identities by their species signature so minority classes (e.g. PrintAttack)
+    appear proportionally in train, dev, and held-out test.
+    """
+    total_r = train_ratio + dev_ratio + test_ratio
+    if not (0.999 <= total_r <= 1.001) or min(train_ratio, dev_ratio, test_ratio) <= 0.0:
+        raise ValueError(f"Ratios must be positive and sum to 1.0, got {(train_ratio, dev_ratio, test_ratio)}")
+
+    id_to_records: dict[str, list[SampleRecord]] = defaultdict(list)
+    for rec in records:
+        id_to_records[rec.identity_id].append(rec)
+
+    sig_groups: dict[tuple[str, ...], list[str]] = defaultdict(list)
+    for ident in sorted(id_to_records):
+        sig = tuple(sorted({r.species for r in id_to_records[ident]}))
+        sig_groups[sig].append(ident)
+
+    rng = random.Random(seed)
+    train_ids: set[str] = set()
+    dev_ids: set[str] = set()
+    test_ids: set[str] = set()
+
+    for sig in sorted(sig_groups):
+        ids = list(sig_groups[sig])
+        rng.shuffle(ids)
+        n = len(ids)
+        if n >= 3:
+            n_dev = max(1, int(round(n * dev_ratio)))
+            n_test = max(1, int(round(n * test_ratio)))
+            while n_dev + n_test >= n:
+                if n_dev >= n_test and n_dev > 1:
+                    n_dev -= 1
+                elif n_test > 1:
+                    n_test -= 1
+                else:
+                    break
+        elif n == 2:
+            n_dev, n_test = 1, 0
+        else:
+            n_dev, n_test = 0, 0
+        dev_ids.update(ids[:n_dev])
+        test_ids.update(ids[n_dev : n_dev + n_test])
+        train_ids.update(ids[n_dev + n_test :])
+
+    assert train_ids.isdisjoint(dev_ids), "Identity leakage between train and dev!"
+    assert train_ids.isdisjoint(test_ids), "Identity leakage between train and test!"
+    assert dev_ids.isdisjoint(test_ids), "Identity leakage between dev and test!"
+    train_recs = [r for r in records if r.identity_id in train_ids]
+    dev_recs = [r for r in records if r.identity_id in dev_ids]
+    test_recs = [r for r in records if r.identity_id in test_ids]
+    return train_recs, dev_recs, test_recs
+
+
 def compute_species_balanced_weights(records: Sequence[SampleRecord]) -> np.ndarray:
     """Per-sample sampling weights: 50% live, 50% spoof split evenly across spoof species."""
     counts = Counter(r.species for r in records)

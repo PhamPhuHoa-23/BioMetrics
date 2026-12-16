@@ -362,6 +362,75 @@ def paired_bootstrap_ci(
     }
 
 
+def paired_cluster_bootstrap_ci(
+    y_true: Sequence[int],
+    scores_a_by_seed: Sequence[Sequence[float]],
+    scores_b_by_seed: Sequence[Sequence[float]],
+    *,
+    n_boot: int = 2000,
+    seed: int = 0,
+    score_is_spoof: bool = True,
+) -> dict[str, Any]:
+    """Two-level paired bootstrap 95% CI resampling BOTH seeds AND evaluation samples.
+
+    Avoids the anti-conservative ~28% false-positive rate of seed-only bootstrap when
+    n_seeds is small (e.g., 3 seeds). Uses matched seed pairs and identical sample indices
+    for both models on every bootstrap draw.
+    """
+    y = _to_binary_labels(y_true)
+    if len(scores_a_by_seed) != len(scores_b_by_seed) or len(scores_a_by_seed) == 0:
+        raise ValueError("scores_a_by_seed and scores_b_by_seed must have matching non-zero length")
+    sa = np.stack([_to_spoof_scores(s, score_is_spoof=score_is_spoof) for s in scores_a_by_seed], axis=0)
+    sb = np.stack([_to_spoof_scores(s, score_is_spoof=score_is_spoof) for s in scores_b_by_seed], axis=0)
+    if sa.shape != sb.shape or sa.shape[1] != len(y):
+        raise ValueError("Score matrix shapes must match (n_seeds, len(y_true))")
+
+    n_seeds, n_items = sa.shape
+    per_seed_a = [roc_auc_exact(y, sa[i], score_is_spoof=True) for i in range(n_seeds)]
+    per_seed_b = [roc_auc_exact(y, sb[i], score_is_spoof=True) for i in range(n_seeds)]
+    per_seed_diff = [a - b for a, b in zip(per_seed_a, per_seed_b)]
+
+    rng = np.random.default_rng(seed)
+    boot_diffs: list[float] = []
+    boot_a: list[float] = []
+    boot_b: list[float] = []
+    for _ in range(n_boot):
+        s_idx = rng.integers(0, n_seeds, size=n_seeds)
+        i_idx = rng.integers(0, n_items, size=n_items)
+        yb = y[i_idx]
+        if len(np.unique(yb)) < 2:
+            continue
+        aucs_a = [roc_auc_exact(yb, sa[k, i_idx], score_is_spoof=True) for k in s_idx]
+        aucs_b = [roc_auc_exact(yb, sb[k, i_idx], score_is_spoof=True) for k in s_idx]
+        ma = float(np.mean(aucs_a))
+        mb = float(np.mean(aucs_b))
+        boot_a.append(ma)
+        boot_b.append(mb)
+        boot_diffs.append(ma - mb)
+
+    lo, hi = np.quantile(boot_diffs, [0.025, 0.975])
+    lo_a, hi_a = np.quantile(boot_a, [0.025, 0.975])
+    lo_b, hi_b = np.quantile(boot_b, [0.025, 0.975])
+    return {
+        "n_seeds": int(n_seeds),
+        "n_items": int(n_items),
+        "n_boot_valid": int(len(boot_diffs)),
+        "per_seed_auc_a": per_seed_a,
+        "per_seed_auc_b": per_seed_b,
+        "per_seed_diff": per_seed_diff,
+        "mean_auc_a": float(np.mean(per_seed_a)),
+        "sd_auc_a": float(np.std(per_seed_a, ddof=1)) if n_seeds > 1 else 0.0,
+        "ci95_auc_a": [float(lo_a), float(hi_a)],
+        "mean_auc_b": float(np.mean(per_seed_b)),
+        "sd_auc_b": float(np.std(per_seed_b, ddof=1)) if n_seeds > 1 else 0.0,
+        "ci95_auc_b": [float(lo_b), float(hi_b)],
+        "mean_diff": float(np.mean(per_seed_diff)),
+        "ci95_diff": [float(lo), float(hi)],
+        "wins_a_over_b": int(sum(d > 0.0 for d in per_seed_diff)),
+        "separates_from_zero": bool((lo > 0.0) or (hi < 0.0)),
+    }
+
+
 def measure_model_cost(
     model: Any,
     input_shape: tuple[int, ...] = (1, 3, 256, 256),

@@ -28,7 +28,9 @@ Kho mã tách bạch giữa **phần mã nhóm tự viết** và **phần kế t
 | `seminar2/patches/` | Bản vá tương thích 4 chỗ (`apply_compat.py`) để mã gốc chạy được trên PyTorch mới và Kaggle chỉ đọc |
 | `seminar2/data/` | Script chuẩn bị và nạp dữ liệu không rò rỉ danh tính (`prepare_ocim.py`, `prepare_nuaa.py`, `make_synthetic_ocim.py`, `synthaspoof.py`, `precompute_synthaspoof_boxes.py`, mẫu thư xin dữ liệu `emails/`) |
 | `seminar2/baseline/` | Baseline công bằng `erm_resnet18.py` (cùng dữ liệu, bộ tối ưu và quy trình chấm với FSL) |
-| `seminar2/eval/` | Bộ 5 chỉ số sinh trắc thống nhất (`metrics.py`), vẽ đường cong ROC/DET và phân rã theo loại tấn công (`plots.py`), kiểm thử tự động (`test_metrics.py`) |
+| `seminar2/models/` | Phần cốt lõi FSL nhóm tự cài đặt độc lập (`fsl_core.py`, đối chiếu khớp logit với `docs/UniDefense`), nhánh ablation (`fsl_ablation_base`) và bản cải tiến gọn nhẹ (`fsl_improved`: 7,87M tham số, 4,81 GFLOPs) |
+| `seminar2/train_synthaspoof.py` | Pipeline huấn luyện và đánh giá 70/15/15 không trùng danh tính trên `SynthASpoof` kèm kiểm thử chéo `Unidata/Axon` và `NUAA` |
+| `seminar2/eval/` | Bộ 5 chỉ số sinh trắc thống nhất (`metrics.py`), vẽ đường cong ROC/DET và phân rã từng loại tấn công (`plots.py`), tổng hợp nhiều seed với bootstrap 2 tầng (`aggregate_runs.py`), kiểm thử tự động (`test_metrics.py`) |
 | `seminar2/kaggle/` | Script đóng gói và chạy thực nghiệm trên Kaggle (`build_kernel.py`, `smoke_main.py`, `nuaa_main.py`, `full_main.py`, `crossdata_main.py`) |
 | `seminar2/local/` | Mã thử nghiệm cục bộ các biến thể khối toán tử Fourier trên SiW-Mv2 (`make_variants.py`, `run_siw_types.py`, `eval_frames.py`) |
 | `seminar2/demo/` | Web demo **LiveCheck** (FastAPI + HTML/CSS/JS trong `demo/web/`), trình khởi chạy một lệnh (`demo/run_demo.py`) và demo dòng lệnh (`demo/infer.py`) |
@@ -38,7 +40,7 @@ Kho mã tách bạch giữa **phần mã nhóm tự viết** và **phần kế t
 
 ## 3. Hướng dẫn cài đặt
 
-- **Phiên bản Python khuyến nghị:** Python `3.10` đến `3.12` (môi trường kiểm thử chính trên Kaggle dùng Python `3.12`, PyTorch `2.11`, CUDA `13`).
+- **Phiên bản Python:** khuyến nghị `3.10` đến `3.13` (môi trường smoke Kaggle T4 đo được Python `3.13.16`, PyTorch `2.11.0+cu130`, CUDA `13.0`; 3 gói lõi khóa phiên bản cứng trong `requirements.txt` là `timm==0.9.16`, `albumentations==1.4.2`, `lmdb==1.4.1`).
 - **Tải mã nguồn kèm submodule và cài thư viện:**
 
 ```bash
@@ -58,7 +60,7 @@ Lưu ý:
 - Kiểm nhanh cài đặt và toàn bộ unit test của nhóm:
 
 ```bash
-pytest -p no:cacheprovider seminar2/data/test_synthaspoof.py seminar2/eval/test_metrics.py -v
+pytest -p no:cacheprovider seminar2/data/test_synthaspoof.py seminar2/eval/test_metrics.py seminar2/models/test_fsl_core.py seminar2/test_train_synthaspoof.py -v
 ```
 
 ## 4. Cách tải và chuẩn bị dữ liệu
@@ -68,9 +70,9 @@ pytest -p no:cacheprovider seminar2/data/test_synthaspoof.py seminar2/eval/test_
 | Bộ dữ liệu | Nguồn và giấy phép | Vai trò và cách chuẩn bị |
 |---|---|---|
 | **OCIM** (OULU-NPU, CASIA-MFSD, Replay-Attack, MSU-MFSD) | Yêu cầu giảng viên ký thỏa thuận nghiên cứu (mẫu đơn trong `seminar2/data/emails/`) | Giao thức gốc của bài báo (mỗi bộ làm miền đích 1 lần). Khi có dữ liệu, chuẩn hóa về định dạng LMDB cắt mặt MTCNN phóng `1,3x` bằng `seminar2/data/prepare_ocim.py`. |
-| **SynthASpoof** (103.797 ảnh PNG sạch, 25.000 ID tổng hợp) | Fang et al. (IJCB 2023), CC BY-NC-SA 4.0; đã dựng bản sạch chia sẻ riêng tư trên Kaggle (`chinguyeen/bio-data-synthaspoof-fetch`, `SynthASpoof.zip` 12,37 GB, SHA-256 `08a1422c6ba0c7c9814b6f4d9531fe5e38dc05353848989e56ccb50a9498ff48`) | Bộ huấn luyện mở quy mô lớn có đủ cả ảnh in và phát lại màn hình (Webcam, Samsung, iPad, Print). Nạp trực tiếp từ ZIP không cần giải nén qua `seminar2/data/synthaspoof.py` (tách `train/dev` không trùng ID); tạo cache hộp mặt MTCNN `1,3x` (~5 MB) bằng `seminar2/data/precompute_synthaspoof_boxes.py`. |
+| **SynthASpoof** (103.797 ảnh PNG sạch, 25.000 ID tổng hợp) | Fang et al. (CVPRW 2023), CC BY-NC-SA 4.0; bản sạch lưu riêng tư trên Kaggle (`chinguyeen/bio-data-synthaspoof-fetch`, `SynthASpoof.zip` 12,37 GB, SHA-256 `08a1422c6ba0c7c9814b6f4d9531fe5e38dc05353848989e56ccb50a9498ff48`) | Bộ huấn luyện mở quy mô lớn có ảnh in và phát lại màn hình (Webcam, Samsung, iPad, Print; không có mặt nạ 3D). Nạp trực tiếp từ ZIP không cần giải nén qua `seminar2/data/synthaspoof.py` (chia **70/15/15 `train/dev/test`** theo ID, 0 trùng ID); tạo cache hộp mặt MTCNN `1,3x` (`min_prob=0.9`, ~5 MB) bằng `seminar2/data/precompute_synthaspoof_boxes.py`. |
 | **NUAA Photograph Imposter** (12.614 ảnh, 15 người) | Tan et al. (ECCV 2010), nghiên cứu phi thương mại (cấm phát tán lại link tải) | Nhánh dữ liệu mở đầu tiên để kiểm tra độ ổn định nhiều seed. Ghi Google Drive ID tự xin vào file gitignore `seminar2/data/.nuaa_drive_id`, chuẩn bị bằng `seminar2/data/prepare_nuaa.py`. |
-| **Unidata và Axon Labs** (75 thật, 62 giả: ảnh in A4, phát lại, ma-nơ-canh 3D) | Mẫu công khai phi thương mại trên Kaggle | Tập kiểm thử khác bộ dữ liệu (*cross-dataset*) để tách đánh giá theo từng loại vật giả theo ISO/IEC 30107-3. |
+| **Unidata và Axon Labs** (137 mẫu ảnh/video, khoảng 40 người thật: 75 thật, 62 giả gồm 9 in A4, 9 in cắt rời, 24 phát lại, 20 ma-nơ-canh 3D) | Mẫu công khai phi thương mại trên Kaggle | Tập kiểm thử khác bộ dữ liệu (*cross-dataset*) để tách đánh giá theo từng loại vật giả theo ISO/IEC 30107-3. |
 
 Chi tiết nguồn tải và điều khoản từng bộ nằm tại `seminar2/data/DATA_REQUESTS.md` và `seminar2/data/PUBLIC_ALTERNATIVES.md`.
 
@@ -84,8 +86,14 @@ python seminar2/kaggle/build_kernel.py seminar2/kaggle/stage_smoke
 kaggle kernels push -p seminar2/kaggle/stage_smoke
 ```
 
-### 5.2. Huấn luyện (NUAA hoặc OCIM)
+### 5.2. Huấn luyện (SynthASpoof độc lập, NUAA hoặc OCIM)
 ```bash
+# Chạy trực tiếp 1 lệnh trên SynthASpoof (chia 70/15/15 theo ID, chọn ngưỡng trên dev, báo số trên test):
+python seminar2/train_synthaspoof.py --model fsl_core --zip /path/to/SynthASpoof.zip \
+  --boxes /path/to/synthaspoof_mtcnn_boxes.json.gz --require-boxes --expected-box-keys 103797 \
+  --pretrained /path/to/resnet18-5c106cde.pth --steps 4000 --val-every 500 --seed 2022 --out-dir tmp/fsl_core_s2022
+# Đổi --model sang erm (ResNet-18 baseline), fsl_official, fsl_ablation_base hoặc fsl_improved; lặp với --seed 2022 2023 2024.
+
 # Huấn luyện 1 seed trên NUAA (FSL hoặc baseline công bằng ResNet-18 "erm"):
 python seminar2/kaggle/build_kernel.py seminar2/kaggle/stage_fsl_2022 --nuaa --cpu \
   --only-seed 2022 --only-model fsl --owner <kaggle-owner> --slug biometrics-s2-nuaa-fsl-2022
@@ -105,7 +113,7 @@ python seminar2/eval/metrics.py \
   --json-out tmp/eval_summary.json \
   --plot-dir tmp/eval_plots
 ```
-Lệnh trên tính đủ 5 nhóm chỉ số (AUC gộp và theo từng loại tấn công, HTER tại ngưỡng cố định tách riêng với test-EER lạc quan, TAR@FAR 5% và 1%, worst-case APCER và BPCER theo ISO/IEC 30107-3, kiểm định paired bootstrap 95% CI) và xuất trực tiếp 3 biểu đồ PNG 300 DPI (`roc_models_comparison.png`, `det_models_comparison.png`, `roc_per_attack_species.png`).
+Lệnh trên tính đủ 5 nhóm chỉ số (AUC gộp và theo từng loại tấn công, HTER tại ngưỡng cố định tách riêng với test-EER lạc quan, TAR@FAR 5% và 1%, worst-case APCER, BPCER và ACER với APCER xấu nhất theo ISO/IEC 30107-3, kiểm định bootstrap 2 tầng theo cả seed và mẫu) và xuất trực tiếp 3 biểu đồ PNG 300 DPI (`roc_models_comparison.png`, `det_models_comparison.png`, `roc_per_attack_species.png`). Tổng hợp nhiều seed sau huấn luyện bằng `python seminar2/eval/aggregate_runs.py <run_dirs...> --split test --plot-dir tmp/agg_plots`.
 
 Đo độc lập tham số, GFLOPs và độ trễ suy luận của mô hình FSL (kèm đối chiếu khi bỏ `dec_block2..3` lúc suy luận):
 ```bash

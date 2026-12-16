@@ -78,6 +78,26 @@ def test_split_by_identity_has_zero_leakage_and_stratifies_print(tmp_path: Path)
     assert train_sp["bonafide"] > 0 and dev_sp["bonafide"] > 0
 
 
+def test_split_train_dev_test_by_identity_70_15_15(tmp_path: Path):
+    from seminar2.data.synthaspoof import split_train_dev_test_by_identity
+
+    zp = _make_fake_synthaspoof_zip(tmp_path / "SynthASpoof.zip", n_ids=60)
+    records, _ = index_synthaspoof_zip(zp)
+    tr, dv, te = split_train_dev_test_by_identity(records, train_ratio=0.70, dev_ratio=0.15, test_ratio=0.15, seed=2022)
+
+    tr_ids = {r.identity_id for r in tr}
+    dv_ids = {r.identity_id for r in dv}
+    te_ids = {r.identity_id for r in te}
+    assert len(tr_ids) > 0 and len(dv_ids) > 0 and len(te_ids) > 0
+    assert tr_ids.isdisjoint(dv_ids)
+    assert tr_ids.isdisjoint(te_ids)
+    assert dv_ids.isdisjoint(te_ids)
+    assert len(tr) + len(dv) + len(te) == len(records)
+    for split_recs in (tr, dv, te):
+        sp = Counter(r.species for r in split_recs)
+        assert sp["bonafide"] > 0 and sp["print"] > 0
+
+
 def test_species_balanced_weights_equalize_live_and_spoof_species(tmp_path: Path):
     zp = _make_fake_synthaspoof_zip(tmp_path / "SynthASpoof.zip", n_ids=30)
     records, _ = index_synthaspoof_zip(zp)
@@ -140,4 +160,45 @@ def test_mtcnn_square_crop_1_3x_and_box_cache_filtering(tmp_path: Path):
     x, _y = ds[0]
     assert isinstance(x, torch.Tensor) and tuple(x.shape) == (3, 256, 256)
     ds.close()
+
+
+def test_batched_precompute_boxes_and_fta_summary(tmp_path: Path):
+    from seminar2.data.precompute_synthaspoof_boxes import precompute_boxes
+
+    zp = _make_fake_synthaspoof_zip(tmp_path / "SynthASpoof.zip", n_ids=6)
+    out_gz = tmp_path / "boxes_out.json.gz"
+
+    class _DummyBatchedMTCNN:
+        def __init__(self) -> None:
+            self.batch_calls = 0
+
+        def detect(self, inp):
+            if isinstance(inp, list):
+                self.batch_calls += 1
+                boxes = [
+                    (np.array([[10.0, 10.0, 38.0, 50.0]]) if idx % 4 != 0 else None)
+                    for idx in range(len(inp))
+                ]
+                probs = [(np.array([0.99]) if b is not None else None) for b in boxes]
+                return boxes, probs
+            return np.array([[10.0, 10.0, 38.0, 50.0]]), np.array([0.99])
+
+    dummy = _DummyBatchedMTCNN()
+    summary = precompute_boxes(
+        zp,
+        out_gz,
+        device="cpu",
+        batch_size=8,
+        checkpoint_every=100,
+        detector=dummy,
+    )
+    assert dummy.batch_calls >= 3
+    assert summary["total_records"] == 26
+    assert summary["detected"] + summary["no_face"] == 26
+    assert summary["no_face"] > 0
+    assert "bonafide" in summary["fta_by_species"]
+    assert "print" in summary["fta_by_species"]
+    assert out_gz.exists()
+    loaded = load_face_boxes(out_gz)
+    assert len(loaded) == 26
 

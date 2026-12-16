@@ -9,7 +9,7 @@ Module chấm chuẩn cho mọi thực nghiệm sắp tới (OCIM, SynthASpoof, 
 4. **Chuẩn ISO/IEC 30107-3:** `APCER` tách riêng theo từng loại vật giả (`per_attack_apcer`), giá trị xấu nhất `worst_case_apcer` kèm tên loại tệ nhất `worst_attack_type`, `BPCER`, và `ISO ACER = (worst_case_apcer + BPCER) / 2`.
 5. **Chi phí mô hình:** `measure_model_cost` đo số tham số (`params_m`), `gflops` và độ trễ trung vị `ms/ảnh` trên CPU/GPU.
 
-Kèm thống kê ghép cặp nhiều seed (`paired_bootstrap_ci`) cho khoảng tin cậy 95% của hiệu số giữa hai mô hình trên cùng seed.
+Kèm thống kê ghép cặp nhiều seed (`paired_bootstrap_ci` và bootstrap hai tầng theo cả seed lẫn mẫu ảnh `paired_cluster_bootstrap_ci`) cùng script tổng hợp nhiều lần chạy `seminar2/eval/aggregate_runs.py` (tạo bảng từng seed, trung bình +/- SD và biểu đồ ROC/DET gộp nhiều seed).
 
 ## Cách dùng nhanh
 
