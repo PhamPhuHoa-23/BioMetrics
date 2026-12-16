@@ -4,7 +4,9 @@ const MOCK = new URLSearchParams(location.search).has("mock");
 const SUN_SVG = '<circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>';
 const MOON_SVG = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/>';
 
+let defaultThreshold = 0.057;
 let threshold = 0.057;
+let detectorName = "MTCNN";
 let lastBlob = null;
 let lastResult = null;
 let camStream = null;
@@ -41,37 +43,52 @@ function setStatus(state, text) {
   $("status-text").textContent = text;
 }
 
+function formatDetectorLabel(rawName) {
+  if (!rawName) return "MTCNN";
+  const lower = String(rawName).toLowerCase();
+  if (lower.includes("mtcnn")) return "MTCNN";
+  if (lower.includes("cascade") || lower.includes("haar")) return "Haar";
+  return String(rawName);
+}
+
 async function loadInfo() {
-  if (MOCK) return setStatus("ok", "Chế độ xem thử");
+  if (MOCK) return setStatus("ok", "Chế độ thử");
   try {
-    const r = await fetch("/api/info");
+    const r = await fetch("/api/info", { cache: "no-store" });
     const info = await r.json();
-    threshold = info.default_threshold;
+    defaultThreshold = info.default_threshold;
+    threshold = defaultThreshold;
     $("thr").value = threshold;
     $("thr-val").textContent = threshold.toFixed(3);
-    updateThresholdMarker();
+    $("spec-thr").textContent = defaultThreshold.toFixed(3) + " (tập huấn luyện)";
+    detectorName = formatDetectorLabel(info.detector);
+    updateThresholdUI();
     const s = info.results;
     $("s-auc").textContent = s.test_auc.toFixed(2) + "%";
     $("s-hter").textContent = s.test_hter_at_default.toFixed(2) + "%";
     $("s-apcer").textContent = s.test_apcer_at_default.toFixed(2) + "%";
     $("s-bpcer").textContent = s.test_bpcer_at_default.toFixed(2) + "%";
-    const devLabel = info.device ? String(info.device).toUpperCase() : "OK";
-    setStatus("ok", "Sẵn sàng, " + devLabel);
+    const devRaw = info.device ? String(info.device).toUpperCase() : "OK";
+    const devLabel = devRaw === "CUDA" ? "GPU" : devRaw;
+    setStatus("ok", "Sẵn sàng (" + devLabel + ")");
   } catch {
-    setStatus("err", "Mất kết nối máy chủ");
+    setStatus("err", "Mất kết nối");
   }
 }
 
 // ---------- prediction ----------
 async function predict(blob) {
   if (MOCK) return mockPredict(blob);
+  const cropped = $("cropped").checked;
   const fd = new FormData();
   fd.append("image", blob, "frame.jpg");
   fd.append("threshold", threshold);
-  fd.append("cropped", $("cropped").checked ? "1" : "0");
+  fd.append("cropped", cropped ? "1" : "0");
   const r = await fetch("/api/predict", { method: "POST", body: fd });
   if (!r.ok) throw new Error("HTTP " + r.status);
-  return r.json();
+  const data = await r.json();
+  data._cropped = cropped;
+  return data;
 }
 
 async function mockPredict(blob) {
@@ -83,7 +100,7 @@ async function mockPredict(blob) {
   const y = (bmp.height - s) / 2.4;
   c.getContext("2d").drawImage(bmp, x, y, s, s, 0, 0, 224, 224);
   const p = Math.round(Math.random() ** 2 * 1000) / 1000;
-  await new Promise((r) => setTimeout(r, 220));
+  await new Promise((r) => setTimeout(r, 200));
   return {
     found: true,
     spoof_prob: p,
@@ -93,6 +110,7 @@ async function mockPredict(blob) {
     size: [bmp.width, bmp.height],
     face_jpeg_b64: c.toDataURL("image/jpeg").split(",")[1],
     latency_ms: 42,
+    _cropped: $("cropped").checked,
   };
 }
 
@@ -124,10 +142,12 @@ function placeBox(boxEl, media, res) {
   boxEl.hidden = false;
 }
 
-function updateThresholdMarker() {
+function updateThresholdUI() {
   const pct = Math.max(0, Math.min(100, threshold * 100));
   $("meter-thr").style.left = pct.toFixed(2) + "%";
-  $("meter-thr-label").textContent = "ngưỡng " + threshold.toFixed(3);
+  $("meter-thr-label").textContent = "Ngưỡng " + threshold.toFixed(3);
+  $("thr-val").textContent = threshold.toFixed(3);
+  $("thr-reset").hidden = Math.abs(threshold - defaultThreshold) < 0.0005;
 }
 
 function render(res) {
@@ -148,34 +168,51 @@ function render(res) {
   const spoof = res.spoof_prob >= threshold;
   $("verdict").classList.toggle("spoof", spoof);
   $("verdict-label").textContent = spoof ? "SPOOF" : "LIVE";
-  $("verdict-sub").textContent = spoof ? "Nghi giả mạo (ảnh in, màn hình)" : "Khuôn mặt người thật";
+  $("verdict-sub").textContent = spoof ? "Nghi giả mạo" : "Người thật";
   $("prob").textContent = res.spoof_prob.toFixed(3);
   $("meter-fill").style.width = Math.max(0, Math.min(100, res.spoof_prob * 100)).toFixed(2) + "%";
-  updateThresholdMarker();
+  updateThresholdUI();
 
   $("face").src = "data:image/jpeg;base64," + res.face_jpeg_b64;
+  const isCropped = Boolean(res._cropped);
+  $("r-prep").textContent = isCropped ? "Cắt sẵn, 256px" : detectorName + " 1.3x, 256px";
   $("r-thr").textContent = threshold.toFixed(3);
   $("r-size").textContent = res.size[0] + "x" + res.size[1];
+}
+
+function renderHistory() {
+  if (!history.length) {
+    $("history").innerHTML = "";
+    $("history-card").hidden = true;
+    return;
+  }
+  $("history-card").hidden = false;
+  $("history").innerHTML = history
+    .map(
+      (h, idx) =>
+        `<button type="button" class="hist ${h.spoof_prob >= threshold ? "spoof" : ""}" data-idx="${idx}" title="Xác suất giả ${h.spoof_prob.toFixed(3)}">` +
+        `<img src="data:image/jpeg;base64,${h.face_jpeg_b64}" alt=""><span>${h.spoof_prob.toFixed(2)}</span></button>`
+    )
+    .join("");
 }
 
 function pushHistory(res) {
   if (!res.found) return;
   history.unshift(res);
   history.length = Math.min(history.length, 12);
-  $("history-card").hidden = false;
-  $("history").innerHTML = history
-    .map(
-      (h) =>
-        `<div class="hist ${h.spoof_prob >= threshold ? "spoof" : ""}" title="xác suất giả ${h.spoof_prob.toFixed(3)}">` +
-        `<img src="data:image/jpeg;base64,${h.face_jpeg_b64}" alt=""><span>${h.spoof_prob.toFixed(2)}</span></div>`
-    )
-    .join("");
+  renderHistory();
 }
+
+$("history").onclick = (e) => {
+  const btn = e.target.closest(".hist");
+  if (!btn) return;
+  const item = history[Number(btn.dataset.idx)];
+  if (item) render(item);
+};
 
 $("clear").onclick = () => {
   history.length = 0;
-  $("history").innerHTML = "";
-  $("history-card").hidden = true;
+  renderHistory();
 };
 
 // ---------- upload mode ----------
@@ -196,10 +233,10 @@ async function runUpload(addHistory) {
   try {
     const res = await predict(lastBlob);
     render(res);
-    placeBox($("box"), $("preview"), res);
     if (addHistory) pushHistory(res);
+    requestAnimationFrame(() => placeBox($("box"), $("preview"), res));
   } catch (e) {
-    setStatus("err", "Lỗi gọi mô hình: " + e.message);
+    setStatus("err", "Lỗi phân tích: " + e.message);
   }
 }
 
@@ -237,7 +274,7 @@ async function startCam() {
       video: { width: 960, height: 720, facingMode: "user" },
     });
   } catch {
-    $("cam-msg").textContent = "Không mở được webcam (cần cấp quyền camera trên localhost hoặc HTTPS)";
+    $("cam-msg").textContent = "Không mở được webcam. Hãy cấp quyền camera cho trình duyệt.";
     return;
   }
   $("video").srcObject = camStream;
@@ -254,7 +291,7 @@ function stopCam() {
   camStream = null;
   $("vbox").hidden = true;
   $("cam-msg").hidden = false;
-  $("cam-msg").textContent = "Bấm Bật webcam để bắt đầu quét trực tiếp";
+  $("cam-msg").textContent = "Bật webcam để kiểm tra trực tiếp";
   $("cam-toggle").textContent = "Bật webcam";
   $("cam-toggle").className = "pill btn-primary";
 }
@@ -277,14 +314,14 @@ async function grabFrame() {
       pushHistory(res);
     }
   } catch (e) {
-    setStatus("err", "Lỗi gọi mô hình: " + e.message);
+    setStatus("err", "Lỗi phân tích: " + e.message);
   }
   busy = false;
 }
 
 $("cam-toggle").onclick = () => (camStream ? stopCam() : startCam());
 
-// ---------- mode switch, threshold ----------
+// ---------- mode switch, threshold, disclosure ----------
 document.querySelectorAll(".seg").forEach((b) => {
   b.onclick = () => {
     document.querySelectorAll(".seg").forEach((x) => {
@@ -299,18 +336,28 @@ document.querySelectorAll(".seg").forEach((b) => {
   };
 });
 
-$("thr").oninput = (e) => {
-  threshold = parseFloat(e.target.value);
-  $("thr-val").textContent = threshold.toFixed(3);
-  updateThresholdMarker();
+function applyThreshold(nextVal) {
+  threshold = nextVal;
+  $("thr").value = threshold;
+  updateThresholdUI();
+  renderHistory();
   if (lastResult && lastResult.found) {
     lastResult.label = lastResult.spoof_prob >= threshold ? "spoof" : "live";
     render(lastResult);
     placeBox(camStream ? $("vbox") : $("box"), camStream ? $("video") : $("preview"), lastResult);
   }
+}
+
+$("thr").oninput = (e) => applyThreshold(parseFloat(e.target.value));
+$("thr-reset").onclick = () => applyThreshold(defaultThreshold);
+$("cropped").onchange = () => {
+  if (!camStream && lastBlob) runUpload(!lastResult || !lastResult.found);
 };
 
-$("cropped").onchange = () => runUpload(!lastResult || !lastResult.found);
+$("model-details").addEventListener("toggle", () => {
+  const open = $("model-details").open;
+  document.querySelector("#model-details .cta-text").textContent = open ? "Thu gọn" : "Chi tiết";
+});
 
 const reflow = () =>
   requestAnimationFrame(() => {
@@ -321,9 +368,11 @@ const reflow = () =>
 if ("ResizeObserver" in window) {
   const ro = new ResizeObserver(reflow);
   ro.observe($("preview"));
+  ro.observe($("preview").parentElement);
   ro.observe($("video"));
+  ro.observe($("video").parentElement);
 }
 window.addEventListener("resize", reflow);
 
-updateThresholdMarker();
+updateThresholdUI();
 loadInfo();

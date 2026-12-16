@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LiveCheck, Chống giả mạo khuôn mặt</title>
+  <title>LiveCheck - Chống giả mạo khuôn mặt</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/style.css?v=3">
 </head>
 <body>
   <div class="shell">
@@ -17,7 +17,7 @@
         </span>
         <div class="brand-copy">
           <h1 class="brand-name">LiveCheck</h1>
-          <div class="brand-sub">Chống giả mạo khuôn mặt, FSL (WACV 2025)</div>
+          <div class="brand-sub">Chống giả mạo khuôn mặt</div>
         </div>
       </div>
 
@@ -26,16 +26,16 @@
           <span class="dot"></span>
           <span id="status-text">Đang kết nối</span>
         </span>
-        <button id="theme" class="pill icon-pill" type="button" title="Đổi nền tối hoặc sáng" aria-label="Đổi nền tối hoặc sáng">
+        <button id="theme" class="pill icon-pill" type="button" title="Đổi giao diện sáng tối" aria-label="Đổi giao diện sáng tối">
           <svg id="theme-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         </button>
       </div>
     </header>
 
     <main class="grid">
-      <section class="card input-card" aria-label="Nguồn ảnh kiểm tra">
+      <section class="card input-card" aria-label="Đầu vào kiểm tra">
         <div class="card-head">
-          <h2>Kiểm tra khuôn mặt</h2>
+          <h2>Đầu vào</h2>
           <div class="segmented" role="tablist" aria-label="Chế độ đầu vào">
             <button class="seg active" type="button" data-mode="upload" role="tab" aria-selected="true">Tải ảnh</button>
             <button class="seg" type="button" data-mode="webcam" role="tab" aria-selected="false">Webcam</button>
@@ -49,8 +49,8 @@
               <span class="drop-badge" aria-hidden="true">
                 <svg viewBox="0 0 24 24"><path d="M12 15V5m0 0l-4 4m4-4l4 4M5 17v1a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </span>
-              <div class="drop-title">Kéo thả ảnh vào đây hoặc bấm chọn</div>
-              <div class="drop-hint">Hỗ trợ JPG, PNG, hoặc dán trực tiếp bằng Ctrl+V</div>
+              <div class="drop-title">Kéo thả hoặc chọn ảnh</div>
+              <div class="drop-hint">JPG, PNG hoặc dán bằng Ctrl+V</div>
             </div>
             <div class="stage" hidden>
               <img id="preview" alt="Ảnh đã chọn">
@@ -58,8 +58,8 @@
             </div>
           </label>
           <div id="upload-actions" class="stage-bar" hidden>
-            <button id="replace-btn" class="pill btn-subtle" type="button">Chọn ảnh khác</button>
-            <span class="muted small">Có thể kéo thả ảnh mới hoặc dán Ctrl+V</span>
+            <button id="replace-btn" class="pill btn-subtle" type="button">Đổi ảnh</button>
+            <span class="muted small">Thả ảnh mới hoặc nhấn Ctrl+V</span>
           </div>
         </div>
 
@@ -67,32 +67,12 @@
           <div class="stage video-stage">
             <video id="video" autoplay playsinline muted></video>
             <div id="vbox" class="facebox" hidden></div>
-            <div id="cam-msg" class="cam-msg">Bấm Bật webcam để bắt đầu quét trực tiếp</div>
+            <div id="cam-msg" class="cam-msg">Bật webcam để kiểm tra trực tiếp</div>
           </div>
           <div class="stage-bar">
             <button id="cam-toggle" class="pill btn-primary" type="button">Bật webcam</button>
-            <span class="muted small">Phân tích tự động mỗi 0,8 giây</span>
+            <span class="muted small">Quét tự động mỗi 0.8 giây</span>
           </div>
-        </div>
-
-        <div class="controls">
-          <div class="control-block">
-            <div class="control-row">
-              <label for="thr">Ngưỡng quyết định (EER)</label>
-              <span class="mono val" id="thr-val">0.057</span>
-            </div>
-            <input id="thr" type="range" min="0" max="1" step="0.001" value="0.057">
-            <div class="muted small">Xác suất giả từ ngưỡng trở lên được xếp là SPOOF. Ngưỡng mặc định 0,057 lấy trên tập huấn luyện.</div>
-          </div>
-
-          <label class="switch-row">
-            <span class="switch-copy">
-              <span class="switch-title">Ảnh đã cắt sẵn khuôn mặt</span>
-              <span class="muted small">Bỏ qua bước dò mặt MTCNN khi ảnh đã là khuôn mặt cận</span>
-            </span>
-            <input id="cropped" class="toggle-input" type="checkbox">
-            <span class="toggle-track" aria-hidden="true"></span>
-          </label>
         </div>
       </section>
 
@@ -107,8 +87,8 @@
             <div class="empty-glyph" aria-hidden="true">
               <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 19c1.2-3 3.4-4.5 6-4.5s4.8 1.5 6 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
             </div>
-            <div class="empty-title">Chưa có ảnh kiểm tra</div>
-            <p class="muted small">Tải một ảnh chân dung hoặc bật webcam để đo xác suất giả mạo theo thời gian thực.</p>
+            <div class="empty-title">Chưa có kết quả</div>
+            <p class="muted small">Chọn ảnh hoặc bật webcam để kiểm tra.</p>
           </div>
 
           <div id="result" hidden>
@@ -120,7 +100,7 @@
                 </div>
                 <div class="verdict-score">
                   <div class="score-num mono" id="prob">0.000</div>
-                  <div class="muted small">xác suất giả</div>
+                  <div class="verdict-sub">Xác suất giả</div>
                 </div>
               </div>
 
@@ -131,7 +111,7 @@
                 </div>
                 <div class="meter-scale mono">
                   <span>0.00</span>
-                  <span id="meter-thr-label">ngưỡng 0.057</span>
+                  <span id="meter-thr-label">Ngưỡng 0.057</span>
                   <span>1.00</span>
                 </div>
               </div>
@@ -140,65 +120,109 @@
             <div class="face-strip">
               <img id="face" class="face-thumb" alt="Khuôn mặt đã cắt">
               <div class="facts">
-                <div class="fact-row"><span class="muted">Đầu vào chuẩn hóa</span><span>MTCNN 1,3x, 256x256</span></div>
-                <div class="fact-row"><span class="muted">Ngưỡng áp dụng</span><span class="mono" id="r-thr">0.057</span></div>
-                <div class="fact-row"><span class="muted">Kích thước ảnh gốc</span><span class="mono" id="r-size">-</span></div>
+                <div class="fact-row"><span class="muted">Tiền xử lý</span><span id="r-prep">MTCNN 1.3x, 256px</span></div>
+                <div class="fact-row"><span class="muted">Ngưỡng</span><span class="mono" id="r-thr">0.057</span></div>
+                <div class="fact-row"><span class="muted">Ảnh gốc</span><span class="mono" id="r-size">-</span></div>
               </div>
             </div>
           </div>
 
-          <div id="nofaceMsg" class="notice" hidden>Không phát hiện thấy khuôn mặt rõ nét. Thử ảnh chính diện hơn, hoặc bật tùy chọn Ảnh đã cắt sẵn khuôn mặt.</div>
+          <div id="nofaceMsg" class="notice" hidden>Không tìm thấy khuôn mặt. Thử ảnh chính diện hơn hoặc bật "Ảnh đã cắt sẵn mặt".</div>
         </section>
 
-        <section id="history-card" class="card history-card" aria-label="Lịch sử kiểm tra" hidden>
+        <section class="card controls-card" aria-label="Tùy chỉnh kiểm tra">
           <div class="card-head">
-            <h2>Lịch sử gần đây</h2>
+            <h2>Tùy chỉnh</h2>
+            <button id="thr-reset" class="pill btn-subtle reset-pill" type="button" hidden>Mặc định</button>
+          </div>
+
+          <div class="slider-group">
+            <div class="control-row">
+              <label for="thr">Ngưỡng quyết định</label>
+              <span class="mono val" id="thr-val">0.057</span>
+            </div>
+            <input id="thr" class="range-input" type="range" min="0" max="1" step="0.001" value="0.057">
+            <div class="muted small">Từ ngưỡng trở lên xếp là SPOOF. Mặc định 0.057 (EER tập huấn luyện).</div>
+          </div>
+
+          <label class="switch-row">
+            <span class="switch-copy">
+              <span class="switch-title">Ảnh đã cắt sẵn mặt</span>
+              <span class="muted small">Bỏ qua bước dò mặt tự động</span>
+            </span>
+            <input id="cropped" class="toggle-input" type="checkbox">
+            <span class="toggle-track" aria-hidden="true"></span>
+          </label>
+        </section>
+
+        <section id="history-card" class="card history-card" aria-label="Kiểm tra gần đây" hidden>
+          <div class="card-head">
+            <h2>Gần đây</h2>
             <button id="clear" class="pill btn-subtle" type="button">Xóa</button>
           </div>
           <div id="history" class="history-strip"></div>
         </section>
       </div>
 
-      <section class="kpi-row" aria-label="Chỉ số kiểm thử hiện tại">
+      <section class="kpi-row" aria-label="Chỉ số kiểm thử trên tập NUAA">
         <div class="card kpi-card">
           <div class="kpi-val mono" id="s-auc">97.34%</div>
-          <div class="kpi-label">AUC tập kiểm thử NUAA</div>
+          <div class="kpi-label">AUC (tập NUAA)</div>
         </div>
         <div class="card kpi-card">
           <div class="kpi-val mono" id="s-hter">7.97%</div>
-          <div class="kpi-label">HTER tại ngưỡng mặc định</div>
+          <div class="kpi-label">HTER (lỗi trung bình)</div>
         </div>
         <div class="card kpi-card">
-          <div class="kpi-val mono warn" id="s-apcer">15.93%</div>
-          <div class="kpi-label">Ảnh giả lọt qua (APCER)</div>
+          <div class="kpi-val mono" id="s-apcer">15.93%</div>
+          <div class="kpi-label">APCER (giả lọt qua)</div>
         </div>
         <div class="card kpi-card">
-          <div class="kpi-val mono good" id="s-bpcer">0.00%</div>
-          <div class="kpi-label">Người thật bị chặn (BPCER)</div>
+          <div class="kpi-val mono" id="s-bpcer">0.00%</div>
+          <div class="kpi-label">BPCER (thật bị chặn)</div>
         </div>
       </section>
 
-      <section class="card info-card" aria-label="Thông tin mô hình và giới hạn">
-        <div class="info-grid">
-          <div class="info-col">
-            <h2>Phương pháp FSL (WACV 2025)</h2>
-            <p class="muted body-copy">Ngăn mạng phụ thuộc vào đường tắt tần số bằng tái tạo phổ ảnh xám, che dải tần động (DFM) và ức chế phong cách (SIM). Bản demo hiện dùng trọng số huấn luyện từ mã gốc trên bộ NUAA.</p>
+      <details class="card disclosure" id="model-details">
+        <summary class="disclosure-head">
+          <div class="disclosure-left">
+            <span class="disclosure-title">Thông tin mô hình</span>
+            <div class="disclosure-tags" aria-hidden="true">
+              <span class="tag">FSL (WACV 2025)</span>
+              <span class="tag">NUAA (ảnh in)</span>
+              <span class="tag">Chạy cục bộ</span>
+            </div>
           </div>
-          <div class="info-col">
-            <h2>Giới hạn của trọng số hiện tại</h2>
+          <span class="disclosure-cta">
+            <span class="cta-text">Chi tiết</span>
+            <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </summary>
+        <div class="disclosure-body">
+          <div class="spec-col">
+            <h3>Thông số mô hình</h3>
+            <div class="spec-list">
+              <div class="fact-row"><span class="muted">Phương pháp</span><span>FSL (WACV 2025), chuẩn hóa phổ tần số (DFM, SIM)</span></div>
+              <div class="fact-row"><span class="muted">Dữ liệu</span><span>NUAA (ảnh in, 9 người, 1 camera)</span></div>
+              <div class="fact-row"><span class="muted">Ngưỡng EER</span><span class="mono" id="spec-thr">0.057 (tập huấn luyện)</span></div>
+              <div class="fact-row"><span class="muted">Riêng tư</span><span>Xử lý cục bộ, không lưu ảnh</span></div>
+            </div>
+          </div>
+          <div class="spec-col">
+            <h3>Giới hạn hiện tại</h3>
             <ul id="limits" class="limit-list">
-              <li>Chỉ huấn luyện trên tấn công ảnh in (9 người, một camera); chưa gặp màn hình phát lại hay mặt nạ 3D.</li>
-              <li>Ánh sáng hoặc cảm biến camera khác có thể làm dịch điểm xác suất so với ngưỡng mặc định.</li>
-              <li>Lỗi chính là để lọt ảnh giả (APCER); ảnh chỉ xử lý cục bộ trên máy demo, không lưu trữ.</li>
+              <li>Chỉ học ảnh in, chưa bao phủ màn hình hay mặt nạ 3D.</li>
+              <li>Đổi camera hoặc ánh sáng có thể làm lệch ngưỡng 0.057.</li>
+              <li>Lỗi chính là để lọt ảnh giả (APCER 15.93%).</li>
             </ul>
           </div>
         </div>
-      </section>
+      </details>
     </main>
 
-    <footer class="footer">Nhóm 01, Môn Sinh trắc học, ĐH Khoa học Tự nhiên ĐHQG-HCM</footer>
+    <footer class="footer">Nhóm 01, Sinh trắc học, ĐH Khoa học Tự nhiên ĐHQG-HCM</footer>
   </div>
 
-  <script src="/static/app.js"></script>
+  <script src="/static/app.js?v=3"></script>
 </body>
 </html>

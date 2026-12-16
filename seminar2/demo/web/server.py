@@ -12,6 +12,7 @@ API
 import argparse
 import base64
 import os
+import re
 import sys
 import time
 
@@ -20,7 +21,7 @@ import numpy as np
 import torch
 import uvicorn
 from fastapi import FastAPI, File, Form, UploadFile
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -43,6 +44,13 @@ INFO = {
 }
 
 
+class NoCacheStaticFiles(StaticFiles):
+    async def get_response(self, path, scope):
+        resp = await super().get_response(path, scope)
+        resp.headers["Cache-Control"] = "no-store, max-age=0"
+        return resp
+
+
 def create_app(model, dev, ckpt_name=None, warmup=True):
     app = FastAPI(title="FSL anti-spoofing demo")
     det = infer.make_detector()
@@ -52,11 +60,22 @@ def create_app(model, dev, ckpt_name=None, warmup=True):
         INFO["checkpoint"] = ckpt_name
     if warmup:
         infer.spoof_prob(model, np.zeros((256, 256, 3), dtype=np.uint8), dev)
-    app.mount("/static", StaticFiles(directory=os.path.join(HERE, "static")), name="static")
+    static_dir = os.path.join(HERE, "static")
+    app.mount("/static", NoCacheStaticFiles(directory=static_dir), name="static")
 
     @app.get("/")
     def index():
-        return FileResponse(os.path.join(HERE, "static", "index.html"))
+        html_path = os.path.join(static_dir, "index.html")
+        with open(html_path, "r", encoding="utf-8") as f:
+            html = f.read()
+        for asset in ("style.css", "app.js"):
+            ver = int(os.path.getmtime(os.path.join(static_dir, asset)))
+            html = re.sub(
+                rf'(/static/{re.escape(asset)})(?:\?v=[^"]*)?',
+                rf"\1?v={ver}",
+                html,
+            )
+        return HTMLResponse(html, headers={"Cache-Control": "no-store, max-age=0"})
 
     @app.get("/api/info")
     def info():
