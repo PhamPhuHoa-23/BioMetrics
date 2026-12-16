@@ -1,9 +1,18 @@
 # BioMetrics: Seminar 1 (Sinh trắc học, HCMUS)
 
-## Now (2026-12-15)
-Báo cáo Seminar 1 đã nộp hoàn chỉnh: `seminar1/submission/Nhom01_23122030_23122039_23122041_23122044_23122048_Seminar1.pdf` (16 trang, nội dung chính đúng 10 trang).
-Mã nguồn LaTeX: `seminar1/report/main.tex` (kaobook, khổ B4). Đề bài: `docs/seminar1.txt`.
-Ghi chú nền Seminar 1: `seminar1/notes/`.
+## Now (2026-12-16, sau buổi phổ biến đề Seminar 2 & Đồ án cuối kỳ)
+- **Mốc quan trọng (đã xác nhận trên Moodle 16/12/2026):**
+  - **22/12/2026, 12:40 (tại lớp):** Gặp trực tiếp giảng viên ký bảng điểm quá trình; mang bản in EULA (OULU-NPU, MSU-MFSD, CASIA-FASD) xin thầy ký trực tiếp nếu cần chạy thêm OCIM.
+  - **31/12/2026, 23:59 (Moodle `id=130858`):** Hạn nộp **Seminar 2: Chuẩn bị thực nghiệm** (chỉ trưởng nhóm nộp PDF 4-6 trang nội dung cùng template Kaobook B4, không thuyết trình, chấm theo commit cuối trước hạn).
+  - **15/01/2027, 23:59 (Moodle `id=130859`):** Hạn nộp **Đồ án cuối kỳ** (tiếp nối đúng bài Cao & Ma WACV 2025; Báo cáo 40% + Video demo 5-10p 1080p 30% + Mã nguồn 30% + Điểm thưởng tối đa 10% cho cải tiến/ablation/cross-dataset; tự cài đặt phần cốt lõi được đánh giá cao hơn).
+- **Quy định kho GitHub (chú ý quan trọng):**
+  - **KHÔNG viết lại lịch sử commit** (đề Seminar 2 cấm rewrite history) -> giữ kho ở chế độ `private` và **mời tài khoản TA** thay vì xóa lịch sử PDF cũ để mở `public`.
+  - Mọi thành viên phải commit bằng tài khoản GitHub cá nhân và khớp bảng phân công (`@NLPQuy` hiện chưa có commit, cần bổ sung trước 31/12).
+  - `README.md` gốc cần đủ 7 mục bắt buộc và có `requirements.txt` ở gốc kho mã.
+- **Tình trạng kỹ thuật hiện có:**
+  - Seminar 1 đã nộp hoàn chỉnh: `seminar1/submission/Nhom01_23122030_23122039_23122041_23122044_23122048_Seminar1.pdf` (16 trang, nội dung 10 trang). Cần trưởng nhóm kiểm tra nhận xét/điểm của TA ở Seminar 1 trên Moodle để phản hồi đủ trong báo cáo Seminar 2.
+  - Seminar 2 đã có sẵn thực nghiệm NUAA (8 seed + ablation), kiểm tra chéo Unidata/Axon (6 seed), pilot SiW-Mv2, web demo LiveCheck (`seminar2/demo/run_demo.py`), bộ 5 chỉ số chuẩn (`seminar2/eval/metrics.py`), và bộ mở dự phòng `SynthASpoof` (103.797 ảnh PNG sạch trên Kaggle riêng tư + bộ nạp không giải nén `seminar2/data/synthaspoof.py`, đã smoke CPU xanh 200/200 ảnh `256x256`, 0 ảnh hỏng, 0 trùng ID). Giảng viên đã đồng ý phương án dữ liệu mở thay thế nếu không xin kịp OCIM, và xác nhận cải tiến vượt bài gốc có điểm thưởng cuối kỳ.
+  - Việc cần làm trước 31/12: (1) dựng khung báo cáo PDF Seminar 2 (4-6 trang, template Kaobook B4) kèm bảng đối chiếu mã-công thức (file + hàm), kế hoạch kiểm chứng >= 2 hạn chế, kịch bản video demo 5-10p, phản hồi góp ý TA Seminar 1; (2) hoàn thiện `README.md` gốc đủ 7 mục + `requirements.txt`; (3) mời TA vào repo và đảm bảo đủ 5 tài khoản có commit.
 
 ## Build
     cd seminar1/report && pdflatex main && pdflatex main && pdflatex main   # 3 lượt: bản build sạch cần lượt thứ 3 để số trang mục lục ổn định
