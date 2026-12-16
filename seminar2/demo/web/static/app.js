@@ -7,6 +7,10 @@ const MOON_SVG = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="c
 let defaultThreshold = 0.057;
 let threshold = 0.057;
 let detectorName = "MTCNN";
+let activeModelId = "fsl_paper";
+let modelCatalog = [];
+let sampleCatalog = [];
+let activeSample = null;
 let lastBlob = null;
 let lastResult = null;
 let camStream = null;
@@ -37,7 +41,45 @@ $("theme").onclick = () => {
   applyTheme(cur === "dark" ? "light" : "dark");
 };
 
-// ---------- server status ----------
+// ---------- team popover ----------
+function toggleTeam(forceState) {
+  const pop = $("team-popover");
+  const next = typeof forceState === "boolean" ? forceState : pop.hidden;
+  pop.hidden = !next;
+  $("team-btn").setAttribute("aria-expanded", next ? "true" : "false");
+}
+
+$("team-btn").onclick = (e) => {
+  e.stopPropagation();
+  toggleTeam();
+};
+
+document.addEventListener("click", (e) => {
+  if (!$("team-popover").hidden && !e.target.closest(".team-wrap")) {
+    toggleTeam(false);
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !$("team-popover").hidden) {
+    toggleTeam(false);
+    $("team-btn").focus();
+  }
+});
+
+function renderTeam(team) {
+  if (!team || !Array.isArray(team.members)) return;
+  $("team-list").innerHTML = team.members
+    .map(
+      (m) =>
+        `<div class="team-row"><span><span class="team-name">${m.name}</span>` +
+        `${m.role === "Trưởng nhóm" ? '<span class="team-role">(Trưởng nhóm)</span>' : ""}</span>` +
+        `<span class="mono team-mssv">${m.mssv}</span></div>`
+    )
+    .join("");
+}
+
+// ---------- server info, models, samples ----------
 function setStatus(state, text) {
   $("status").className = "pill status " + state;
   $("status-text").textContent = text;
@@ -51,6 +93,81 @@ function formatDetectorLabel(rawName) {
   return String(rawName);
 }
 
+function renderModels() {
+  const el = $("model-list");
+  el.innerHTML = modelCatalog
+    .map((m) => {
+      const isAct = m.id === activeModelId;
+      const badge = m.ready ? "Sẵn sàng" : "Chờ trọng số";
+      return (
+        `<button type="button" class="model-opt ${isAct ? "active" : ""} ${m.ready ? "" : "pending"}" ` +
+        `data-id="${m.id}" role="radio" aria-checked="${isAct}">` +
+        `<span class="model-main"><span class="model-name">${m.name}</span>` +
+        `<span class="model-meta mono">${m.params}, ${m.flops}</span></span>` +
+        `<span class="model-badge ${m.ready ? "ready" : ""}">${badge}</span></button>`
+      );
+    })
+    .join("");
+
+  const cur = modelCatalog.find((m) => m.id === activeModelId) || modelCatalog[0];
+  if (cur) {
+    $("active-model-pill").textContent = cur.short;
+    $("model-note").textContent = cur.summary;
+    $("spec-ckpt").textContent = cur.checkpoint;
+    $("spec-data").textContent = cur.dataset;
+    $("spec-thr").textContent = cur.default_threshold.toFixed(3);
+  }
+}
+
+$("model-list").onclick = (e) => {
+  const btn = e.target.closest(".model-opt");
+  if (!btn) return;
+  const chosen = modelCatalog.find((m) => m.id === btn.dataset.id);
+  if (!chosen) return;
+  if (!chosen.ready) {
+    $("model-note").textContent = chosen.name + " đang chờ trọng số huấn luyện SynthASpoof. Hiện chạy suy luận bằng FSL gốc (NUAA).";
+    return;
+  }
+  activeModelId = chosen.id;
+  defaultThreshold = chosen.default_threshold;
+  applyThreshold(defaultThreshold);
+  renderModels();
+  if (!camStream && lastBlob) runUpload(false);
+};
+
+function renderSamples() {
+  if (!sampleCatalog.length) {
+    $("samples-wrap").hidden = true;
+    return;
+  }
+  $("samples-wrap").hidden = false;
+  $("samples-grid").innerHTML = sampleCatalog
+    .map(
+      (s) =>
+        `<button type="button" class="sample-btn ${activeSample && activeSample.id === s.id ? "active" : ""}" data-id="${s.id}" title="${s.note}">` +
+        `<img src="${s.url}" alt="${s.label}" loading="lazy">` +
+        `<span class="sample-label">${s.label}</span></button>`
+    )
+    .join("");
+}
+
+$("samples-grid").onclick = async (e) => {
+  const btn = e.target.closest(".sample-btn");
+  if (!btn) return;
+  const spec = sampleCatalog.find((s) => s.id === btn.dataset.id);
+  if (!spec) return;
+  activeSample = spec;
+  renderSamples();
+  try {
+    const resp = await fetch(spec.url, { cache: "no-store" });
+    const blob = await resp.blob();
+    const file = new File([blob], spec.id + ".jpg", { type: blob.type || "image/jpeg" });
+    await handleFile(file, spec);
+  } catch (err) {
+    setStatus("err", "Lỗi tải mẫu: " + err.message);
+  }
+};
+
 async function loadInfo() {
   if (MOCK) return setStatus("ok", "Chế độ thử");
   try {
@@ -59,10 +176,15 @@ async function loadInfo() {
     defaultThreshold = info.default_threshold;
     threshold = defaultThreshold;
     $("thr").value = threshold;
-    $("thr-val").textContent = threshold.toFixed(3);
-    $("spec-thr").textContent = defaultThreshold.toFixed(3) + " (tập huấn luyện)";
     detectorName = formatDetectorLabel(info.detector);
+    activeModelId = info.active_model || "fsl_paper";
+    modelCatalog = info.models || [];
+    sampleCatalog = info.samples || [];
+    renderTeam(info.team);
+    renderModels();
+    renderSamples();
     updateThresholdUI();
+
     const s = info.results;
     $("s-auc").textContent = s.test_auc.toFixed(2) + "%";
     $("s-hter").textContent = s.test_hter_at_default.toFixed(2) + "%";
@@ -84,10 +206,12 @@ async function predict(blob) {
   fd.append("image", blob, "frame.jpg");
   fd.append("threshold", threshold);
   fd.append("cropped", cropped ? "1" : "0");
+  fd.append("model_id", activeModelId);
   const r = await fetch("/api/predict", { method: "POST", body: fd });
   if (!r.ok) throw new Error("HTTP " + r.status);
   const data = await r.json();
   data._cropped = cropped;
+  data._sample = activeSample ? { ...activeSample } : null;
   return data;
 }
 
@@ -103,6 +227,7 @@ async function mockPredict(blob) {
   await new Promise((r) => setTimeout(r, 200));
   return {
     found: true,
+    model_id: activeModelId,
     spoof_prob: p,
     label: p >= threshold ? "spoof" : "live",
     threshold,
@@ -111,6 +236,7 @@ async function mockPredict(blob) {
     face_jpeg_b64: c.toDataURL("image/jpeg").split(",")[1],
     latency_ms: 42,
     _cropped: $("cropped").checked,
+    _sample: activeSample ? { ...activeSample } : null,
   };
 }
 
@@ -174,6 +300,13 @@ function render(res) {
   updateThresholdUI();
 
   $("face").src = "data:image/jpeg;base64," + res.face_jpeg_b64;
+  if (res._sample) {
+    const expTag = res._sample.expected === "spoof" ? "SPOOF" : "LIVE";
+    $("r-expected").textContent = expTag + " (" + res._sample.attack + ")";
+    $("r-expected-row").hidden = false;
+  } else {
+    $("r-expected-row").hidden = true;
+  }
   const isCropped = Boolean(res._cropped);
   $("r-prep").textContent = isCropped ? "Cắt sẵn, 256px" : detectorName + " 1.3x, 256px";
   $("r-thr").textContent = threshold.toFixed(3);
@@ -216,14 +349,17 @@ $("clear").onclick = () => {
 };
 
 // ---------- upload mode ----------
-async function handleFile(file) {
+async function handleFile(file, sampleSpec = null) {
   if (!file || !file.type.startsWith("image/")) return;
+  activeSample = sampleSpec;
+  renderSamples();
   lastBlob = file;
   const url = URL.createObjectURL(file);
   $("preview").src = url;
   document.querySelector(".drop-empty").hidden = true;
   document.querySelector("#drop .stage").hidden = false;
   $("upload-actions").hidden = false;
+  $("sample-meta").textContent = sampleSpec ? sampleSpec.attack + ": " + sampleSpec.note : "Thả ảnh mới hoặc nhấn Ctrl+V";
   await new Promise((r) => ($("preview").onload = r));
   await runUpload(true);
 }
@@ -240,7 +376,7 @@ async function runUpload(addHistory) {
   }
 }
 
-$("file").onchange = (e) => handleFile(e.target.files[0]);
+$("file").onchange = (e) => handleFile(e.target.files[0], null);
 $("replace-btn").onclick = () => $("file").click();
 const drop = $("drop");
 ["dragenter", "dragover"].forEach((t) =>
@@ -255,7 +391,7 @@ const drop = $("drop");
     drop.classList.remove("drag");
   })
 );
-drop.addEventListener("drop", (e) => handleFile(e.dataTransfer.files[0]));
+drop.addEventListener("drop", (e) => handleFile(e.dataTransfer.files[0], null));
 drop.addEventListener("keydown", (e) => {
   if (e.key === "Enter" || e.key === " ") {
     e.preventDefault();
@@ -264,11 +400,13 @@ drop.addEventListener("keydown", (e) => {
 });
 window.addEventListener("paste", (e) => {
   const f = [...e.clipboardData.files][0];
-  if (f) handleFile(f);
+  if (f) handleFile(f, null);
 });
 
 // ---------- webcam mode ----------
 async function startCam() {
+  activeSample = null;
+  renderSamples();
   try {
     camStream = await navigator.mediaDevices.getUserMedia({
       video: { width: 960, height: 720, facingMode: "user" },

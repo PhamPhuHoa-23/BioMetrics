@@ -6,7 +6,7 @@
   <title>LiveCheck - Chống giả mạo khuôn mặt</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/style.css?v=3">
+  <link rel="stylesheet" href="/static/style.css?v=4">
 </head>
 <body>
   <div class="shell">
@@ -26,6 +26,17 @@
           <span class="dot"></span>
           <span id="status-text">Đang kết nối</span>
         </span>
+        <div class="team-wrap">
+          <button id="team-btn" class="pill btn-subtle" type="button" aria-expanded="false" aria-controls="team-popover">Nhóm 01</button>
+          <div id="team-popover" class="popover" role="dialog" aria-label="Thông tin nhóm thực hiện" hidden>
+            <div class="pop-head">
+              <div class="pop-title">Nhóm 01</div>
+              <div class="pop-sub">CSC14112, Sinh trắc học</div>
+              <div class="pop-sub">ĐH Khoa học Tự nhiên, ĐHQG-HCM</div>
+            </div>
+            <div id="team-list" class="team-list"></div>
+          </div>
+        </div>
         <button id="theme" class="pill icon-pill" type="button" title="Đổi giao diện sáng tối" aria-label="Đổi giao diện sáng tối">
           <svg id="theme-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         </button>
@@ -57,9 +68,18 @@
               <div id="box" class="facebox" hidden></div>
             </div>
           </label>
+
           <div id="upload-actions" class="stage-bar" hidden>
             <button id="replace-btn" class="pill btn-subtle" type="button">Đổi ảnh</button>
-            <span class="muted small">Thả ảnh mới hoặc nhấn Ctrl+V</span>
+            <span id="sample-meta" class="muted small">Thả ảnh mới hoặc nhấn Ctrl+V</span>
+          </div>
+
+          <div id="samples-wrap" class="samples-wrap" hidden>
+            <div class="samples-head">
+              <span class="samples-title">Mẫu thử nhanh</span>
+              <span class="muted small">5 kịch bản tổng hợp (không dùng ảnh người thật)</span>
+            </div>
+            <div id="samples-grid" class="samples-grid"></div>
           </div>
         </div>
 
@@ -80,7 +100,10 @@
         <section class="card result-card" aria-label="Kết quả phân tích">
           <div class="card-head">
             <h2>Kết quả</h2>
-            <span id="latency" class="pill metric-pill mono" hidden></span>
+            <div class="result-pills">
+              <span id="active-model-pill" class="pill metric-pill">FSL gốc</span>
+              <span id="latency" class="pill metric-pill mono" hidden></span>
+            </div>
           </div>
 
           <div id="empty" class="result-empty">
@@ -88,7 +111,7 @@
               <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 19c1.2-3 3.4-4.5 6-4.5s4.8 1.5 6 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
             </div>
             <div class="empty-title">Chưa có kết quả</div>
-            <p class="muted small">Chọn ảnh hoặc bật webcam để kiểm tra.</p>
+            <p class="muted small">Chọn một mẫu thử bên trái, tải ảnh hoặc bật webcam.</p>
           </div>
 
           <div id="result" hidden>
@@ -120,6 +143,7 @@
             <div class="face-strip">
               <img id="face" class="face-thumb" alt="Khuôn mặt đã cắt">
               <div class="facts">
+                <div class="fact-row" id="r-expected-row" hidden><span class="muted">Nhãn mẫu</span><span id="r-expected">-</span></div>
                 <div class="fact-row"><span class="muted">Tiền xử lý</span><span id="r-prep">MTCNN 1.3x, 256px</span></div>
                 <div class="fact-row"><span class="muted">Ngưỡng</span><span class="mono" id="r-thr">0.057</span></div>
                 <div class="fact-row"><span class="muted">Ảnh gốc</span><span class="mono" id="r-size">-</span></div>
@@ -130,11 +154,14 @@
           <div id="nofaceMsg" class="notice" hidden>Không tìm thấy khuôn mặt. Thử ảnh chính diện hơn hoặc bật "Ảnh đã cắt sẵn mặt".</div>
         </section>
 
-        <section class="card controls-card" aria-label="Tùy chỉnh kiểm tra">
+        <section class="card controls-card" aria-label="Phương pháp và tùy chỉnh">
           <div class="card-head">
-            <h2>Tùy chỉnh</h2>
+            <h2>Phương pháp</h2>
             <button id="thr-reset" class="pill btn-subtle reset-pill" type="button" hidden>Mặc định</button>
           </div>
+
+          <div id="model-list" class="model-list" role="radiogroup" aria-label="Chọn phương pháp chạy"></div>
+          <div id="model-note" class="muted small"></div>
 
           <div class="slider-group">
             <div class="control-row">
@@ -186,10 +213,10 @@
       <details class="card disclosure" id="model-details">
         <summary class="disclosure-head">
           <div class="disclosure-left">
-            <span class="disclosure-title">Thông tin mô hình</span>
+            <span class="disclosure-title">So sánh phương pháp và giới hạn</span>
             <div class="disclosure-tags" aria-hidden="true">
               <span class="tag">FSL (WACV 2025)</span>
-              <span class="tag">NUAA (ảnh in)</span>
+              <span class="tag">Bản cải tiến -34.5% tham số</span>
               <span class="tag">Chạy cục bộ</span>
             </div>
           </div>
@@ -200,29 +227,56 @@
         </summary>
         <div class="disclosure-body">
           <div class="spec-col">
-            <h3>Thông số mô hình</h3>
-            <div class="spec-list">
-              <div class="fact-row"><span class="muted">Phương pháp</span><span>FSL (WACV 2025), chuẩn hóa phổ tần số (DFM, SIM)</span></div>
-              <div class="fact-row"><span class="muted">Dữ liệu</span><span>NUAA (ảnh in, 9 người, 1 camera)</span></div>
-              <div class="fact-row"><span class="muted">Ngưỡng EER</span><span class="mono" id="spec-thr">0.057 (tập huấn luyện)</span></div>
-              <div class="fact-row"><span class="muted">Riêng tư</span><span>Xử lý cục bộ, không lưu ảnh</span></div>
-            </div>
+            <h3>Bài báo gốc và bản cải tiến (Nhóm 01)</h3>
+            <table class="cmp-table">
+              <thead>
+                <tr>
+                  <th>Thành phần</th>
+                  <th>FSL gốc (WACV 2025)</th>
+                  <th>FSL cải tiến</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Tham số</td>
+                  <td class="mono">12.02M</td>
+                  <td class="mono emph">7.87M (-34.5%)</td>
+                </tr>
+                <tr>
+                  <td>Chi phí tính toán</td>
+                  <td class="mono">6.42 GFLOPs</td>
+                  <td class="mono emph">4.81 GFLOPs (-25.1%)</td>
+                </tr>
+                <tr>
+                  <td>Trộn kiểu (SIM)</td>
+                  <td>Phụ thuộc cả lô ảnh</td>
+                  <td class="emph">Đơn ảnh, giữ nguyên pha</td>
+                </tr>
+                <tr>
+                  <td>Giải mã lúc chạy</td>
+                  <td>Chạy dư 2 tầng cuối</td>
+                  <td class="emph">Đã cắt gọn (0 lệch logit)</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
           <div class="spec-col">
-            <h3>Giới hạn hiện tại</h3>
+            <h3>Trọng số hiện tại và giới hạn</h3>
+            <div class="spec-list">
+              <div class="fact-row"><span class="muted">Trọng số</span><span class="mono" id="spec-ckpt">v1_fsl_best_s2022.bin</span></div>
+              <div class="fact-row"><span class="muted">Tập huấn luyện</span><span id="spec-data">NUAA (ảnh in, 9 người)</span></div>
+              <div class="fact-row"><span class="muted">Ngưỡng EER</span><span class="mono" id="spec-thr">0.057</span></div>
+            </div>
             <ul id="limits" class="limit-list">
-              <li>Chỉ học ảnh in, chưa bao phủ màn hình hay mặt nạ 3D.</li>
-              <li>Đổi camera hoặc ánh sáng có thể làm lệch ngưỡng 0.057.</li>
-              <li>Lỗi chính là để lọt ảnh giả (APCER 15.93%).</li>
+              <li>Trọng số NUAA hiện chỉ học ảnh in, chưa bao phủ màn hình hay mặt nạ 3D (đang huấn luyện SynthASpoof).</li>
+              <li>Đổi camera hoặc ánh sáng có thể làm lệch ngưỡng 0.057; ảnh chỉ xử lý cục bộ, không lưu trữ.</li>
             </ul>
           </div>
         </div>
       </details>
     </main>
-
-    <footer class="footer">Nhóm 01, Sinh trắc học, ĐH Khoa học Tự nhiên ĐHQG-HCM</footer>
   </div>
 
-  <script src="/static/app.js?v=3"></script>
+  <script src="/static/app.js?v=4"></script>
 </body>
 </html>
