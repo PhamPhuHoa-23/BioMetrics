@@ -992,6 +992,7 @@ def build_argparser() -> argparse.ArgumentParser:
             "fsl_v1_rim",
             "fsl_v2_sim",
             "fsl_v5_spec8",
+            *sorted(VARIANT_REGISTRY.keys()),
         ],
     )
     ap.add_argument("--zip", type=str, default=None, help="Path to SynthASpoof.zip")
