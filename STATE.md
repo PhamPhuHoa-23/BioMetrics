@@ -1,5 +1,14 @@
 # BioMetrics: Seminar 1 (Sinh trắc học, HCMUS)
 
+## Now (2026-12-17, Kiệt + Claude Code, chạy 4 lane song song)
+- Kiểm lại hôm nay: submodule `docs/UniDefense` checkout đúng 6213c4e; bộ test nhóm 26 pass, 1 skip (thiếu albumentations trên máy Windows); test khớp logit với mã tác giả chạy thật (chế độ eval, bias thừa của ResBlock2 đặt 0), sai khác < 1e-5.
+- Dữ liệu: mọi tài khoản Kaggle trong pool đọc được output `chinguyeen/bio-data-synthaspoof-fetch` (SynthASpoof.zip). Quota GPU còn khoảng 195 h RTX + 138 h T4 (reset 19/12 00:00 UTC).
+- Lane A (tính toán): kernel Kaggle cho SynthASpoof, E1 (erm, fsl_core × 3 seed + fsl_official), E2 (fsl_ablation_base × 3), E3 (fsl_improved × 3), sàng 5 biến thể × 1 seed. Mã ở `seminar2/kaggle/synth/`, kết quả `seminar2/results/synthaspoof_final_20261217/` (PREREG trước khi chạy).
+- Lane B (thưởng không cần huấn luyện + kiểm giao thức): kiểm trùng người NUAA train/test; thích nghi theo ảnh đăng ký (hiệu chỉnh ngưỡng, AdaBN) và điểm một lớp Mahalanobis trên 6 seed checkpoint NUAA. Mã `seminar2/posthoc/`, kết quả `seminar2/results/posthoc_20261217/`, `nuaa_split_audit_20261217/`.
+- Lane C (demo + tái lập): đăng ký và xác thực khuôn mặt sau cổng PAD trong LiveCheck (V3), `seminar2/demo/VIDEO_RUNBOOK.md`, `seminar2/repro/` (smoke CPU không cần dữ liệu cho TA), BPCER@APCER theo ISO 30107-3, test khớp ở bước huấn luyện.
+- Lane D (báo cáo): khung báo cáo đồ án `final/report/` (đủ R1-R5, ô \todo cho số chưa có), sửa nhỏ báo cáo Seminar 2.
+- **Chỉ người trong nhóm làm được (AI không làm thay):** (1) Hòa chép nguyên văn góp ý TA Seminar 1 từ Moodle vào dòng 1 Bảng phản hồi của `seminar2/report/main.tex`; (2) Quý commit phần mình bằng tài khoản `NLPQuy` (hiện 0 commit; không ai được commit thay); (3) mời tài khoản TA vào repo private; (4) mang đơn OCIM cho thầy ký 22/12 12:40; xin thầy duyệt dùng SiW-Mv2 (bản UniAttack) hoặc bỏ khỏi đồ án; (5) giấy đồng ý bằng văn bản của thành viên nào đưa mặt vào video demo; (6) quay video, thu thuyết minh; (7) cả nhóm ký bảng phân công. Lưu ý: bảng phân công phải khớp lịch sử commit (vấn đáp hỏi theo phần mình), nên cập nhật phần của Kiệt theo những gì đã commit.
+
 ## Now (2026-12-16, sau buổi phổ biến đề Seminar 2 & Đồ án cuối kỳ)
 - **Mốc quan trọng (đã xác nhận trên Moodle 16/12/2026):**
   - **22/12/2026, 12:40 (tại lớp):** Gặp trực tiếp giảng viên ký bảng điểm quá trình; mang bản in EULA (OULU-NPU, MSU-MFSD, CASIA-FASD) xin thầy ký trực tiếp nếu cần chạy thêm OCIM.
