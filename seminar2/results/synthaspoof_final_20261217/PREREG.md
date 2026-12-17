@@ -98,3 +98,6 @@ Each run writes `results.json` (all metrics, both checkpoints, history, cost, FT
 `predictions.json.gz` (per-image scores for dev, test and cross-data). Checkpoints stay in
 the Kaggle kernel output only. Pulled results land in
 `seminar2/results/synthaspoof_final_20261217/<kernel-slug>/<model>_s<seed>/`.
+
+## Amendment 2026-12-17 (before any training run)
+On hold. Nhóm trưởng phân công lại trong `seminar2/TASKS.md` (commit 367a14d): E1 trên mã gốc (`fsl_official`, `erm`) là việc M2 của Minh, smoke là N2 của Nguyên, `fsl_core` không thuộc kế hoạch thí nghiệm chính, và mọi lượt chạy dài chỉ bắt đầu sau khi Hòa xác nhận. Kế hoạch ở trên (fsl_core, E2/E3, đợt sàng S) chưa chạy lượt nào và không được dùng làm kế hoạch chính. Chỉ có hai kernel đã chạy: `boymagic/bm-fin-probe` (đo tốc độ, 50 bước) và `boymagic/bm-fin-boxes` (tạo hộp MTCNN cho 103.797 ảnh, phục vụ N1). Nếu nhóm dùng lại bất kỳ phần nào, ghi một bản sửa đổi mới có ngày, trước lượt chạy đầu.
