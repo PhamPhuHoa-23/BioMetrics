@@ -89,7 +89,7 @@ huấn luyện, mục 7). 4 số chưa có file nguồn trong kho (mục 8, cầ
 | AUC gộp FSL 0,475, ResNet-18 0,521, 6 seed, FSL hơn 0/6 | 278 | `R/crossdata_allseeds_20261113/RESULTS.md` dòng 21 | Khớp |
 | ảnh in A4 0,879 | 278 | cùng file, dòng 17 | Khớp |
 | ma-nơ-canh 0,095, lọt 100% ở ngưỡng 0,5 | 278 | cùng file, dòng 20 và dòng "Theo vật liệu" (ma-nơ-canh 100%) | Khớp |
-| 7,87M tham số, 4,81 GFLOPs (bản cải tiến) | 281 | `seminar2/models/fsl_core.py` dòng 466 (chú thích); `README.md` mục 2 | Chỉ có trong chú thích mã, chưa có file kết quả đo. Đề nghị chạy đo bằng `analysis/fsl_cost.py` và lưu JSON |
+| 7,87M tham số, 4,81 GFLOPs (bản cải tiến) | 281 | `seminar2/models/fsl_core.py` dòng 466 (chú thích); `README.md` mục 2 | Đã đo 17/12: 7,867M tham số, 4,813 GFLOPs (`analysis/results/model_cost_20261217.json`, sinh bởi `analysis/model_cost.py`). Khớp |
 | giảm 4,1M tham số | 316 | 4,7 - 0,57 = 4,13 (khối `ResBlock2`); 12,02 - 7,87 = 4,15 (cả mô hình) | Khớp với cả hai cách tính khi làm tròn xuống một chữ số; không đổi |
 | 13 lượt = 7 + 3 + 3 | 286-290 | Tính lại: E1 3 + 3 + 1 = 7, E2 3, E3 3 | Khớp |
 
@@ -106,5 +106,5 @@ huấn luyện, mục 7). 4 số chưa có file nguồn trong kho (mục 8, cầ
 |---|---|---|
 | Số người của OCIM (O 55, C 50, I 50, M 35) | 154 | Đúng với bài công bố của từng bộ dữ liệu theo hiểu biết chung, nhưng kho chưa có file nguồn và `refs.tex` chưa có bài gốc của OULU-NPU, CASIA-FASD, Replay-Attack, MSU-MFSD. Đề nghị Q2 thêm trích dẫn hoặc bỏ số |
 | 26 bài đạt, 1 bỏ qua | 137 | Chờ log của K1 |
-| 7,87M, 4,81 GFLOPs | 281 | Đo và lưu JSON |
+| 7,87M, 4,81 GFLOPs | 281 | Xong: `analysis/results/model_cost_20261217.json` |
 | 16 GB VRAM | 181 | Thông số phần cứng của T4, không nằm trong `smoke_report.json`; giữ hoặc bỏ tùy nhóm |

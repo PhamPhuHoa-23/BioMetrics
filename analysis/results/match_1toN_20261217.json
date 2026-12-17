@@ -1,0 +1,32 @@
+[
+  {
+    "n_templates": 10,
+    "gallery_bytes": 20480,
+    "median_search_us": 8.4,
+    "us_per_comparison": 0.84
+  },
+  {
+    "n_templates": 100,
+    "gallery_bytes": 204800,
+    "median_search_us": 182.0,
+    "us_per_comparison": 1.82
+  },
+  {
+    "n_templates": 1000,
+    "gallery_bytes": 2048000,
+    "median_search_us": 243.35,
+    "us_per_comparison": 0.2434
+  },
+  {
+    "n_templates": 10000,
+    "gallery_bytes": 20480000,
+    "median_search_us": 1683.2,
+    "us_per_comparison": 0.1683
+  },
+  {
+    "n_templates": 100000,
+    "gallery_bytes": 204800000,
+    "median_search_us": 15739.35,
+    "us_per_comparison": 0.1574
+  }
+]

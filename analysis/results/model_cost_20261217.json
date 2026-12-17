@@ -1,0 +1,92 @@
+{
+  "meta": {
+    "input": "1x3x256x256, eval mode, no_grad",
+    "gflops_definition": "torch FlopCounterMode total / 1e9, same as analysis/fsl_cost.py",
+    "cpu": "AMD64 Family 23 Model 104 Stepping 1, AuthenticAMD",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.11.0+cpu",
+    "threads": 4
+  },
+  "models": [
+    {
+      "model": "erm",
+      "params_M": 11.178,
+      "gflops": 4.737,
+      "latency_ms_median": 48.24,
+      "latency_ms_p90": 49.27,
+      "runs": 30
+    },
+    {
+      "model": "fsl_core",
+      "params_M": 12.02,
+      "gflops": 6.416,
+      "latency_ms_median": 76.06,
+      "latency_ms_p90": 94.53,
+      "runs": 30
+    },
+    {
+      "model": "fsl_core_pruned",
+      "params_M": 12.02,
+      "gflops": 5.35,
+      "latency_ms_median": 62.18,
+      "latency_ms_p90": 71.22,
+      "runs": 30
+    },
+    {
+      "model": "fsl_improved",
+      "params_M": 7.867,
+      "gflops": 4.813,
+      "latency_ms_median": 53.11,
+      "latency_ms_p90": 55.35,
+      "runs": 30
+    },
+    {
+      "model": "fsl_ablation_base",
+      "params_M": 12.02,
+      "gflops": 4.788,
+      "latency_ms_median": 53.73,
+      "latency_ms_p90": 61.53,
+      "runs": 30
+    },
+    {
+      "model": "fsl_ampmix",
+      "params_M": 12.02,
+      "gflops": 5.35,
+      "latency_ms_median": 63.03,
+      "latency_ms_p90": 68.15,
+      "runs": 30
+    },
+    {
+      "model": "fsl_cdc",
+      "params_M": 12.425,
+      "gflops": 5.901,
+      "latency_ms_median": 84.76,
+      "latency_ms_p90": 94.72,
+      "runs": 30
+    },
+    {
+      "model": "fsl_chroma",
+      "params_M": 12.04,
+      "gflops": 5.973,
+      "latency_ms_median": 70.43,
+      "latency_ms_p90": 77.17,
+      "runs": 30
+    },
+    {
+      "model": "fsl_ibn_sam",
+      "params_M": 12.02,
+      "gflops": 5.35,
+      "latency_ms_median": 62.52,
+      "latency_ms_p90": 67.61,
+      "runs": 30
+    },
+    {
+      "model": "fsl_patchspec",
+      "params_M": 7.884,
+      "gflops": 4.813,
+      "latency_ms_median": 56.37,
+      "latency_ms_p90": 61.47,
+      "runs": 30
+    }
+  ]
+}
