@@ -1,0 +1,14 @@
+[N1] boxes_file=synthaspoof_mtcnn_boxes.json.gz size_bytes=1528732 sha256=93fa321bcfbc51628884514e440363f8aa81ee2e03bc84d1515246ee23a49775
+[N1] loaded_keys=103797 expected_keys=103797
+[N1] valid_records=103797 unique_ids=25000 detected=103748 (99.953%) no_face=49 (ISO FTA=0.0472%)
+     species=bonafide        total=25000 detected=24998 no_face= 2 fta=0.0080%
+     species=print           total= 3800 detected= 3796 no_face= 4 fta=0.1053%
+     species=replay_ipad     total=24998 detected=24991 no_face= 7 fta=0.0280%
+     species=replay_samsung  total=24999 detected=24995 no_face= 4 fta=0.0160%
+     species=replay_webcam   total=25000 detected=24968 no_face=32 fta=0.1280%
+[N1] split 70/15/15 (seed=2022, overlap=0): train=72620/72654 (17499 IDs), dev=15566/15573 (3751 IDs), test=15562/15570 (3750 IDs)
+[N1] SynthASpoofZipDataset (synthetic_subset_from_real_keys): shape=[3, 256, 256] range=[-0.6863, -0.6863] PASS
+[N1] CLI --require-boxes (valid boxes, keys=41): rc=0 boxes_used=True PASS
+[N1] CLI --require-boxes (missing --boxes): rejected cleanly rc=1 PASS
+[N1] CLI --expected-box-keys mismatch: rejected cleanly rc=1 PASS
+[N1] ALL CHECKS PASSED in 16.11s (0 errors)

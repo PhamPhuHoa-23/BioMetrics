@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "boxes_filename": "synthaspoof_mtcnn_boxes.json.gz",
+  "boxes_size_bytes": 1528732,
+  "boxes_sha256": "93fa321bcfbc51628884514e440363f8aa81ee2e03bc84d1515246ee23a49775",
+  "expected_keys": 103797,
+  "loaded_keys": 103797,
+  "valid_records": 103797,
+  "unique_identities": 25000,
+  "detected_faces": 103748,
+  "no_face_count": 49,
+  "fta_pct": 0.0472,
+  "per_species_fta": {
+    "bonafide": {
+      "total": 25000,
+      "detected": 24998,
+      "no_face": 2,
+      "fta_pct": 0.008
+    },
+    "print": {
+      "total": 3800,
+      "detected": 3796,
+      "no_face": 4,
+      "fta_pct": 0.1053
+    },
+    "replay_ipad": {
+      "total": 24998,
+      "detected": 24991,
+      "no_face": 7,
+      "fta_pct": 0.028
+    },
+    "replay_samsung": {
+      "total": 24999,
+      "detected": 24995,
+      "no_face": 4,
+      "fta_pct": 0.016
+    },
+    "replay_webcam": {
+      "total": 25000,
+      "detected": 24968,
+      "no_face": 32,
+      "fta_pct": 0.128
+    }
+  },
+  "split_70_15_15": {
+    "split_seed": 2022,
+    "train_raw": 72654,
+    "train_after_fta": 72620,
+    "train_ids": 17499,
+    "dev_raw": 15573,
+    "dev_after_fta": 15566,
+    "dev_ids": 3751,
+    "test_raw": 15570,
+    "test_after_fta": 15562,
+    "test_ids": 3750,
+    "identity_overlap": 0
+  },
+  "loader_verification": {
+    "mode": "synthetic_subset_from_real_keys",
+    "subset_keys_tested": 41,
+    "subset_null_dropped": 1,
+    "dataset_len_after_drop": 40,
+    "sample_shape": [
+      3,
+      256,
+      256
+    ],
+    "sample_min": -0.6863,
+    "sample_max": -0.6863,
+    "require_boxes_positive_cli_rc": 0,
+    "require_boxes_boxes_used": true,
+    "require_boxes_missing_fail_rc": 1,
+    "expected_keys_mismatch_fail_rc": 1
+  },
+  "elapsed_seconds": 16.11
+}

@@ -1,0 +1,24 @@
+{
+  "status": "MATCH",
+  "max_per_model_auc_diff_vs_bootstrap_ci_json": 0.0,
+  "fsl_best_pooled_auc_old": 0.475,
+  "fsl_best_pooled_auc_new": 0.475,
+  "erm_best_pooled_auc_old": 0.521,
+  "erm_best_pooled_auc_new": 0.5209,
+  "demo_check_parity": {
+    "ref_source": "seminar2/results/democheck_20261112/demo_check.json (evaluated v1_fsl_best_s2022.bin on 2026-11-12)",
+    "ref_auc": 0.9734443824766443,
+    "ref_train_thr": 0.057484809309244156,
+    "ref_hter_at_05": 0.13287623676445062,
+    "ref_hter_at_tr": 0.07967366776601284,
+    "v2_fsl_best_s2022_auc": 0.9633782606194952,
+    "v2_fsl_best_s2022_hter_at_05": 0.11933692067349419,
+    "v1_new_auc": 0.9734514558239515,
+    "diff_auc": 7.073347307207101e-06,
+    "v1_new_train_thr": 0.0335404584184289,
+    "v1_new_hter_at_05": 0.1330498177399757,
+    "diff_hter_at_05": 0.0001735809755250839,
+    "v1_new_hter_at_tr": 0.07215996586619437
+  },
+  "anomalies": []
+}
