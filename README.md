@@ -120,6 +120,14 @@ Lệnh trên tính đủ 5 nhóm chỉ số (AUC gộp và theo từng loại t�
 python analysis/fsl_cost.py --repo docs/UniDefense
 ```
 
+Đo cùng một cách tham số, GFLOPs và độ trễ CPU (lô 1 ảnh) của mọi mô hình trong kế hoạch, và chi phí so khớp 1:N của bộ xác thực khuôn mặt:
+```bash
+python analysis/model_cost.py --out analysis/results/model_cost_20261217.json
+python seminar2/demo/verify.py --bench 10 100 1000 10000 100000 --json-out analysis/results/match_1toN_20261217.json
+```
+
+Đường tái lập nhanh cho người chấm (CPU, không cần dữ liệu có giấy phép, khoảng 4 phút): `python seminar2/repro/run_smoke_e2e.py`; tính lại các bảng NUAA và khác bộ từ JSON đã commit: `python seminar2/repro/recompute_from_release.py` (xem `seminar2/repro/eval_from_release.md`).
+
 ### 5.4. Chạy demo (Web LiveCheck và dòng lệnh)
 ```bash
 # Kiểm nhanh API (tự tải & kiểm SHA-256 checkpoint v1_fsl_best_s2022.bin từ Release):
@@ -140,15 +148,20 @@ cd seminar2/report && pdflatex main && pdflatex main && pdflatex main
 
 ## 6. Trạng thái hiện tại và các việc còn lại
 
-| Hạng mục | Trạng thái (16/12/2026) | Việc còn lại |
+Phân công chi tiết theo người: `seminar2/TASKS.md`. Nhật ký chi tiết: `STATE.md`.
+
+| Hạng mục | Trạng thái (17/12/2026) | Việc còn lại |
 |---|---|---|
-| Đọc hiểu mã gốc `UniDefense`, 4 bản vá, smoke test Kaggle T4 | **Hoàn tất** (`seminar2/results/smoke_20261111/`) | Giữ nguyên làm nền cho báo cáo Seminar 2 và Đồ án |
-| Nhánh dữ liệu mở NUAA (8 seed FSL vs ResNet-18, ablation 8 seed) và cross-dataset (6 seed Unidata/Axon) | **Hoàn tất** (`seminar2/results/nuaa_seeds_20261113/`, `crossdata_allseeds_20261113/`) | Xuất hình ROC/DET đưa vào báo cáo Đồ án cuối kỳ |
-| Dữ liệu mở quy mô lớn `SynthASpoof` trên Kaggle + bộ nạp không rò rỉ danh tính + cắt mặt MTCNN `1,3x` | **Hoàn tất** (smoke offline CPU qua 100%, 103.797 ảnh, 0 trùng ID) | Chạy thực nghiệm huấn luyện 3 seed `SynthASpoof` -> kiểm thử chéo `NUAA` + `Unidata/Axon` |
-| Dữ liệu OCIM gốc (OULU-NPU, MSU-MFSD, CASIA-FASD, Replay-Attack) | **Đang xin phép** (CASIA đã gửi đơn sinh viên; chuẩn bị bộ đơn in sẵn xin giảng viên ký ngày 22/12) | Nếu có kịp thì chạy bổ sung giao thức OCIM; nếu chưa có thì giữ nhánh dữ liệu mở đã được giảng viên duyệt |
-| Bộ đánh giá 5 chỉ số chuẩn + vẽ ROC/DET + Web demo LiveCheck | **Hoàn tất** (14/14 unit test xanh) | Ghi hình video demo 5-10 phút 1080p sau khi chốt kết quả cuối kỳ |
-| Báo cáo Seminar 2 (`seminar2/report/main.tex`) | **Bản nháp đầy đủ (4-6 trang nội dung)** | Bổ sung phản hồi góp ý TA của Seminar 1 (chờ kiểm tra trên Moodle trưởng nhóm), rà soát nhóm và xuất PDF nộp trước **31/12/2026 23:59** |
-| Tự cài đặt phần cốt lõi cải tiến (khối tần số nhẹ, tối ưu suy luận) và Đồ án cuối kỳ | **Đã có pilot SiW-Mv2** | Chạy huấn luyện + ablation đủ 3 seed, hoàn thiện báo cáo + video demo nộp trước **15/01/2027 23:59** |
+| Đọc hiểu mã gốc `UniDefense`, 4 bản vá, smoke test Kaggle T4 | **Hoàn tất** (`seminar2/results/smoke_20261111/`) | Minh kiểm từng dòng bảng đối chiếu (M1) |
+| Kiểm thử tự động (K1) | **Hoàn tất**: 51/51 + 6/6 trên Kaggle CPU sạch, submodule ở `6213c4e`, 0 skip (`seminar2/results/tests_20261217/`) | Chạy lại ở commit nộp cuối |
+| Nhánh NUAA (8 seed FSL vs ResNet-18, ablation 8 seed) và khác bộ (6 seed Unidata/Axon) | **Hoàn tất**; ROC/DET khác bộ đã xuất vào `final/report/figures/` | Quý kiểm trùng người train/test NUAA (Q1) |
+| `SynthASpoof` + hộp mặt MTCNN | **Hộp mặt xong** (103.797 khóa, 50 ảnh không thấy mặt) | Nguyên xác nhận (N1) và smoke (N2); Minh chạy E1 trên mã gốc (M2) sau khi Hòa xác nhận |
+| Cắt bỏ thành phần trên mã gốc (K2) | **Đã chuẩn bị**: công tắc tắt DFM/SIM + test, PREREG, smoke 4 cấu hình × 200 bước chạy xong | 12 lượt dài chờ Hòa xác nhận (lệnh trong `STATE.md`) |
+| Chi phí mô hình | **Đo xong** (`analysis/results/model_cost_20261217.json`): FSL 12,02M / 6,42 GFLOPs / 76,1 ms CPU; bản cải tiến 7,87M / 4,81 GFLOPs / 53,1 ms | Đo trên GPU nếu cần |
+| Demo LiveCheck | PAD + đăng ký, xác thực 1:1, định danh 1:N (`seminar2/demo/README_VERIFY.md`) | Kiểm giao diện bằng mắt; Quý viết kịch bản và quay video (Q5) |
+| Đường tái lập cho TA | `seminar2/repro/` (smoke CPU không cần dữ liệu, tính lại bảng từ JSON đã commit) | Chạy lại ở commit nộp cuối |
+| Báo cáo Seminar 2 (`seminar2/report/main.tex`) | Bản đầy đủ, 6 trang nội dung, build 0 lỗi | Hòa điền góp ý TA Seminar 1; nộp trước **31/12/2026 23:59** |
+| Báo cáo Đồ án (`final/report/`) | Khung đủ R1-R5, 25 trang; ô đỏ [CẦN BỔ SUNG] cho số chưa có | Điền số E1/K2/hậu kiểm khi có; ký phân công; nộp trước **15/01/2027 23:59** |
 
 ## 7. Phân công thành viên
 
