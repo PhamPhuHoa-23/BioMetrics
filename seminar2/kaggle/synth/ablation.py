@@ -53,7 +53,8 @@ LONG_PLAN = [
 
 
 def run_spec(cfg: str, seed: int, extra: str = "") -> list:
-    return ["fsl_official", seed, f"{CONFIGS[cfg]} {extra}".strip(), f"fsl_official_{cfg}"]
+    tag = f"fsl_official_{cfg}"
+    return ["fsl_official", seed, f"{CONFIGS[cfg]} --run-tag {tag} {extra}".strip(), tag]
 
 
 def out_text(r) -> str:

@@ -56,13 +56,21 @@ def status(row: dict) -> str:
     return s[-80:]
 
 
+def results_dir(row: dict) -> Path:
+    """K2 ablation kernels go to ablation_official_20261217 (smoke under smoke/), the rest to RESULTS."""
+    if row["wave"].startswith("K2"):
+        base = ROOT / "seminar2/results/ablation_official_20261217"
+        return base / "smoke" if "smoke" in row["wave"] else base
+    return RESULTS
+
+
 def pull(row: dict, tmp_root: Path) -> dict:
     tmp = tmp_root / row["slug"]
     shutil.rmtree(tmp, ignore_errors=True)
     tmp.mkdir(parents=True, exist_ok=True)
     r = kaggle(row["label"], "kernels", "output", f"{row['owner']}/{row['slug']}", "-p", str(tmp),
                "--file-pattern", PATTERN, "-o", "-q", timeout=1800)
-    dst = RESULTS / row["slug"]
+    dst = results_dir(row) / row["slug"]
     n = 0
     for f in tmp.rglob("*"):
         if f.is_file() and (f.name.endswith((".json", ".json.gz", ".log", ".md"))):

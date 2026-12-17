@@ -880,7 +880,9 @@ def train_and_evaluate(args: argparse.Namespace) -> dict[str, Any]:
     )
 
     summary: dict[str, Any] = {
-        "model": args.model,
+        # aggregate_runs.py groups runs by "model": an ablation sets --run-tag so it is not pooled with its base model
+        "model": args.run_tag or args.model,
+        "base_model": args.model,
         "seed": args.seed,
         "split_seed": args.split_seed,
         "split_ratios": [args.train_ratio, args.dev_ratio, args.test_ratio],
@@ -1051,6 +1053,7 @@ def build_argparser() -> argparse.ArgumentParser:
     ap.add_argument("--weight-decay", type=float, default=5e-5)
     ap.add_argument("--lambda-lf", type=float, default=1.0)
     ap.add_argument("--lambda-triplet", type=float, default=0.1)
+    ap.add_argument("--run-tag", default=None, help="Name stored as results.json 'model' (e.g. fsl_official_nolf for an ablation)")
     ap.add_argument("--disable-dfm", action="store_true", help="fsl_official ablation: DFM never masks (needs patches/ablation_switches.py)")
     ap.add_argument("--disable-sim", action="store_true", help="fsl_official ablation: SIM is identity on F' (needs patches/ablation_switches.py)")
     ap.add_argument("--workers", type=int, default=4)
