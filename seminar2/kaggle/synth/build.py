@@ -31,6 +31,7 @@ BUNDLE_PATHS = [
     "seminar2/models/__init__.py",
     "seminar2/models/fsl_core.py",
     "seminar2/models/fsl_variants.py",
+    "seminar2/patches/ablation_switches.py",
 ]
 SYNTH_SRC = "chinguyeen/bio-data-synthaspoof-fetch"
 CROSS = ["tapakah68/anti-spoofing", "trainingdatapro/anti-spoofing-live", "tapakah68/monitors-replay-attacks-dataset",
@@ -65,18 +66,60 @@ def build(mode: str, owner: str, slug: str, *, runs: list[tuple[str, int]], rev:
     datasets = list(CROSS) if mode in ("train", "probe") else []
     if mode == "train":
         assert boxes_dataset, "--boxes-dataset is required for train mode"
-        datasets.append(boxes_dataset)
+        # "kernel:<owner>/<slug>" = boxes from a kernel output (readable only by its owner)
+        if not boxes_dataset.startswith("kernel:"):
+            datasets.append(boxes_dataset)
     meta = {"id": f"{owner}/{slug}", "title": slug, "code_file": "kernel.py", "language": "python",
             "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
             "machine_shape": "NvidiaTeslaT4", "dataset_sources": datasets, "competition_sources": [],
-            "kernel_sources": [SYNTH_SRC]}
+            "kernel_sources": [SYNTH_SRC] + ([boxes_dataset[7:]] if (boxes_dataset or "").startswith("kernel:") else [])}
     (out / "kernel-metadata.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
+    return out
+
+
+TEST_SUITES = {
+    "pytest": ["seminar2/eval/test_metrics.py", "seminar2/data/test_synthaspoof.py", "seminar2/models/test_fsl_core.py",
+               "seminar2/test_train_synthaspoof.py", "seminar2/posthoc/test_posthoc.py"],
+    "pytest_ablation_switches": ["seminar2/patches/test_ablation_switches.py"],
+}
+TEST_EXTRA = ["requirements.txt", "seminar2/results/crossdata_allseeds_20261113/crossdata_results.json",
+              "seminar2/results/crossdata_allseeds_20261113/bootstrap_ci.json"]
+
+
+def build_tests(owner: str, slug: str, *, rev: str = "HEAD", stage_root: Path = Path("D:/tmp/bm-fin-stage")) -> Path:
+    """CPU kernel running the pytest suites on every committed .py under seminar2/ at `rev` (task K1)."""
+    import base64
+    import io
+    import tarfile
+
+    assert len(slug) <= 50, f"slug too long: {slug}"
+    sha = git("rev-parse", rev).strip()
+    files = [p for p in git("ls-tree", "-r", "--name-only", sha, "seminar2").splitlines() if p.endswith(".py")]
+    files += TEST_EXTRA
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w:gz") as tf:
+        for p in files:
+            data = subprocess.run(["git", "show", f"{sha}:{p}"], cwd=ROOT, check=True, capture_output=True).stdout
+            ti = tarfile.TarInfo(p)
+            ti.size = len(data)
+            tf.addfile(ti, io.BytesIO(data))
+    b64 = base64.b64encode(buf.getvalue()).decode()
+    body = (Path(__file__).parent / "tests_main.py").read_text(encoding="utf-8")
+    out = stage_root / slug
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "kernel.py").write_text(f"REV = {sha!r}\nSUITES = {TEST_SUITES!r}\nTARB64 = {b64!r}\n\n" + body,
+                                   encoding="utf-8")
+    meta = {"id": f"{owner}/{slug}", "title": slug, "code_file": "kernel.py", "language": "python",
+            "kernel_type": "script", "is_private": True, "enable_gpu": False, "enable_internet": True,
+            "dataset_sources": [], "competition_sources": [], "kernel_sources": []}
+    (out / "kernel-metadata.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
+    print(f"tests bundle: {len(files)} files, {len(b64) / 1e6:.2f} MB base64, rev {sha[:7]}")
     return out
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", choices=["probe", "boxes", "train"], required=True)
+    ap.add_argument("--mode", choices=["probe", "boxes", "train", "tests"], required=True)
     ap.add_argument("--owner", required=True)
     ap.add_argument("--slug", required=True)
     ap.add_argument("--run", action="append", default=[], help="model:seed (repeatable)")
@@ -89,6 +132,9 @@ def main() -> None:
     ap.add_argument("--deadline-h", type=float, default=11.0)
     ap.add_argument("--stage-root", default="D:/tmp/bm-fin-stage")
     a = ap.parse_args()
+    if a.mode == "tests":
+        print("built", build_tests(a.owner, a.slug, rev=a.rev, stage_root=Path(a.stage_root)))
+        return
     runs = [(r.split(":")[0], int(r.split(":")[1])) for r in a.run]
     out = build(a.mode, a.owner, a.slug, runs=runs, rev=a.rev, boxes_dataset=a.boxes_dataset,
                 nuaa_id=read_nuaa_id(a.nuaa_id_file), par=a.par, workers=a.workers, steps=a.steps,

@@ -170,12 +170,18 @@ def build_model_and_losses(
     unidefense_repo: Path | None = None,
     lambda_lf: float = 1.0,
     lambda_triplet: float = 0.1,
+    disable_dfm: bool = False,
+    disable_sim: bool = False,
 ) -> tuple[nn.Module, dict[str, Any]]:
     meta: dict[str, Any] = {
         "model_name": model_name,
         "lambda_lf": lambda_lf,
         "lambda_triplet": lambda_triplet,
+        "disable_dfm": disable_dfm,
+        "disable_sim": disable_sim,
     }
+    if (disable_dfm or disable_sim) and model_name != "fsl_official":
+        raise ValueError("--disable-dfm / --disable-sim apply to fsl_official only (official-code ablation)")
     if model_name == "erm":
         net = torchvision.models.resnet18(weights=None)
         if pretrained_path is not None and pretrained_path.exists():
@@ -201,7 +207,17 @@ def build_model_and_losses(
             patch_size=16,
             mc_steps=3,
             pretrained=pre_str,
+            disable_dfm=disable_dfm,
+            disable_sim=disable_sim,
         )
+        # FSL(**kwargs) silently swallows unknown keywords: fail loudly if the ablation patch is missing
+        if (disable_dfm or disable_sim) and (
+            getattr(net, "disable_dfm", None) != disable_dfm or getattr(net, "disable_sim", None) != disable_sim
+        ):
+            raise RuntimeError(
+                "UniDefense FSL lacks the ablation switches: run seminar2/patches/ablation_switches.py on "
+                f"{unidefense_repo} first"
+            )
         meta["kind"] = "fsl_official"
         meta["triplet_fn"] = OriginalTripletLoss()
         return net, meta
@@ -657,6 +673,8 @@ def train_and_evaluate(args: argparse.Namespace) -> dict[str, Any]:
         unidefense_repo=Path(args.unidefense_repo) if args.unidefense_repo else None,
         lambda_lf=args.lambda_lf,
         lambda_triplet=args.lambda_triplet,
+        disable_dfm=args.disable_dfm,
+        disable_sim=args.disable_sim,
     )
     kind = meta["kind"]
     model = model.to(device)
@@ -875,6 +893,8 @@ def train_and_evaluate(args: argparse.Namespace) -> dict[str, Any]:
         "weight_decay": args.weight_decay,
         "lambda_lf": args.lambda_lf,
         "lambda_triplet": args.lambda_triplet,
+        "disable_dfm": bool(args.disable_dfm),
+        "disable_sim": bool(args.disable_sim),
         "train_images": len(train_ds),
         "dev_images": len(dev_ds),
         "test_images": len(test_ds),
@@ -901,13 +921,19 @@ def train_and_evaluate(args: argparse.Namespace) -> dict[str, Any]:
     # Build two model instances (final & best_dev) for single-pass MTCNN cross-dataset scoring
     if args.crossdata_root or args.nuaa_dir:
         m_final, _ = build_model_and_losses(
-            args.model, unidefense_repo=Path(args.unidefense_repo) if args.unidefense_repo else None
+            args.model,
+            unidefense_repo=Path(args.unidefense_repo) if args.unidefense_repo else None,
+            disable_dfm=args.disable_dfm,
+            disable_sim=args.disable_sim,
         )
         m_final.load_state_dict(torch.load(final_ckpt_path, map_location=device, weights_only=False)["state_dict"])
         m_final = m_final.to(device).eval()
 
         m_best, _ = build_model_and_losses(
-            args.model, unidefense_repo=Path(args.unidefense_repo) if args.unidefense_repo else None
+            args.model,
+            unidefense_repo=Path(args.unidefense_repo) if args.unidefense_repo else None,
+            disable_dfm=args.disable_dfm,
+            disable_sim=args.disable_sim,
         )
         m_best.load_state_dict(torch.load(best_ckpt_path, map_location=device, weights_only=False)["state_dict"])
         m_best = m_best.to(device).eval()
@@ -1025,6 +1051,8 @@ def build_argparser() -> argparse.ArgumentParser:
     ap.add_argument("--weight-decay", type=float, default=5e-5)
     ap.add_argument("--lambda-lf", type=float, default=1.0)
     ap.add_argument("--lambda-triplet", type=float, default=0.1)
+    ap.add_argument("--disable-dfm", action="store_true", help="fsl_official ablation: DFM never masks (needs patches/ablation_switches.py)")
+    ap.add_argument("--disable-sim", action="store_true", help="fsl_official ablation: SIM is identity on F' (needs patches/ablation_switches.py)")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda"])
     return ap

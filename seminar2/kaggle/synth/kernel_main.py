@@ -108,6 +108,9 @@ if wsize < 40_000_000:
 rc, out = sh(f"git clone -q https://github.com/VISION-SJTU/UniDefense {UNI} && cd {UNI} && git checkout -q 6213c4e && git log -1 --format=%H",
              timeout=600)
 STATUS["unidefense"] = out.strip()[-200:]
+# DFM / SIM ablation switches (defaults leave the forward pass unchanged; see seminar2/patches/test_ablation_switches.py)
+if os.path.exists(f"{REPO}/seminar2/patches/ablation_switches.py"):
+    STATUS["ablation_patch"] = sh(f"{sys.executable} {REPO}/seminar2/patches/ablation_switches.py {UNI}")[1].strip().splitlines()
 zips = sorted(glob.glob("/kaggle/input/**/SynthASpoof.zip", recursive=True))
 STATUS["zip"] = zips[:1]
 if not zips:
@@ -246,18 +249,20 @@ else:  # train
         save()
         sys.exit(1)
     extra = "--crossdata-root /kaggle/input" + (f" --nuaa-dir {NUAA_DIR}" if NUAA_DIR else "")
-    queue = list(RUNS)  # noqa: F821
+    # RUNS entries: [model, seed] or [model, seed, extra_cli_args, tag]; output folder <tag or model>_s<seed>
+    queue = [list(r) + [""] * (4 - len(r)) for r in RUNS]  # noqa: F821
     active = {}
     STATUS["results"] = []
     free = list(range(min(PAR, max(1, n_gpu))))  # noqa: F821
     while queue or active:
         while queue and free:
             g = free.pop(0)
-            m, s = queue.pop(0)
-            od = f"{W}/{m}_s{s}"
-            p, fh = launch(train_cmd(m, s, od, steps=STEPS, boxes=boxes[0], workers=WORKERS, extra=extra), od, g)  # noqa: F821
+            m, s, run_extra, tag = queue.pop(0)
+            od = f"{W}/{tag or m}_s{s}"
+            p, fh = launch(train_cmd(m, s, od, steps=STEPS, boxes=boxes[0], workers=WORKERS,  # noqa: F821
+                                     extra=f"{extra} {run_extra}"), od, g)
             active[g] = (m, s, od, p, fh, time.time())
-            log(f"start {m} s{s} on GPU {g}")
+            log(f"start {tag or m} s{s} on GPU {g}: {m} {run_extra}")
         time.sleep(30)
         for g in list(active):
             m, s, od, p, fh, t = active[g]
