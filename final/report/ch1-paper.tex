@@ -139,7 +139,7 @@ Các siêu tham số còn lại theo bài báo: AdamW, tốc độ học $10^{-4
 \subsection{Độ phức tạp thời gian và bộ nhớ}
 
 \begin{fulltab}
-\captionof{table}{Chi phí của cổng PAD (ảnh $256\times256$, lô 1 ảnh, chế độ suy luận). Tham số và GFLOPs do nhóm đo trên mã gốc \cite{unidefense}; độ trễ chưa đo lại trên một máy cố định cho bản cuối.}
+\captionof{table}{Chi phí của cổng PAD (ảnh $256\times256$, lô 1 ảnh, chế độ suy luận). Tham số và GFLOPs do nhóm đo trên mã gốc \cite{unidefense}; độ trễ là trung vị 30 lần chạy trên CPU laptop AMD Ryzen 5 5500U, 4 luồng (\code{analysis/model\_cost.py}); số tuyệt đối đổi theo máy, chỉ nên so tương đối giữa các dòng.}
 \label{tab:cost}
 \footnotesize\renewcommand{\arraystretch}{1.05}
 \begin{tabularx}{\linewidth}{@{}Xccc@{}}
@@ -159,11 +159,11 @@ Bản cải tiến gọn nhẹ của nhóm (Chương~\ref{ch:bonus}) & \costImpr
 \end{tabularx}
 \end{fulltab}
 
-\textbf{Thời gian.} Khi suy luận, chi phí của cổng PAD là một lượt chạy mạng, \costGflops{} GFLOPs mỗi ảnh (Bảng~\ref{tab:cost}), không phụ thuộc số người đã đăng ký. Khi huấn luyện, DFM thêm $K$ lượt chạy phần mạng phía sau bộ mã hóa ở những bước DFM được bật; trong mã gốc DFM bật với xác suất 0,5 và $K=3$ (Chương~\ref{ch:code}), nên trung bình mỗi bước có thêm 1,5 lượt chạy phần sau. So với Thuật toán 1 ($O(HWN)$ lượt chạy cả mạng), đây là chi phí hằng số theo kích thước ảnh. Độ trễ đo được: \todo{đo độ trễ CPU và GPU của FSL, bản rút gọn và bản cải tiến trên cùng một máy, lô 1 ảnh, ghi vào numbers.tex}.
+\textbf{Thời gian.} Khi suy luận, chi phí của cổng PAD là một lượt chạy mạng, \costGflops{} GFLOPs mỗi ảnh (Bảng~\ref{tab:cost}), không phụ thuộc số người đã đăng ký. Khi huấn luyện, DFM thêm $K$ lượt chạy phần mạng phía sau bộ mã hóa ở những bước DFM được bật; trong mã gốc DFM bật với xác suất 0,5 và $K=3$ (Chương~\ref{ch:code}), nên trung bình mỗi bước có thêm 1,5 lượt chạy phần sau. So với Thuật toán 1 ($O(HWN)$ lượt chạy cả mạng), đây là chi phí hằng số theo kích thước ảnh. Độ trễ đo trên CPU laptop, lô 1 ảnh: FSL đầy đủ \latFslCpu{} ms, bỏ khối giải mã 2 và 3 còn \latPrunedCpu{} ms, bản cải tiến \latImprovedCpu{} ms, ResNet-18 \latErmCpu{} ms (Bảng~\ref{tab:cost}). Độ trễ trên GPU \todo{chưa đo trên một GPU cố định}.
 
 \textbf{Bộ nhớ và \tn{template}.} Trọng số FSL có \costParams{} triệu tham số; lưu ở dạng số thực 32 bit chiếm khoảng 48 MB, khớp kích thước tệp checkpoint mà nhóm lưu. \textbf{Cổng PAD không có \tn{template}}: nó không lưu gì về người dùng, chỉ lưu trọng số mô hình dùng chung cho mọi người. \tn{Template} chỉ xuất hiện ở bộ xác thực khuôn mặt phía sau: mỗi người một vector \tplDim{} chiều số thực 32 bit, tức $512\times4=\tplBytes$ byte. Với $N$ người đăng ký, bộ nhớ là $2048N$ byte (khoảng 20 MB cho $N=10.000$).
 
-\textbf{So khớp 1:1 và 1:N.} So khớp 1:1 tính một tích vô hướng giữa hai vector chuẩn hóa, chi phí $O(d)$ với $d=512$. Định danh 1:N so với mọi \tn{template}, chi phí $O(N\cdot d)$ phép nhân cộng, tăng tuyến tính theo số người. Tổng chi phí một lần xác thực vì vậy là chi phí cố định của PAD và bộ trích đặc trưng cộng $O(d)$; với định danh là thêm $O(N\cdot d)$. Thời gian so khớp đo được khi tăng $N$: \todo{đo thời gian so khớp 1:N với $N$ từ $10^2$ đến $10^5$ \tn{template} giả lập, ghi \textbackslash latMatchOneToN}. So với phương pháp đi trước: SSDG và SA-FAS cũng là PAD nên cũng không có \tn{template}; khác biệt chi phí của FSL nằm ở bộ giải mã và SIM chạy cả khi suy luận (Chương~\ref{ch:code}), còn chi phí so khớp không đổi.
+\textbf{So khớp 1:1 và 1:N.} So khớp 1:1 tính một tích vô hướng giữa hai vector chuẩn hóa, chi phí $O(d)$ với $d=512$. Định danh 1:N so với mọi \tn{template}, chi phí $O(N\cdot d)$ phép nhân cộng, tăng tuyến tính theo số người. Tổng chi phí một lần xác thực vì vậy là chi phí cố định của PAD và bộ trích đặc trưng cộng $O(d)$; với định danh là thêm $O(N\cdot d)$. Thời gian so khớp đo được trên \tn{template} giả lập 512 chiều: với $N=10^5$ một lần tìm mất \latMatchOneToN{} ms, khoảng \latMatchPerCmp{} micro giây mỗi lần so, nghĩa là vẫn nhỏ hơn độ trễ của cổng PAD; với $N$ nhỏ ($10$ đến $10^3$) thời gian dưới 0,3 ms và dao động theo tải máy (\code{analysis/results/match\_1toN\_20261217.json}). So với phương pháp đi trước: SSDG và SA-FAS cũng là PAD nên cũng không có \tn{template}; khác biệt chi phí của FSL nằm ở bộ giải mã và SIM chạy cả khi suy luận (Chương~\ref{ch:code}), còn chi phí so khớp không đổi.
 
 \section{Thực nghiệm của bài báo}
 \label{sec:paper-exp}

@@ -50,13 +50,18 @@
 \newcommand{\costSimGflops}{0,04}
 \newcommand{\costHeadParams}{8,40}
 \newcommand{\costHeadGflops}{1,12}
-% Độ trễ: chưa đo lại trên máy cố định cho báo cáo cuối kỳ
-\newcommand{\latFslCpu}{\pending}
-\newcommand{\latFslGpu}{\pending}
-\newcommand{\latPrunedCpu}{\pending}
-\newcommand{\latImprovedCpu}{\pending}
-\newcommand{\latVerifierCpu}{\pending}
-\newcommand{\latMatchOneToN}{\pending}
+% Độ trễ CPU, lô 1 ảnh 256x256, trung vị 30 lần sau 5 lần khởi động, 4 luồng, torch 2.11 CPU,
+% laptop AMD Ryzen 5 5500U (17/12/2026). Nguồn: analysis/results/model_cost_20261217.json (analysis/model_cost.py).
+\newcommand{\latFslCpu}{76,1}
+\newcommand{\latPrunedCpu}{62,2}
+\newcommand{\latImprovedCpu}{53,1}
+\newcommand{\latErmCpu}{48,2}
+\newcommand{\latFslGpu}{\pending}      % chưa đo trên GPU cố định
+\newcommand{\latVerifierCpu}{\pending} % chưa đo riêng bộ trích đặc trưng khuôn mặt
+% So khớp 1:N trên template giả lập 512 chiều (cosine, numpy), N = 10^5: 15,7 ms một lần tìm,
+% 0,16 micro giây mỗi lần so. Nguồn: analysis/results/match_1toN_20261217.json (seminar2/demo/verify.py --bench).
+\newcommand{\latMatchOneToN}{15,7}
+\newcommand{\latMatchPerCmp}{0,16}
 
 % Template của bộ xác thực khuôn mặt (512 chiều float32)
 \newcommand{\tplDim}{512}
