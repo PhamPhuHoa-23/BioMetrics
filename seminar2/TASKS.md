@@ -1,49 +1,66 @@
-# Phân công Seminar 2 và phần core của Đồ án cuối kỳ (cập nhật 17/12/2026)
+# Phân công Seminar 2 và phần core của Đồ án cuối kỳ (cập nhật 17/12/2026, bản 2: tách lane)
 
 Mốc: lớp 22/12 12:40 · nộp Seminar 2 31/12 23:59 · nộp Đồ án 15/01/2027 23:59.
 
-## Nguyên tắc chung
-- Kết quả chính chạy trên **mã gốc** `docs/UniDefense` (dùng như một thư viện, đã có 4 bản vá trong `seminar2/patches/apply_compat.py`). `seminar2/models/fsl_core.py` chỉ dùng để đọc hiểu, không đưa vào kế hoạch thí nghiệm chính.
-- Mọi lượt chạy dài làm trên Kaggle, không chạy trên máy cá nhân. Chỉ bắt đầu lượt chạy dài sau khi Hòa xác nhận.
-- Mỗi người commit bằng **tài khoản GitHub của mình**, không viết lại lịch sử. Dùng công cụ AI thì khai báo ở phụ lục. Mỗi người phải giải thích được phần của mình khi vấn đáp.
-- Mỗi việc ghi rõ: sản phẩm nằm ở đâu, và "xong khi" nào.
+## Nguyên tắc tách việc
+1. **Mỗi người một lane riêng, làm tuần tự từ bước 1 đến hết.** Không bước nào của người này chờ kết quả của người khác. Cần dữ liệu thì tự tạo trong lane của mình.
+2. **Mỗi người chỉ ghi vào thư mục của mình: `seminar2/lanes/<tên>/`** (script, log, kết quả, `RUN.md` ghi lệnh đã chạy, `RESULT.md` ghi kết luận một trang). Không sửa file của lane khác.
+3. **File dùng chung (`seminar2/report/main.tex`, `README.md`, `patches/`) chỉ Hòa sửa** ở bước gộp cuối. Các bạn nộp `RESULT.md`, Hòa đưa vào báo cáo.
+4. Kết quả chính chạy trên **mã gốc** `docs/UniDefense` (dùng như thư viện, 4 bản vá sẵn trong `seminar2/patches/apply_compat.py`). `fsl_core.py` chỉ để đọc.
+5. Chạy dài làm trên Kaggle, không chạy máy cá nhân. Mỗi lane có một bước smoke ngắn trước; **gửi Hòa thời gian đo được và số lượt chạy, Hòa gật đầu rồi mới chạy full** (hạn mức Kaggle dùng chung).
+6. Mỗi người commit bằng **tài khoản GitHub của mình**, không viết lại lịch sử, dùng AI thì khai ở phụ lục, và giải thích được lane của mình khi vấn đáp.
 
-## Hòa (trưởng nhóm)
+Mỗi bước ghi: sản phẩm, "xong khi".
+
+---
+
+## Lane Hòa: `seminar2/lanes/hoa/` — kiểm chứng giả thuyết và hướng cải tiến
+Chỉ dùng checkpoint có sẵn (Release `checkpoints-nuaa-20261113`) và mã gốc.
 | # | Việc | Sản phẩm | Xong khi |
 |---|---|---|---|
-| H1 | Kiểm chứng "đường tắt tần số" của bài báo bằng checkpoint của nhóm (tái lập Algorithm 1; repo gốc không có mã này). Chốt cách gom dải, số ảnh, ngưỡng AUC | `seminar2/analysis/freq_shortcut_audit.py`, `seminar2/results/freq_audit_*/` (JSON + hình kiểu Hình 3) | Có hình so R và A của FSL với ResNet-18, kèm một trang kết luận ủng hộ hay phản bác bài báo |
-| H2 | Chọn hướng cải tiến cho đồ án (không làm kiểu vá từng bước), dựa trên kết quả H1 | Ghi chú 1–2 trang | Có giả thuyết, cách đo và tiêu chí dừng ghi trước |
-| H3 | Đọc source gốc theo lộ trình: `model/modules.py` → `model/fsl.py` → `loss/triplet_loss.py` → `engine/abstract_engine.py` → `engine/ocim_engine.py` | Ghi chú nội bộ | Trả lời được DFM và SIM chạy trên tensor nào, tổng mất mát gồm những gì |
+| H1 | Đọc source gốc: `model/modules.py` → `model/fsl.py` → `loss/triplet_loss.py` → `engine/abstract_engine.py` → `engine/ocim_engine.py` | `notes_source.md` | Trả lời được DFM, SIM chạy trên tensor nào, tổng mất mát gồm gì |
+| H2 | Tái lập Algorithm 1 (đường tắt tần số) trên checkpoint của nhóm: 256 dải, 500 ảnh, τ=90% | `freq_shortcut_audit.py`, `freq_audit/` (JSON + hình kiểu Hình 3) | Có R và A của FSL và ResNet-18 |
+| H3 | Chọn một hướng cải tiến đánh vào nguyên nhân gốc, dựa trên H2 | `improvement_note.md` (1–2 trang) | Có giả thuyết, cách đo, tiêu chí dừng ghi trước |
+| H4 | **Bước gộp cuối** (sau khi các lane nộp `RESULT.md`): đưa vào `main.tex`, build PDF, đếm 4–6 trang | `Nhom01_..._Seminar2.pdf` | PDF đạt yêu cầu |
 
-## Minh — core 1: tái lập
+## Lane Minh: `seminar2/lanes/minh/` — tái lập kết quả trên SynthASpoof
 | # | Việc | Sản phẩm | Xong khi |
 |---|---|---|---|
-| M1 | Đối chiếu từng dòng Bảng đối chiếu mã–công thức (`seminar2/report/main.tex` §2.1) với `docs/UniDefense` commit `6213c4e`: tên file, hàm, số dòng | Commit sửa `main.tex` | Mỗi dòng bảng đã kiểm |
-| M2 | Chạy E1 trên mã gốc: `train_synthaspoof.py --model fsl_official` và `--model erm`, 3 seed (2022, 2023, 2024) | `seminar2/results/synthaspoof_e1_*/` | Có kết quả 6 lượt và bảng trung bình ± độ lệch chuẩn từ `eval/aggregate_runs.py` |
+| M1 | Đối chiếu từng dòng Bảng đối chiếu mã–công thức (`main.tex` §2.1) với `docs/UniDefense` commit `6213c4e`: file, hàm, số dòng | `code_mapping_check.md` (dòng nào đúng, dòng nào sửa thành gì) | Mỗi dòng bảng đã kiểm |
+| M2 | Smoke 200 bước `--model fsl_official` và `--model erm` trên Kaggle, đo thời gian một lượt | `smoke/` + thời gian gửi Hòa | Cả hai chạy không lỗi |
+| M3 | Sau khi Hòa gật đầu: E1 đủ 3 seed (2022–2024) cho `fsl_official` và `erm` | `e1/` | 6 lượt xong |
+| M4 | Tổng hợp bằng `eval/aggregate_runs.py` | `RESULT.md` + bảng trung bình ± độ lệch chuẩn | Bảng đủ 6 lượt |
 
-## Nguyên — core 2: dữ liệu và đánh giá
+## Lane Nguyên: `seminar2/lanes/nguyen/` — dữ liệu và đánh giá chéo miền
+Chỉ dùng checkpoint có sẵn, không chờ kết quả của Minh.
 | # | Việc | Sản phẩm | Xong khi |
 |---|---|---|---|
-| N1 | Xác nhận file hộp mặt MTCNN đủ 103.797 khóa, loader chạy với `--require-boxes` | Log kiểm trong `seminar2/results/` | Log không lỗi |
-| N2 | Chạy thử 200 bước `fsl_official` và `erm` trên Kaggle (smoke) trước khi Minh chạy E1 | Log smoke | Cả hai chạy xong không lỗi |
-| N3 | Đánh giá chéo các checkpoint E1 trên NUAA và Unidata/Axon, ngưỡng chọn trên `dev`; xuất ROC/DET bằng `eval/metrics.py --plot-dir` | `seminar2/results/synthaspoof_e1_*/crossdata/` | Có bảng 5 chỉ số và 3 biểu đồ |
-| N4 | Cập nhật `seminar2/README.md` đúng lệnh đã chạy ở N2, N3 | Commit README | Người ngoài chép lệnh là chạy được |
+| N1 | Kiểm file hộp mặt MTCNN đủ 103.797 khóa; chạy loader với `--require-boxes` | `box_check.log` | Log không lỗi |
+| N2 | Chạy lại đánh giá chéo miền cho 30 checkpoint NUAA trên NUAA test và Unidata/Axon (ngưỡng chọn trên `dev`) bằng `eval/metrics.py`, đối chiếu với `results/crossdata_allseeds_20261113/RESULTS.md` | `reproduce_crossdata/` | Số khớp bản cũ, hoặc ghi rõ chỗ lệch |
+| N3 | Vẽ ROC, DET và phân bố điểm cho FSL và ResNet-18 (`--plot-dir`), tách theo loại tấn công (in A4, cut-out, replay, mannequin) | `figures/` | Có 3 loại biểu đồ |
+| N4 | Viết `RUN.md`: đúng các lệnh đã chạy ở N1–N3 | `RUN.md`, `RESULT.md` | Người ngoài chép lệnh là chạy được |
 
-## Kiệt — core 3: cắt bỏ thành phần
+## Lane Kiệt: `seminar2/lanes/kiet/` — cắt bỏ thành phần trên mã gốc
+Tự có bản đối chứng FSL đầy đủ của mình (không lấy từ Minh), nên lane khép kín.
 | # | Việc | Sản phẩm | Xong khi |
 |---|---|---|---|
-| K1 | Chạy 4 file test (`test_metrics`, `test_synthaspoof`, `test_fsl_core`, `test_train_synthaspoof`) trên Kaggle CPU | `seminar2/results/tests_*/pytest.log` | Log có trong repo, ghi rõ test nào pass hoặc fail |
-| K2 | Cắt bỏ trên mã gốc theo Bảng 4 của bài báo: (a) bỏ mất mát tần số (`--lambda-lf 0`), (b) bỏ mất mát bộ ba (`--lambda-triplet 0`); (c) tắt DFM và (d) tắt SIM cần một bản vá nhỏ trong `seminar2/patches/` | Script và `seminar2/results/ablation_*/` | 4 cấu hình × 3 seed, bảng so với FSL đầy đủ có khoảng tin cậy ghép cặp |
-| K3 | Kiểm mọi con số trong `main.tex` với file nguồn | `seminar2/notes/number_audit.md` | Mỗi số có file và dòng nguồn, chỗ lệch được sửa |
+| K1 | Chạy 4 file test (`test_metrics`, `test_synthaspoof`, `test_fsl_core`, `test_train_synthaspoof`) trên Kaggle CPU | `tests/pytest.log` | Log ghi rõ test nào pass hoặc fail |
+| K2 | Viết bản vá tắt DFM và tắt SIM trên mã gốc; smoke 200 bước cho cả 6 cấu hình, đo thời gian | `patches/`, `smoke/` + thời gian gửi Hòa | Cả 6 cấu hình chạy không lỗi |
+| K3 | Sau khi Hòa gật đầu: 6 cấu hình × 3 seed: đầy đủ (đối chứng), bỏ mất mát tần số (`--lambda-lf 0`), bỏ bộ ba (`--lambda-triplet 0`), tắt DFM, tắt SIM, và một cấu hình Hòa chọn ở H3 nếu cần | `ablation/` | Mọi lượt xong |
+| K4 | Bảng cắt bỏ so với đối chứng có khoảng tin cậy ghép cặp; kiểm mọi con số hiện có trong `main.tex` với file nguồn đã có sẵn trong repo | `RESULT.md`, `number_audit.md` | Mỗi số có file và dòng nguồn |
 
-## Quý — core 4: kiểm chứng hạn chế và video
+## Lane Quý: `seminar2/lanes/quy/` — kiểm chứng hạn chế bằng suy luận (CPU) và tài liệu
+Không huấn luyện, chỉ dùng checkpoint có sẵn và mã gốc.
 | # | Việc | Sản phẩm | Xong khi |
 |---|---|---|---|
-| Q1 | Kiểm người ở danh sách train và test của NUAA có trùng không (xem tên file có chứa mã người không) | `seminar2/data/check_nuaa_overlap.py`, `seminar2/results/nuaa_overlap.json` | Có kết luận trùng hay không |
-| Q2 | Kiểm từng mục `seminar2/report/refs.tex` theo chuẩn IEEE, tra DOI | Commit sửa | Mỗi mục có DOI hoặc URL |
-| Q3 | Kiểm hạn chế SIM của mã gốc: nạp checkpoint FSL từ Release, chấm cùng 100 ảnh với batch 1 và batch 96, báo chênh lệch điểm và AUC (suy luận CPU, không huấn luyện) | `seminar2/analysis/sim_batch_dependence.py`, kết quả JSON | Có bảng chênh lệch |
-| Q4 | Thống kê vùng phủ của mặt nạ DFM trong mã gốc (142/256 ô, 113 ô góc không bị che) | `seminar2/analysis/dfm_coverage.py` | Có số và hình mặt nạ |
-| Q5 | Kịch bản video 5–10 phút theo 6 mục của đề, mỗi bước có lệnh gõ, thời lượng và mẫu dùng; sau đó quay và dựng video, đưa lên Drive, chia sẻ cho giảng viên và TA | `seminar2/video/script.md`, `url.txt` | Kịch bản chạy lại được từng bước |
+| Q1 | Kiểm người ở danh sách train và test của NUAA có trùng không (tên file có mã người không) | `check_nuaa_overlap.py`, `nuaa_overlap.json` | Có kết luận trùng hay không |
+| Q2 | Thống kê vùng phủ của mặt nạ DFM trong mã gốc (142/256 ô, 113 ô góc không bị che) | `dfm_coverage.py`, hình mặt nạ | Có số và hình |
+| Q3 | Kiểm hạn chế SIM: nạp một checkpoint FSL, chấm cùng 100 ảnh với batch 1 và batch 96, báo chênh lệch điểm và AUC | `sim_batch_dependence.py`, JSON | Có bảng chênh lệch |
+| Q4 | Kiểm từng mục `seminar2/report/refs.tex` theo chuẩn IEEE, tra DOI | `refs_check.md` (mục nào sửa thành gì) | Mỗi mục có DOI hoặc URL |
+| Q5 | Kịch bản video 5–10 phút theo 6 mục của đề, mỗi bước có lệnh gõ, thời lượng và mẫu dùng. Quay video khi các lane khác đã nộp | `script.md`, `RESULT.md` | Kịch bản chạy lại được từng bước |
 
-## Thứ tự phụ thuộc
-N1 → N2 → (Minh chạy M2) → N3. K2 chạy song song sau N2. Q3, Q4 độc lập, làm được ngay.
+---
+
+## Thứ tự thực hiện
+- Giai đoạn 1 (song song, độc lập): năm lane làm tuần tự bên trong từng lane. Điểm duy nhất cần Hòa: gật đầu chạy full ở M3 và K3.
+- Giai đoạn 2 (gộp): Hòa làm H4. Quý quay video sau khi có kết quả.
