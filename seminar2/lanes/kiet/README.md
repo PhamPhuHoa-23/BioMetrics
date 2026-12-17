@@ -12,6 +12,7 @@ Người phụ trách: Huỳnh Trung Kiệt (23122039, `trungkiet2005`). Mọi s
 | `number_audit.md` | Kiểm từng con số trong `seminar2/report/main.tex` với tệp nguồn | K4 |
 | `MSG_HOA.md` | Thời gian đo được và số lượt chạy, gửi Hòa để xin chạy full | K2 → K3 |
 | `RUN.md` | Đúng các lệnh đã chạy | |
+| `HANDOVER.md` | Bàn giao các việc ngoài phần được giao (issue #2, mục 1) | |
 | `RESULT.md` | Kết luận một trang | |
 | `bonus/pseudo_domain/` | Đề xuất cải tiến (bộ ba bất đối xứng theo miền giả), mã, test, bản sao script huấn luyện có cờ riêng `train_pd.py`; đầu vào cho H3 của Hòa | thêm |
 
