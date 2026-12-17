@@ -1,4 +1,49 @@
-% Phụ lục
-\chapter{Phân công, khai báo AI và video}
+% Phụ lục: phân công, khai báo AI, video (mục 5 của đề).
+\chapter{Phân công, khai báo công cụ AI và video demo}
 \label{app:admin}
-\todo{nội dung phụ lục}
+
+\section{Kế hoạch, phân công và tỷ lệ hoàn thành}
+\label{sec:assign}
+
+Điểm cá nhân bằng điểm nhóm nhân tỷ lệ hoàn thành. Mỗi thành viên commit bằng tài khoản GitHub của mình và không viết lại lịch sử commit, để lịch sử khớp bảng dưới. Mọi thành viên ký xác nhận vào cột cuối sau khi đọc lại bản cuối.
+
+\begin{fulltab}
+\captionof{table}{Phân công Đồ án cuối kỳ, tỷ lệ hoàn thành và chữ ký xác nhận.}
+\label{tab:assign}
+\footnotesize\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}p{1.5cm}>{\raggedright\arraybackslash}X>{\centering\arraybackslash}p{1.6cm}p{2.6cm}@{}}
+\toprule
+\textbf{Thành viên} & \textbf{MSSV} & \textbf{Nhiệm vụ trong đồ án} & \textbf{Tỷ lệ hoàn thành} & \textbf{Ký xác nhận} \\
+\midrule
+Phạm Phú Hòa (trưởng nhóm) & 23122030 & Quản lý kho mã và nộp bài; kiểm chứng phép đo đường tắt tần số của bài báo trên checkpoint của nhóm; chọn hướng cải tiến; đọc mã gốc theo lộ trình; \todo{chương phụ trách} & \todo{\%} & \\
+Huỳnh Trung Kiệt & 23122039 & Chạy bộ kiểm thử tự động; cắt bỏ thành phần trên mã gốc; kiểm mọi con số trong báo cáo với tệp nguồn; độ đo ISO/IEC 30107-3, đo chi phí mô hình; \todo{chương phụ trách} & \todo{\%} & \\
+Đào Sỹ Duy Minh & 23122041 & Đối chiếu từng dòng bảng mã với công thức; chạy tái lập cốt lõi trên SynthASpoof (ResNet-18 và FSL, 3 seed); \todo{chương phụ trách} & \todo{\%} & \\
+Trần Chí Nguyên & 23122044 & Kiểm tệp hộp mặt MTCNN và bộ nạp SynthASpoof; chạy thử quy trình; đánh giá chéo và xuất ROC, DET; cập nhật README; bản cải tiến gọn nhẹ; \todo{chương phụ trách} & \todo{\%} & \\
+Nguyễn Lâm Phú Quý & 23122048 & Kiểm trùng người trên NUAA; kiểm tài liệu tham khảo IEEE; đo SIM phụ thuộc lô; thống kê vùng phủ DFM; kịch bản, quay và dựng video; \todo{chương phụ trách} & \todo{\%} & \\
+\bottomrule
+\end{tabularx}
+\end{fulltab}
+
+\todo{nhóm xác nhận cột nhiệm vụ theo thực tế, ghi chương mỗi người phụ trách, điền tỷ lệ hoàn thành, in ra và ký}
+
+\section{Khai báo sử dụng công cụ AI}
+\label{sec:ai}
+
+\begin{fulltab}
+\captionof{table}{Công cụ AI đã dùng, việc cụ thể và cách nhóm kiểm chứng.}
+\label{tab:ai}
+\footnotesize\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{5.6cm}@{}}
+\toprule
+\textbf{Công cụ} & \textbf{Việc AI đã làm} & \textbf{Nhóm kiểm chứng thế nào} \\
+\midrule
+Claude Code (dùng các mô hình Claude của Anthropic) & (1) Đọc mã gốc, tìm 4 lỗi khiến mã không chạy và các chi tiết bài báo không nêu; viết bản vá. (2) Viết mã phụ trợ: script chạy trên Kaggle, baseline ResNet-18, bộ nạp SynthASpoof chia theo danh tính, bản tự cài đặt FSL, bộ đánh giá độ đo và vẽ ROC, DET, web demo, kiểm thử tự động. (3) Tổng hợp số liệu từ tệp kết quả, tính khoảng tin cậy bootstrap. (4) Soạn bản nháp \LaTeX{} của báo cáo này: khung chương, câu chữ các chương từ tệp kết quả của nhóm, sơ đồ quy trình vẽ bằng TikZ, bảng thuật ngữ; kiểm số liệu báo cáo Seminar 2 với tệp nguồn. (5) Tra DOI qua Crossref. & Mọi tên tệp, hàm và số dòng được dò lại trên commit \texttt{6213c4e}. Bản tự cài đặt qua bài kiểm khớp logit với mã gốc. Mọi số trong báo cáo lấy từ tệp kết quả trong kho, khai báo tập trung ở một tệp macro để dò lại. Nhóm đọc lại toàn bộ báo cáo và chịu trách nhiệm về nội dung. \\
+Gemini (Google) & Như khai báo ở Seminar 2: hỗ trợ đọc mã và viết mã phụ trợ. \todo{thành viên đã dùng Gemini ghi rõ phần việc cụ thể} & Như trên. \\
+\bottomrule
+\end{tabularx}
+\end{fulltab}
+
+\section{Video demo}
+\label{sec:video}
+
+Video 5 đến 10 phút, thuyết minh tiếng Việt, quay ở độ phân giải 1080p trên đúng commit nộp bài (hiển thị mã commit ở đầu video). Đường dẫn Google Drive hoặc OneDrive, chỉ chia sẻ quyền xem cho giảng viên và TA, được ghi trong tệp \texttt{url.txt} ở thư mục nộp bài: \todo{dán đường dẫn video sau khi tải lên}. Video đi theo đúng sáu mục bắt buộc của đề: giới thiệu, môi trường và cài đặt theo README, chạy thực nghiệm chính, kết quả và ROC, DET đối chiếu với báo cáo, demo đăng ký rồi xác thực (ít nhất một cặp \tn{genuine}, một cặp \tn{impostor} và một trường hợp hệ thống quyết định sai, kèm giải thích), và phần mở rộng. Video chỉ dùng mẫu từ bộ dữ liệu công khai cho phép hoặc mẫu do chính thành viên nhóm đồng ý cung cấp bằng văn bản; không phát tán dữ liệu sinh trắc.
