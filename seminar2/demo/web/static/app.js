@@ -527,5 +527,171 @@ if ("ResizeObserver" in window) {
 }
 window.addEventListener("resize", reflow);
 
+// ---------- enroll / verify / identify (behind the PAD gate) ----------
+let vfMode = "enroll";
+let vfThreshold = 0.7;
+let vfEnabled = false;
+
+function escapeHtml(t) {
+  return String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+async function currentImageBlob() {
+  if (camStream) {
+    const v = $("video");
+    if (!v.videoWidth) return null;
+    const c = document.createElement("canvas");
+    c.width = v.videoWidth;
+    c.height = v.videoHeight;
+    c.getContext("2d").drawImage(v, 0, 0);
+    return await new Promise((r) => c.toBlob(r, "image/jpeg", 0.92));
+  }
+  return lastBlob;
+}
+
+function renderGallery(entries) {
+  const list = $("vf-list");
+  $("vf-names").innerHTML = entries.map((e) => `<option value="${escapeHtml(e.name)}"></option>`).join("");
+  if (!entries.length) {
+    list.textContent = "Chưa có ai.";
+    return;
+  }
+  list.innerHTML = entries
+    .map(
+      (e) =>
+        `<span class="vf-chip">${escapeHtml(e.name)} <span class="mono">x${e.n_samples}</span>` +
+        `<button type="button" data-del="${escapeHtml(e.name)}" title="Xóa">&times;</button></span>`
+    )
+    .join("");
+}
+
+async function loadGallery() {
+  if (MOCK) return;
+  try {
+    const r = await fetch("/api/gallery", { cache: "no-store" });
+    const g = await r.json();
+    vfEnabled = Boolean(g.enabled);
+    $("vf-state").textContent = vfEnabled ? "Sẵn sàng" : "Tắt";
+    $("vf-state").className = "state-tag" + (vfEnabled ? " ready" : "");
+    $("vf-off").hidden = vfEnabled;
+    $("vf-off").textContent = vfEnabled ? "" : "Chưa bật xác thực khuôn mặt: " + g.status;
+    $("vf-body").hidden = !vfEnabled;
+    vfThreshold = g.match_threshold;
+    $("vf-thr").value = vfThreshold;
+    $("vf-thr-val").textContent = Number(vfThreshold).toFixed(2);
+    $("vf-tmpl").textContent = g.template_bytes + " byte (512 x float32)";
+    renderGallery(g.entries || []);
+  } catch {
+    $("vf-state").textContent = "Lỗi";
+  }
+}
+
+function setVfMode(mode) {
+  vfMode = mode;
+  document.querySelectorAll("#vf-mode .seg").forEach((b) => {
+    const on = b.dataset.vf === mode;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  $("vf-name").hidden = mode === "identify";
+  $("vf-run").textContent = mode === "enroll" ? "Đăng ký" : mode === "verify" ? "Xác thực" : "Định danh";
+}
+
+const REASONS = {
+  ok: "Đã lưu template",
+  pad_attack: "PAD phát hiện giả mạo, không so khớp",
+  match: "Cosine đạt ngưỡng",
+  below_match_threshold: "Cosine dưới ngưỡng",
+  unknown_identity: "Không ai trong danh sách đạt ngưỡng",
+  empty_gallery: "Danh sách trống",
+  no_face: "Không tìm thấy khuôn mặt",
+};
+
+function renderVf(res) {
+  $("vf-result").hidden = false;
+  const accept = res.decision === "accept" || res.decision === "enrolled";
+  const el = $("vf-decision");
+  el.className = "vf-decision " + (accept ? "accept" : "reject");
+  let head = accept ? "CHẤP NHẬN" : "TỪ CHỐI";
+  if (res.op === "enroll") head = res.enrolled ? "ĐÃ ĐĂNG KÝ " + res.name + " (mẫu " + res.n_samples + ")" : "KHÔNG ĐĂNG KÝ";
+  if (res.op === "identify" && res.identity) head += ": " + res.identity;
+  if (res.op === "verify") head += " (xưng là " + res.claimed + ")";
+  el.textContent = head;
+  $("vf-reason").textContent = REASONS[res.reason] || res.reason || "-";
+  $("vf-pad").textContent = res.pad
+    ? pctStr(res.pad.spoof_prob) + " / ngưỡng " + pctStr(res.pad.threshold) + " (" + res.pad.label.toUpperCase() + ")"
+    : "-";
+  const hasCos = typeof res.cosine === "number";
+  $("vf-cos-row").hidden = !hasCos;
+  if (hasCos) $("vf-cos").textContent = res.cosine.toFixed(3) + " / " + Number(res.match_threshold).toFixed(2);
+  const cands = res.candidates || [];
+  $("vf-cands-row").hidden = !cands.length;
+  $("vf-cands").textContent = cands.map((c) => c.name + " " + c.cosine.toFixed(3)).join(", ");
+  const t = ["PAD " + (res.pad_ms ?? "-") + " ms"];
+  if (res.embed_ms !== undefined) t.push("embed " + res.embed_ms + " ms");
+  if (res.match_us !== undefined) t.push("so khớp " + res.match_us + " µs / " + res.comparisons + " phép");
+  $("vf-time").textContent = t.join(", ");
+}
+
+async function runVf() {
+  const blob = await currentImageBlob();
+  if (!blob) {
+    setStatus("err", "Chưa có ảnh: chọn mẫu, tải ảnh hoặc bật webcam");
+    return;
+  }
+  const fd = new FormData();
+  fd.append("image", blob, "probe.jpg");
+  fd.append("threshold", threshold);
+  fd.append("match_threshold", vfThreshold);
+  fd.append("cropped", $("cropped").checked ? "1" : "0");
+  fd.append("model_id", activeModelId);
+  if (vfMode !== "identify") {
+    const name = $("vf-name").value.trim();
+    if (!name) {
+      $("vf-name").focus();
+      return;
+    }
+    fd.append("name", name);
+  }
+  $("vf-run").disabled = true;
+  try {
+    const r = await fetch("/api/" + vfMode, { method: "POST", body: fd });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error || "HTTP " + r.status);
+    renderVf(data);
+    if (vfMode === "enroll") loadGallery();
+  } catch (e) {
+    $("vf-result").hidden = false;
+    $("vf-decision").className = "vf-decision reject";
+    $("vf-decision").textContent = "LỖI";
+    $("vf-reason").textContent = e.message;
+  }
+  $("vf-run").disabled = false;
+}
+
+$("vf-mode").onclick = (e) => {
+  const b = e.target.closest(".seg");
+  if (b) setVfMode(b.dataset.vf);
+};
+$("vf-run").onclick = runVf;
+$("vf-name").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") runVf();
+});
+$("vf-thr").oninput = (e) => {
+  vfThreshold = parseFloat(e.target.value);
+  $("vf-thr-val").textContent = vfThreshold.toFixed(2);
+};
+$("vf-list").onclick = async (e) => {
+  const b = e.target.closest("button[data-del]");
+  if (!b) return;
+  await fetch("/api/gallery/" + encodeURIComponent(b.dataset.del), { method: "DELETE" });
+  loadGallery();
+};
+$("vf-clear").onclick = async () => {
+  await fetch("/api/gallery/clear", { method: "POST" });
+  loadGallery();
+};
+
 updateThresholdUI();
 loadInfo();
+loadGallery();

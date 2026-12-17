@@ -183,6 +183,59 @@
           </label>
         </section>
 
+        <section id="verify-card" class="card verify-card" aria-label="Đăng ký và xác thực khuôn mặt">
+          <div class="card-head">
+            <h2>Đăng ký và xác thực</h2>
+            <span id="vf-state" class="state-tag">Đang kiểm tra</span>
+          </div>
+
+          <div id="vf-off" class="notice" hidden></div>
+
+          <div id="vf-body" class="vf-body">
+            <div class="segmented full-seg" id="vf-mode" role="tablist" aria-label="Chế độ sinh trắc">
+              <button class="seg active" type="button" data-vf="enroll" role="tab" aria-selected="true">Đăng ký</button>
+              <button class="seg" type="button" data-vf="verify" role="tab" aria-selected="false">Xác thực 1:1</button>
+              <button class="seg" type="button" data-vf="identify" role="tab" aria-selected="false">Định danh 1:N</button>
+            </div>
+
+            <div class="vf-row" id="vf-name-row">
+              <input id="vf-name" class="text-input" type="text" maxlength="40" placeholder="Tên (ví dụ: synth_id_01)" autocomplete="off" list="vf-names">
+              <datalist id="vf-names"></datalist>
+              <button id="vf-run" class="pill btn-primary" type="button">Đăng ký</button>
+            </div>
+            <div class="muted small" id="vf-hint">Dùng ảnh đang mở ở khung Đầu vào (hoặc khung hình webcam hiện tại). PAD chạy trước, ảnh giả bị từ chối ngay.</div>
+
+            <div class="slider-group">
+              <div class="control-row">
+                <label for="vf-thr">Ngưỡng cosine khớp mặt</label>
+                <span class="mono val" id="vf-thr-val">0.70</span>
+              </div>
+              <input id="vf-thr" class="range-input" type="range" min="0" max="1" step="0.01" value="0.70">
+              <div class="muted small" id="vf-thr-src">Mặc định 0.70, chưa hiệu chỉnh trên dữ liệu kiểm thử</div>
+            </div>
+
+            <div id="vf-result" class="vf-result" hidden>
+              <div class="vf-decision" id="vf-decision">-</div>
+              <div class="facts">
+                <div class="fact-row"><span class="muted">Lý do</span><span id="vf-reason">-</span></div>
+                <div class="fact-row"><span class="muted">PAD (xác suất giả)</span><span class="mono" id="vf-pad">-</span></div>
+                <div class="fact-row" id="vf-cos-row"><span class="muted">Cosine / ngưỡng</span><span class="mono" id="vf-cos">-</span></div>
+                <div class="fact-row" id="vf-cands-row" hidden><span class="muted">Ứng viên</span><span class="mono" id="vf-cands">-</span></div>
+                <div class="fact-row"><span class="muted">Thời gian</span><span class="mono" id="vf-time">-</span></div>
+                <div class="fact-row"><span class="muted">Template</span><span class="mono" id="vf-tmpl">2048 byte</span></div>
+              </div>
+            </div>
+
+            <div class="vf-gallery">
+              <div class="control-row">
+                <span class="samples-title">Danh sách đã đăng ký</span>
+                <button id="vf-clear" class="pill btn-subtle reset-pill" type="button">Xóa hết</button>
+              </div>
+              <div id="vf-list" class="vf-list muted small">Chưa có ai.</div>
+            </div>
+          </div>
+        </section>
+
         <section id="history-card" class="card history-card" aria-label="Kiểm tra gần đây" hidden>
           <div class="card-head">
             <h2>Gần đây</h2>

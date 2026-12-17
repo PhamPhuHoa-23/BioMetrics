@@ -1231,3 +1231,91 @@ summary:focus-visible,
     font-size: 20px;
   }
 }
+
+/* Enroll / verify / identify card */
+.verify-card {
+  display: grid;
+  gap: 12px;
+}
+
+.vf-body {
+  display: grid;
+  gap: 12px;
+}
+
+.vf-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.text-input {
+  flex: 1;
+  min-width: 0;
+  height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--raised);
+  color: var(--text);
+  font-size: 12.5px;
+  outline: none;
+}
+
+.text-input:focus {
+  box-shadow: 0 0 0 2px var(--track);
+}
+
+.vf-result {
+  display: grid;
+  gap: 8px;
+  background: var(--raised);
+  border-radius: var(--r-inner);
+  padding: 12px;
+}
+
+.vf-decision {
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+}
+
+.vf-decision.accept {
+  color: var(--live);
+}
+
+.vf-decision.reject {
+  color: var(--spoof);
+}
+
+.vf-gallery {
+  display: grid;
+  gap: 6px;
+}
+
+.vf-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.vf-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 4px 0 10px;
+  border-radius: var(--r-pill);
+  background: var(--raised);
+  color: var(--text);
+  font-size: 12px;
+}
+
+.vf-chip button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 0 6px;
+  font-size: 13px;
+}

@@ -8,6 +8,8 @@ Usage:
   python seminar2/demo/run_demo.py                 # download if needed + launch server
   python seminar2/demo/run_demo.py --check         # self-test model + API and exit
   python seminar2/demo/run_demo.py --device cpu    # force CPU (predictable ~40 ms/image)
+  python seminar2/demo/run_demo.py --match-threshold 0.7 --persist-gallery   # enroll/verify options
+  python seminar2/demo/run_demo.py --no-verify      # PAD only (no face verification stage)
 """
 import argparse
 import hashlib
@@ -49,7 +51,8 @@ def check_environment():
     if importlib.util.find_spec("facenet_pytorch") is None:
         print(
             "[warn] facenet-pytorch is not installed: falling back to OpenCV Haar "
-            "(install `pip install --no-deps facenet-pytorch` for MTCNN).",
+            "(install `pip install --no-deps facenet-pytorch` for MTCNN). "
+            "The enroll/verify/identify stage is disabled without it.",
             file=sys.stderr,
         )
 
@@ -139,6 +142,12 @@ def run_self_check(app, dev: str):
     assert r_pred.status_code == 200, f"POST /api/predict returned {r_pred.status_code}"
     body = r_pred.json()
     assert body.get("found") is True
+    gal = client.get("/api/gallery").json()
+    print(
+        f"verification stage: enabled={gal['enabled']} ({gal['status']}), "
+        f"match_threshold={gal['match_threshold']}, template={gal['template_bytes']} bytes",
+        flush=True,
+    )
     print(
         f"OK | device={dev} | detector={info['detector']} | ckpt={info['checkpoint']} "
         f"| steady_latency={dt_ms:.1f}ms | sample_p={body['spoof_prob']}",
@@ -153,6 +162,11 @@ def main():
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8000)
     ap.add_argument("--check", action="store_true", help="run an in-process API smoke check and exit")
+    ap.add_argument("--no-verify", action="store_true", help="disable the enroll/verify/identify stage")
+    ap.add_argument("--match-threshold", type=float, default=None,
+                    help="cosine similarity threshold for verification (default 0.70, see seminar2/demo/verify.py)")
+    ap.add_argument("--persist-gallery", action="store_true",
+                    help="also store templates in seminar2/results/.demo_gallery/ (self-gitignored)")
     a = ap.parse_args()
 
     check_environment()
@@ -169,7 +183,17 @@ def main():
     dev = ("cuda" if torch.cuda.is_available() else "cpu") if a.device == "auto" else a.device
     t0 = time.perf_counter()
     model = infer.load(str(repo), str(ckpt), dev)
-    app = server.create_app(model, dev, ckpt_name=ckpt.name, warmup=True)
+    import verify
+
+    app = server.create_app(
+        model,
+        dev,
+        ckpt_name=ckpt.name,
+        warmup=True,
+        embedder=None if a.no_verify else "auto",
+        gallery_dir=verify.DEFAULT_GALLERY_DIR if a.persist_gallery else None,
+        match_threshold=verify.DEFAULT_MATCH_THRESHOLD if a.match_threshold is None else a.match_threshold,
+    )
     print(
         f"Loaded & warmed up in {time.perf_counter() - t0:.2f}s "
         f"(device={dev}, detector={server.INFO['detector']}, ckpt={ckpt.name})",
