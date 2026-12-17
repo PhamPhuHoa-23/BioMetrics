@@ -1,0 +1,120 @@
+{
+ "mode": "train",
+ "rev": "199844567c130e2d4710f29eb2f628d2b311d665",
+ "runs": [
+  [
+   "fsl_official",
+   2022,
+   "--lambda-lf 0 --run-tag fsl_official_nolf --max-dev-samples 400 --max-test-samples 1000 --val-every 100 --log-every 20 --crossdata-limit 40",
+   "fsl_official_nolf"
+  ],
+  [
+   "fsl_official",
+   2022,
+   "--lambda-triplet 0 --run-tag fsl_official_notri --max-dev-samples 400 --max-test-samples 1000 --val-every 100 --log-every 20 --crossdata-limit 40",
+   "fsl_official_notri"
+  ],
+  [
+   "fsl_official",
+   2022,
+   "--disable-dfm --run-tag fsl_official_nodfm --max-dev-samples 400 --max-test-samples 1000 --val-every 100 --log-every 20 --crossdata-limit 40",
+   "fsl_official_nodfm"
+  ],
+  [
+   "fsl_official",
+   2022,
+   "--disable-sim --run-tag fsl_official_nosim --max-dev-samples 400 --max-test-samples 1000 --val-every 100 --log-every 20 --crossdata-limit 40",
+   "fsl_official_nosim"
+  ]
+ ],
+ "par": 2,
+ "workers": 4,
+ "steps": 200,
+ "gpu": "GPU 0: Tesla T4 (UUID: GPU-529fa68f-5cec-6a26-4fac-82c588c73eca)\nGPU 1: Tesla T4 (UUID: GPU-f98ff593-6820-4e63-7a62-85f8e20caf4c)",
+ "nproc": 4,
+ "mem": "total        used        free      shared  buff/cache   available\nMem:              31           1          25           0           4          30",
+ "pip": [
+  0,
+  ""
+ ],
+ "pip_facenet": [
+  0,
+  ""
+ ],
+ "versions": "3.13.16 2.11.0+cu130 0.26.0+cu130 1.4.2 0.9.16 4.14.0",
+ "resnet18_bytes": 46827520,
+ "unidefense": "6213c4e7cf932c2bedd27711bac0df6a0fa08afb",
+ "ablation_patch": [
+  "patched: 'import math'",
+  "patched: 'self.mc_steps = mc_steps'",
+  "patched: 'if np.random.rand() > 0.5:'",
+  "patched: 'def attention_head(self, corr, feat):'"
+ ],
+ "zip": [
+  "/kaggle/input/notebooks/chinguyeen/bio-data-synthaspoof-fetch/SynthASpoof.zip"
+ ],
+ "nuaa": "ok",
+ "wall_h": 0.318,
+ "boxes_file": [
+  "/kaggle/input/notebooks/boymagic/bm-fin-boxes/synthaspoof_mtcnn_boxes.json.gz"
+ ],
+ "results": [
+  {
+   "model": "fsl_official",
+   "seed": 2022,
+   "gpu": 0,
+   "rc": 0,
+   "wall_min": 10.5,
+   "sec_per_step": 1.046,
+   "tail": [
+    "  state_dict = torch.load(state_dict_path)",
+    "ResExtractor init with random weights.",
+    "ResExtractor init with random weights.",
+    "Updated final results + per-image predictions at /kaggle/working/fsl_official_nolf_s2022/results.json"
+   ]
+  },
+  {
+   "model": "fsl_official",
+   "seed": 2022,
+   "gpu": 1,
+   "rc": 0,
+   "wall_min": 10.5,
+   "sec_per_step": 1.045,
+   "tail": [
+    "  state_dict = torch.load(state_dict_path)",
+    "ResExtractor init with random weights.",
+    "ResExtractor init with random weights.",
+    "Updated final results + per-image predictions at /kaggle/working/fsl_official_notri_s2022/results.json"
+   ]
+  },
+  {
+   "model": "fsl_official",
+   "seed": 2022,
+   "gpu": 1,
+   "rc": 0,
+   "wall_min": 7.5,
+   "sec_per_step": 0.364,
+   "tail": [
+    "  state_dict = torch.load(state_dict_path)",
+    "ResExtractor init with random weights.",
+    "ResExtractor init with random weights.",
+    "Updated final results + per-image predictions at /kaggle/working/fsl_official_nosim_s2022/results.json"
+   ]
+  },
+  {
+   "model": "fsl_official",
+   "seed": 2022,
+   "gpu": 0,
+   "rc": 0,
+   "wall_min": 8.0,
+   "sec_per_step": 0.364,
+   "tail": [
+    "  state_dict = torch.load(state_dict_path)",
+    "ResExtractor init with random weights.",
+    "ResExtractor init with random weights.",
+    "Updated final results + per-image predictions at /kaggle/working/fsl_official_nodfm_s2022/results.json"
+   ]
+  }
+ ],
+ "done": true
+}
