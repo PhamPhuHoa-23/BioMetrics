@@ -1,0 +1,257 @@
+Đồ án cuối kỳ – Môn Sinh trắc học 
+Đồ án cuối kỳ tiếp nối Seminar 1 và Seminar 2. Mỗi nhóm dùng bài báo sinh trắc học đã chọn để đọc hiểu 
+sâu, tái lập thực nghiệm, đánh giá phương pháp, rồi quay video demo quá trình chạy thực nghiệm. Qua đồ 
+án, sinh viên rèn luyện năng lực đọc tài liệu học thuật, tái lập và đánh giá thực nghiệm sinh trắc, tư duy 
+phản biện, và trình bày kết quả thực nghiệm một cách rõ ràng. 
+1. Thông tin chung 
+Đồ án gồm ba phần: lý thuyết, thực hành và video demo thực nghiệm. Phần lý thuyết và thực hành trình 
+bày đầy đủ trong báo cáo; video ghi lại quá trình chạy thực nghiệm và kết quả. 
+Mục 
+Quy định 
+Hình thức 
+Đồ án nhóm, giữ nguyên nhóm của Seminar 1 và 2 
+Bài báo 
+Bài báo đã dùng ở Seminar 1 và 2; chỉ đổi khi giảng 
+viên duyệt 
+Sản phẩm 
+Báo cáo, Mã nguồn tái lập, video demo thực nghiệm 
+Ngôn ngữ 
+Tiếng Việt cho báo cáo; ngôn ngữ thuyết minh video 
+là tiếng Việt. 
+Định dạng báo cáo 
+Cùng template với hai bài Seminar; trích dẫn theo 
+chuẩn IEEE 
+Vấn đáp 
+Giảng viên có thể vấn đáp bổ sung với nhóm bất kỳ 
+(xem mục 7) 
+Nộp trễ 
+Trừ 10% điểm cho mỗi ngày trễ; trễ quá 3 ngày nhận 
+0 điểm 
+Nhóm được dùng lại nội dung đã viết ở Seminar 1 và 2, và theo kết quả tái lập mới nhất. 
+1 / 8 
+2. Phần lý thuyết 
+2.1 Đọc hiểu bài báo 
+Nhóm đọc hiểu bài báo đến mức diễn giải lại được bằng ngôn ngữ của mình, sao cho người đọc báo cáo 
+nắm được bài báo làm gì mà không cần mở bài báo gốc. Báo cáo trình bày: 
+• Bài toán và động lực: phát biểu bài toán sinh trắc mà bài báo giải quyết; nêu rõ đây là bài toán xác 
+thực (verification, 1:1) hay định danh (identification, 1:N), tập đóng hay tập mở. Kèm một ví dụ 
+thực tế do nhóm tự đưa ra để làm rõ tầm quan trọng. 
+• Các hướng tiếp cận trước đó: ít nhất hai phương pháp đi trước mà bài báo kế thừa hoặc so sánh. 
+Với mỗi phương pháp: ý tưởng cốt lõi, hạn chế còn tồn tại, hệ quả thực tế của hạn chế (ví dụ: tăng 
+FAR khi đổi cảm biến). 
+• Đóng góp chính: liệt kê và phân loại thành đóng góp lý thuyết, kỹ thuật, thực nghiệm; với mỗi 
+đóng góp, chỉ rõ điểm mới so với phương pháp đi trước. 
+• Phương pháp đề xuất: 
+o Hệ thống ký hiệu thống nhất và phát biểu hình thức của bài toán. 
+o Sơ đồ quy trình tổng thể do nhóm tự vẽ, gồm cả giai đoạn đăng ký (enrollment: tạo và lưu 
+template) và giai đoạn nhận dạng: mẫu đầu vào (ảnh, tín hiệu) → kiểm tra chất lượng, tiền 
+xử lý → trích đặc trưng → so khớp với template → quyết định chấp nhận hoặc từ chối. 
+o Từng thành phần: làm gì, vì sao cần, hoạt động chính xác ra sao. Công thức quan trọng 
+phải giải thích ý nghĩa từng biến. 
+o Cơ sở lý thuyết nếu có (ví dụ: vì sao hàm mất mát dựa trên margin làm đặc trưng của cùng 
+một người co cụm lại; vì sao mã hóa pha bằng bộ lọc Gabor ít bị ảnh hưởng bởi độ sáng), 
+kèm diễn giải trực quan; không bắt buộc chép lại chứng minh chi tiết. 
+o Độ phức tạp thời gian và bộ nhớ, bao gồm kích thước template và chi phí so khớp 1:N, so 
+với phương pháp đi trước. 
+• Thực nghiệm của bài báo: bộ dữ liệu, giao thức đánh giá (cặp genuine/impostor, chia tập theo đối 
+tượng), độ đo và kết quả chính tác giả báo cáo. 
+• Liên hệ với chương sách: quan hệ kỹ thuật giữa phương pháp trong bài báo và kỹ thuật trong 
+chương sách đã chọn ở Seminar 1; những điểm bài báo mở rộng hoặc khác biệt. 
+2.2 Đánh giá và nhận định 
+• Ít nhất hai điểm mạnh kỹ thuật, mỗi điểm có bằng chứng từ bài báo hoặc từ kết quả tái lập của 
+nhóm. 
+2 / 8 
+• Ít nhất hai hạn chế, giả định ngầm hoặc vấn đề chưa giải quyết. Mỗi hạn chế phát biểu đủ rõ để 
+thiết kế được thí nghiệm kiểm chứng. 
+• Ít nhất một hướng cải tiến hoặc ứng dụng thay thế, gắn trực tiếp với một hạn chế đã nêu. 
+• Góc nhìn riêng của nhóm về hiệu quả hoặc tính thực tiễn khi triển khai. 
+Gợi ý khía cạnh đáng xem xét trong sinh trắc học: khác biệt giữa cảm biến hoặc điều kiện thu nhận 
+(cross-sensor, cross-dataset); chất lượng mẫu (ánh sáng, góc, độ phân giải); công bằng giữa các nhóm nhân 
+khẩu học; khả năng chống giả mạo (presentation attack); bảo vệ template và quyền riêng tư; khoảng cách 
+giữa hàm mất mát được tối ưu và độ đo thực sự cần (ví dụ TAR ở FAR rất thấp); chi phí tính toán khi số 
+người đăng ký lớn. 
+3. Phần thực hành 
+3.1 Tái lập thực nghiệm 
+Mục tiêu không phải khớp hoàn toàn với bài báo, mà là đo chính xác kết quả tái lập lệch bao nhiêu và 
+giải thích được vì sao. 
+• Phạm vi: chọn một trong hai, nêu rõ lựa chọn và lý do trong báo cáo. 
+o Toàn phần: tái lập tất cả thực nghiệm chính trên cùng bộ dữ liệu hoặc bộ dữ liệu tương 
+đương. 
+o Cốt lõi: tái lập thực nghiệm quan trọng nhất (chứa so sánh chính của bài báo); các thực 
+nghiệm còn lại thay bằng một phân tích bổ sung do nhóm tự thiết kế. 
+• Quy mô: được thu nhỏ (số đối tượng, số mẫu mỗi người; với phương pháp học sâu: số vòng huấn 
+luyện, kích thước mô hình) cho phù hợp tài nguyên, miễn là mọi thay đổi so với bài báo đều được 
+nêu và giải trình. Được dùng mô hình pretrained công khai và ghi nguồn. 
+• Cách thực hiện: chọn một trong hai. 
+o Chạy mã gốc của bài báo hoặc từ kho chính thức của tác giả. 
+o Tự cài đặt lại phần cốt lõi từ mô tả trong bài báo; phần phụ trợ (nạp dữ liệu, độ đo, khối 
+mô hình chuẩn) được dùng thư viện có sẵn và ghi nguồn. Cách này được đánh giá cao hơn. 
+Nếu bài báo có mã công khai, nhóm nên chạy cả mã gốc để đối chiếu. 
+• Mô tả rõ: bộ dữ liệu (nguồn, giấy phép, số đối tượng, số mẫu), tiền xử lý; siêu tham số, phần cứng, 
+phiên bản thư viện; các thay đổi so với bài báo và lý do. 
+• Đăng ký dữ liệu: nhiều bộ dữ liệu sinh trắc (đặc biệt mống mắt, vân tay, tĩnh mạch) yêu cầu ký 
+thỏa thuận sử dụng và mất vài tuần để được cấp. Nhóm đăng ký ngay từ Seminar 2, hoặc chọn bộ 
+tương đương tải tự do và giải trình sự khác biệt. 
+3 / 8 
+• Giao thức sinh trắc: tập huấn luyện và tập kiểm thử không trùng đối tượng; nêu rõ số cặp genuine 
+và impostor; ngưỡng quyết định chọn trên tập riêng, không chọn trên tập kiểm thử. 
+• Tính tái lập: cố định và ghi lại random seed; khuyến khích chạy ít nhất 3 seed và báo cáo trung 
+bình ± độ lệch chuẩn. 
+• Khuyến khích: theo dõi thực nghiệm bằng công cụ như Weights & Biases; nạp dữ liệu tự động từ 
+nguồn công khai để chạy trọn vẹn từ đầu đến cuối. 
+3.2 Phân tích kỹ thuật từ mã nguồn 
+• Xác định các thành phần trong mã (gốc hoặc tự cài đặt) hiện thực ý tưởng chính: bước căn chỉnh 
+hoặc tiền xử lý mẫu, trích đặc trưng (mạng học sâu, hoặc đặc trưng thủ công như minutiae, bộ lọc 
+Gabor), cách mã hóa template, hàm so khớp và chuẩn hóa điểm, hàm mất mát nếu có huấn luyện. 
+• Đối chiếu với mô tả và công thức trong bài báo; chỉ ra chi tiết cài đặt bài báo không nêu. 
+• Giải thích cơ sở của các lựa chọn thiết kế. 
+• Phân tích điều gì xảy ra nếu chỉnh sửa hoặc bỏ các thành phần này. 
+3.3 So sánh và phân tích kết quả 
+• Đặt kết quả của nhóm cạnh kết quả bài báo bằng bảng, đường ROC/DET hoặc cặp mẫu minh họa; 
+nêu sai khác tương đối ở những chỗ có số liệu. 
+• Dùng độ đo đúng với bài toán: xác thực dùng EER, FMR/FNMR (hoặc FAR/FRR ở mức hệ thống), 
+TAR@FAR; định danh tập đóng dùng Rank-1 và đường CMC; định danh tập mở dùng FPIR/FNIR. 
+Báo cáo thêm tỷ lệ không thu nhận hoặc không đăng ký được mẫu (FTA/FTE) nếu có. Thuật ngữ 
+theo chuẩn ISO/IEC 19795-1. 
+• Làm rõ mức độ sai khác và lời giải thích hợp lý: cấu hình bài báo không nêu, khác dữ liệu, khác 
+giao thức, phiên bản thư viện, phần cứng, quy mô hoặc tính ngẫu nhiên. 
+• Kết quả không bắt buộc khớp hoàn toàn; sai khác được lý giải thỏa đáng là hợp lệ. 
+3.4 Điểm thưởng (tối đa 10%) 
+Dành cho phần mở rộng hoặc cải tiến có ý nghĩa, ví dụ: 
+• Thí nghiệm chứng minh hạn chế đã nêu ở mục 2.2: ablation, khảo sát độ nhạy siêu tham số, đo thời 
+gian so khớp khi tăng số người đăng ký. 
+• Đánh giá trên bộ dữ liệu khác bài báo (cross-dataset) hoặc theo nhóm nhân khẩu học (nếu bộ dữ 
+liệu có nhãn). 
+• Thử khả năng chống tấn công giả mạo trên bộ dữ liệu PAD công khai. 
+4 / 8 
+• Triển khai cải tiến đối với phương pháp gốc. 
+4. Phần video demo thực nghiệm 
+Mỗi nhóm quay một video 5–10 phút ghi lại quá trình chạy thực nghiệm tái lập. Video là bằng chứng nhóm 
+đã tự chạy được mã nguồn, và các kết quả trong báo cáo được sinh ra từ chính kho mã đã nộp. 
+Nội dung bắt buộc: 
+1. Giới thiệu ngắn bài toán và phương pháp (tối đa 1 phút). 
+2. Môi trường và cài đặt: cấu hình máy, các bước cài đặt theo README. 
+3. Chạy thực nghiệm chính: lệnh chạy và log trên màn hình. Phần huấn luyện dài được tua nhanh hoặc 
+cắt, nhưng ghi rõ trên màn hình khoảng thời gian đã bỏ qua; không cắt ghép hay thay đổi kết quả. 
+4. Kết quả: bảng số liệu và đường ROC/DET (hoặc CMC) xuất ra từ mã, đối chiếu với số liệu trong 
+báo cáo và bài báo. 
+5. Demo đăng ký (enrollment) rồi xác thực hoặc định danh trên vài mẫu: ít nhất một cặp genuine, một 
+cặp impostor và một trường hợp hệ thống quyết định sai, kèm giải thích. 
+6. Phần mở rộng hoặc điểm thưởng (nếu có). 
+Yêu cầu kỹ thuật: 
+• Quay màn hình tối thiểu 1080p; chữ trên terminal và biểu đồ phải đọc được. 
+• Có thuyết minh (tự thu âm hoặc AI Voice); khuyến khích có phụ đề. 
+• Quay trên kho mã ở đúng commit nộp bài; hiển thị mã commit ở đầu video. 
+• Dữ liệu sinh trắc: chỉ dùng mẫu từ bộ dữ liệu công khai mà giấy phép cho phép, hoặc mẫu do 
+chính thành viên nhóm đồng ý cung cấp. Video chỉ chia sẻ cho giảng viên và TA, không phát tán 
+thêm. 
+• Nộp video: tải video lên Google Drive hoặc OneDrive, chia sẻ quyền xem cho giảng viên và TA, 
+ghi đường dẫn trong url.txt. Không đăng video lên mạng xã hội. 
+5. Hướng dẫn nộp bài 
+• Nộp qua Moodle một tệp nén (.zip hoặc .rar) đặt tên NhomXX_MSSV1_MSSV2_.... 
+• Tệp lớn hơn 25MB: tải lên Google Drive và nộp liên kết chia sẻ công khai. Không chỉnh sửa sau 
+hạn chót; giảng viên đối chiếu thời gian sửa đổi. 
+• Mã thực nghiệm phải chạy được. Được nộp đường dẫn kho GitHub (tiếp tục dùng kho của Seminar 
+2) thay cho thư mục Source; chấm theo commit cuối cùng trước hạn. 
+5 / 8 
+• Không đưa dữ liệu sinh trắc, trọng số mô hình lớn hoặc khóa API vào tệp nén hay kho GitHub; 
+README hướng dẫn cách tải. 
+Cấu trúc thư mục: 
+NhomXX_MSSV1_MSSV2_... 
+├── Source/            
+Mã nguồn tái lập thực nghiệm 
+│   ├── README.md      Cách cài đặt, tải dữ liệu và chạy 
+│   ├── requirements.txt 
+│   └── ... 
+├── Report.pdf         
+Báo cáo 
+└── url.txt            
+Đường dẫn video demo 
+Báo cáo bắt buộc kèm theo: 
+• Kế hoạch và phân công: nhiệm vụ của từng thành viên và tỷ lệ hoàn thành. Điểm cá nhân = điểm 
+nhóm × tỷ lệ hoàn thành (ví dụ: điểm nhóm 9.0, tỷ lệ 90% → 8.1). Mọi thành viên ký xác nhận 
+bảng phân công. 
+• Khai báo sử dụng công cụ AI: công cụ nào, dùng cho mục đích gì. 
+• Trích dẫn đầy đủ tài liệu tham khảo theo chuẩn IEEE; phụ lục nếu cần. 
+6. Tiêu chí đánh giá (thang 100%) 
+Nhóm tiêu chí 
+Tỷ lệ 
+Báo cáo 
+40% 
+Video 
+30% 
+Mã nguồn 
+30% 
+Điểm thưởng (nếu có) 
+tối đa 10% 
+Mỗi ý chấm theo bốn mức: Tốt (100%), Khá (70%), Một phần (40%), Không đạt (0). Bảng dưới mô tả 
+yêu cầu của mức Tốt. 
+6 / 8 
+7 / 8 
+Mã Ý chấm Mức Tốt 
+R1 Đọc hiểu bài báo (mục 2.1) Đủ các nội dung; sơ đồ tự vẽ; ký hiệu thống nhất; giải 
+thích được vì sao cần từng thành phần 
+R2 Đánh giá và nhận định (mục 
+2.2) 
+Điểm mạnh có bằng chứng; hạn chế kiểm chứng 
+được; cải tiến gắn với hạn chế 
+R3 Thiết lập tái lập và giao thức 
+sinh trắc (mục 3.1) 
+Nêu đủ dữ liệu, cấu hình, thay đổi so với bài báo; 
+không trùng đối tượng giữa các tập 
+R4 So sánh và giải thích kết quả 
+(mục 3.3) 
+Độ đo đúng với bài toán, có ROC/DET hoặc CMC, 
+sai khác tương đối, giải thích có căn cứ 
+R5 Trình bày, trích dẫn, phân 
+công, phản hồi góp ý, khai 
+báo AI 
+Đúng template, trích dẫn IEEE đầy đủ, đủ các phần 
+bắt buộc 
+V1 Quy trình thực nghiệm được 
+thể hiện đầy đủ 
+Đi đủ từ cài đặt theo README, chạy thực nghiệm 
+chính đến xuất kết quả; không cắt ghép kết quả 
+V2 Kết quả trong video khớp 
+với báo cáo và mã nguồn 
+Số liệu và đường ROC/DET trên màn hình trùng với 
+báo cáo; chạy từ đúng commit đã nộp 
+V3 Demo xác thực hoặc định 
+danh và giải thích 
+Có cặp genuine, cặp impostor và một trường hợp 
+quyết định sai, giải thích được nguyên nhân 
+V4 Thuyết minh, chất lượng ghi 
+hình, quy định nộp bài và dữ 
+liệu 
+Thuyết minh rõ, hình 1080p đọc được chữ, đúng quy 
+định chia sẻ và dữ liệu sinh trắc 
+C1 Chạy lại được theo 
+README 
+TA kiểm tra và làm theo README, chạy lại được 
+thực nghiệm chính 
+Mã 
+Ý chấm 
+Mức Tốt 
+C2 
+Phân tích kỹ thuật từ mã 
+nguồn (mục 3.2) 
+Đối chiếu mã với công thức, chỉ ra chi tiết bài báo 
+không nêu 
+C3 
+Chất lượng mã và tính tái lập Cố định seed, ghi nguồn mã kế thừa, cấu trúc rõ; tự 
+cài đặt được đánh giá cao hơn 
+Điểm thưởng chấm theo mục 3.4; tổng điểm đồ án không vượt quá 100%. 
+7. Liêm chính học thuật, công cụ AI và vấn đáp 
+• Công cụ AI: không hạn chế, nhưng phải dùng có trách nhiệm và khai báo đầy đủ. Nhóm chịu trách 
+nhiệm về tính đúng đắn của mọi nội dung, mã và số liệu đã nộp. 
+• Vấn đáp: giảng viên có thể vấn đáp bổ sung với các nhóm chọn ngẫu nhiên hoặc khi có dấu hiệu 
+bất thường (lịch sử commit không khớp bảng phân công, số liệu không tái hiện được từ mã). Thành 
+viên không trả lời được câu hỏi về phần mình phụ trách có thể bị điều chỉnh tỷ lệ hoàn thành. 
+• Số liệu: kết quả thấp hơn bài báo không bị trừ điểm nếu được giải thích. Chỉnh sửa hoặc bịa đặt số 
+liệu là vi phạm. 
+• Dữ liệu sinh trắc: chỉ dùng bộ dữ liệu công khai đúng giấy phép; không thu thập mẫu sinh trắc 
+của người khác khi chưa có đồng ý bằng văn bản; không công bố dữ liệu sinh trắc trong video, báo 
+cáo hay kho mã. 
+• Xử lý vi phạm: mọi hành vi gian lận, thiếu trung thực nhận 0 điểm đồ án và được báo cáo lên 
+Khoa để xử lý theo quy chế. 
+8 / 8 

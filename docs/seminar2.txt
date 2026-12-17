@@ -1,0 +1,110 @@
+Seminar 2: Chuẩn bị thực nghiệm – Môn Sinh trắc 
+học 
+Seminar 2 tiếp nối Seminar 1 và là bước chuẩn bị trực tiếp cho đồ án cuối kỳ: mỗi nhóm đọc hiểu mã gốc 
+của bài báo, dựng được môi trường, chốt cách tái lập thực nghiệm và có kế hoạch rõ đến cuối kỳ. Mọi sản 
+phẩm của Seminar 2 (thiết lập thực nghiệm, bảng đối chiếu mã, kho GitHub) được dùng lại trong đồ án; 
+bảng ở mục 7 chỉ rõ phần nào đi vào mục nào của đề đồ án. 
+1. Thông tin chung 
+Mỗi nhóm nộp một file báo cáo (LaTeX hoặc Word, xuất PDF) và đường dẫn kho GitHub. Không có 
+buổi thuyết trình; điểm chấm trên báo cáo và kho mã. Giảng viên có thể yêu cầu vấn đáp khi cần (xem cuối 
+mục 5). 
+Mục 
+Quy định 
+Nơi nộp 
+Moodle, mục Seminar 2; chỉ trưởng nhóm nộp 
+Tên file 
+NhomXX_MSSV_CuaCacThanhVien_Seminar2.pdf 
+Độ dài 
+4–6 trang nội dung, không tính trang bìa, tài liệu tham 
+khảo và phụ lục 
+Định dạng 
+Cùng template với Seminar 1; trích dẫn theo chuẩn 
+IEEE 
+Ngôn ngữ 
+Tiếng Anh (khuyến khích) hoặc tiếng Việt; dùng cùng 
+ngôn ngữ với Seminar 1 
+Vấn đáp 
+Chỉ khi giảng viên yêu cầu; nhóm được báo trước ít 
+nhất 3 ngày, mỗi buổi khoảng 10–15 phút 
+Nộp trễ 
+Trừ 10% điểm cho mỗi ngày trễ; trễ quá 3 ngày nhận 
+0 điểm 
+Điểm kho GitHub được chấm theo commit cuối cùng trước hạn nộp. 
+2. Đầu vào từ Seminar 1 
+Seminar 2 dùng đúng chương sách và bài báo đã nộp ở Seminar 1. 
+• Muốn đổi bài báo (ví dụ mã gốc không chạy được), nhóm gửi lý do cho TA và chỉ đổi khi giảng 
+viên duyệt. Bài báo mới phải thỏa các điều kiện ở mục 2 của đề Seminar 1. 
+1 / 3 
+• Nhóm không cần viết lại phần phân tích của Seminar 1; chỉ tóm tắt phương pháp trong tối đa nửa 
+trang để người đọc theo dõi. 
+• Mọi góp ý của TA ở Seminar 1 phải được phản hồi trong báo cáo (mục 3, phần 2). 
+• Bài báo dùng ở Seminar 2 cũng là bài báo của đồ án cuối kỳ. Seminar 2 là mốc cuối để xin đổi bài 
+báo. 
+3. Nội dung báo cáo bắt buộc 
+Báo cáo gồm đúng các phần dưới đây, theo thứ tự này. Mỗi phần ứng với một tiêu chí chấm ở mục 5. 
+1. Trang bìa: tên nhóm, họ tên và MSSV các thành viên, chương sách, trích dẫn bài báo kèm DOI, 
+đường dẫn mã gốc, đường dẫn kho GitHub của nhóm. 
+2. Thiết lập thực nghiệm: 
+o Tóm tắt phương pháp của bài báo (tối đa nửa trang). 
+o Phạm vi tái lập đã chọn: toàn phần (mọi thực nghiệm chính) hoặc cốt lõi (thực nghiệm 
+chứa so sánh chính của bài báo), kèm lý do. 
+o Cách thực hiện: chạy mã gốc của tác giả, hoặc tự cài đặt lại phần cốt lõi (được đánh giá 
+cao hơn ở đồ án cuối kỳ). 
+o Bộ dữ liệu: tên, nguồn, giấy phép, số đối tượng và số mẫu; giao thức đánh giá (chia tập, 
+cặp genuine/impostor). Tập huấn luyện và tập kiểm thử không trùng đối tượng; ngưỡng 
+quyết định chọn trên tập riêng, không chọn trên tập kiểm thử. 
+o Độ đo sinh trắc phù hợp: EER, FAR/FRR, TAR@FAR, đường ROC hoặc DET; giải thích 
+vì sao chọn. 
+o Phương pháp baseline để so sánh. 
+o Môi trường chạy: phần cứng, thư viện, phiên bản; random seed đã cố định. 
+o Các thay đổi so với bài báo (thu nhỏ dữ liệu, số vòng huấn luyện, dùng mô hình pretrained) 
+và lý do. 
+3. Đọc hiểu mã nguồn gốc, chưa yêu cầu chạy ra kết quả: 
+o Bảng đối chiếu: thành phần trong mã (hàm mất mát, mô-đun mô hình, bước tiền xử lý, hàm 
+so khớp) ứng với công thức hoặc đoạn mô tả nào trong bài báo, ghi rõ file và hàm. 
+o Các chi tiết cài đặt mà bài báo không nêu, và lý do của các lựa chọn thiết kế đó. 
+4. Kế hoạch đến cuối kỳ: 
+o Ít nhất hai hạn chế của phương pháp sẽ được kiểm chứng bằng thí nghiệm, và hướng cải 
+tiến hoặc mở rộng gắn với một hạn chế đó (phát triển từ đề xuất ở Seminar 1). 
+o Các thí nghiệm sẽ làm: chạy tái lập, ablation, cross-dataset, khảo sát siêu tham số… (tương 
+ứng phần điểm thưởng của đồ án). 
+o Kịch bản video demo dự kiến: các bước sẽ quay, mẫu genuine, impostor và trường hợp sai 
+sẽ dùng, cách làm mờ dữ liệu sinh trắc. 
+o Phân công và mốc thời gian theo tuần đến hạn nộp đồ án. 
+o Rủi ro (GPU, dữ liệu, mã lỗi) và phương án dự phòng. 
+5. Tài liệu tham khảo theo chuẩn IEEE. 
+6. Phụ lục: bảng phân công và tỷ lệ đóng góp của từng thành viên; khai báo sử dụng công cụ AI. 
+Kho GitHub và README nộp kèm báo cáo, yêu cầu ở mục 4. 
+2 / 3 
+4. Kho GitHub và README 
+Kho mã: 
+• Kho riêng của nhóm, để public hoặc mời tài khoản TA. Kho này được dùng tiếp cho đồ án cuối kỳ, 
+nên tổ chức theo cấu trúc thư mục Source/ của đề đồ án ngay từ bây giờ. 
+• Chấm theo commit cuối cùng trước hạn nộp; không viết lại lịch sử commit. 
+• Mỗi thành viên commit bằng tài khoản của mình; lịch sử commit được đối chiếu với bảng phân 
+công. 
+• Ghi rõ phần mã nhóm tự viết và phần kế thừa từ mã gốc (fork hoặc ghi nguồn trong README). 
+• Không đẩy dữ liệu sinh trắc, trọng số mô hình lớn hoặc khóa API lên GitHub. 
+• Khuyến khích theo dõi các lần chạy bằng công cụ quản lý thực nghiệm (ví dụ Weights & Biases) 
+và nạp dữ liệu tự động từ nguồn công khai. 
+File README.md gồm: 
+1. Mô tả ngắn và trích dẫn bài báo gốc. 
+2. Cấu trúc thư mục. 
+3. Hướng dẫn cài đặt: phiên bản Python, requirements.txt hoặc environment.yml. 
+4. Cách tải và chuẩn bị dữ liệu. 
+5. Lệnh chạy dự kiến cho huấn luyện, đánh giá và demo; random seed sẽ dùng. 
+6. Trạng thái hiện tại và các việc còn lại. 
+7. Phân công thành viên. 
+Vấn đáp (khi giảng viên yêu cầu): giảng viên có thể gọi vấn đáp khi cần xác minh mức độ hiểu bài, khi 
+lịch sử commit không khớp bảng phân công, hoặc khi báo cáo có dấu hiệu không tự thực hiện. Thành viên 
+không trả lời được câu hỏi về phần mình phụ trách có thể bị điều chỉnh điểm cá nhân, tối đa trừ 50% điểm 
+nhóm. 
+5. Liêm chính học thuật, công cụ AI và dữ liệu sinh trắc 
+Áp dụng toàn bộ quy định ở mục 5 của đề Seminar 1. Mọi vi phạm nhận 0 điểm cho cột điểm này. Bổ sung 
+cho phần thực nghiệm: 
+• Được dùng AI để gỡ lỗi và viết mã phụ trợ, nhưng phải khai báo trong phụ lục và hiểu được mã đã 
+nộp. 
+• Chỉ dùng bộ dữ liệu sinh trắc công khai, đúng giấy phép sử dụng. 
+• Không thu thập ảnh khuôn mặt, vân tay, mống mắt… của người khác (kể cả bạn cùng lớp) nếu 
+không có sự đồng ý bằng văn bản; không công bố dữ liệu đó lên GitHub hay báo cáo. 
+3 / 3 
