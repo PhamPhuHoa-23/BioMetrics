@@ -1,0 +1,175 @@
+% Báo cáo Đồ án cuối kỳ, môn Sinh trắc học (CSC14112), Nhóm 01, HCMUS.
+% Cùng template kaobook B4 10pt với Seminar 1 và Seminar 2; trích dẫn chuẩn IEEE.
+% Build: pdflatex main (3 lượt để ổn định mục lục và tham chiếu).
+\PassOptionsToPackage{T5}{fontenc}
+\documentclass[
+	b4paper,
+	fontsize=10pt,
+	twoside=false,
+	secnumdepth=2,
+]{kaobook}
+
+\usepackage[english,vietnamese]{babel}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{needspace}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric,fit,backgrounds}
+\AtBeginDocument{\captionsetup{labelsep=space}}
+
+\DeclareFontFamilySubstitution{T5}{zpllf}{ppl}
+\DeclareFontFamilySubstitution{T5}{fvm}{pcr}
+\addto\captionsvietnamese{%
+	\renewcommand{\listfigurename}{Danh sách hình}
+	\renewcommand{\listtablename}{Danh sách bảng}
+}
+
+\definecolor{hcmublue}{RGB}{0,51,102}
+\definecolor{ourrow}{HTML}{E4EEF8}
+\definecolor{bestcell}{HTML}{CDEBC5}
+\definecolor{notebg}{HTML}{F4F6FA}
+\definecolor{warnbg}{HTML}{FFF8E6}
+\definecolor{warnbd}{HTML}{C98A1A}
+\definecolor{enrollc}{HTML}{1B998B}
+\definecolor{recogc}{HTML}{2A6FB0}
+\definecolor{padc}{HTML}{E08A1E}
+
+\newcommand{\tn}[1]{\textit{#1}}
+\newcommand{\code}[1]{{\ttfamily\footnotesize\def\_{\textunderscore\allowbreak}#1}}
+\newcommand{\tcode}[1]{{\ttfamily\scriptsize\def\_{\textunderscore\allowbreak}#1}}
+\newcommand{\fullwidth}{\dimexpr\textwidth+\marginparsep+\marginparwidth\relax}
+
+% Chỗ còn thiếu: in nổi bật để không thể nộp nhầm.
+\providecommand{\todo}{}\renewcommand{\todo}[1]{{\color{red!70!black}\textbf{[CẦN BỔ SUNG: #1]}}}
+\newcommand{\todobox}[2][]{%
+	\par\smallskip\noindent\fcolorbox{warnbd}{warnbg}{%
+	\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\footnotesize
+	\textbf{CHỖ TRỐNG CHỜ KẾT QUẢ#1.} #2}}\par\smallskip}
+% Ô chờ hình: \figslot[chiều cao]{mô tả}
+\newcommand{\figslot}[2][4.2cm]{%
+	\fcolorbox{black!40}{black!4}{\parbox[c][#1][c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\centering\footnotesize
+	\textbf{[CHỖ ĐẶT HÌNH]}\\[2pt]#2}}}
+
+\newenvironment{fulltab}{%
+	\par\smallskip\noindent
+	\begin{addmargin}[0pt]{-\dimexpr\marginparwidth+\marginparsep\relax}%
+	\noindent\begin{minipage}{\linewidth}%
+}{%
+	\end{minipage}%
+	\end{addmargin}\par\smallskip%
+}
+
+\ihead{\small Đồ án cuối kỳ: Tái lập và đánh giá (Sinh trắc học)}
+\ohead{\small Nhóm 01, HCMUS}
+\cfoot{\pagemark}
+
+\hypersetup{
+	hidelinks,
+	pdftitle={Báo cáo Đồ án cuối kỳ - Sinh trắc học - Nhóm 01},
+	pdfauthor={Nhóm 01 - HCMUS},
+	bookmarksnumbered=true,
+}
+
+\graphicspath{{./}{../../docs/}}
+
+\input{numbers}
+
+\title[Đồ án cuối kỳ]{Tái lập và đánh giá phương pháp chống giả mạo khuôn mặt từ góc nhìn đường tắt tần số}
+\author[Nhóm 01]{Nhóm 01}
+\date{TP. Hồ Chí Minh, tháng 01 năm 2027}
+
+\begin{document}
+
+\frontmatter
+\begin{titlepage}
+	\thispagestyle{empty}
+	\begin{addmargin}[-\dimexpr1in+\hoffset+\oddsidemargin-1.5cm\relax]{-\dimexpr\paperwidth-2in-2\hoffset-2\oddsidemargin-\textwidth+\dimexpr1in+\hoffset+\oddsidemargin-1.5cm\relax\relax}
+	\centering
+	\vspace*{0.4cm}
+
+	{\large\bfseries ĐẠI HỌC QUỐC GIA TP. HỒ CHÍ MINH}\\[0.2cm]
+	{\large\bfseries TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN}\\[0.2cm]
+	{\large\bfseries KHOA CÔNG NGHỆ THÔNG TIN}\\[0.8cm]
+
+	\includegraphics[width=0.35\textwidth]{logo.png}
+
+	\vspace{0.8cm}
+	{\color{hcmublue}\rule{\linewidth}{0.8pt}}\\[0.35cm]
+	{\LARGE\bfseries BÁO CÁO ĐỒ ÁN CUỐI KỲ}\\[0.25cm]
+	{\Large\bfseries Tái lập và đánh giá phương pháp chống giả mạo khuôn mặt}\\[0.15cm]
+	{\large Môn Sinh trắc học (CSC14112)}\\[0.35cm]
+	{\color{hcmublue}\rule{\linewidth}{0.8pt}}
+
+	\vspace{0.8cm}
+	\begin{tabular}{@{}rp{13.0cm}@{}}
+		\textbf{Nhóm:} & 01\\[0.2cm]
+		\textbf{Chương sách:} & Chapter 20: \textit{Spoof Detection Schemes}, K. A. Nixon, V. Aimale, and R. K. Rowe, trong \textit{Handbook of Biometrics} (Springer, 2008)\\[0.2cm]
+		\textbf{Bài báo tái lập:} & J. Cao and C. Ma, ``Towards generalized face anti-spoofing from a frequency shortcut view,'' \textit{Proc. IEEE/CVF WACV}, 2025, pp. 1005-1015.\\
+		& DOI: \url{https://doi.org/10.1109/WACV61041.2025.00107}\\[0.2cm]
+		\textbf{Mã nguồn bài báo:} & \url{https://github.com/VISION-SJTU/UniDefense} (commit \texttt{6213c4e})\\[0.2cm]
+		\textbf{Kho GitHub của nhóm:} & \url{https://github.com/PhamPhuHoa-23/BioMetrics} (commit nộp bài: \todo{mã commit cuối})
+	\end{tabular}
+
+	\vfill
+	\textbf{Thành viên nhóm}\\[0.2cm]
+	\begin{tabular}{@{}rlll@{}}
+		1. & Phạm Phú Hòa (Trưởng nhóm) & MSSV: 23122030 & GitHub: \texttt{PhamPhuHoa-23}\\
+		2. & Huỳnh Trung Kiệt & MSSV: 23122039 & GitHub: \texttt{trungkiet2005}\\
+		3. & Đào Sỹ Duy Minh & MSSV: 23122041 & GitHub: \texttt{technoob05}\\
+		4. & Trần Chí Nguyên & MSSV: 23122044 & GitHub: \texttt{chisngyen}\\
+		5. & Nguyễn Lâm Phú Quý & MSSV: 23122048 & GitHub: \texttt{NLPQuy}
+	\end{tabular}
+
+	\vfill
+	{\large TP. Hồ Chí Minh, tháng 01 năm 2027}
+	\end{addmargin}
+\end{titlepage}
+
+\begingroup
+\etocstandarddisplaystyle
+\etocstandardlines
+\let\origaddcontentsline\addcontentsline
+\renewcommand{\addcontentsline}[3]{}
+\tableofcontents
+\let\addcontentsline\origaddcontentsline
+\endgroup
+
+\clearpage
+\begingroup
+\let\chapter\section
+\let\clearpage\relax
+\let\cleardoublepage\relax
+\listoffigures
+\listoftables
+\endgroup
+\clearpage
+
+\input{glossary}
+
+\mainmatter
+\setchapterstyle{kao}
+
+\input{ch1-paper}
+\input{ch2-assessment}
+\input{ch3-setup}
+\input{ch4-code}
+\input{ch5-results}
+\input{ch6-bonus}
+
+\setchapterstyle{plain}
+\clearpage\phantomsection
+\addcontentsline{toc}{chapter}{Tài liệu tham khảo}
+\begin{thebibliography}{99}
+	\footnotesize
+	\input{refs}
+\end{thebibliography}
+
+\appendix
+\setchapterstyle{kao}
+\input{appendix}
+
+\backmatter
+\end{document}

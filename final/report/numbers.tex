@@ -1,0 +1,144 @@
+% Số liệu dùng trong báo cáo đồ án cuối kỳ (Nhóm 01).
+% Quy ước: mỗi macro ghi nguồn ở dòng chú thích ngay trên nó.
+% Macro chưa có số liệu được đặt là \pending (in đậm "??") để không lọt số bịa vào bản nộp.
+% Khi thí nghiệm xong, chỉ sửa ở file này; không gõ số trực tiếp vào chương.
+
+\newcommand{\pending}{\textbf{??}}
+
+% ---------------------------------------------------------------------------
+% 1. Số của bài báo (Cao & Ma, WACV 2025). Trang theo số trang in của kỷ yếu.
+% ---------------------------------------------------------------------------
+% Bảng 1, tr. 1011
+\newcommand{\paperHterAvg}{7,40}
+\newcommand{\paperAucAvg}{97,86}
+\newcommand{\paperSecondHter}{7,83}   % SA-FAS, Bảng 1
+\newcommand{\paperUdgHter}{8,15}      % UDG-FAS, Bảng 1
+\newcommand{\paperUdgAuc}{97,30}
+% Bảng 2, tr. 1011 (HQ-WMCA, ACER trung bình +- độ lệch chuẩn)
+\newcommand{\paperHqAcer}{7,9 $\pm$ 10,2}
+\newcommand{\paperHqAcerSecond}{11,7 $\pm$ 14,8}
+% Bảng 3, tr. 1012 (khác bộ, khác kiểu tấn công; AUC)
+\newcommand{\paperCdcsAuc}{94,08 $\pm$ 4,60}
+\newcommand{\paperCdcsAucUdg}{92,43 $\pm$ 6,86}
+% Bảng 4, tr. 1012 (ablation, trung bình OCIM)
+\newcommand{\paperAblBaseHter}{14,95}
+\newcommand{\paperAblBaseAuc}{93,36}
+\newcommand{\paperAblRecHter}{12,00}
+\newcommand{\paperAblRecAuc}{94,74}
+\newcommand{\paperAblDfmHter}{9,32}
+\newcommand{\paperAblDfmAuc}{96,34}
+% Hình 3, tr. 1008 (tỷ lệ tần số trội)
+\newcommand{\paperRatioOurs}{30\% đến 36\%}
+\newcommand{\paperRatioPrior}{4\% đến 26\%}
+
+% ---------------------------------------------------------------------------
+% 2. Chi phí mô hình (analysis/README.md; S2 report; README.md mục 2)
+% ---------------------------------------------------------------------------
+\newcommand{\costParams}{12,02}        % triệu tham số, forward gốc
+\newcommand{\costGflops}{6,42}         % GFLOPs, ảnh 256x256, batch 1
+\newcommand{\costPrunedParams}{11,83}
+\newcommand{\costPrunedGflops}{5,35}   % bỏ khối giải mã 2-3 khi suy luận, logit trùng
+\newcommand{\costImprovedParams}{7,87} % fsl_improved (README.md)
+\newcommand{\costImprovedGflops}{4,81}
+\newcommand{\costEncParams}{2,78}
+\newcommand{\costEncGflops}{3,66}
+\newcommand{\costDecOneParams}{0,59}
+\newcommand{\costDecOneGflops}{0,53}
+\newcommand{\costDecTwoThreeParams}{0,19}
+\newcommand{\costDecTwoThreeGflops}{1,07}
+\newcommand{\costSimParams}{0,07}
+\newcommand{\costSimGflops}{0,04}
+\newcommand{\costHeadParams}{8,40}
+\newcommand{\costHeadGflops}{1,12}
+% Độ trễ: chưa đo lại trên máy cố định cho báo cáo cuối kỳ
+\newcommand{\latFslCpu}{\pending}
+\newcommand{\latFslGpu}{\pending}
+\newcommand{\latPrunedCpu}{\pending}
+\newcommand{\latImprovedCpu}{\pending}
+\newcommand{\latVerifierCpu}{\pending}
+\newcommand{\latMatchOneToN}{\pending}
+
+% Template của bộ xác thực khuôn mặt (512 chiều float32)
+\newcommand{\tplDim}{512}
+\newcommand{\tplBytes}{2048}
+
+% ---------------------------------------------------------------------------
+% 3. NUAA, 8 seed (seminar2/results/nuaa_seeds_20261113/RESULTS.md)
+% ---------------------------------------------------------------------------
+\newcommand{\nuaaFslCodeHter}{7,65 $\pm$ 1,98}
+\newcommand{\nuaaFslCodeAuc}{96,53 $\pm$ 1,18}
+\newcommand{\nuaaFslFinalHter}{17,89 $\pm$ 10,15}
+\newcommand{\nuaaFslFinalMedian}{13,32}
+\newcommand{\nuaaFslFinalRange}{9,68 đến 38,52}
+\newcommand{\nuaaErmCodeHter}{7,57 $\pm$ 2,16}
+\newcommand{\nuaaErmCodeAuc}{97,47 $\pm$ 1,45}
+\newcommand{\nuaaErmFinalHter}{17,17 $\pm$ 10,06}
+\newcommand{\nuaaErmFinalMedian}{13,41}
+\newcommand{\nuaaErmFinalRange}{8,59 đến 36,20}
+\newcommand{\nuaaKfourCodeHter}{6,57 $\pm$ 2,09}
+\newcommand{\nuaaKfourCodeAuc}{97,40 $\pm$ 1,68}
+\newcommand{\nuaaKfourFinalHter}{15,11 $\pm$ 6,69}
+% Kiểm demo (seminar2/results/nuaa_20261111/RESULTS.md, mục Kiểm demo)
+\newcommand{\demoAuc}{97,34}
+\newcommand{\demoThrTrain}{0,057}
+\newcommand{\demoHterTrainThr}{7,97}
+\newcommand{\demoApcerTrainThr}{15,93}
+\newcommand{\demoBpcerTrainThr}{0,00}
+
+% ---------------------------------------------------------------------------
+% 4. Ablation NUAA 8 seed (seminar2/results/nuaa_ablation_20261118/RESULTS.md)
+% ---------------------------------------------------------------------------
+\newcommand{\ablNolfFinal}{19,61 $\pm$ 10,99}
+\newcommand{\ablNolfCode}{7,17 $\pm$ 1,93}
+\newcommand{\ablKfourFinal}{13,93 $\pm$ 5,24}
+\newcommand{\ablKfourCode}{6,59 $\pm$ 2,40}
+\newcommand{\ablNolfDiffFinal}{+1,72 ($-$8,48; 12,39)}
+\newcommand{\ablNolfDiffCode}{$-$0,48 ($-$2,13; 1,66)}
+\newcommand{\ablKfourDiffFinal}{$-$3,96 ($-$12,23; 3,62)}
+\newcommand{\ablKfourDiffCode}{$-$1,06 ($-$2,44; 0,43)}
+
+% ---------------------------------------------------------------------------
+% 5. Khác bộ dữ liệu, 6 seed (seminar2/results/crossdata_allseeds_20261113/RESULTS.md)
+% ---------------------------------------------------------------------------
+\newcommand{\cdFslAll}{0,475}
+\newcommand{\cdErmAll}{0,521}
+\newcommand{\cdDiffAll}{$-$0,046 ($-$0,092; $-$0,004)}
+\newcommand{\cdFslAllFinal}{0,489}
+\newcommand{\cdErmAllFinal}{0,512}
+
+% ---------------------------------------------------------------------------
+% 6. Kết quả đang chờ các nhánh khác (SynthASpoof, sàng lọc biến thể,
+%    thích nghi sau đăng ký, kiểm tra trùng người trên NUAA). Để \pending.
+% ---------------------------------------------------------------------------
+% E1: tái lập cốt lõi trên SynthASpoof (ResNet-18 so với FSL, 3 seed)
+\newcommand{\synErmTestAuc}{\pending}
+\newcommand{\synErmTestHter}{\pending}
+\newcommand{\synFslTestAuc}{\pending}
+\newcommand{\synFslTestHter}{\pending}
+\newcommand{\synFslOffTestAuc}{\pending}
+\newcommand{\synErmBpcerAtApcerFive}{\pending}
+\newcommand{\synFslBpcerAtApcerFive}{\pending}
+\newcommand{\synErmWorstApcer}{\pending}
+\newcommand{\synFslWorstApcer}{\pending}
+\newcommand{\synErmCdAuc}{\pending}
+\newcommand{\synFslCdAuc}{\pending}
+\newcommand{\synErmNuaaAuc}{\pending}
+\newcommand{\synFslNuaaAuc}{\pending}
+\newcommand{\synFta}{\pending}
+% E2: ablation (tắt cả ba thành phần) trên SynthASpoof
+\newcommand{\synAblTestAuc}{\pending}
+\newcommand{\synAblTestHter}{\pending}
+\newcommand{\synAblCdAuc}{\pending}
+% E3: bản cải tiến gọn nhẹ trên SynthASpoof
+\newcommand{\synImpTestAuc}{\pending}
+\newcommand{\synImpTestHter}{\pending}
+\newcommand{\synImpCdAuc}{\pending}
+\newcommand{\synImpDiff}{\pending}
+% Sàng lọc biến thể (fsl_chroma, fsl_ampmix, fsl_cdc, fsl_ibn_sam, fsl_patchspec)
+\newcommand{\varBestName}{\pending}
+\newcommand{\varBestAuc}{\pending}
+% Thích nghi sau đăng ký / một lớp
+\newcommand{\posthocBefore}{\pending}
+\newcommand{\posthocAfter}{\pending}
+% Kiểm tra trùng người giữa train và test của NUAA
+\newcommand{\nuaaOverlapSubjects}{\pending}

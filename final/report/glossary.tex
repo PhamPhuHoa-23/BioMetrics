@@ -1,0 +1,39 @@
+% Bảng thuật ngữ và độ đo (theo ISO/IEC 19795-1 và ISO/IEC 30107-3).
+\chapter*{Bảng thuật ngữ và độ đo}
+\addcontentsline{toc}{chapter}{Bảng thuật ngữ và độ đo}
+Các thuật ngữ tiếng Anh được giữ nguyên (in nghiêng) khi chưa có cách dịch thống nhất. Tên độ đo theo ISO/IEC 19795-1 \cite{iso19795} cho hệ thống sinh trắc nói chung và ISO/IEC 30107-3 \cite{iso30107} cho phát hiện tấn công trình diễn.
+
+\small
+\begin{addmargin}[0pt]{-\dimexpr\marginparwidth+\marginparsep\relax}
+\begin{longtable}{@{}p{4.6cm}p{12.4cm}@{}}
+\toprule
+\textbf{Thuật ngữ} & \textbf{Ý nghĩa dùng trong báo cáo}\\
+\midrule
+\endhead
+\tn{bona fide} & Mẫu thật: khuôn mặt của người sống đứng trước camera. Trong mã, nhãn 0.\\
+\tn{presentation attack} (PA) & Tấn công trình diễn: đưa một vật giả (ảnh in, màn hình phát lại, mặt nạ, ma-nơ-canh) ra trước camera. Trong mã, nhãn 1.\\
+Loại vật giả (\tn{PAI species}) & Một nhóm vật giả cùng cách làm, ví dụ ảnh in A4, ảnh in cắt rời, phát lại qua màn hình, ma-nơ-canh 3D.\\
+PAD & \tn{Presentation Attack Detection}: bộ phát hiện tấn công trình diễn, trả lời câu hỏi ``mẫu này có phải người thật không''. Tên khác trong bài báo: FAS (\tn{face anti-spoofing}).\\
+APCER & \tn{Attack Presentation Classification Error Rate}: tỷ lệ mẫu tấn công của \emph{một} loại vật giả bị nhận nhầm là thật. Tính riêng cho từng loại; báo cáo cả giá trị lớn nhất (APCER xấu nhất).\\
+BPCER & \tn{Bona Fide Presentation Classification Error Rate}: tỷ lệ mẫu thật bị nhận nhầm là tấn công, tức người dùng thật bị chặn.\\
+BPCER@APCER$=x$ & BPCER tại ngưỡng mà APCER bằng $x$, ví dụ BPCER@APCER$=5\%$ (còn viết BPCER20). Trả lời câu hỏi: muốn chỉ lọt 5\% vật giả thì phải chặn nhầm bao nhiêu người thật.\\
+ACER & Trung bình của APCER (loại xấu nhất) và BPCER tại một ngưỡng. Đây là quy ước phổ biến trong các bài FAS; nhóm luôn báo kèm APCER và BPCER riêng để con số trung bình không che lỗi.\\
+HTER & \tn{Half Total Error Rate}: trung bình của tỷ lệ nhận nhầm vật giả và tỷ lệ chặn nhầm người thật tại một ngưỡng, khi gộp mọi loại vật giả. Bài báo dùng độ đo này trên OCIM.\\
+EER & \tn{Equal Error Rate}: điểm mà hai loại lỗi bằng nhau. Ngưỡng EER chỉ hợp lệ khi được chọn trên tập phát triển, không chọn trên tập kiểm thử.\\
+AUC & Diện tích dưới đường ROC, đo khả năng xếp hạng mẫu thật cao hơn mẫu giả, không phụ thuộc ngưỡng. AUC 0,5 là đoán bừa.\\
+ROC, DET & Đường ROC vẽ tỷ lệ chấp nhận đúng theo tỷ lệ chấp nhận nhầm qua mọi ngưỡng. Đường DET vẽ hai loại lỗi trên thang phân vị chuẩn, dễ đọc ở vùng lỗi thấp.\\
+FTA, FTE & \tn{Failure to Acquire}: tỷ lệ lần thu mẫu không cho ra mẫu dùng được; ở đây là ảnh mà bộ dò mặt MTCNN không tìm được khuôn mặt với độ tin cậy từ 0,9. \tn{Failure to Enrol}: tỷ lệ người không đăng ký được; chỉ áp dụng cho bộ xác thực khuôn mặt đặt sau cổng PAD.\\
+FMR, FNMR & \tn{False Match Rate}, \tn{False Non-Match Rate}: lỗi ở mức so khớp của bộ xác thực khuôn mặt (1:1). FAR, FRR là hai lỗi tương ứng ở mức toàn hệ thống.\\
+\tn{template} & Bản đặc trưng lưu khi đăng ký (\tn{enrollment}). Bộ PAD không có \tn{template}; bộ xác thực khuôn mặt lưu một vector 512 chiều.\\
+Xác thực 1:1, định danh 1:N & Xác thực so mẫu với \tn{template} của đúng một người đã khai báo danh tính. Định danh so mẫu với toàn bộ $N$ người đã đăng ký.\\
+\tn{domain generalization} & Tổng quát hóa miền: học trên vài miền dữ liệu (camera, ánh sáng, bộ dữ liệu) và vẫn đúng trên miền chưa từng gặp.\\
+\tn{shortcut} & Đường tắt: quy tắc dễ học, đúng trên dữ liệu huấn luyện nhưng không mang sang miền khác. Đường tắt tần số là khi mô hình chỉ dựa vào một dải tần hẹp.\\
+FSL & Tên nhóm dùng cho phương pháp của bài báo (\tn{frequency shortcut learning}), gồm bộ tự mã hóa nhận biết tần số, DFM và SIM.\\
+DFM & \tn{Dynamic Frequency Masking}: che động dải tần mà mô hình đang dựa vào nhiều nhất, chỉ bật khi huấn luyện.\\
+SIM & \tn{Style Inhibited Modulation}: giảm trọng số các kênh mang nhiều thông tin phong cách (màu, độ sáng) của từng miền.\\
+OCIM & Giao thức gồm OULU-NPU (O), CASIA-MFSD (C), Replay-Attack (I), MSU-MFSD (M); lần lượt giữ một bộ làm miền đích, học trên ba bộ còn lại.\\
+\tn{seed} & Hạt giống ngẫu nhiên. Cùng mã và cùng dữ liệu, đổi \tn{seed} là đổi khởi tạo, thứ tự lấy mẫu và tăng cường ảnh.\\
+\bottomrule
+\end{longtable}
+\end{addmargin}
+\normalsize
