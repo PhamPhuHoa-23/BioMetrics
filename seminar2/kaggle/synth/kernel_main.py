@@ -149,7 +149,11 @@ def train_cmd(model, seed, out_dir, *, steps, boxes=None, workers=4, extra=""):
 def launch(cmd, out_dir, gpu):
     os.makedirs(out_dir, exist_ok=True)
     fh = open(f"{out_dir}/train.log", "w")
-    env = {**os.environ, "CUDA_VISIBLE_DEVICES": str(gpu), "PYTHONHASHSEED": "0", "PYTHONPATH": REPO}
+    # TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD: torch>=2.6 defaults torch.load(weights_only=True), which rejects the
+    # legacy-format resnet18-5c106cde.pth inside UniDefense model/modules.py:210 (probe 2026-12-17, fsl_official rc=1);
+    # the NUAA kernels set the same variable.
+    env = {**os.environ, "CUDA_VISIBLE_DEVICES": str(gpu), "PYTHONHASHSEED": "0", "PYTHONPATH": REPO,
+           "TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD": "1"}
     p = subprocess.Popen(cmd, shell=True, stdout=fh, stderr=subprocess.STDOUT, cwd=REPO, env=env)
     CHILDREN.append(p)
     return p, fh

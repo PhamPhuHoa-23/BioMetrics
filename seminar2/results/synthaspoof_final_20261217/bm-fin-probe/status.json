@@ -1,0 +1,220 @@
+{
+ "mode": "probe",
+ "rev": "bff858d0925eaec83762fc629e8ba98d1a2e7227",
+ "runs": [],
+ "par": 1,
+ "workers": 4,
+ "steps": 4000,
+ "gpu": "GPU 0: Tesla T4 (UUID: GPU-ba75fe50-0e65-2ac5-b0a9-651c0a48701f)\nGPU 1: Tesla T4 (UUID: GPU-4323ca40-737b-2200-cf67-baffe908c345)",
+ "nproc": 4,
+ "mem": "total        used        free      shared  buff/cache   available\nMem:              31           1          26           0           4          30",
+ "pip": [
+  0,
+  ""
+ ],
+ "pip_facenet": [
+  0,
+  ""
+ ],
+ "versions": "3.13.16 2.11.0+cu130 0.26.0+cu130 1.4.2 0.9.16 4.14.0",
+ "resnet18_bytes": 46827520,
+ "unidefense": "6213c4e7cf932c2bedd27711bac0df6a0fa08afb",
+ "zip": [
+  "/kaggle/input/notebooks/chinguyeen/bio-data-synthaspoof-fetch/SynthASpoof.zip"
+ ],
+ "nuaa": "ok",
+ "wall_h": 0.235,
+ "probe": {
+  "index": "103797 2.1",
+  "boxes_2000": {
+   "rc": 0,
+   "seconds": 192.8,
+   "tail": [
+    "PRECOMPUTE SUMMARY: {",
+    "  \"device\": \"cuda\",",
+    "  \"batch_size\": 64,",
+    "  \"min_prob\": 0.9,",
+    "  \"total_records\": 2000,",
+    "  \"detected\": 2000,",
+    "  \"no_face\": 0,",
+    "  \"detect_rate_pct\": 100.0,",
+    "  \"fta_pct\": 0.0,",
+    "  \"fta_by_species\": {",
+    "    \"bonafide\": {",
+    "      \"total\": 2000,",
+    "      \"detected\": 2000,",
+    "      \"no_face\": 0,",
+    "      \"fta_pct\": 0.0",
+    "    }",
+    "  },",
+    "  \"out_path\": \"/kaggle/working/probe_boxes_2000.json.gz\",",
+    "  \"out_bytes\": 30095,",
+    "  \"elapsed_seconds\": 185.35",
+    "}"
+   ]
+  },
+  "smoke_fsl_core_50": {
+   "model": "fsl_core",
+   "seed": 2022,
+   "rc": 0,
+   "wall_min": 4.6,
+   "sec_per_step": 0.932,
+   "tail": [
+    "[fsl_core s2022] step 50/50 (0.932s/step) total=0.3978 ce=0.0308 lf=0.3656 tri=0.0136",
+    "[DEV fsl_core s2022] step=50 AUC=1.0000 HTER=0.00% thr=0.3714 worstAPCER=0.00% (print,replay_ipad,replay_samsung,replay_webcam)",
+    "Flushed pre-crossdata results to /kaggle/working/smoke_fsl_core/results.json",
+    "Updated final results + per-image predictions at /kaggle/working/smoke_fsl_core/results.json"
+   ]
+  },
+  "smoke_erm_20": {
+   "model": "erm",
+   "seed": 2022,
+   "rc": 0,
+   "wall_min": 0.42,
+   "sec_per_step": 0.305,
+   "tail": [
+    "[erm s2022] step 10/20 (0.444s/step) total=0.1236 ce=0.1236 lf=0.0000 tri=0.0000",
+    "[erm s2022] step 20/20 (0.305s/step) total=0.0179 ce=0.0179 lf=0.0000 tri=0.0000",
+    "[DEV erm s2022] step=20 AUC=0.9984 HTER=2.50% thr=0.9702 worstAPCER=7.50% (replay_ipad)",
+    "Flushed pre-crossdata results to /kaggle/working/smoke_erm/results.json"
+   ]
+  },
+  "smoke_fsl_official_20": {
+   "model": "fsl_official",
+   "seed": 2022,
+   "rc": 1,
+   "wall_min": 0.14,
+   "sec_per_step": null,
+   "tail": [
+    "    ^",
+    "  File \"/kaggle/tmp/repo/seminar2/train_synthaspoof.py\", line 196, in build_model_and_losses",
+    "    net = FSL(",
+    "        num_classes=2,",
+    "    ...<5 lines>...",
+    "        pretrained=pre_str,",
+    "    )",
+    "  File \"/kaggle/tmp/UniDefense/model/fsl.py\", line 92, in __init__",
+    "    self.extractor = ResExtractor(rec_in_depth, pretrained, enc_norm)",
+    "                     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "  File \"/kaggle/tmp/UniDefense/model/modules.py\", line 210, in __init__",
+    "    ckpt = torch.load(pretrained, map_location=\"cpu\")",
+    "  File \"/usr/local/lib/python3.13/dist-packages/torch/serialization.py\", line 1595, in load",
+    "    return _legacy_load(",
+    "        opened_file,",
+    "    ...<2 lines>...",
+    "        **pickle_load_args,",
+    "    )",
+    "  File \"/usr/local/lib/python3.13/dist-packages/torch/serialization.py\", line 1845, in _legacy_load",
+    "    return legacy_load(f)",
+    "  File \"/usr/local/lib/python3.13/dist-packages/torch/serialization.py\", line 1709, in legacy_load",
+    "    raise RuntimeError(",
+    "    ...<2 lines>...",
+    "    )",
+    "RuntimeError: Cannot use ``weights_only=True`` with files saved in the legacy .tar format. In PyTorch 2.6, we changed the default value of the `weights_only` argument in `torch.load` from `False` to `True`. Re-running `torch.load` with `weights_only` set to `False` will likely succeed, but it can result in arbitrary code execution. Do it only if you got the file from a trusted source."
+   ]
+  },
+  "smoke_fsl_ablation_base_20": {
+   "model": "fsl_ablation_base",
+   "seed": 2022,
+   "rc": 0,
+   "wall_min": 0.42,
+   "sec_per_step": 0.304,
+   "tail": [
+    "[fsl_ablation_base s2022] step 10/20 (0.441s/step) total=0.1765 ce=0.1765 lf=0.0000 tri=0.0000",
+    "[fsl_ablation_base s2022] step 20/20 (0.304s/step) total=0.0731 ce=0.0731 lf=0.0000 tri=0.0000",
+    "[DEV fsl_ablation_base s2022] step=20 AUC=0.9914 HTER=5.00% thr=0.5750 worstAPCER=15.00% (replay_ipad)",
+    "Flushed pre-crossdata results to /kaggle/working/smoke_fsl_ablation_base/results.json"
+   ]
+  },
+  "smoke_fsl_improved_20": {
+   "model": "fsl_improved",
+   "seed": 2022,
+   "rc": 0,
+   "wall_min": 0.48,
+   "sec_per_step": 0.475,
+   "tail": [
+    "[fsl_improved s2022] step 10/20 (0.645s/step) total=0.7234 ce=0.2398 lf=0.4683 tri=0.1537",
+    "[fsl_improved s2022] step 20/20 (0.475s/step) total=0.4875 ce=0.1005 lf=0.3842 tri=0.0289",
+    "[DEV fsl_improved s2022] step=20 AUC=0.9845 HTER=3.12% thr=0.5260 worstAPCER=12.50% (replay_ipad)",
+    "Flushed pre-crossdata results to /kaggle/working/smoke_fsl_improved/results.json"
+   ]
+  },
+  "smoke_fsl_chroma_20": {
+   "model": "fsl_chroma",
+   "seed": 2022,
+   "rc": 0,
+   "wall_min": 0.51,
+   "sec_per_step": 0.533,
+   "tail": [
+    "[fsl_chroma s2022] step 10/20 (0.678s/step) total=0.8960 ce=0.1775 lf=0.6986 tri=0.1989",
+    "[fsl_chroma s2022] step 20/20 (0.533s/step) total=0.6166 ce=0.0852 lf=0.5252 tri=0.0623",
+    "[DEV fsl_chroma s2022] step=20 AUC=0.9936 HTER=3.12% thr=0.5096 worstAPCER=12.50% (replay_ipad)",
+    "Flushed pre-crossdata results to /kaggle/working/smoke_fsl_chroma/results.json"
+   ]
+  },
+  "smoke_fsl_ampmix_20": {
+   "model": "fsl_ampmix",
+   "seed": 2022,
+   "rc": 0,
+   "wall_min": 0.49,
+   "sec_per_step": 0.477,
+   "tail": [
+    "[fsl_ampmix s2022] step 10/20 (0.635s/step) total=0.6813 ce=0.1920 lf=0.4693 tri=0.2012",
+    "[fsl_ampmix s2022] step 20/20 (0.477s/step) total=0.4729 ce=0.0836 lf=0.3794 tri=0.1000",
+    "[DEV fsl_ampmix s2022] step=20 AUC=0.9912 HTER=2.50% thr=0.5000 worstAPCER=7.50% (replay_ipad)",
+    "Flushed pre-crossdata results to /kaggle/working/smoke_fsl_ampmix/results.json"
+   ]
+  },
+  "smoke_fsl_cdc_20": {
+   "model": "fsl_cdc",
+   "seed": 2022,
+   "rc": 0,
+   "wall_min": 0.51,
+   "sec_per_step": 0.523,
+   "tail": [
+    "[fsl_cdc s2022] step 10/20 (0.667s/step) total=0.6163 ce=0.1386 lf=0.4641 tri=0.1348",
+    "[fsl_cdc s2022] step 20/20 (0.523s/step) total=0.4628 ce=0.0722 lf=0.3874 tri=0.0315",
+    "[DEV fsl_cdc s2022] step=20 AUC=0.9942 HTER=5.00% thr=0.5479 worstAPCER=12.50% (replay_ipad)",
+    "Flushed pre-crossdata results to /kaggle/working/smoke_fsl_cdc/results.json"
+   ]
+  },
+  "smoke_fsl_ibn_sam_20": {
+   "model": "fsl_ibn_sam",
+   "seed": 2022,
+   "rc": 0,
+   "wall_min": 0.6,
+   "sec_per_step": 0.815,
+   "tail": [
+    "[fsl_ibn_sam s2022] step 10/20 (0.959s/step) total=1.3588 ce=0.8485 lf=0.4864 tri=0.2391",
+    "[fsl_ibn_sam s2022] step 20/20 (0.815s/step) total=0.4973 ce=0.0978 lf=0.3865 tri=0.1294",
+    "[DEV fsl_ibn_sam s2022] step=20 AUC=0.9875 HTER=5.00% thr=0.7440 worstAPCER=17.50% (replay_ipad)",
+    "Flushed pre-crossdata results to /kaggle/working/smoke_fsl_ibn_sam/results.json"
+   ]
+  },
+  "smoke_fsl_patchspec_20": {
+   "model": "fsl_patchspec",
+   "seed": 2022,
+   "rc": 0,
+   "wall_min": 0.48,
+   "sec_per_step": 0.466,
+   "tail": [
+    "[fsl_patchspec s2022] step 10/20 (0.621s/step) total=0.8016 ce=0.2842 lf=0.4670 tri=0.2268",
+    "[fsl_patchspec s2022] step 20/20 (0.466s/step) total=0.5488 ce=0.1208 lf=0.3916 tri=0.1059",
+    "[DEV fsl_patchspec s2022] step=20 AUC=0.9561 HTER=12.50% thr=0.5279 worstAPCER=32.50% (replay_ipad)",
+    "Flushed pre-crossdata results to /kaggle/working/smoke_fsl_patchspec/results.json"
+   ]
+  },
+  "pair_fsl_core_50_workers2": {
+   "wall_min": 1.57,
+   "sec_per_step": [
+    0.389,
+    1.419
+   ],
+   "rc": [
+    0,
+    0
+   ]
+  }
+ },
+ "done": true
+}
