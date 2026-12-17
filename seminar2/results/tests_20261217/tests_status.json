@@ -1,0 +1,41 @@
+{
+ "rev": "6e023f550f9f794b9fefee3f89ccb19c33a5dc2e",
+ "suites": {
+  "pytest": {
+   "rc": 0,
+   "minutes": 2.05,
+   "summary": [
+    "================= 51 passed, 16 warnings in 117.75s (0:01:57) =================="
+   ]
+  },
+  "pytest_ablation_switches": {
+   "rc": 0,
+   "minutes": 0.35,
+   "summary": [
+    "======================= 6 passed, 16 warnings in 16.61s ========================"
+   ]
+  }
+ },
+ "n_files": 61,
+ "nvidia_smi": "/bin/sh: 1: nvidia-smi: not found",
+ "pip_requirements_rc": 0,
+ "pip_facenet_rc": 0,
+ "unidefense": "6213c4e7cf932c2bedd27711bac0df6a0fa08afb",
+ "env": [
+  "python 3.13.18 Linux-6.18.55+-x86_64-with-glibc2.39",
+  "torch 2.11.0+cpu",
+  "torchvision 0.26.0+cpu",
+  "numpy 2.1.3",
+  "scipy 1.16.3",
+  "sklearn 1.6.1",
+  "timm 0.9.16",
+  "albumentations 1.4.2",
+  "cv2 4.14.0",
+  "matplotlib 3.10.0",
+  "PIL 13.0.0",
+  "pytest 8.4.2",
+  "facenet_pytorch MISSING AttributeError"
+ ],
+ "wall_min": 3.18,
+ "done": true
+}
