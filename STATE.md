@@ -7,6 +7,17 @@
 - Lane B (thưởng không cần huấn luyện + kiểm giao thức): kiểm trùng người NUAA train/test; thích nghi theo ảnh đăng ký (hiệu chỉnh ngưỡng, AdaBN) và điểm một lớp Mahalanobis trên 6 seed checkpoint NUAA. Mã `seminar2/posthoc/`, kết quả `seminar2/results/posthoc_20261217/`, `nuaa_split_audit_20261217/`.
 - Lane C (demo + tái lập): đăng ký và xác thực khuôn mặt sau cổng PAD trong LiveCheck (V3), `seminar2/demo/VIDEO_RUNBOOK.md`, `seminar2/repro/` (smoke CPU không cần dữ liệu cho TA), BPCER@APCER theo ISO 30107-3, test khớp ở bước huấn luyện.
 - Lane D (báo cáo): khung báo cáo đồ án `final/report/` (đủ R1-R5, ô \todo cho số chưa có), sửa nhỏ báo cáo Seminar 2.
+- **Cập nhật cuối ngày 17/12 (sau khi Hòa đẩy `seminar2/TASKS.md`, commit 367a14d):** các lane đã chỉnh để không làm thay việc của người khác. Đã xong và đã push:
+  - K1 (Kiệt): pytest trên Kaggle CPU sạch ở commit 6e023f5: 51/51 + 6/6 công tắc ablation, 0 skip (`seminar2/results/tests_20261217/`).
+  - K2 (Kiệt) mới chuẩn bị: công tắc tắt DFM/SIM cho mã gốc (`seminar2/patches/ablation_switches.py` + test), cờ `--disable-dfm/--disable-sim`, PREREG `seminar2/results/ablation_official_20261217/`. 12 lượt dài CHƯA chạy, chờ Hòa xác nhận; smoke 200 bước chờ file hộp mặt.
+  - K3 (Kiệt): `seminar2/notes/number_audit.md`; không số nào sai giá trị, 4 số chưa có tệp nguồn (số người OCIM, 7,87M/4,81 GFLOPs chỉ có trong chú thích mã, "16 GB VRAM").
+  - Báo cáo Seminar 2: build 3 lượt 0 lỗi, 6 trang nội dung; dòng 1 bảng góp ý TA vẫn chờ Hòa.
+  - Khung báo cáo đồ án `final/report/` (24 trang, 18 trang nội dung, ô đỏ [CẦN BỔ SUNG] cho số chưa có; danh sách ô ở báo cáo lane D).
+  - LiveCheck: đăng ký, xác thực 1:1, định danh 1:N sau cổng PAD (`seminar2/demo/verify.py`, `README_VERIFY.md`; ngưỡng cosine 0,70 lấy theo DeepFace, chưa tinh chỉnh). Kiểm nhanh embedder thật trên 2 ảnh mặt tổng hợp: cùng mặt (lật + đổi sáng) 0,969, ảnh khác 0,513, template 2048 byte (1 cặp, chỉ là kiểm chạy được).
+  - `seminar2/repro/`: smoke CPU không cần dữ liệu (3 phút 23 giây) và tính lại byte-trùng các bảng NUAA/khác bộ từ JSON đã commit. Bộ test đầy đủ cục bộ: 66 pass.
+  - Hậu kiểm (thưởng): PREREG + mã + 14 test ở `seminar2/posthoc/`, CHƯA chạy kernel (chờ Hòa).
+  - Kaggle đang chạy: `boymagic/bm-fin-boxes` (hộp MTCNN 103.797 ảnh, phục vụ N1 của Nguyên); `trunkdabest/bm-ph-nuaa-audit` (đếm ID người NUAA, thuộc Q1 của Quý, mã `seminar2/posthoc/kaggle/audit_main.py` chưa commit để Quý tự dùng).
+  - PREREG `synthaspoof_final_20261217` đã ghi bản sửa đổi: tạm dừng, E1 là M2 của Minh.
 - **Chỉ người trong nhóm làm được (AI không làm thay):** (1) Hòa chép nguyên văn góp ý TA Seminar 1 từ Moodle vào dòng 1 Bảng phản hồi của `seminar2/report/main.tex`; (2) Quý commit phần mình bằng tài khoản `NLPQuy` (hiện 0 commit; không ai được commit thay); (3) mời tài khoản TA vào repo private; (4) mang đơn OCIM cho thầy ký 22/12 12:40; xin thầy duyệt dùng SiW-Mv2 (bản UniAttack) hoặc bỏ khỏi đồ án; (5) giấy đồng ý bằng văn bản của thành viên nào đưa mặt vào video demo; (6) quay video, thu thuyết minh; (7) cả nhóm ký bảng phân công. Lưu ý: bảng phân công phải khớp lịch sử commit (vấn đáp hỏi theo phần mình), nên cập nhật phần của Kiệt theo những gì đã commit.
 
 ## Now (2026-12-16, sau buổi phổ biến đề Seminar 2 & Đồ án cuối kỳ)
