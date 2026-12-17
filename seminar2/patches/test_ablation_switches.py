@@ -136,7 +136,7 @@ def test_sim_off_is_identity(classes, monkeypatch):
     _, patched_cls, _ = classes
     full, off = _pair(patched_cls, patched_cls, kw_b={"disable_sim": True})
     feat = torch.randn(2, 256, 16, 16)
-    corr = torch.rand(2, 256)
+    corr = torch.rand(2, 512)  # RFFT2 stacks real and imaginary parts: 2 x 256 channels
     assert off.attention_head(corr, feat) is feat
     full.cur_step.fill_(1000)
     assert not torch.allclose(full.attention_head(corr, feat), feat)
