@@ -1,4 +1,77 @@
-% Phân tích kỹ thuật từ mã nguồn
+% Chương 4: Phân tích kỹ thuật từ mã nguồn (mục 3.2 của đề, tiêu chí C2).
 \chapter{Phân tích kỹ thuật từ mã nguồn}
-\label{ch:ch4-code}
-\todo{nội dung chương}
+\label{ch:code}
+
+Nhóm đọc mã chính thức \cite{unidefense} ở commit \code{6213c4e}. Kho này chứa hai phương pháp của cùng nhóm tác giả (UniDefense và FSL); chương này chỉ xét phần của FSL. Đường dẫn tệp trong chương tính từ thư mục gốc của kho mã chính thức.
+
+\section{Đối chiếu thành phần mã với công thức}
+\label{sec:code-map}
+
+\begin{fulltab}
+\captionof{table}{Đối chiếu thành phần trong mã chính thức với bài báo. Số dòng theo commit \texttt{6213c4e}.}
+\label{tab:code-map}
+\scriptsize\renewcommand{\arraystretch}{0.95}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{2.6cm}X@{}}
+\toprule
+\textbf{Thành phần} & \textbf{Tệp, lớp, hàm} & \textbf{Bài báo} & \textbf{Mã làm gì} \\
+\midrule
+Căn chỉnh, tiền xử lý & \tcode{dataset/abstract\_dataset.py}, \tcode{dataset/ocim.py}, \tcode{config\_template/ocim/data\_m.yml} & Mục 4.1, phụ lục & Đọc ảnh đã cắt mặt từ LMDB; mỗi bước lấy 10 ảnh cho mỗi cặp (miền, lớp), tức 60 ảnh; cắt ngẫu nhiên tỷ lệ 0,2 đến 1,0, lật ngang 0,5; chuẩn hóa về $[-1,1]$. Bước cắt mặt MTCNN không có trong mã, phải làm trước. \\
+\addlinespace[1.5pt]
+Trích đặc trưng & \tcode{model/modules.py}: \tcode{ResExtractor}; \tcode{model/fsl.py}: \tcode{FSL.extractor} & Mục 3.2 & Tầng \tcode{conv1} đến \tcode{layer3} của ResNet-18 (\tcode{timm}); trả về $\boldsymbol{E}_{\mathrm{enc}}$ (128 kênh) và $\boldsymbol{F}$ ($256\times16\times16$). \\
+\addlinespace[1.5pt]
+Mất mát tái tạo (\ref{eq:fr}) & \tcode{model/fsl.py}: \tcode{dec\_block1..3}, \tcode{patchify}, \tcode{forward} dòng 284 đến 325 & Công thức 1, 2 & Ba khối giải mã tái tạo ảnh xám; tách mảnh $16\times16$, \tcode{fft2} chuẩn hóa trực giao; sai khác $\ell_1$ trên phần thực và phần ảo, nhân $(1+\boldsymbol{W})$. \\
+\addlinespace[1.5pt]
+Mất mát bộ ba (\ref{eq:st}) & \tcode{loss/triplet\_loss.py}: \tcode{OriginalTripletLoss} & Công thức 3 & Khoảng cách Euclid trên trung bình không gian của $\boldsymbol{F}$, không chuẩn hóa độ dài; đưa vào \tcode{nn.SoftMarginLoss}. \\
+\addlinespace[1.5pt]
+DFM (\ref{eq:dfm}) & \tcode{model/modules.py}: \tcode{generate\_disc}; \tcode{model/fsl.py}: \tcode{mc\_mask}, \tcode{forward} dòng 327 đến 335 & Công thức 4, Hình 4 & 8 mặt nạ vòng $\ell_1=1..8$ trên phổ $16\times16$; với xác suất 0,5 mỗi bước, chọn 3 mặt nạ, chạy phần sau ở chế độ \tcode{eval()} không lưu đạo hàm, giữ mặt nạ có mất mát lớn nhất cho từng mẫu. \\
+\addlinespace[1.5pt]
+SIM (\ref{eq:sim}) & \tcode{model/fsl.py}: \tcode{theta}, \tcode{phi}, \tcode{attention\_corr}, \tcode{attention\_head}; \tcode{model/modules.py}: \tcode{RFFT2}, \tcode{IRFFT2} & Công thức 5 đến 9 & Chiếu hai đặc trưng (đã ngắt đạo hàm) lên 256 kênh, lấy phổ thực ghép phần thực và ảo thành 512 kênh, trung bình sai khác, softmax, chia cho giá trị lớn nhất của cả lô, lấy $1-(\cdot)$, nhân phổ và cộng dư. \\
+\addlinespace[1.5pt]
+Mã hóa \tn{template} & Không có & Không có & PAD không lưu \tn{template}; trọng số mô hình dùng chung cho mọi người. \\
+\addlinespace[1.5pt]
+So khớp và chuẩn hóa điểm & \tcode{engine/ocim\_engine.py}: \tcode{validate}, \tcode{test}; \tcode{utils/statistic.py}: \tcode{cal\_metrics} & Mục 4.1 & Điểm là xác suất softmax của lớp thật, trung bình theo video (10 khung); ngưỡng EER tính bằng \tcode{brentq} trên chính tập thử đích. \\
+\addlinespace[1.5pt]
+Mất mát tổng (\ref{eq:total}) & \tcode{engine/abstract\_engine.py}: \tcode{train\_fsl\_model}; \tcode{config\_template/ocim/model\_fsl.yml} & Công thức 10 & $\mathcal{L}_{\mathrm{CE}}+0{,}1\,\mathcal{L}_{\mathrm{ST}}+1{,}0\,\mathcal{L}_{\mathrm{FR}}^{\text{thật}}+1{,}0\,\mathcal{L}_{\mathrm{FR}}^{\text{giả}}$; AdamW, \tcode{amsgrad}, 8.000 bước. \\
+\bottomrule
+\end{tabularx}
+\end{fulltab}
+
+\section{Chi tiết cài đặt bài báo không nêu}
+\label{sec:undisclosed}
+
+\textbf{Mã phát hành không chạy được như công bố.} Hàm huấn luyện của engine OCIM (\tcode{engine/ocim\_engine.py}, dòng 267) luôn gọi hàm của UniDefense thay vì hàm \code{train\_fsl\_model} đã viết sẵn (\tcode{engine/abstract\_engine.py}, dòng 383), nên FSL báo lỗi kiểu dữ liệu ngay bước đầu. Ba lỗi còn lại là do môi trường mới: \code{iterator.next()} ở dòng 241 không còn trong Python 3, \code{main.py} không đọc biến \code{LOCAL\_RANK} của \code{torchrun}, và LMDB cần \code{lock=False} để đọc từ ổ chỉ đọc. Nhóm xác nhận cả hai lỗi bằng lượt chạy thật: mã nguyên bản dừng ở lỗi \code{.next()}, sửa riêng lỗi môi trường thì dừng ở lỗi định tuyến. Bốn bản vá được áp bằng một script chạy lại nhiều lần không đổi kết quả.
+
+\textbf{DFM khác mô tả ở ba điểm.} Phụ lục ghi $K=4$ nhưng cấu hình phát hành đặt 3. DFM chỉ bật ở khoảng một nửa số bước (dòng 327 của \tcode{model/fsl.py}). Tám vòng $\ell_1=1..8$ phủ 142 trên 256 vị trí của phổ $16\times16$; thành phần một chiều ở tâm và 113 vị trí ở góc phổ (tần số cao nhất) không bao giờ bị che. Lý do hợp lý của việc giữ tâm là tránh xóa độ sáng trung bình; còn việc bỏ sót góc phổ không được giải thích.
+
+\textbf{SIM không đúng công thức theo hai cách.} Thứ nhất, phổ thực được ghép phần thực và phần ảo thành hai nửa kênh, rồi mỗi nửa nhân với một trọng số riêng; tức là cùng một tần số bị nhân hai hệ số khác nhau cho phần thực và phần ảo, làm đổi pha chứ không chỉ lọc biên độ như Công thức 9. Thứ hai, trọng số được chia cho giá trị lớn nhất trên cả lô, nên điểm của một ảnh phụ thuộc vào các ảnh khác trong lô (lô 1 ảnh ở bản demo, lô 96 ảnh khi chấm). Hai đặc trưng đưa vào SIM được ngắt đạo hàm và nhánh SIM được khởi động mềm theo hàm cos trong 500 bước đầu; hai lựa chọn này hợp lý vì tránh để SIM phá nhiệm vụ tái tạo khi bộ giải mã chưa hội tụ.
+
+\textbf{Mất mát tái tạo và chi phí suy luận.} Trọng số $\boldsymbol{W}$ được chuẩn hóa về $[0,1]$, ngắt đạo hàm và dùng dạng $(1+\boldsymbol{W})|\cdot|$ thay cho $\boldsymbol{W}|\cdot|$ của Công thức 1; dạng này không để mất mát về 0 ở tần số đã tái tạo tốt. Mất mát tái tạo được cộng riêng cho nửa lô thật và nửa lô giả, nên trên lô cân bằng hệ số hiệu dụng gấp đôi $\lambda_1$. Cả ba khối giải mã chạy cả khi suy luận dù SIM chỉ cần khối đầu; bỏ khối 2 và 3 giảm \costDecTwoThreeGflops{} GFLOPs (từ \costGflops{} xuống \costPrunedGflops) mà logit không đổi. Tham số \code{mid\_depth=256} bị truyền nhầm vào vị trí tham số \code{bias} của \code{ResBlock2} (dòng 94), nên các lớp tích chập của khối này vô tình có bias. Dòng log in ``Spat 0, Freq 0'' suốt quá trình huấn luyện chỉ là lỗi hiển thị (đọc sai tên khóa); mất mát tần số vẫn được cộng.
+
+\textbf{Đánh giá nhìn vào tập thử.} Cấu hình gán tập phát triển trùng tập thử; checkpoint tốt nhất được chọn theo AUC trừ HTER trên tập đó và ngưỡng là điểm EER của chính tập đó. Khi hai lớp tách hoàn toàn, \code{brentq} trả về ngưỡng không xác định. Đây là lý do nhóm viết bộ đánh giá riêng với ngưỡng chọn trên \code{dev}.
+
+\section{Điều gì xảy ra khi sửa hoặc bỏ thành phần}
+\label{sec:remove}
+
+\begin{fulltab}
+\captionof{table}{Bỏ hoặc sửa từng thành phần: kết quả của nhóm. Hiệu số so với FSL gốc, dương là kém hơn với HTER, âm là kém hơn với AUC. Khoảng trong ngoặc là khoảng tin cậy bootstrap 95\% trên các seed ghép cặp.}
+\label{tab:remove}
+\footnotesize\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{4.4cm}X@{}}
+\toprule
+\textbf{Thay đổi} & \textbf{Dữ liệu, số seed} & \textbf{Kết quả} & \textbf{Đọc} \\
+\midrule
+Bỏ mất mát tái tạo tần số ($\lambda_1=0$) & NUAA, 8 & HTER bước cuối \ablNolfDiffFinal; theo quy tắc của mã \ablNolfDiffCode & Chưa phát hiện khác biệt \\
+$K=4$ thay vì 3 & NUAA, 8 & HTER bước cuối \ablKfourDiffFinal; theo quy tắc của mã \ablKfourDiffCode & Chưa phát hiện khác biệt; $K=4$ tốt hơn ở 6/8 seed theo quy tắc của mã \\
+Tắt DFM & SiW-Mv2, 3 & AUC trung bình 92,3 so với 91,9 & Không tách khỏi nhiễu \\
+Thay \code{ResBlock2} (4,7 triệu tham số) bằng khối lọc phổ (0,57 triệu) & SiW-Mv2, 3 & AUC trung bình 92,95 so với 91,88; hiệu ghép cặp +1,06 (sai số chuẩn 1,11) & Không kém đi dù nhẹ hơn 8 lần; phần lọc phổ chưa chứng minh có tác dụng \\
+Bỏ khối giải mã 2 và 3 khi suy luận & Đo trên mã, không cần dữ liệu & Logit trùng, GFLOPs giảm từ \costGflops{} xuống \costPrunedGflops & An toàn để bỏ \\
+Tắt cả ba thành phần (mạng cơ sở) & SynthASpoof, 3 & AUC \synAblTestAuc{} so với \synFslTestAuc & \todo{kết quả cắt bỏ trên SynthASpoof} \\
+Tắt riêng DFM, riêng SIM, riêng mất mát bộ ba trên mã gốc & \todo{dữ liệu và số seed} & \todo{kết quả} & \todo{nhánh cắt bỏ theo Bảng 4 của bài báo} \\
+\bottomrule
+\end{tabularx}
+\end{fulltab}
+
+\textbf{Trên dữ liệu một miền, các thành phần của FSL không tạo ra khác biệt đo được.} Bỏ mất mát tái tạo không làm FSL kém đi một cách đo được trên NUAA, và tắt DFM không kém đi trên SiW-Mv2 (Bảng~\ref{tab:remove}). Điều này trái chiều với Bảng 4 của bài báo, nơi mỗi thành phần thêm vào giảm HTER trung bình từ 1,9 đến 3,0 điểm. Nhóm không coi đây là bằng chứng thành phần vô dụng. Cả hai bộ dữ liệu của nhóm chỉ có một nguồn thu, nên đường tắt tần số mà DFM nhắm tới có thể không gây hại ở đây; phép thử đúng ý bài báo cần nhiều miền nguồn. Bài học rút ra là seed ảnh hưởng mạnh hơn thành phần: cùng nhánh bỏ mất mát tái tạo, seed 2023 sụp lên 41,81\% HTER còn seed 2029 lại tốt hơn bản gốc 22 điểm.
+
+\textbf{Khối quyết định có thể nhẹ hơn nhiều mà không mất độ chính xác.} Thay \code{ResBlock2} bằng một khối lọc phổ nhẹ hơn 8 lần cho AUC không kém trên SiW-Mv2. Tuy nhiên bộ lọc phổ học được gần như không rời giá trị khởi tạo, và bản khóa cứng bộ lọc cho kết quả ngang bản cho bộ lọc học nhanh gấp 20 lần, nên chưa có bằng chứng phép lọc phổ đóng góp gì; điều đo được chỉ là khối nhỏ hơn không làm kém đi. Đây là cơ sở cho bản cải tiến gọn nhẹ ở Chương~\ref{ch:bonus}.
