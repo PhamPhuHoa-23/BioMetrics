@@ -10,7 +10,9 @@ The 5 unified metrics reported by this module:
   2. HTER at a frozen dev-selected threshold (plus optional optimistic test-EER
      HTER strictly labeled for Table 1 parity only).
   3. Operating-point TPR @ FPR = 5% and 1% (strict FPR <= target bound, both
-     live-accept TAR@FAR and spoof-recall@BPCER).
+     live-accept TAR@FAR and spoof-recall@BPCER), plus the ISO/IEC 30107-3 wording
+     BPCER@APCER = 5% / 1% (BPCER20 / BPCER100; keys `bpcer_at_apcer_5pct`,
+     `bpcer_at_apcer_1pct`). The older TAR@FAR keys are kept for backward compatibility.
   4. ISO/IEC 30107-3 per-attack APCER, worst-case APCER (+ worst attack type),
      BPCER, and ISO ACER = (worst_case_apcer + BPCER) / 2.
   5. Model cost: Params (M), GFLOPs, and median CPU/GPU latency (ms/image).
@@ -119,6 +121,46 @@ def tpr_at_fpr_strict(
     }
 
 
+def bpcer_at_apcer(
+    live_scores: Sequence[float],
+    spoof_scores: Sequence[float],
+    max_apcer: float,
+) -> dict[str, float]:
+    """ISO/IEC 30107-3 operating point: lowest BPCER under the constraint APCER <= max_apcer.
+
+    Decision rule (same as the rest of this module): score >= threshold => predicted attack.
+      APCER(t) = P(spoof score <  t)   (attack accepted as bona fide)
+      BPCER(t) = P(live  score >= t)   (bona fide rejected as attack)
+    APCER is non-decreasing and BPCER non-increasing in t, so the optimum is the largest
+    threshold that still keeps APCER <= max_apcer. Candidate thresholds are the unique
+    scores plus +inf, which covers every distinct (APCER, BPCER) pair exactly.
+
+    BPCER@APCER=5% and 1% are also written BPCER20 and BPCER100 in the PAD literature
+    (BPCER at APCER = 1/20 and 1/100). The value equals 1 - TAR@FAR on the same scores
+    up to the tie convention at the threshold (TAR@FAR in this module uses score <= t
+    for acceptance); with no ties at the chosen threshold they coincide.
+    """
+    if not (0.0 <= max_apcer <= 1.0):
+        raise ValueError(f"max_apcer must be in [0, 1], got {max_apcer}")
+    live = np.sort(np.asarray(live_scores, dtype=np.float64))
+    spoof = np.sort(np.asarray(spoof_scores, dtype=np.float64))
+    if len(live) == 0 or len(spoof) == 0:
+        raise ValueError("bpcer_at_apcer needs both live and spoof scores")
+    cands = np.concatenate([np.unique(np.concatenate([live, spoof])), [np.inf]])
+    apcer = np.searchsorted(spoof, cands, side="left") / float(len(spoof))
+    bpcer = (len(live) - np.searchsorted(live, cands, side="left")) / float(len(live))
+    feasible = np.where(apcer <= max_apcer + 1e-12)[0]
+    # largest feasible threshold gives the lowest BPCER (feasible is never empty: the
+    # smallest candidate has APCER = 0)
+    best = int(feasible[-1])
+    thr = float(cands[best])
+    return {
+        "bpcer": float(bpcer[best]),
+        "actual_apcer": float(apcer[best]),
+        "threshold": thr if np.isfinite(thr) else float(cands[-2]) + 1e-6,
+    }
+
+
 def _find_eer_threshold(y: np.ndarray, s: np.ndarray) -> tuple[float, float]:
     """Find EER and a finite decision threshold (score >= thr => spoof), safe when EER=0."""
     spoof = s[y == 1]
@@ -216,6 +258,7 @@ def evaluate_predictions(
       2. hter (at frozen `threshold`), plus `table1_parity_optimistic` (test-EER HTER)
       3. tpr_at_fpr_5pct / tpr_at_fpr_1pct (TAR@FAR = live accept rate at spoof accept <= 5%/1%)
          and spoof_tpr_at_bpcer_5pct / 1pct (spoof detection rate at live reject <= 5%/1%)
+         and bpcer_at_apcer_5pct / 1pct (ISO/IEC 30107-3 BPCER20 / BPCER100)
       4. iso_30107_3: bpcer, pooled_apcer, per_attack_apcer, worst_case_apcer,
          worst_attack_type, iso_acer
       5. cost (optional dict from `measure_model_cost`)
@@ -275,6 +318,9 @@ def evaluate_predictions(
     # (b) Spoof detector recall @ BPCER <= 5% and 1% (positive = spoof via +score; FPR = live rejected)
     spoof_bpcer5 = tpr_at_fpr_strict(spoof_scores, live_scores, 0.05)
     spoof_bpcer1 = tpr_at_fpr_strict(spoof_scores, live_scores, 0.01)
+    # (c) ISO/IEC 30107-3 wording of (a): BPCER at APCER <= 5% / 1% (a.k.a. BPCER20 / BPCER100)
+    bpcer_apcer5 = bpcer_at_apcer(live_scores, spoof_scores, 0.05)
+    bpcer_apcer1 = bpcer_at_apcer(live_scores, spoof_scores, 0.01)
 
     report: dict[str, Any] = {
         "n_total": int(len(y)),
@@ -289,11 +335,15 @@ def evaluate_predictions(
         "tpr_at_fpr_1pct": tar_far1["tpr"],
         "spoof_tpr_at_bpcer_5pct": spoof_bpcer5["tpr"],
         "spoof_tpr_at_bpcer_1pct": spoof_bpcer1["tpr"],
+        "bpcer_at_apcer_5pct": bpcer_apcer5["bpcer"],
+        "bpcer_at_apcer_1pct": bpcer_apcer1["bpcer"],
         "operating_points": {
             "live_tar_at_far_5pct": tar_far5,
             "live_tar_at_far_1pct": tar_far1,
             "spoof_recall_at_bpcer_5pct": spoof_bpcer5,
             "spoof_recall_at_bpcer_1pct": spoof_bpcer1,
+            "bpcer_at_apcer_5pct": bpcer_apcer5,
+            "bpcer_at_apcer_1pct": bpcer_apcer1,
         },
         "iso_30107_3": {
             "bpcer": bpcer,
@@ -302,6 +352,10 @@ def evaluate_predictions(
             "worst_attack_type": worst_type,
             "worst_attack_types": worst_types,
             "iso_acer": iso_acer,
+            "bpcer_at_apcer_5pct": bpcer_apcer5["bpcer"],
+            "bpcer_at_apcer_1pct": bpcer_apcer1["bpcer"],
+            "bpcer20": bpcer_apcer5["bpcer"],
+            "bpcer100": bpcer_apcer1["bpcer"],
             "per_attack_apcer": per_attack_apcer,
             "per_attack_counts": per_attack_counts,
         },
@@ -521,6 +575,8 @@ def summarize_crossdata_json(path: Path, threshold: float = 0.5) -> dict[str, An
             "hter_mean": round(stats.mean(r["hter"] for r in reps), 4),
             "tpr_at_fpr_5pct_mean": round(stats.mean(r["tpr_at_fpr_5pct"] for r in reps), 4),
             "tpr_at_fpr_1pct_mean": round(stats.mean(r["tpr_at_fpr_1pct"] for r in reps), 4),
+            "bpcer_at_apcer_5pct_mean": round(stats.mean(r["bpcer_at_apcer_5pct"] for r in reps), 4),
+            "bpcer_at_apcer_1pct_mean": round(stats.mean(r["bpcer_at_apcer_1pct"] for r in reps), 4),
             "bpcer_mean": round(stats.mean(r["iso_30107_3"]["bpcer"] for r in reps), 4),
             "pooled_apcer_mean": round(stats.mean(r["iso_30107_3"]["pooled_apcer"] for r in reps), 4),
             "worst_case_apcer_mean": round(stats.mean(r["iso_30107_3"]["worst_case_apcer"] for r in reps), 4),
@@ -564,7 +620,7 @@ def _print_crossdata_table(summary: dict[str, Any]) -> None:
     print(f"Unified 5-metric summary ({summary['source']}, thr={summary['threshold']})")
     header = (
         f"{'Arm':<18} {'Seeds':>5} {'AUC':>7} {'HTER':>7} "
-        f"{'TAR@5%':>7} {'TAR@1%':>7} {'BPCER':>7} {'WorstAPCER':>10} {'ISO_ACER':>9}  WorstType"
+        f"{'TAR@5%':>7} {'TAR@1%':>7} {'BPCER20':>7} {'BPCER':>7} {'WorstAPCER':>10} {'ISO_ACER':>9}  WorstType"
     )
     print(header)
     print("-" * len(header))
@@ -574,6 +630,7 @@ def _print_crossdata_table(summary: dict[str, Any]) -> None:
             f"{arm:<18} {v['n_seeds']:>5} "
             f"{v['auc_mean']:>7.3f} {v['hter_mean']*100:>6.1f}% "
             f"{v['tpr_at_fpr_5pct_mean']*100:>6.1f}% {v['tpr_at_fpr_1pct_mean']*100:>6.1f}% "
+            f"{v['bpcer_at_apcer_5pct_mean']*100:>6.1f}% "
             f"{v['bpcer_mean']*100:>6.1f}% {v['worst_case_apcer_mean']*100:>9.1f}% "
             f"{v['iso_acer_mean']*100:>8.1f}%  {wtypes}"
         )

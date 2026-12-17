@@ -13,6 +13,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT))
 
 from seminar2.eval.metrics import (
+    bpcer_at_apcer,
     evaluate_predictions,
     measure_model_cost,
     paired_bootstrap_ci,
@@ -174,3 +175,47 @@ def test_roc_and_det_curve_plots_generate_valid_pngs(tmp_path: Path):
         assert set(outs.keys()) == {"roc_models", "det_models", "roc_per_attack"}
         for p in outs.values():
             assert p.exists() and p.stat().st_size > 5000
+
+
+def test_bpcer_at_apcer_hand_computed():
+    # 20 spoofs: 1 of them (0.05) sits below every live score, the rest are high.
+    spoof = [0.05] + [0.9] * 19
+    # 10 live scores 0.1 .. 1.0; BPCER = fraction of live >= threshold.
+    live = [round(0.1 * k, 1) for k in range(1, 11)]
+    # APCER <= 5% allows 1 accepted spoof (1/20): the largest threshold with
+    # P(spoof < t) <= 0.05 is t = 0.9 -> BPCER = P(live >= 0.9) = 2/10.
+    r5 = bpcer_at_apcer(live, spoof, 0.05)
+    assert math.isclose(r5["actual_apcer"], 0.05)
+    assert math.isclose(r5["threshold"], 0.9)
+    assert math.isclose(r5["bpcer"], 0.2)
+    # APCER <= 1% allows 0 accepted spoofs: t = 0.05 -> every live score >= t -> BPCER = 1.
+    r1 = bpcer_at_apcer(live, spoof, 0.01)
+    assert r1["actual_apcer"] == 0.0
+    assert math.isclose(r1["bpcer"], 1.0)
+
+
+def test_bpcer_at_apcer_matches_one_minus_tar_at_far_without_ties():
+    rng = np.random.default_rng(0)
+    live = rng.normal(0.3, 0.15, 400)
+    spoof = rng.normal(0.7, 0.15, 300)
+    y = [0] * len(live) + [1] * len(spoof)
+    s = np.concatenate([live, spoof]).tolist()
+    rep = evaluate_predictions(y, s, threshold=0.5)
+    for pct in ("5pct", "1pct"):
+        assert 0.0 <= rep[f"bpcer_at_apcer_{pct}"] <= 1.0
+        assert rep["operating_points"][f"bpcer_at_apcer_{pct}"]["actual_apcer"] <= (0.05 if pct == "5pct" else 0.01) + 1e-12
+        # continuous scores => no ties => ISO BPCER@APCER == 1 - TAR@FAR
+        assert math.isclose(rep[f"bpcer_at_apcer_{pct}"], 1.0 - rep[f"tpr_at_fpr_{pct}"], abs_tol=1e-12)
+    assert rep["iso_30107_3"]["bpcer20"] == rep["bpcer_at_apcer_5pct"]
+    assert rep["iso_30107_3"]["bpcer100"] == rep["bpcer_at_apcer_1pct"]
+    # a stricter APCER budget can never lower BPCER
+    assert rep["bpcer_at_apcer_1pct"] >= rep["bpcer_at_apcer_5pct"]
+    # backward-compatible keys are still present
+    for key in ("tpr_at_fpr_5pct", "tpr_at_fpr_1pct", "spoof_tpr_at_bpcer_5pct", "spoof_tpr_at_bpcer_1pct"):
+        assert key in rep
+
+
+def test_bpcer_at_apcer_perfect_separation_is_zero():
+    r = bpcer_at_apcer([0.1, 0.2, 0.3], [0.7, 0.8, 0.9], 0.0)
+    assert r["bpcer"] == 0.0 and r["actual_apcer"] == 0.0
+    assert 0.3 < r["threshold"] <= 0.7
