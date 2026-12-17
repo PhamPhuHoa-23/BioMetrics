@@ -1,4 +1,172 @@
-% Kết quả và so sánh
+% Chương 5: Kết quả và so sánh (mục 3.3 của đề, tiêu chí R4).
 \chapter{Kết quả và so sánh}
-\label{ch:ch5-results}
-\todo{nội dung chương}
+\label{ch:results}
+
+\section{Độ đo và cách đọc}
+\label{sec:metrics}
+
+\textbf{PAD được chấm bằng độ đo của ISO/IEC 30107-3, không phải EER của bài toán so khớp.} Cổng PAD ra một quyết định nhị phân trên từng mẫu, nên nhóm báo APCER cho từng loại vật giả và APCER xấu nhất, BPCER, ACER, BPCER tại APCER 5\% \cite{iso30107} (định nghĩa ở Bảng thuật ngữ). AUC và HTER được giữ để so với bài báo. Các độ đo phụ thuộc ngưỡng luôn dùng ngưỡng chọn trước khi nhìn tập thử (Mục~\ref{sec:protocol}). Tỷ lệ không thu được mẫu (FTA) theo ISO/IEC 19795-1 \cite{iso19795}: trên tập khác bộ, bộ dò mặt tìm được khuôn mặt ở mọi mẫu, tức FTA bằng 0; NUAA dùng ảnh đã cắt sẵn nên không áp dụng; trên SynthASpoof, FTA là \synFta. Bộ xác thực khuôn mặt sau cổng PAD trong bản demo được chấm bằng FMR, FNMR và TAR tại FAR cố định: \todo{số liệu của bộ xác thực khuôn mặt do nhánh demo cung cấp}.
+
+\section{Tái lập cốt lõi trên SynthASpoof}
+\label{sec:res-synth}
+
+\todobox[: SynthASpoof]{Ba nhóm lượt chạy đã đăng ký trước (3 seed mỗi mô hình, 4.000 bước, ngưỡng EER trên \code{dev}, checkpoint bước cuối): ResNet-18 so với FSL (tái lập phép so sánh của Bảng 4 bài báo), FSL tắt cả ba thành phần, và bản cải tiến gọn nhẹ. Khi có kết quả, điền các macro trong numbers.tex và viết hai đoạn đọc kết quả: (1) FSL có hơn ResNet-18 trên tập thử trong bộ và trên tập khác bộ không, hiệu số ghép cặp và khoảng tin cậy; (2) loại vật giả nào có APCER xấu nhất.}
+
+\begin{fulltab}
+\captionof{table}{SynthASpoof: tập thử trong bộ (chia theo danh tính) và kiểm thử khác bộ không tinh chỉnh. Trung bình 3 seed; ngưỡng là điểm EER trên \code{dev}.}
+\label{tab:synth}
+\footnotesize\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\linewidth}{@{}Xcccccc@{}}
+\toprule
+& \multicolumn{4}{c}{\textbf{Tập thử SynthASpoof}} & \multicolumn{2}{c}{\textbf{Khác bộ (AUC gộp)}} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}
+\textbf{Mô hình} & \textbf{AUC} & \textbf{HTER} & \textbf{APCER xấu nhất} & \textbf{BPCER@APCER 5\%} & \textbf{Unidata, Axon} & \textbf{NUAA} \\
+\midrule
+ResNet-18 & \synErmTestAuc & \synErmTestHter & \synErmWorstApcer & \synErmBpcerAtApcerFive & \synErmCdAuc & \synErmNuaaAuc \\
+FSL & \synFslTestAuc & \synFslTestHter & \synFslWorstApcer & \synFslBpcerAtApcerFive & \synFslCdAuc & \synFslNuaaAuc \\
+FSL tắt ba thành phần & \synAblTestAuc & \synAblTestHter & \pending & \pending & \synAblCdAuc & \pending \\
+\rowcolor{ourrow}Bản cải tiến gọn nhẹ & \synImpTestAuc & \synImpTestHter & \pending & \pending & \synImpCdAuc & \pending \\
+\bottomrule
+\end{tabularx}
+\end{fulltab}
+
+\begin{figure*}[htbp]
+	\centering
+	\begin{minipage}{0.48\fullwidth}\figslot{Đường ROC trên tập thử SynthASpoof, bốn mô hình, xuất từ bộ đánh giá của nhóm}\end{minipage}\hfill
+	\begin{minipage}{0.48\fullwidth}\figslot{Đường DET cùng dữ liệu, thang phân vị chuẩn}\end{minipage}
+	\caption{Đường ROC và DET trên tập thử SynthASpoof. \todo{chèn hình xuất từ kết quả SynthASpoof}}
+	\label{fig:roc-synth}
+\end{figure*}
+
+\section{NUAA, 8 seed}
+\label{sec:res-nuaa}
+
+\textbf{Trên NUAA, FSL và ResNet-18 ngang nhau cả về độ chính xác lẫn độ ổn định.} Theo quy tắc chọn của mã gốc, HTER là \nuaaFslCodeHter\% so với \nuaaErmCodeHter\%; ở bước cuối là \nuaaFslFinalHter\% so với \nuaaErmFinalHter\%, trung vị gần như trùng (Bảng~\ref{tab:nuaa}). Mỗi mô hình có 2 trong 8 seed ``sụp'' (HTER bước cuối trên 20\%), và FSL tốt hơn ở 4 trong 8 seed. Ba seed đầu tiên từng cho thấy FSL ổn định hơn hẳn (độ lệch chuẩn 0,70 so với 14,36); thêm 5 seed thì kết luận đó mất, tỷ số độ lệch chuẩn còn 1,01 với khoảng tin cậy từ 0,24 đến 5,65. Đây là lý do nhóm không kết luận từ 3 seed.
+
+\begin{fulltab}
+\captionof{table}{NUAA, danh sách học và thử chính thức, chấm theo ảnh. Trung bình $\pm$ độ lệch chuẩn mẫu. ``Theo quy tắc của mã'': checkpoint và ngưỡng chọn trên tập thử (lạc quan). ``Bước cuối'': bước 3.000, ngưỡng EER của tập thử như mã gốc nhưng không chọn checkpoint.}
+\label{tab:nuaa}
+\footnotesize\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\linewidth}{@{}Xcccccc@{}}
+\toprule
+\textbf{Mô hình} & \textbf{Số seed} & \textbf{HTER, quy tắc mã} & \textbf{AUC, quy tắc mã} & \textbf{HTER bước cuối} & \textbf{Trung vị} & \textbf{Seed sụp} \\
+\midrule
+ResNet-18 & 8 & \nuaaErmCodeHter & \nuaaErmCodeAuc & \nuaaErmFinalHter & \nuaaErmFinalMedian & 2 \\
+FSL ($K=3$) & 8 & \nuaaFslCodeHter & \nuaaFslCodeAuc & \nuaaFslFinalHter & \nuaaFslFinalMedian & 2 \\
+FSL ($K=4$) & 3 & \nuaaKfourCodeHter & \nuaaKfourCodeAuc & \nuaaKfourFinalHter & 15,17 & 1 \\
+\bottomrule
+\end{tabularx}
+\end{fulltab}
+
+\textbf{Sụp ở bước cuối là do học trên một bộ dữ liệu nhỏ, không riêng mô hình nào.} Ở mọi seed sụp, bước tốt nhất vẫn có HTER từ 5,5\% đến 10,2\%; mô hình đã học được rồi trôi đi ở các bước sau. Trên tập học, checkpoint dùng cho demo gần như không sai (AUC 1,0), tức đã học thuộc. Với ngưỡng chọn tại điểm EER trên tập học (\demoThrTrain), checkpoint này cho HTER \demoHterTrainThr\% trên tập thử, với APCER \demoApcerTrainThr\% và BPCER \demoBpcerTrainThr\%: lỗi gần như toàn bộ là để lọt ảnh giả, đúng loại lỗi chương 20 coi là nguy hiểm cho an ninh.
+
+\section{Ablation trên NUAA, 8 seed}
+\label{sec:res-ablation}
+
+\textbf{Bỏ mất mát tái tạo tần số hoặc tăng $K$ lên 4 đều chưa tạo khác biệt đo được.} Hai nhánh này được đăng ký trước khi chạy, với quy tắc: chỉ kết luận ``khác'' khi khoảng tin cậy 95\% của hiệu số ghép cặp không chứa 0. Cả bốn khoảng đều chứa 0 (Bảng~\ref{tab:ablation-nuaa}). $K=4$ tốt hơn ở 6 trong 8 seed theo quy tắc của mã, khoảng tin cậy sát 0, nên là một xu hướng đáng kiểm tiếp trên dữ liệu nhiều miền.
+
+\begin{fulltab}
+\captionof{table}{Ablation trên NUAA, 8 seed. HTER (\%); hiệu số so với FSL gốc, dương là kém hơn; khoảng tin cậy bootstrap 95\%.}
+\label{tab:ablation-nuaa}
+\footnotesize\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\linewidth}{@{}Xcccc@{}}
+\toprule
+\textbf{Nhánh} & \textbf{HTER bước cuối} & \textbf{HTER quy tắc mã} & \textbf{Hiệu số, bước cuối} & \textbf{Hiệu số, quy tắc mã} \\
+\midrule
+FSL gốc ($K=3$, có mất mát tái tạo) & \nuaaFslFinalHter & \nuaaFslCodeHter & & \\
+Bỏ mất mát tái tạo ($\lambda_1=0$) & \ablNolfFinal & \ablNolfCode & \ablNolfDiffFinal & \ablNolfDiffCode \\
+$K=4$ & \ablKfourFinal & \ablKfourCode & \ablKfourDiffFinal & \ablKfourDiffCode \\
+\bottomrule
+\end{tabularx}
+\end{fulltab}
+
+\section{Khác bộ dữ liệu, 6 seed}
+\label{sec:res-crossdata}
+
+\textbf{Sang camera và vật giả mới, cả hai mô hình về gần mức đoán bừa, và FSL không hơn ResNet-18 ở seed nào.} Học trên NUAA rồi chấm trên mẫu Unidata và Axon, AUC gộp của FSL là \cdFslAll{} so với \cdErmAll{} của ResNet-18; hiệu số ghép cặp \cdDiffAll{} có khoảng tin cậy không chứa 0 (Bảng~\ref{tab:crossdata}). Với checkpoint bước cuối, khoảng cách nhỏ hơn (\cdFslAllFinal{} so với \cdErmAllFinal) và khoảng tin cậy chứa 0. Không seed nào của mô hình nào vượt 0,61 AUC gộp.
+
+\begin{fulltab}
+\captionof{table}{Kiểm thử khác bộ: học trên NUAA, chấm trên mẫu Unidata và Axon, không tinh chỉnh. AUC (mẫu thật so với từng loại vật giả), trung bình 6 seed, khoảng tin cậy 95\% lấy mẫu lại cả seed lẫn mẫu thử; checkpoint theo quy tắc của mã.}
+\label{tab:crossdata}
+\footnotesize\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\linewidth}{@{}Xccccc@{}}
+\toprule
+\textbf{Loại vật giả} & \textbf{Số mẫu} & \textbf{FSL} & \textbf{ResNet-18} & \textbf{FSL trừ ResNet-18} & \textbf{Seed FSL hơn} \\
+\midrule
+Ảnh in A4 & 9 & 0,879 (0,75; 0,97) & 0,912 (0,81; 0,97) & $-$0,033 ($-$0,13; 0,03) & 2/6 \\
+Ảnh in cắt rời & 9 & 0,568 (0,35; 0,78) & 0,609 (0,42; 0,79) & $-$0,041 ($-$0,19; 0,12) & 3/6 \\
+Phát lại qua màn hình & 24 & 0,605 (0,44; 0,75) & 0,669 (0,53; 0,80) & $-$0,063 ($-$0,12; $-$0,01) & 0/6 \\
+Ma-nơ-canh 3D & 20 & 0,095 (0,04; 0,16) & 0,127 (0,07; 0,20) & $-$0,033 ($-$0,10; 0,04) & 1/6 \\
+\midrule
+\textbf{Gộp mọi tấn công} & 62 & \textbf{\cdFslAll} (0,37; 0,58) & \textbf{\cdErmAll} (0,42; 0,62) & \cdDiffAll & \textbf{0/6} \\
+\bottomrule
+\end{tabularx}
+\end{fulltab}
+
+\textbf{Con số gộp che một loại vật giả lọt hoàn toàn.} Theo từng loại, bức tranh khác hẳn: ảnh in A4, cùng họ tấn công với NUAA, vẫn được nhận ra (AUC 0,879); ma-nơ-canh 3D có AUC 0,095, tức điểm của ma-nơ-canh còn ``thật'' hơn người thật. Ở ngưỡng 0,5, trung bình 6 seed, FSL để lọt 52\% ảnh in A4, 96\% ảnh in cắt rời, 75\% video phát lại và 100\% ma-nơ-canh, tức APCER xấu nhất là 100\%, trong khi chỉ 6\% người thật bị chặn nhầm. Đây đúng là cảnh báo của chương 20 về đường ROC gộp \cite{nixon2008}, và là lý do ISO/IEC 30107-3 yêu cầu báo APCER theo từng loại.
+
+\textbf{Ngưỡng chọn trên một bộ dữ liệu không mang sang bộ khác.} Với một checkpoint FSL và ngưỡng 0,057 chọn trên tập học NUAA, 22,7\% người thật bị chặn nhầm trên dữ liệu chụp bằng điện thoại, so với 0\% trên tập thử NUAA. Đây là cơ sở cho hướng hiệu chỉnh tại lúc đăng ký (Mục~\ref{sec:res-posthoc}).
+
+\textbf{Giới hạn của phép thử.} Mẫu thử nhỏ (9 đến 24 mẫu mỗi loại), ảnh ma-nơ-canh chụp ở bối cảnh khác người thật, và camera lẫn loại tấn công cùng đổi một lúc nên không tách được hai nguyên nhân. Riêng ảnh in A4 (cùng loại tấn công, khác camera) còn AUC gần 0,9, gợi ý phần lớn sụt giảm đến từ loại tấn công mới.
+
+\begin{figure*}[htbp]
+	\centering
+	\begin{minipage}{0.48\fullwidth}\figslot{Đường ROC theo từng loại vật giả trên tập khác bộ (FSL và ResNet-18)}\end{minipage}\hfill
+	\begin{minipage}{0.48\fullwidth}\figslot{Đường DET gộp trên tập khác bộ, hai mô hình}\end{minipage}
+	\caption{Đường ROC theo từng loại vật giả và đường DET trên tập khác bộ. \todo{xuất hình từ điểm từng mẫu đã lưu của thí nghiệm khác bộ 6 seed}}
+	\label{fig:roc-cd}
+\end{figure*}
+
+\section{Thử nghiệm sơ bộ trên SiW-Mv2}
+\label{sec:res-siw}
+
+\todo{xin giảng viên duyệt hoặc bỏ: dữ liệu SiW-Mv2 lấy từ bản phát hành lại trong UniAttack, giấy phép chưa được xác nhận; nếu không được duyệt thì xóa mục này và các dòng liên quan ở Bảng~\ref{tab:remove}}
+
+\textbf{Trên giao thức bỏ một loại tấn công, không biến thể nào tách khỏi nhiễu giữa các seed.} Học trên ảnh thật và 13 loại tấn công, thử trên loại thứ 14 bị bỏ ra (phát lại, giấy, ma-nơ-canh), 3 seed, 2.000 bước, chấm theo khung ảnh ở checkpoint bước cuối. FSL gốc đạt AUC trung bình 91,9; tắt DFM 92,3; thay khối quyết định bằng khối lọc phổ nhẹ 92,9 (Bảng~\ref{tab:siw}). Độ lệch chuẩn của hiệu số ghép cặp khoảng 3 điểm AUC, lớn hơn mọi khác biệt. Kết quả không tái hiện được lợi ích của DFM mà bài báo báo cáo, nhưng đây chỉ là thử nghiệm nhỏ trên một bộ dữ liệu.
+
+\begin{fulltab}
+\captionof{table}{SiW-Mv2, bỏ một loại tấn công, AUC theo khung (\%), trung bình $\pm$ độ lệch chuẩn mẫu của 3 seed. Thử nghiệm sơ bộ, không tái hiện bảng nào của bài báo.}
+\label{tab:siw}
+\footnotesize\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\linewidth}{@{}Xcccc@{}}
+\toprule
+\textbf{Biến thể} & \textbf{Phát lại} & \textbf{Giấy} & \textbf{Ma-nơ-canh} & \textbf{Trung bình} \\
+\midrule
+FSL gốc & 88,5 $\pm$ 2,5 & 94,2 $\pm$ 1,8 & 92,9 $\pm$ 3,2 & 91,88 \\
+\rowcolor{ourrow}Khối lọc phổ thay \code{ResBlock2} & 89,7 $\pm$ 2,6 & 94,4 $\pm$ 0,8 & 94,8 $\pm$ 0,1 & 92,95 \\
+\bottomrule
+\end{tabularx}
+\end{fulltab}
+
+\section{Sàng lọc biến thể}
+\label{sec:res-variants}
+
+\todobox[: sàng lọc biến thể]{Năm biến thể (chuẩn hóa sắc độ, trộn biên độ phổ, tích chập vi sai trung tâm, chuẩn hóa theo mẫu kèm SAM, phổ theo mảnh) chạy 1 seed trên SynthASpoof theo cùng giao thức. Điền tên biến thể tốt nhất (\varBestName) và AUC (\varBestAuc); ghi rõ đây là vòng sàng lọc một seed, chỉ biến thể vượt quy tắc thăng hạng đã đăng ký mới được chạy thêm seed.}
+
+\section{Hiệu chỉnh sau đăng ký và phương án một lớp}
+\label{sec:res-posthoc}
+
+\todobox[: hiệu chỉnh sau đăng ký]{Dùng lại 12 checkpoint NUAA (6 seed, FSL và ResNet-18), không huấn luyện lại. Lúc đăng ký lấy $k\in\{5,10\}$ ảnh thật từ camera mới để (a) chỉnh lại ngưỡng và (b) ước lượng lại thống kê chuẩn hóa của mô hình; cộng thêm phương án một lớp. Điền BPCER và APCER xấu nhất trước và sau hiệu chỉnh (\posthocBefore, \posthocAfter) trên tập khác bộ, với các mẫu dùng để đăng ký được loại khỏi tập chấm.}
+
+\section{So sánh với bài báo}
+\label{sec:compare}
+
+\begin{fulltab}
+\captionof{table}{Đặt kết quả của nhóm cạnh bài báo. Sai khác tương đối $=(\text{nhóm}-\text{so sánh})/\text{so sánh}$. Các cặp ở hai hàng cuối khác dữ liệu và giao thức nên chỉ để thấy độ lớn khoảng cách.}
+\label{tab:compare}
+\footnotesize\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.0cm}cX@{}}
+\toprule
+\textbf{Phép so sánh} & \textbf{Bài báo} & \textbf{Nhóm} & \textbf{Sai khác} & \textbf{Giải thích} \\
+\midrule
+FSL so với mạng cơ sở, HTER & 7,40 so với 14,95 ($-$50,5\%) & NUAA, quy tắc mã: 7,65 so với 7,57 (+1,1\%); bước cuối: 17,89 so với 17,17 (+4,2\%) & & Bài báo học trên 3 miền nguồn và thử trên miền thứ 4; NUAA một miền, một loại tấn công, không có đường tắt khác miền để DFM xóa \\
+FSL so với mạng cơ sở, AUC & 97,86 so với 93,36 (+4,8\%) & NUAA, quy tắc mã: 96,53 so với 97,47 ($-$1,0\%) & & Như trên \\
+FSL so với mạng cơ sở, tổng quát hóa & Có lợi trên cả 3 giao thức & Khác bộ: AUC 0,475 so với 0,521 ($-$8,8\%) & & Học trên một bộ hẹp; mạng cơ sở của nhóm là ResNet-18 đầy đủ, cùng bộ tối ưu \\
+FSL, HTER trong điều kiện tốt nhất & 7,40 (OCIM) & 7,65 (NUAA, quy tắc mã) & +3,4\% & Khác dữ liệu; cả hai đều chọn ngưỡng trên tập thử \\
+FSL, AUC khác bộ và khác loại tấn công & 94,08 (C, I, M) & 47,5 (Unidata, Axon) & $-$49,5\% & Một nguồn huấn luyện chỉ có ảnh in; tập thử có ma-nơ-canh 3D chưa từng gặp \\
+FSL so với mạng cơ sở, SynthASpoof & 7,40 so với 14,95 & \synFslTestHter{} so với \synErmTestHter & \pending & \todo{giải thích sau khi có kết quả} \\
+\bottomrule
+\end{tabularx}
+\end{fulltab}
+
+\textbf{Khoảng cách với bài báo được giải thích chủ yếu bằng khác biệt dữ liệu, không phải lỗi tái lập.} Ba bằng chứng cho nhận định này. Thứ nhất, bản tự cài đặt khớp logit với mã gốc và mã gốc chạy đúng sau 4 bản vá (Chương~\ref{ch:code}), nên mô hình được tái lập đúng. Thứ hai, trên NUAA cả hai mô hình đạt AUC trên 96\% theo quy tắc của mã, cùng mức với bài báo, nghĩa là quy trình học hoạt động. Thứ ba, khoảng cách chỉ xuất hiện khi đổi miền, đúng chỗ dữ liệu của nhóm khác bài báo nhiều nhất: một nguồn so với ba nguồn. Các nguyên nhân phụ được nêu đủ: số bước ít hơn (3.000 so với 8.000), $K=3$ theo mã thay vì 4 theo phụ lục, chấm theo ảnh thay vì theo video, và ngưỡng chọn trên tập riêng thay vì trên tập thử. Biến động do seed lớn (HTER bước cuối của cùng một mô hình dao động từ khoảng 9\% đến 38\%) nên một lần chạy đơn lẻ có thể lệch bài báo theo cả hai chiều.
