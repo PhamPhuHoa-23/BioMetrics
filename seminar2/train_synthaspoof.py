@@ -172,6 +172,7 @@ def build_model_and_losses(
     lambda_triplet: float = 0.1,
     disable_dfm: bool = False,
     disable_sim: bool = False,
+    pseudo_domain_triplet: bool = False,
 ) -> tuple[nn.Module, dict[str, Any]]:
     meta: dict[str, Any] = {
         "model_name": model_name,
@@ -179,9 +180,12 @@ def build_model_and_losses(
         "lambda_triplet": lambda_triplet,
         "disable_dfm": disable_dfm,
         "disable_sim": disable_sim,
+        "pseudo_domain_triplet": pseudo_domain_triplet,
     }
     if (disable_dfm or disable_sim) and model_name != "fsl_official":
         raise ValueError("--disable-dfm / --disable-sim apply to fsl_official only (official-code ablation)")
+    if pseudo_domain_triplet and model_name != "fsl_official":
+        raise ValueError("--pseudo-domain-triplet applies to fsl_official only (seminar2/methods/pseudo_domain.py)")
     if model_name == "erm":
         net = torchvision.models.resnet18(weights=None)
         if pretrained_path is not None and pretrained_path.exists():
@@ -220,6 +224,12 @@ def build_model_and_losses(
             )
         meta["kind"] = "fsl_official"
         meta["triplet_fn"] = OriginalTripletLoss()
+        if pseudo_domain_triplet:
+            from seminar2.methods.pseudo_domain import PseudoDomainTripletLoss  # lazy: default runs never import it
+
+            # proposal: replaces FSL's binary soft-margin triplet by the pseudo-domain asymmetric one
+            meta["fsl_triplet_fn"] = meta["triplet_fn"]  # kept for a no-grad reference value in the log
+            meta["triplet_fn"] = PseudoDomainTripletLoss()
         return net, meta
 
     if model_name in VARIANT_REGISTRY:
@@ -231,6 +241,32 @@ def build_model_and_losses(
     meta["use_sam"] = bool(getattr(net, "prefers_sam", False))
     meta["sam_rho"] = float(getattr(net, "sam_rho", 0.05))
     return net, meta
+
+
+def fsl_official_loss(
+    out: dict[str, Any],
+    batch_labels: torch.Tensor,
+    half: int,
+    *,
+    triplet_fn: nn.Module,
+    ce_loss_fn: nn.Module,
+    lambda_lf: float,
+    lambda_triplet: float,
+    triplet_targets: torch.Tensor | None = None,
+):
+    """Loss of `--model fsl_official` (mirrors engine/abstract_engine.py::train_fsl_model).
+
+    `triplet_targets` is None by default, so the triplet sees the binary labels exactly as before
+    the pseudo-domain flag existed; with `--pseudo-domain-triplet` it receives the domain ids.
+    """
+    device = batch_labels.device
+    ld_ = out.get("loss_dict", {})
+    tri_t = batch_labels if triplet_targets is None else triplet_targets
+    l_ce = ce_loss_fn(out["cls_out"], batch_labels)
+    l_lf = (ld_["freq"][:half].mean() + ld_["freq"][half:].mean()) if ld_.get("freq") is not None else torch.tensor(0.0, device=device)
+    l_tri = sum(triplet_fn(f, tri_t) for f in ld_["triplet"]) if ld_.get("triplet") is not None else torch.tensor(0.0, device=device)
+    l_aux = torch.tensor(0.0, device=device)
+    return l_ce + lambda_lf * l_lf + lambda_triplet * l_tri, l_ce, l_lf, l_tri, l_aux
 
 
 def forward_logits(model: nn.Module, x: torch.Tensor, kind: str) -> torch.Tensor:
@@ -646,8 +682,18 @@ def train_and_evaluate(args: argparse.Namespace) -> dict[str, Any]:
     batch_sampler = SpeciesBalancedBatchSampler(
         train_ds.records, batch_size=args.batch_size, num_steps=args.steps, seed=args.seed
     )
+    use_pd = bool(getattr(args, "pseudo_domain_triplet", False))
+    if use_pd and args.model != "fsl_official":
+        raise ValueError("--pseudo-domain-triplet applies to fsl_official only")
+    # same indices and same sampler; the wrapper only adds the record's pseudo-domain id to each item
+    if use_pd:
+        from seminar2.methods.pseudo_domain import DomainLabeledDataset, domain_counts  # lazy, as above
+
+        train_loader_ds = DomainLabeledDataset(train_ds)
+    else:
+        train_loader_ds = train_ds
     train_loader = DataLoader(
-        train_ds,
+        train_loader_ds,
         batch_sampler=batch_sampler,
         num_workers=args.workers,
         pin_memory=(device.type == "cuda"),
@@ -675,8 +721,20 @@ def train_and_evaluate(args: argparse.Namespace) -> dict[str, Any]:
         lambda_triplet=args.lambda_triplet,
         disable_dfm=args.disable_dfm,
         disable_sim=args.disable_sim,
+        pseudo_domain_triplet=use_pd,
     )
     kind = meta["kind"]
+    pd_stats: dict[str, Any] | None = None
+    if use_pd:
+        pd_map = train_loader_ds.domain_map
+        pd_stats = {
+            "domain_map": pd_map,
+            "n_domains": len(pd_map),
+            "steps_with_all_domains": 0,
+            "min_count_any_domain": None,
+            "loss_finite_steps": 0,
+            "first_counts": None,
+        }
     model = model.to(device)
 
     decay = [p for p in model.parameters() if p.requires_grad and p.ndim > 1]
@@ -700,7 +758,7 @@ def train_and_evaluate(args: argparse.Namespace) -> dict[str, Any]:
     final_ckpt_path = out_dir / f"{args.model}_final_s{args.seed}.pt"
 
     half = args.batch_size // 2
-    def _forward_and_loss(batch_imgs: torch.Tensor, batch_labels: torch.Tensor):
+    def _forward_and_loss(batch_imgs: torch.Tensor, batch_labels: torch.Tensor, batch_domains: torch.Tensor | None = None):
         if kind == "erm":
             logits_ = model(batch_imgs)
             l_ce = ce_loss_fn(logits_, batch_labels)
@@ -710,12 +768,20 @@ def train_and_evaluate(args: argparse.Namespace) -> dict[str, Any]:
             return l_ce, l_ce, l_lf, l_tri, l_aux
         if kind == "fsl_official":
             out_ = model(batch_imgs, sum_real=half, sum_fake=half)
-            ld_ = out_.get("loss_dict", {})
-            l_ce = ce_loss_fn(out_["cls_out"], batch_labels)
-            l_lf = (ld_["freq"][:half].mean() + ld_["freq"][half:].mean()) if ld_.get("freq") is not None else torch.tensor(0.0, device=device)
-            l_tri = sum(meta["triplet_fn"](f, batch_labels) for f in ld_["triplet"]) if ld_.get("triplet") is not None else torch.tensor(0.0, device=device)
-            l_aux = torch.tensor(0.0, device=device)
-            return l_ce + args.lambda_lf * l_lf + args.lambda_triplet * l_tri, l_ce, l_lf, l_tri, l_aux
+            if use_pd:
+                with torch.no_grad():  # reference value of FSL's own triplet on the same features (log only)
+                    ld_ref = out_.get("loss_dict", {})
+                    pd_ref["fsl_tri"] = float(sum(meta["fsl_triplet_fn"](f.detach(), batch_labels) for f in ld_ref["triplet"])) if ld_ref.get("triplet") is not None else float("nan")
+            return fsl_official_loss(
+                out_,
+                batch_labels,
+                half,
+                triplet_fn=meta["triplet_fn"],
+                ce_loss_fn=ce_loss_fn,
+                lambda_lf=args.lambda_lf,
+                lambda_triplet=args.lambda_triplet,
+                triplet_targets=batch_domains,
+            )
         out_ = model(batch_imgs, targets=batch_labels)
         ld_ = out_["loss_dict"]
         l_ce = ce_loss_fn(out_["cls_out"], batch_labels)
@@ -727,16 +793,29 @@ def train_and_evaluate(args: argparse.Namespace) -> dict[str, Any]:
     use_sam = bool(meta.get("use_sam", False))
     sam_rho = float(meta.get("sam_rho", 0.05))
 
+    pd_ref: dict[str, float] = {}
     t_train_start = time.perf_counter()
     model.train()
-    for step, (imgs, labels) in enumerate(train_loader, 1):
+    for step, batch in enumerate(train_loader, 1):
+        imgs, labels = batch[0], batch[1]
         imgs = imgs.to(device, non_blocking=True)
         labels = labels.to(device, non_blocking=True)
+        domains = batch[2].to(device, non_blocking=True) if use_pd else None
         optimizer.zero_grad(set_to_none=True)
 
-        total_loss, loss_ce, loss_lf, loss_tri, _loss_aux = _forward_and_loss(imgs, labels)
+        total_loss, loss_ce, loss_lf, loss_tri, _loss_aux = _forward_and_loss(imgs, labels, domains)
         if not torch.isfinite(total_loss):
             raise RuntimeError(f"Non-finite loss at step {step}: {total_loss.item()}")
+        if use_pd:
+            pd_counts = domain_counts(batch[2], pd_stats["n_domains"])
+            if min(pd_counts) > 0:
+                pd_stats["steps_with_all_domains"] += 1
+            m_ = min(pd_counts)
+            pd_stats["min_count_any_domain"] = m_ if pd_stats["min_count_any_domain"] is None else min(m_, pd_stats["min_count_any_domain"])
+            if pd_stats["first_counts"] is None:
+                pd_stats["first_counts"] = pd_counts
+            if torch.isfinite(loss_tri):
+                pd_stats["loss_finite_steps"] += 1
         total_loss.backward()
 
         if use_sam:
@@ -767,7 +846,8 @@ def train_and_evaluate(args: argparse.Namespace) -> dict[str, Any]:
             print(
                 f"[{args.model} s{args.seed}] step {step}/{args.steps} ({step_s:.3f}s/step) "
                 f"total={total_loss.item():.4f} ce={loss_ce.item():.4f} "
-                f"lf={loss_lf.item():.4f} tri={loss_tri.item():.4f}",
+                f"lf={loss_lf.item():.4f} tri={loss_tri.item():.4f}"
+                + (f" pd_counts={pd_counts} fsl_tri_ref={pd_ref.get('fsl_tri', float('nan')):.4f}" if use_pd else ""),
                 flush=True,
             )
 
@@ -897,6 +977,8 @@ def train_and_evaluate(args: argparse.Namespace) -> dict[str, Any]:
         "lambda_triplet": args.lambda_triplet,
         "disable_dfm": bool(args.disable_dfm),
         "disable_sim": bool(args.disable_sim),
+        "pseudo_domain_triplet": use_pd,
+        "pseudo_domain": pd_stats,
         "train_images": len(train_ds),
         "dev_images": len(dev_ds),
         "test_images": len(test_ds),
@@ -1056,6 +1138,12 @@ def build_argparser() -> argparse.ArgumentParser:
     ap.add_argument("--run-tag", default=None, help="Name stored as results.json 'model' (e.g. fsl_official_nolf for an ablation)")
     ap.add_argument("--disable-dfm", action="store_true", help="fsl_official ablation: DFM never masks (needs patches/ablation_switches.py)")
     ap.add_argument("--disable-sim", action="store_true", help="fsl_official ablation: SIM is identity on F' (needs patches/ablation_switches.py)")
+    ap.add_argument(
+        "--pseudo-domain-triplet",
+        action="store_true",
+        help="fsl_official only (proposal): triplet over pseudo-domains (bona fide = 1 class, each attack species = 1 class); "
+        "see seminar2/methods/pseudo_domain.py. Off by default: the loss is the released FSL one.",
+    )
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda"])
     return ap

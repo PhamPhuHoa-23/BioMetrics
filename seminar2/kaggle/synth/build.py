@@ -33,6 +33,11 @@ BUNDLE_PATHS = [
     "seminar2/models/fsl_variants.py",
     "seminar2/patches/ablation_switches.py",
 ]
+# bundled only if present at the revision (added 2026-12-17 for the pseudo-domain proposal; older revs lack them)
+OPTIONAL_BUNDLE_PATHS = [
+    "seminar2/methods/__init__.py",
+    "seminar2/methods/pseudo_domain.py",
+]
 SYNTH_SRC = "chinguyeen/bio-data-synthaspoof-fetch"
 CROSS = ["tapakah68/anti-spoofing", "trainingdatapro/anti-spoofing-live", "tapakah68/monitors-replay-attacks-dataset",
          "axondata/liveness-detection-real-and-display-attacks-5k", "axondata/3d-mannequin-dataset-for-liveness-detection"]
@@ -57,6 +62,8 @@ def build(mode: str, owner: str, slug: str, *, runs: list[tuple[str, int]], rev:
     assert len(slug) <= 50, f"slug too long: {slug}"
     sha = git("rev-parse", rev).strip()
     bundle = {p: git("show", f"{sha}:{p}") for p in BUNDLE_PATHS}
+    present = set(git("ls-tree", "-r", "--name-only", sha, "seminar2/methods").splitlines())
+    bundle.update({p: git("show", f"{sha}:{p}") for p in OPTIONAL_BUNDLE_PATHS if p in present})
     body = (Path(__file__).parent / "kernel_main.py").read_text(encoding="utf-8")
     head = (f"MODE = {mode!r}\nRUNS = {[list(r) for r in runs]!r}\nPAR = {par!r}\nWORKERS = {workers!r}\n"
             f"STEPS = {steps!r}\nDEADLINE_H = {deadline_h!r}\nNUAA_ID = {nuaa_id!r}\nREV = {sha!r}\n")
