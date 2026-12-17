@@ -1,4 +1,4 @@
-"""Tests for the pseudo-domain asymmetric triplet proposal (seminar2/methods/pseudo_domain.py).
+"""Tests for the pseudo-domain asymmetric triplet proposal (seminar2/lanes/kiet/bonus/pseudo_domain/pseudo_domain.py).
 
   * domain map, wrapper dataset and batch composition (every batch of 40 holds all 5 pseudo-domains)
   * loss properties: finite, ~0 when well separated, prefers attack media kept APART, whereas the
@@ -21,12 +21,14 @@ torch = pytest.importorskip("torch")
 import torch.nn as nn  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-REPO_ROOT = HERE.parents[1]
+REPO_ROOT = HERE.parents[4]
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
 UD = REPO_ROOT / "docs" / "UniDefense"
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from seminar2.methods.pseudo_domain import (  # noqa: E402
+from pseudo_domain import (  # noqa: E402
     DomainLabeledDataset,
     PseudoDomainTripletLoss,
     build_domain_map,
@@ -74,7 +76,7 @@ class _FakeBase:
 
 def test_wrapper_and_sampler_give_every_pseudo_domain_in_every_batch():
     pytest.importorskip("albumentations")
-    from seminar2.train_synthaspoof import SpeciesBalancedBatchSampler
+    from train_pd import SpeciesBalancedBatchSampler
 
     # unbalanced pool like SynthASpoof (print is the minority species)
     recs = [_FakeRec(s) for s in ["bonafide"] * 50 + ["replay_webcam"] * 30 + ["replay_samsung"] * 30
@@ -170,7 +172,7 @@ def official_fsl():
     pytest.importorskip("timm")
     if not (UD / "model" / "fsl.py").exists():
         pytest.skip("docs/UniDefense submodule not checked out")
-    from seminar2.train_synthaspoof import build_model_and_losses
+    from train_pd import build_model_and_losses
 
     torch.manual_seed(0)
     net, meta = build_model_and_losses("fsl_official", unidefense_repo=UD)
@@ -180,7 +182,7 @@ def official_fsl():
 def test_default_flag_off_loss_is_bit_identical(official_fsl):
     import numpy as np
 
-    from seminar2.train_synthaspoof import build_argparser, fsl_official_loss
+    from train_pd import build_argparser, fsl_official_loss
 
     net, meta = official_fsl
     assert meta["pseudo_domain_triplet"] is False
@@ -212,7 +214,7 @@ def test_default_flag_off_loss_is_bit_identical(official_fsl):
 
 def test_flag_rejected_for_other_models():
     pytest.importorskip("albumentations")
-    from seminar2.train_synthaspoof import build_model_and_losses
+    from train_pd import build_model_and_losses
 
     with pytest.raises(ValueError):
         build_model_and_losses("erm", pseudo_domain_triplet=True)
@@ -225,7 +227,7 @@ def test_end_to_end_fsl_official_pseudo_domain_cpu(tmp_path: Path):
         pytest.skip("docs/UniDefense submodule not checked out")
     from seminar2.data.synthaspoof import index_synthaspoof_zip
     from seminar2.data.test_synthaspoof import _make_fake_synthaspoof_zip
-    from seminar2.train_synthaspoof import build_argparser, train_and_evaluate
+    from train_pd import build_argparser, train_and_evaluate
 
     zp = _make_fake_synthaspoof_zip(tmp_path / "SynthASpoof.zip", n_ids=18)
     records, _ = index_synthaspoof_zip(zp)

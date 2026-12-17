@@ -7,7 +7,7 @@ Người soạn: Kiệt (cùng Claude Code), 17/12/2026. Đây là **đề xuấ
 **(a) FSL gần như không tổng quát hóa sang bộ khác khi chỉ học trên một nguồn.**
 `seminar2/results/crossdata_allseeds_20261113/RESULTS.md` (mô hình học trên NUAA, chấm trên Unidata/Axon, 75 mẫu thật, 62 mẫu giả, 6 seed): AUC gộp của FSL là 0,475 (khoảng tin cậy 95%: 0,37 đến 0,58), ResNet-18 là 0,521; FSL không hơn ResNet-18 ở seed nào (0/6). Lưu ý: đó là học trên NUAA. Với SynthASpoof, nhóm chưa có số chạy dài (E1 của Minh chưa chạy). Smoke K2 (200 bước, chỉ 40 mẫu khác bộ, không phải kết quả) cho AUC Unidata/Axon từ 0,315 đến 0,355 ở cả 4 cấu hình.
 
-**(b) Số trong miền đã bão hòa.** Smoke K2 (`seminar2/results/ablation_official_20261217/smoke/`): AUC test SynthASpoof từ 0,99997 đến 1,0 trên 1.000 ảnh sau 200 bước, ở cả 4 cấu hình. Vì vậy test trong miền không thể dùng làm thước đo chính cho bất kỳ cải tiến nào.
+**(b) Số trong miền đã bão hòa.** Smoke K2 (`seminar2/lanes/kiet/ablation/smoke/`): AUC test SynthASpoof từ 0,99997 đến 1,0 trên 1.000 ảnh sau 200 bước, ở cả 4 cấu hình. Vì vậy test trong miền không thể dùng làm thước đo chính cho bất kỳ cải tiến nào.
 
 **(c) Số hạng bộ ba của FSL tắt rất nhanh trên dữ liệu này.** Trong log smoke `fsl_official_nolf_s2022/train.log`, giá trị bộ ba là 0,2346 ở bước 1, 0,0007 ở bước 60, 0,0005 ở bước 100 (nhân thêm trọng số 0,1). Nghĩa là sau vài chục bước, số hạng này gần như không còn tạo gradient.
 
@@ -23,7 +23,7 @@ Nếu chỉ gom chặt mặt thật và để các loại tấn công tách nhau
 
 ## 3. Thay đổi chính xác
 
-Bật bằng cờ `--pseudo-domain-triplet` (chỉ cho `--model fsl_official`, mặc định tắt). Mã: `seminar2/methods/pseudo_domain.py`, nối vào `seminar2/train_synthaspoof.py`.
+Bật bằng cờ `--pseudo-domain-triplet` (chỉ cho `--model fsl_official`, mặc định tắt). Mã: `seminar2/lanes/kiet/bonus/pseudo_domain/pseudo_domain.py`, nối vào `seminar2/train_synthaspoof.py`.
 
 | | FSL gốc (`OriginalTripletLoss`) | Đề xuất (`PseudoDomainTripletLoss`) |
 |---|---|---|
@@ -43,7 +43,7 @@ Giữ nguyên tuyệt đối: chia 70/15/15 theo người (`split_seed 2022`), f
 
 ## 4. Chạy thử 200 bước (smoke)
 
-Kernel `boymagic/bm-fin-pdtri-smoke`, 2 GPU Tesla T4, mã ở commit `67f26af`. Hai lượt chạy song song, cùng seed 2022, cùng cài đặt smoke như K2: lượt có cờ (`fsl_official_pdtri`) và lượt đối chứng FSL gốc (`fsl_official_ctrl`). Log và JSON ở `seminar2/results/pseudo_domain_smoke_20261217/`.
+Kernel `boymagic/bm-fin-pdtri-smoke`, 2 GPU Tesla T4, mã ở commit `67f26af`. Hai lượt chạy song song, cùng seed 2022, cùng cài đặt smoke như K2: lượt có cờ (`fsl_official_pdtri`) và lượt đối chứng FSL gốc (`fsl_official_ctrl`). Log và JSON ở `seminar2/lanes/kiet/bonus/pseudo_domain/smoke/`.
 
 - Cả hai lượt chạy xong (rc 0), mỗi lượt 10,0 phút, đã ghi `results.json` và `predictions.json.gz`.
 - Mọi batch có đủ 5 miền giả: 200/200 bước, log in `pd_counts=[20, 5, 5, 5, 5]`.
@@ -85,3 +85,9 @@ Kernel `boymagic/bm-fin-pdtri-smoke`, 2 GPU Tesla T4, mã ở commit `67f26af`. 
       # thêm --dry để chỉ dựng thư mục kernel trong D:/tmp/bm-fin-stage mà không đẩy
 
   Kết quả kéo về bằng `seminar2/kaggle/synth/poll_and_pull.py` (lệnh launch ghi vào `campaign_20261217.tsv`). Trước khi chạy, kiểm lại với Minh rằng E1 `fsl_official` dùng cùng 4.000 bước, cùng file hộp và cùng revision cho phần mặc định; nếu không, ghi lại điều này trước lượt chạy đầu.
+
+
+## Ghi chú sau khi chuyển vào lane Kiệt (17/12/2026, theo TASKS.md bản 2)
+- Mã đã chuyển từ `seminar2/methods/` vào thư mục này; `seminar2/train_synthaspoof.py` (file dùng chung) đã trả về đúng bản trước commit `67f26af`. Cờ `--pseudo-domain-triplet` nay chỉ có trong bản sao riêng của lane: `train_pd.py` (giống hệt file dùng chung, chỉ thêm cờ này).
+- Smoke đã chạy ở commit `67f26af` với đường dẫn cũ; kết quả vẫn đúng cho mã hiện tại vì nội dung không đổi, chỉ đổi chỗ để file.
+- Theo TASKS.md bản 2, đối chứng là bản FSL đầy đủ của chính lane Kiệt (K3), không lấy lượt E1 của Minh. Đề xuất này là đầu vào cho bước H3 của Hòa; chỉ chạy dài khi Hòa gật đầu.

@@ -31,12 +31,16 @@ BUNDLE_PATHS = [
     "seminar2/models/__init__.py",
     "seminar2/models/fsl_core.py",
     "seminar2/models/fsl_variants.py",
-    "seminar2/patches/ablation_switches.py",
+
 ]
 # bundled only if present at the revision (added 2026-12-17 for the pseudo-domain proposal; older revs lack them)
 OPTIONAL_BUNDLE_PATHS = [
+    "seminar2/patches/ablation_switches.py",  # revisions before the lane move (TASKS.md v2)
+    "seminar2/lanes/kiet/patches/ablation_switches.py",
     "seminar2/methods/__init__.py",
     "seminar2/methods/pseudo_domain.py",
+    "seminar2/lanes/kiet/bonus/pseudo_domain/pseudo_domain.py",
+    "seminar2/lanes/kiet/bonus/pseudo_domain/train_pd.py",
 ]
 SYNTH_SRC = "chinguyeen/bio-data-synthaspoof-fetch"
 CROSS = ["tapakah68/anti-spoofing", "trainingdatapro/anti-spoofing-live", "tapakah68/monitors-replay-attacks-dataset",
@@ -58,15 +62,17 @@ def read_nuaa_id(path: str | None) -> str | None:
 
 def build(mode: str, owner: str, slug: str, *, runs: list[tuple[str, int]], rev: str = "HEAD",
           boxes_dataset: str | None = None, nuaa_id: str | None = None, par: int = 1, workers: int = 4,
-          steps: int = 4000, deadline_h: float = 11.0, stage_root: Path = Path("D:/tmp/bm-fin-stage")) -> Path:
+          steps: int = 4000, deadline_h: float = 11.0, stage_root: Path = Path("D:/tmp/bm-fin-stage"),
+          train_script: str = "seminar2/train_synthaspoof.py") -> Path:
     assert len(slug) <= 50, f"slug too long: {slug}"
     sha = git("rev-parse", rev).strip()
     bundle = {p: git("show", f"{sha}:{p}") for p in BUNDLE_PATHS}
-    present = set(git("ls-tree", "-r", "--name-only", sha, "seminar2/methods").splitlines())
+    present = set(git("ls-tree", "-r", "--name-only", sha, "seminar2").splitlines())
     bundle.update({p: git("show", f"{sha}:{p}") for p in OPTIONAL_BUNDLE_PATHS if p in present})
     body = (Path(__file__).parent / "kernel_main.py").read_text(encoding="utf-8")
     head = (f"MODE = {mode!r}\nRUNS = {[list(r) for r in runs]!r}\nPAR = {par!r}\nWORKERS = {workers!r}\n"
-            f"STEPS = {steps!r}\nDEADLINE_H = {deadline_h!r}\nNUAA_ID = {nuaa_id!r}\nREV = {sha!r}\n")
+            f"STEPS = {steps!r}\nDEADLINE_H = {deadline_h!r}\nNUAA_ID = {nuaa_id!r}\nREV = {sha!r}\n"
+            f"TRAIN_SCRIPT = {train_script!r}\n")
     out = stage_root / slug
     out.mkdir(parents=True, exist_ok=True)
     (out / "kernel.py").write_text(head + "BUNDLE = " + json.dumps(bundle) + "\n\n" + body, encoding="utf-8")
@@ -87,7 +93,7 @@ def build(mode: str, owner: str, slug: str, *, runs: list[tuple[str, int]], rev:
 TEST_SUITES = {
     "pytest": ["seminar2/eval/test_metrics.py", "seminar2/data/test_synthaspoof.py", "seminar2/models/test_fsl_core.py",
                "seminar2/test_train_synthaspoof.py", "seminar2/posthoc/test_posthoc.py"],
-    "pytest_ablation_switches": ["seminar2/patches/test_ablation_switches.py"],
+    "pytest_ablation_switches": ["seminar2/lanes/kiet/patches/test_ablation_switches.py"],
 }
 TEST_EXTRA = ["requirements.txt", "seminar2/results/crossdata_allseeds_20261113/crossdata_results.json",
               "seminar2/results/crossdata_allseeds_20261113/bootstrap_ci.json"]

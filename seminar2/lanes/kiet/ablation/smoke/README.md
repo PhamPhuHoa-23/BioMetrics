@@ -7,7 +7,7 @@ evaluation sets).
 - **Kernel:** `boymagic/bm-fin-k2-smoke` (`seminar2/kaggle/synth/ablation.py smoke`). It ran on
   2x Tesla T4 (from `nvidia-smi -L` in `progress.log`), one config per GPU, two configs at a
   time. Code is bundled from commit `199844567c130e2d4710f29eb2f628d2b311d665`.
-- **Patch:** `seminar2/patches/ablation_switches.py` applied all 4 edits to UniDefense `6213c4e`
+- **Patch:** `seminar2/patches/ablation_switches.py` (moved to `seminar2/lanes/kiet/patches/` on 17/12) applied all 4 edits to UniDefense `6213c4e`
   (`status.json` → `ablation_patch`).
 - **Boxes:** `boymagic/bm-fin-boxes`, 103,797 keys, 50 images without a face (0.048 %). The run
   used `--require-boxes --expected-box-keys 103797`. Faces missing per split: train 34, dev 7, test 9.

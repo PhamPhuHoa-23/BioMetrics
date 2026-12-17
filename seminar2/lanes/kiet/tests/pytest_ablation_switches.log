@@ -1,0 +1,50 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0 -- /usr/bin/python3
+rootdir: /kaggle/tmp/repo
+plugins: anyio-4.15.1, langsmith-0.14.12, platformdirs-4.13.5, typeguard-4.6.0
+collecting ... collected 6 items
+
+seminar2/patches/test_ablation_switches.py::test_patch_idempotent PASSED [ 16%]
+seminar2/patches/test_ablation_switches.py::test_defaults_match_unpatched PASSED [ 33%]
+seminar2/patches/test_ablation_switches.py::test_dfm_off_never_masks PASSED [ 50%]
+seminar2/patches/test_ablation_switches.py::test_sim_off_is_identity PASSED [ 66%]
+seminar2/patches/test_ablation_switches.py::test_env_fallback PASSED     [ 83%]
+seminar2/patches/test_ablation_switches.py::test_train_cli_guards PASSED [100%]
+
+=============================== warnings summary ===============================
+seminar2/patches/test_ablation_switches.py::test_patch_idempotent
+  /usr/local/lib/python3.13/dist-packages/timm/models/layers/__init__.py:49: DeprecationWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+    warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", DeprecationWarning)
+
+seminar2/patches/test_ablation_switches.py::test_patch_idempotent
+  /usr/local/lib/python3.13/dist-packages/timm/models/helpers.py:7: DeprecationWarning: Importing from timm.models.helpers is deprecated, please import via timm.models
+    warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.models", DeprecationWarning)
+
+seminar2/patches/test_ablation_switches.py::test_patch_idempotent
+  /usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+    prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+
+seminar2/patches/test_ablation_switches.py::test_patch_idempotent
+seminar2/patches/test_ablation_switches.py::test_patch_idempotent
+seminar2/patches/test_ablation_switches.py::test_patch_idempotent
+seminar2/patches/test_ablation_switches.py::test_patch_idempotent
+seminar2/patches/test_ablation_switches.py::test_patch_idempotent
+seminar2/patches/test_ablation_switches.py::test_patch_idempotent
+  /usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    parse = parser.parseString(pattern)
+
+seminar2/patches/test_ablation_switches.py::test_patch_idempotent
+seminar2/patches/test_ablation_switches.py::test_patch_idempotent
+seminar2/patches/test_ablation_switches.py::test_patch_idempotent
+seminar2/patches/test_ablation_switches.py::test_patch_idempotent
+seminar2/patches/test_ablation_switches.py::test_patch_idempotent
+seminar2/patches/test_ablation_switches.py::test_patch_idempotent
+  /usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+    parser.resetCache()
+
+seminar2/patches/test_ablation_switches.py::test_patch_idempotent
+  /usr/local/lib/python3.13/dist-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+    ParserElement.enablePackrat()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 6 passed, 16 warnings in 16.61s ========================

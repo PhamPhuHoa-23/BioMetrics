@@ -23,7 +23,9 @@ import numpy as np  # noqa: E402
 import torch.nn.functional as F  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-REPO_ROOT = HERE.parents[1]
+REPO_ROOT = HERE.parents[3]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 UD = REPO_ROOT / "docs" / "UniDefense"
 sys.path.insert(0, str(HERE))
 import ablation_switches  # noqa: E402

@@ -8,7 +8,7 @@ Ký hiệu nguồn: `PAPER` = `docs/Cao_..._WACV_2025_paper.pdf` (trang theo s�
 `UD` = `docs/UniDefense` commit `6213c4e`; `R/` = `seminar2/results/`.
 
 Kết luận chung: không số nào sai giá trị so với nguồn. 1 chỗ đã sửa câu chữ để số không gây hiểu nhầm (số 2 bước
-huấn luyện, mục 7). 4 số chưa có file nguồn trong kho (mục 8, cần người phụ trách bổ sung nguồn).
+huấn luyện, mục 7). 4 số chưa có file nguồn trong kho (mục 8); cập nhật 17/12: 2 số đã có nguồn (K1 log, đo chi phí), còn 2 (số người OCIM, 16 GB VRAM).
 
 ## 1. Số của bài báo
 
@@ -105,6 +105,6 @@ huấn luyện, mục 7). 4 số chưa có file nguồn trong kho (mục 8, cầ
 | Số | Dòng main.tex | Việc cần làm |
 |---|---|---|
 | Số người của OCIM (O 55, C 50, I 50, M 35) | 154 | Đúng với bài công bố của từng bộ dữ liệu theo hiểu biết chung, nhưng kho chưa có file nguồn và `refs.tex` chưa có bài gốc của OULU-NPU, CASIA-FASD, Replay-Attack, MSU-MFSD. Đề nghị Q2 thêm trích dẫn hoặc bỏ số |
-| 26 bài đạt, 1 bỏ qua | 137 | Chờ log của K1 |
+| 26 bài đạt, 1 bỏ qua | 137 | Xong: câu trong main.tex đã đổi thành 51/51, 0 bỏ qua, nhưng còn dẫn đường cũ `seminar2/results/tests_20261217/pytest.log` (commit d2a84e0); tệp nay ở `seminar2/lanes/kiet/tests/pytest.log`, Hòa sửa đường dẫn trong main.tex |
 | 7,87M, 4,81 GFLOPs | 281 | Xong: `analysis/results/model_cost_20261217.json` |
 | 16 GB VRAM | 181 | Thông số phần cứng của T4, không nằm trong `smoke_report.json`; giữ hoặc bỏ tùy nhóm |

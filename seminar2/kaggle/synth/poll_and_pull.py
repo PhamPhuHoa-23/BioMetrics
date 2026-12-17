@@ -59,7 +59,7 @@ def status(row: dict) -> str:
 def results_dir(row: dict) -> Path:
     """K2 ablation kernels go to ablation_official_20261217 (smoke under smoke/), the rest to RESULTS."""
     if row["wave"].startswith("K2"):
-        base = ROOT / "seminar2/results/ablation_official_20261217"
+        base = ROOT / "seminar2/lanes/kiet/ablation"
         return base / "smoke" if "smoke" in row["wave"] else base
     return RESULTS
 

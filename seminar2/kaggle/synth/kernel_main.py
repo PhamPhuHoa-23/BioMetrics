@@ -108,9 +108,11 @@ if wsize < 40_000_000:
 rc, out = sh(f"git clone -q https://github.com/VISION-SJTU/UniDefense {UNI} && cd {UNI} && git checkout -q 6213c4e && git log -1 --format=%H",
              timeout=600)
 STATUS["unidefense"] = out.strip()[-200:]
-# DFM / SIM ablation switches (defaults leave the forward pass unchanged; see seminar2/patches/test_ablation_switches.py)
-if os.path.exists(f"{REPO}/seminar2/patches/ablation_switches.py"):
-    STATUS["ablation_patch"] = sh(f"{sys.executable} {REPO}/seminar2/patches/ablation_switches.py {UNI}")[1].strip().splitlines()
+# DFM / SIM ablation switches (defaults leave the forward pass unchanged; see seminar2/lanes/kiet/patches/test_ablation_switches.py)
+ABL = next((p for p in (f"{REPO}/seminar2/lanes/kiet/patches/ablation_switches.py", f"{REPO}/seminar2/patches/ablation_switches.py")
+            if os.path.exists(p)), None)
+if ABL:
+    STATUS["ablation_patch"] = sh(f"{sys.executable} {ABL} {UNI}")[1].strip().splitlines()
 zips = sorted(glob.glob("/kaggle/input/**/SynthASpoof.zip", recursive=True))
 STATUS["zip"] = zips[:1]
 if not zips:
@@ -137,7 +139,7 @@ log(f"nuaa: {STATUS['nuaa']}")
 save()
 
 PY = sys.executable
-TRAIN = f"{REPO}/seminar2/train_synthaspoof.py"
+TRAIN = f"{REPO}/" + globals().get("TRAIN_SCRIPT", "seminar2/train_synthaspoof.py")
 STEP_RE = re.compile(r"step (\d+)/(\d+) \(([0-9.]+)s/step\)")
 
 

@@ -1,15 +1,16 @@
 """Official-code FSL ablation (task K2): build, smoke and (after the leader's go) launch.
 
-Configs (Table 4 of Cao & Ma, WACV 2025), all `--model fsl_official`, same split / steps / boxes as E1:
+Configs (Table 4 of Cao & Ma, WACV 2025), all `--model fsl_official`, same split / steps / boxes:
+  full   (no flag)            full FSL, Kiet's own control (TASKS.md v2, K3)
   nolf   --lambda-lf 0        no frequency reconstruction loss
   notri  --lambda-triplet 0   no triplet loss
-  nodfm  --disable-dfm        DFM never masks          (seminar2/patches/ablation_switches.py)
-  nosim  --disable-sim        SIM identity on F'       (seminar2/patches/ablation_switches.py)
-The full-FSL reference is Minh's E1 `fsl_official` runs (M2), shared, not duplicated.
+  nodfm  --disable-dfm        DFM never masks          (seminar2/lanes/kiet/patches/ablation_switches.py)
+  nosim  --disable-sim        SIM identity on F'       (seminar2/lanes/kiet/patches/ablation_switches.py)
+Since TASKS.md v2 the control `full` is run inside this lane (no dependency on Minh's E1).
 
   # 1. smoke: one 200-step run per config, one kernel on boymagic (boxes from its own kernel output)
   python seminar2/kaggle/synth/ablation.py smoke --nuaa-id-file <file outside the repo>
-  # 2. long runs (12 = 4 configs x 3 seeds), ONLY after the team leader confirms:
+  # 2. long runs (15 = 5 configs x 3 seeds, 9 kernels), ONLY after the team leader confirms:
   python seminar2/kaggle/synth/ablation.py boxes --boxes-file <synthaspoof_mtcnn_boxes.json.gz>
   python seminar2/kaggle/synth/ablation.py launch --nuaa-id-file <file outside the repo>
 Both push commands append to campaign_20261217.tsv, which poll_and_pull.py reads.
@@ -33,6 +34,7 @@ from build import build, read_nuaa_id  # noqa: E402
 CAMPAIGN = Path(__file__).with_name("campaign_20261217.tsv")
 BOXES_SLUG = "bm-fin-synth-boxes"
 CONFIGS = {
+    "full": "",
     "nolf": "--lambda-lf 0",
     "notri": "--lambda-triplet 0",
     "nodfm": "--disable-dfm",
@@ -42,13 +44,16 @@ SEEDS = (2022, 2023, 2024)
 SMOKE_EXTRA = "--max-dev-samples 400 --max-test-samples 1000 --val-every 100 --log-every 20 --crossdata-limit 40"
 
 # long runs: two runs per kernel (one per T4); (label, owner, slug, [(config, seed), (config, seed)])
+# at most 2 GPU kernels per account at once, so each account gets 2 kernels
 LONG_PLAN = [
-    ("hunhtrungkit", "hunhtrungkit", "bm-fin-k2-nolf-notri-2022", [("nolf", 2022), ("notri", 2022)]),
-    ("hunhtrungkit", "hunhtrungkit", "bm-fin-k2-nodfm-nosim-2022", [("nodfm", 2022), ("nosim", 2022)]),
-    ("tnkiet", "tnkiet", "bm-fin-k2-nolf-notri-2023", [("nolf", 2023), ("notri", 2023)]),
-    ("tnkiet", "tnkiet", "bm-fin-k2-nodfm-nosim-2023", [("nodfm", 2023), ("nosim", 2023)]),
-    ("trunkdabest", "trunkdabest", "bm-fin-k2-nolf-notri-2024", [("nolf", 2024), ("notri", 2024)]),
-    ("trunkdabest", "trunkdabest", "bm-fin-k2-nodfm-nosim-2024", [("nodfm", 2024), ("nosim", 2024)]),
+    ("hunhtrungkit", "hunhtrungkit", "bm-fin-k2-full-nolf-2022", [("full", 2022), ("nolf", 2022)]),
+    ("hunhtrungkit", "hunhtrungkit", "bm-fin-k2-notri-nodfm-2022", [("notri", 2022), ("nodfm", 2022)]),
+    ("tnkiet", "tnkiet", "bm-fin-k2-full-nolf-2023", [("full", 2023), ("nolf", 2023)]),
+    ("tnkiet", "tnkiet", "bm-fin-k2-notri-nodfm-2023", [("notri", 2023), ("nodfm", 2023)]),
+    ("trunkdabest", "trunkdabest", "bm-fin-k2-full-nolf-2024", [("full", 2024), ("nolf", 2024)]),
+    ("trunkdabest", "trunkdabest", "bm-fin-k2-notri-nodfm-2024", [("notri", 2024), ("nodfm", 2024)]),
+    ("chunaiu", "chunaiu", "bm-fin-k2-nosim-2022-2023", [("nosim", 2022), ("nosim", 2023)]),
+    ("acc3", "trngthtnhi", "bm-fin-k2-nosim-2024", [("nosim", 2024)]),
 ]
 
 

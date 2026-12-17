@@ -1,6 +1,6 @@
 # Smoke: pseudo-domain triplet (`--pseudo-domain-triplet`), 200 steps (2026-12-17)
 
-**Purpose:** check that the proposal in `seminar2/notes/improvement_pseudo_domain.md` runs end to end on
+**Purpose:** check that the proposal in `PROPOSAL.md` (then `seminar2/notes/improvement_pseudo_domain.md`) runs end to end on
 Kaggle and that its loss term is live. These numbers say nothing about whether the proposal helps
 (one seed, 200 steps, capped evaluation sets).
 

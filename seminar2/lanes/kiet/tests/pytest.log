@@ -1,0 +1,95 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0 -- /usr/bin/python3
+rootdir: /kaggle/tmp/repo
+plugins: anyio-4.15.1, langsmith-0.14.12, platformdirs-4.13.5, typeguard-4.6.0
+collecting ... collected 51 items
+
+seminar2/eval/test_metrics.py::test_roc_auc_exact_with_ties_and_polarity PASSED [  1%]
+seminar2/eval/test_metrics.py::test_dev_threshold_perfect_separation_has_no_nan PASSED [  3%]
+seminar2/eval/test_metrics.py::test_iso_worst_case_apcer_exposes_masked_species PASSED [  5%]
+seminar2/eval/test_metrics.py::test_tpr_at_fpr_strict_never_exceeds_budget PASSED [  7%]
+seminar2/eval/test_metrics.py::test_dev_threshold_criteria_bpcer_and_apcer PASSED [  9%]
+seminar2/eval/test_metrics.py::test_paired_bootstrap_ci_detects_consistent_gain PASSED [ 11%]
+seminar2/eval/test_metrics.py::test_measure_model_cost_runs_on_tiny_cnn PASSED [ 13%]
+seminar2/eval/test_metrics.py::test_regression_against_real_crossdata_allseeds_json PASSED [ 15%]
+seminar2/eval/test_metrics.py::test_roc_and_det_curve_plots_generate_valid_pngs PASSED [ 17%]
+seminar2/eval/test_metrics.py::test_bpcer_at_apcer_hand_computed PASSED  [ 19%]
+seminar2/eval/test_metrics.py::test_bpcer_at_apcer_matches_one_minus_tar_at_far_without_ties PASSED [ 21%]
+seminar2/eval/test_metrics.py::test_bpcer_at_apcer_perfect_separation_is_zero PASSED [ 23%]
+seminar2/data/test_synthaspoof.py::test_index_strips_junk_and_verifies_zip_stored PASSED [ 25%]
+seminar2/data/test_synthaspoof.py::test_split_by_identity_has_zero_leakage_and_stratifies_print PASSED [ 27%]
+seminar2/data/test_synthaspoof.py::test_split_train_dev_test_by_identity_70_15_15 PASSED [ 29%]
+seminar2/data/test_synthaspoof.py::test_species_balanced_weights_equalize_live_and_spoof_species PASSED [ 31%]
+seminar2/data/test_synthaspoof.py::test_dataset_and_inspect_archive_with_pytorch_dataloader PASSED [ 33%]
+seminar2/data/test_synthaspoof.py::test_mtcnn_square_crop_1_3x_and_box_cache_filtering PASSED [ 35%]
+seminar2/data/test_synthaspoof.py::test_batched_precompute_boxes_and_fta_summary PASSED [ 37%]
+seminar2/models/test_fsl_core.py::test_dfm_disc_coverage_official_vs_full_12 PASSED [ 39%]
+seminar2/models/test_fsl_core.py::test_inference_decoder_pruning_zero_logit_diff_and_lower_flops PASSED [ 41%]
+seminar2/models/test_fsl_core.py::test_improved_sim_is_batch_size_invariant PASSED [ 43%]
+seminar2/models/test_fsl_core.py::test_training_step_and_efficiency_for_core_and_improved PASSED [ 45%]
+seminar2/models/test_fsl_core.py::test_exact_logit_parity_with_official_unidefense_fsl PASSED [ 47%]
+seminar2/models/test_fsl_core.py::test_method_hunt_variants_batch_invariant_and_trainable[fsl_chroma] PASSED [ 49%]
+seminar2/models/test_fsl_core.py::test_method_hunt_variants_batch_invariant_and_trainable[fsl_ampmix] PASSED [ 50%]
+seminar2/models/test_fsl_core.py::test_method_hunt_variants_batch_invariant_and_trainable[fsl_cdc] PASSED [ 52%]
+seminar2/models/test_fsl_core.py::test_method_hunt_variants_batch_invariant_and_trainable[fsl_ibn_sam] PASSED [ 54%]
+seminar2/models/test_fsl_core.py::test_method_hunt_variants_batch_invariant_and_trainable[fsl_patchspec] PASSED [ 56%]
+seminar2/models/test_fsl_core.py::test_training_step_parity_with_official_unidefense[dfm_off] PASSED [ 58%]
+seminar2/models/test_fsl_core.py::test_training_step_parity_with_official_unidefense[dfm_fixed_mask] PASSED [ 60%]
+seminar2/test_train_synthaspoof.py::test_train_synthaspoof_70_15_15_with_mandatory_boxes[erm] PASSED [ 62%]
+seminar2/test_train_synthaspoof.py::test_train_synthaspoof_70_15_15_with_mandatory_boxes[fsl_core] PASSED [ 64%]
+seminar2/test_train_synthaspoof.py::test_train_synthaspoof_70_15_15_with_mandatory_boxes[fsl_ablation_base] PASSED [ 66%]
+seminar2/test_train_synthaspoof.py::test_train_synthaspoof_70_15_15_with_mandatory_boxes[fsl_improved] PASSED [ 68%]
+seminar2/test_train_synthaspoof.py::test_require_boxes_and_key_count_guard_fail_loudly PASSED [ 70%]
+seminar2/test_train_synthaspoof.py::test_aggregate_runs_two_level_cluster_bootstrap PASSED [ 72%]
+seminar2/posthoc/test_posthoc.py::test_subject_key PASSED                [ 74%]
+seminar2/posthoc/test_posthoc.py::test_draws_never_score_enrolled_items[5] PASSED [ 76%]
+seminar2/posthoc/test_posthoc.py::test_draws_never_score_enrolled_items[10] PASSED [ 78%]
+seminar2/posthoc/test_posthoc.py::test_enrollment_threshold_bpcer[5] PASSED [ 80%]
+seminar2/posthoc/test_posthoc.py::test_enrollment_threshold_bpcer[10] PASSED [ 82%]
+seminar2/posthoc/test_posthoc.py::test_enrollment_threshold_bpcer[40] PASSED [ 84%]
+seminar2/posthoc/test_posthoc.py::test_enrollment_threshold_bpcer[100] PASSED [ 86%]
+seminar2/posthoc/test_posthoc.py::test_auc_matches_metrics_module_and_weights PASSED [ 88%]
+seminar2/posthoc/test_posthoc.py::test_op_metrics_hand_example PASSED    [ 90%]
+seminar2/posthoc/test_posthoc.py::test_fusion_uses_reference_statistics_only PASSED [ 92%]
+seminar2/posthoc/test_posthoc.py::test_gaussian_mahalanobis_shapes PASSED [ 94%]
+seminar2/posthoc/test_posthoc.py::test_analysis_runs_and_rejects_leakage PASSED [ 96%]
+seminar2/posthoc/test_posthoc.py::test_adabn_statistics_restore_and_shapes PASSED [ 98%]
+seminar2/posthoc/test_posthoc.py::test_chunks_and_hook_shapes PASSED     [100%]
+
+=============================== warnings summary ===============================
+../../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:64
+  /usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+    prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+
+../../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:85
+../../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:85
+../../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:85
+../../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:85
+../../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:85
+../../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:85
+  /usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    parse = parser.parseString(pattern)
+
+../../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:89
+../../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:89
+../../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:89
+../../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:89
+../../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:89
+../../../usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:89
+  /usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+    parser.resetCache()
+
+../../../usr/local/lib/python3.13/dist-packages/matplotlib/_mathtext.py:45
+  /usr/local/lib/python3.13/dist-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+    ParserElement.enablePackrat()
+
+seminar2/models/test_fsl_core.py::test_exact_logit_parity_with_official_unidefense_fsl
+  /usr/local/lib/python3.13/dist-packages/timm/models/layers/__init__.py:49: DeprecationWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+    warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", DeprecationWarning)
+
+seminar2/models/test_fsl_core.py::test_exact_logit_parity_with_official_unidefense_fsl
+  /usr/local/lib/python3.13/dist-packages/timm/models/helpers.py:7: DeprecationWarning: Importing from timm.models.helpers is deprecated, please import via timm.models
+    warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.models", DeprecationWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================= 51 passed, 16 warnings in 117.75s (0:01:57) ==================

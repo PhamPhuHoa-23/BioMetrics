@@ -1,10 +1,10 @@
-"""Pseudo-domain asymmetric triplet proposal (`--pseudo-domain-triplet`, seminar2/methods/pseudo_domain.py).
+"""Pseudo-domain asymmetric triplet proposal (`--pseudo-domain-triplet`, seminar2/lanes/kiet/bonus/pseudo_domain/pseudo_domain.py, run through the lane-local train_pd.py).
 
   # smoke (200 steps, 2x T4): the proposal and an fsl_official control, same seed / split / boxes
   python seminar2/kaggle/synth/pdtri.py smoke --nuaa-id-file seminar2/data/.nuaa_drive_id
   # long runs (3 seeds, 4,000 steps), ONLY after the team leader confirms the proposal:
   python seminar2/kaggle/synth/pdtri.py launch --nuaa-id-file seminar2/data/.nuaa_drive_id [--dry]
-The reference is Minh's E1 `fsl_official` runs (task M2, seeds 2022-2024), not duplicated here.
+Reference: under TASKS.md v2 Kiet's lane has its own full fsl_official control (K3), seeds 2022-2024.
 Both push commands append to campaign_20261217.tsv, which poll_and_pull.py reads.
 """
 from __future__ import annotations
@@ -18,6 +18,7 @@ from ablation import SMOKE_EXTRA, push  # noqa: E402
 from build import build, read_nuaa_id  # noqa: E402
 
 TAG = "fsl_official_pdtri"
+TRAIN_SCRIPT = "seminar2/lanes/kiet/bonus/pseudo_domain/train_pd.py"
 FLAG = "--pseudo-domain-triplet"
 SEEDS = (2022, 2023, 2024)
 LABEL, OWNER = "acc2", "boymagic"  # owns the MTCNN boxes kernel output boymagic/bm-fin-boxes
@@ -48,7 +49,7 @@ def main() -> None:
         plan = [(slug, [spec(s) for s in seeds], 4000, 11.0, "PD") for slug, seeds in LONG_PLAN]
     for slug, runs, steps, dl, wave in plan:
         kw = dict(rev=a.rev, boxes_dataset=BOXES, nuaa_id=nid, par=2, workers=4, steps=steps, deadline_h=dl,
-                  stage_root=a.stage)
+                  stage_root=a.stage, train_script=TRAIN_SCRIPT)
         if a.dry:
             print("built", build("train", OWNER, slug, runs=runs, **kw))
         else:

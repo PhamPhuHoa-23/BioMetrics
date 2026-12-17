@@ -1,7 +1,7 @@
 """Ablation switches for the official UniDefense FSL (commit 6213c4e): DFM off and SIM off.
 
 Run after apply_compat.py on a copy of the official repo (it edits model/fsl.py in place):
-  python seminar2/patches/ablation_switches.py /path/to/UniDefense
+  python seminar2/lanes/kiet/patches/ablation_switches.py /path/to/UniDefense
 
 Adds two switches to FSL, read in FSL.__init__ from a keyword argument (so a YAML model
 config can set them) or, if the keyword is absent, from an environment variable:

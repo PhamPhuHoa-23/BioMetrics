@@ -67,6 +67,14 @@ failure is logged here. No run is dropped or repeated because of its result.
 
 ## 6. Outputs
 
-`seminar2/results/ablation_official_20261217/<kernel slug>/fsl_official_<cfg>_s<seed>/`
+`seminar2/lanes/kiet/ablation/<kernel slug>/fsl_official_<cfg>_s<seed>/` (was `seminar2/results/ablation_official_20261217/` before the lane move)
 (`results.json`, `predictions.json.gz`, `train.log`); smoke logs in `smoke/`. Checkpoints stay
 in the Kaggle kernel output.
+
+
+## Amendment 2026-12-17 (before any long run; follows TASKS.md v2, commit 5f281fa)
+- **Reference:** the full-FSL control is now Kiet's own `fsl_official` run (config `full`), seeds 2022-2024, same split, steps, boxes and code revision as the ablations. It is no longer shared with Minh's E1 runs. Paired differences are taken against this control.
+- **Configurations:** 6 = full (control), nolf (`--lambda-lf 0`), notri (`--lambda-triplet 0`), nodfm, nosim, and one configuration chosen by Hoa in H3 if needed. If Hoa chooses none, 5 configurations x 3 seeds = 15 runs.
+- **Primary endpoint:** in the K2 smoke, in-domain SynthASpoof test AUC was already 1.0 after 200 steps in every configuration, so in-domain AUC cannot separate configurations. Primary endpoint becomes cross-data pooled AUC on Unidata/Axon; co-primary worst-case APCER at the dev-EER threshold; in-domain test AUC/HTER stay as secondary. Decision rule unchanged: 95% paired two-level bootstrap CI (seed + image); a CI containing 0 means no detectable difference.
+- **Paths:** patch at `seminar2/lanes/kiet/patches/ablation_switches.py`; outputs under `seminar2/lanes/kiet/ablation/<kernel slug>/`.
+- **Launch:** only after Hoa approves the smoke timings (see `seminar2/lanes/kiet/MSG_HOA.md`).
