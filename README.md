@@ -117,7 +117,7 @@ Lệnh trên tính đủ 5 nhóm chỉ số (AUC gộp và theo từng loại t�
 
 Đo độc lập tham số, GFLOPs và độ trễ suy luận của mô hình FSL (kèm đối chiếu khi bỏ `dec_block2..3` lúc suy luận):
 ```bash
-python analysis/fsl_cost.py --repo docs/UniDefense
+python analysis/fsl_cost.py docs/UniDefense
 ```
 
 Đo cùng một cách tham số, GFLOPs và độ trễ CPU (lô 1 ảnh) của mọi mô hình trong kế hoạch, và chi phí so khớp 1:N của bộ xác thực khuôn mặt:
