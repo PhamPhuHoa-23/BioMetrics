@@ -1,4 +1,45 @@
-% Đánh giá và nhận định
+% Chương 2: Đánh giá và nhận định (mục 2.2 của đề, tiêu chí R2).
 \chapter{Đánh giá và nhận định}
-\label{ch:ch2-assessment}
-\todo{nội dung chương}
+\label{ch:assess}
+
+Chương này nêu điểm mạnh kèm bằng chứng, các hạn chế được viết thành giả thuyết có thể kiểm bằng thí nghiệm, và hướng cải tiến gắn với từng hạn chế. Bằng chứng lấy từ bài báo \cite{cao2025} hoặc từ kết quả tái lập của nhóm ở Chương~\ref{ch:results}.
+
+\section{Điểm mạnh kỹ thuật}
+\label{sec:strengths}
+
+\textbf{Lập luận của bài báo có phép đo đi kèm.} Bài báo không chỉ nói ``mô hình học đường tắt'' mà đo được nó bằng Thuật toán 1: phương pháp đề xuất cần \paperRatioOurs{} số tần số để giữ 90\% AUC trên miền nguồn, các phương pháp trước chỉ cần \paperRatioPrior{}, và khi chỉ giữ các tần số trội đó, AUC trên miền đích của phương pháp đề xuất cao hơn ở cả bốn giao thức (Hình 3, tr. 1008). Phân tích tương quan trong lớp cho kết luận cùng chiều: so với SSDG, đặc trưng của phương pháp đề xuất tách lớp kém hơn trên miền nguồn nhưng tốt hơn trên miền đích (Hình 6, tr. 1012). Một phép đo như vậy dùng lại được để kiểm tra các mô hình khác, kể cả mô hình của nhóm.
+
+\textbf{Chỉ cần nhãn thật và giả, không cần nhãn miền.} SSDG \cite{jia2020ssdg} và SA-FAS \cite{sun2023safas} cần biết mỗi ảnh thuộc miền nào. FSL thì không (tr. 1010). Nhóm đã tận dụng điều này: cùng một mã huấn luyện chạy được trên NUAA và trên SynthASpoof mà không phải định nghĩa miền (Chương~\ref{ch:setup}). Ngoài đời, dữ liệu gom từ nhiều nguồn hiếm khi có nhãn miền sạch, nên đây là lợi thế thực tế.
+
+\textbf{Kiến trúc nhỏ, tái lập được và còn rút gọn được khi suy luận.} Toàn bộ mô hình có \costParams{} triệu tham số và \costGflops{} GFLOPs mỗi ảnh (Bảng~\ref{tab:cost}). Nhóm tự cài đặt lại phần cốt lõi và khớp logit với mã gốc ở chế độ suy luận với sai khác dưới $10^{-5}$ (Chương~\ref{ch:code}). Nhóm cũng đo được rằng bỏ hai khối giải mã cuối khi suy luận làm chi phí giảm từ \costGflops{} xuống \costPrunedGflops{} GFLOPs mà logit không đổi, vì hai khối đó chỉ phục vụ mất mát tái tạo. Điều này cho thấy phương pháp đủ gọn để đặt trên điện thoại trước bộ xác thực khuôn mặt.
+
+\textbf{Mỗi thành phần có đóng góp riêng trên OCIM.} Thêm lần lượt tái tạo tần số, DFM và SIM làm HTER trung bình giảm từ \paperAblBaseHter\% xuống \paperHterAvg\% (Bảng 4, tr. 1012), và các thiết kế thay thế (tái tạo ảnh màu, mặt nạ cố định, mặt nạ ngẫu nhiên) đều kém bản đầy đủ (Bảng 5, tr. 1012). Kết quả tái lập trên NUAA của nhóm chưa xác nhận được điểm này (mục~\ref{sec:limits}).
+
+\section{Hạn chế, giả định ngầm và vấn đề chưa giải quyết}
+\label{sec:limits}
+
+Mỗi hạn chế dưới đây được viết thành một giả thuyết, kèm thí nghiệm kiểm chứng và trạng thái hiện tại.
+
+\begin{enumerate}\setlength\itemsep{3pt}
+	\item \textbf{H1. DFM và SIM không bù được dữ liệu huấn luyện hẹp.} Giả định ngầm của bài báo là có nhiều miền nguồn đa dạng (ba bộ dữ liệu của OCIM). \emph{Giả thuyết}: khi chỉ học trên một bộ dữ liệu với một loại tấn công, FSL không tổng quát hóa sang camera và vật giả mới tốt hơn một ResNet-18 thường. \emph{Thí nghiệm}: học trên NUAA (chỉ ảnh in), kiểm tra không tinh chỉnh trên mẫu Unidata và Axon, 6 seed ghép cặp, khoảng tin cậy bootstrap. \emph{Trạng thái}: đã chạy; AUC gộp FSL \cdFslAll{} so với ResNet-18 \cdErmAll{}, hiệu số \cdDiffAll, FSL không hơn ở seed nào (Mục~\ref{sec:res-crossdata}). Bước tiếp theo là lặp lại với dữ liệu huấn luyện rộng hơn (SynthASpoof, Mục~\ref{sec:res-synth}).
+	\item \textbf{H2. Con số gộp che một loại vật giả lọt hoàn toàn.} Bài báo báo HTER và AUC gộp trên OCIM; chương 20 \cite{nixon2008} và ISO/IEC 30107-3 \cite{iso30107} yêu cầu xét từng loại vật giả. \emph{Giả thuyết}: có loại vật giả mà APCER gần 100\% trong khi AUC gộp vẫn trông chấp nhận được. \emph{Thí nghiệm}: tính APCER riêng cho ảnh in A4, ảnh in cắt rời, phát lại và ma-nơ-canh 3D tại ngưỡng cố định. \emph{Trạng thái}: đã chạy; ma-nơ-canh 3D có AUC 0,095 và lọt 100\% ở ngưỡng 0,5, trong khi ảnh in A4 vẫn đạt AUC 0,879 (Mục~\ref{sec:res-crossdata}).
+	\item \textbf{H3. Điểm của SIM phụ thuộc vào các ảnh khác trong cùng lô.} Trong mã gốc, trọng số SIM được chia cho giá trị lớn nhất trên cả lô (Chương~\ref{ch:code}), nên điểm của một ảnh đổi khi ảnh đó đi cùng các ảnh khác. Bài báo không nêu chi tiết này. \emph{Giả thuyết}: chấm cùng một tập ảnh với lô 1 ảnh (như bản demo) và lô 96 ảnh (như mã đánh giá gốc) cho điểm và AUC khác nhau. \emph{Thí nghiệm}: nạp một checkpoint FSL, chấm cùng 100 ảnh với hai kích thước lô, báo chênh lệch điểm lớn nhất và chênh lệch AUC. \emph{Trạng thái}: \todo{kết quả đo chênh lệch điểm và AUC giữa lô 1 và lô 96 do nhánh kiểm SIM cung cấp}.
+	\item \textbf{H4. DFM không bao giờ che phần tần số cao nhất.} Mã gốc dùng 8 dải quanh tâm phổ $16\times16$, phủ 142 trên 256 vị trí; thành phần một chiều và 113 vị trí ở góc phổ không bao giờ bị che (Chương~\ref{ch:code}). \emph{Giả thuyết}: nếu đường tắt nằm ở góc phổ, DFM không xóa được nó, và thêm các dải ngoài sẽ cải thiện khả năng tổng quát hóa. \emph{Thí nghiệm}: thêm các dải $\ell_1=9$ đến 16 vào DFM, so với bản gốc trên cùng giao thức bỏ một loại tấn công. \emph{Trạng thái}: thử một seed trên SiW-Mv2 cho AUC trung bình 0,897 so với 0,913 của bản gốc, chưa đủ để kết luận (Mục~\ref{sec:res-siw}).
+	\item \textbf{H5. Giao thức trong mã gốc lạc quan.} Mã gốc chọn checkpoint và ngưỡng EER ngay trên tập kiểm thử của miền đích (Chương~\ref{ch:code}). \emph{Giả thuyết}: số báo theo quy tắc này thấp hơn rõ so với số ở bước cuối với ngưỡng chọn trên tập riêng. \emph{Thí nghiệm}: cùng một lần chạy, báo cả hai. \emph{Trạng thái}: đã chạy trên NUAA; HTER theo quy tắc của mã là \nuaaFslCodeHter\%, ở bước cuối là \nuaaFslFinalHter\% (Mục~\ref{sec:res-nuaa}).
+\end{enumerate}
+
+Ngoài ra còn hai hạn chế bài báo tự nêu trong phụ lục: phương pháp có thể hỏng khi khác biệt thật giả ở miền đích khác hẳn miền nguồn, và vẫn dễ bị tấn công đối kháng \cite{cao2025supp}. Hạn chế thứ nhất chính là H1 và H2 đã quan sát được.
+
+\section{Hướng cải tiến gắn với hạn chế}
+\label{sec:improve}
+
+\textbf{Cải tiến 1, gắn với H3 và chi phí suy luận: FSL gọn nhẹ, không phụ thuộc lô.} Nhóm giữ nguyên ý tưởng của bài báo và sửa ba chỗ: chuẩn hóa trọng số SIM theo từng ảnh trên biên độ phổ, nên điểm của một ảnh không phụ thuộc ảnh khác; bỏ hai khối giải mã cuối khi suy luận; thay khối \code{ResBlock2} (4,7 triệu tham số) bằng một khối lọc phổ toàn cục 0,57 triệu tham số theo ý của FNO \cite{li2021fno} và GFNet \cite{rao2021gfnet}. Mô hình còn \costImprovedParams{} triệu tham số và \costImprovedGflops{} GFLOPs. \emph{Tiêu chí thành công}: điểm trùng nhau giữa lô 1 và lô nhiều ảnh (đã có kiểm thử tự động), và AUC trên tập kiểm thử không kém FSL gốc quá mức nhiễu giữa các seed. Kết quả: \todo{kết quả ba seed của bản cải tiến trên SynthASpoof, Mục~\ref{sec:res-synth}}.
+
+\textbf{Cải tiến 2, gắn với H1: hiệu chỉnh tại lúc đăng ký.} H1 cho thấy ngưỡng chọn trên một bộ dữ liệu không mang sang camera khác: ở ngưỡng chọn trên NUAA, 22,7\% người thật bị chặn nhầm khi đổi sang camera điện thoại (thử một checkpoint, Mục~\ref{sec:res-crossdata}). Nhưng ở giai đoạn đăng ký (Hình~\ref{fig:pipeline}), hệ thống luôn có vài ảnh thật của người dùng chụp bằng chính camera của họ. Nhóm dùng các ảnh này để chỉnh lại ngưỡng và ước lượng lại thống kê chuẩn hóa của mô hình, không huấn luyện lại. \emph{Tiêu chí thành công}: BPCER giảm mà APCER xấu nhất không tăng. Kết quả: \todo{kết quả thích nghi sau đăng ký và phương án một lớp, Mục~\ref{sec:res-posthoc}}.
+
+\section{Góc nhìn của nhóm về triển khai}
+\label{sec:deploy}
+
+\textbf{FSL hợp làm một lớp chặn rẻ trên điện thoại, không đủ làm lớp chặn duy nhất.} Chi phí khoảng 6 GFLOPs mỗi ảnh, không lưu gì về người dùng và chỉ cần camera RGB, nên dễ đặt trước bộ xác thực khuôn mặt. Nhưng kết quả của nhóm cho thấy với dữ liệu huấn luyện hẹp, mô hình nhận ra đúng loại vật giả đã gặp (ảnh in) và bỏ lọt hoàn toàn loại chưa gặp (ma-nơ-canh). Với ứng dụng ngân hàng ở Mục~\ref{sec:problem}, nhóm khuyến nghị ba điều. Thứ nhất, báo cáo và theo dõi APCER theo từng loại vật giả, không chỉ AUC gộp. Thứ hai, chọn ngưỡng trên tập phát triển và hiệu chỉnh lại theo camera của người dùng khi đăng ký. Thứ ba, với giao dịch rủi ro cao, kết hợp PAD với một thử thách chủ động (yêu cầu quay đầu, nháy mắt) hoặc cảm biến độ sâu, giống tinh thần của chương 20 là kết hợp nhiều dấu hiệu độc lập.
+
+\textbf{Điều chưa biết là độ trễ thực tế.} Nhóm mới đo GFLOPs, chưa đo độ trễ trên điện thoại. \todo{độ trễ đo trên CPU laptop cố định, lô 1 ảnh, cho FSL, bản rút gọn và bản cải tiến}.
