@@ -111,9 +111,9 @@ Ma-nơ-canh 3D & 20 & 0,095 (0,04; 0,16) & 0,127 (0,07; 0,20) & $-$0,033 ($-$0,1
 
 \begin{figure*}[htbp]
 	\centering
-	\begin{minipage}{0.48\fullwidth}\figslot{Đường ROC theo từng loại vật giả trên tập khác bộ (FSL và ResNet-18)}\end{minipage}\hfill
-	\begin{minipage}{0.48\fullwidth}\figslot{Đường DET gộp trên tập khác bộ, hai mô hình}\end{minipage}
-	\caption{Đường ROC theo từng loại vật giả và đường DET trên tập khác bộ. \todo{xuất hình từ điểm từng mẫu đã lưu của thí nghiệm khác bộ 6 seed}}
+	\begin{minipage}{0.48\fullwidth}\includegraphics[width=\linewidth]{figures/roc_per_attack_species.png}\end{minipage}\hfill
+	\begin{minipage}{0.48\fullwidth}\includegraphics[width=\linewidth]{figures/det_models_comparison.png}\end{minipage}
+	\caption{Trái: đường ROC theo từng loại vật giả của FSL (checkpoint chọn theo mã), gộp điểm của 6 seed nên AUC gộp là 0,476, khác 0,475 là trung bình AUC của từng seed. Phải: đường DET trên toàn bộ tập khác bộ (thang phân vị chuẩn), mỗi đường đậm là trung bình theo seed, đường nhạt là từng seed. Hình xuất trực tiếp từ điểm từng mẫu đã lưu (\code{seminar2/eval/metrics.py -{}-plot-dir}).}
 	\label{fig:roc-cd}
 \end{figure*}
 
