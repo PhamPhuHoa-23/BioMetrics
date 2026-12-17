@@ -2,3 +2,4 @@
 acc2	boymagic	bm-fin-probe	probe	smokes
 acc2	boymagic	bm-fin-boxes	boxes	precompute-103797
 acc2	boymagic	bm-fin-k2-smoke	K2-smoke	fsl_official_nolf:2022,fsl_official_notri:2022,fsl_official_nodfm:2022,fsl_official_nosim:2022
+acc2	boymagic	bm-fin-pdtri-smoke	PD-smoke	fsl_official_pdtri:2022,fsl_official_ctrl:2022

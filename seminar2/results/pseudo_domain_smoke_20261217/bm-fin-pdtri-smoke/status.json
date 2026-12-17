@@ -1,0 +1,80 @@
+{
+ "mode": "train",
+ "rev": "67f26af2a382c74752cba496833ce31ac0783101",
+ "runs": [
+  [
+   "fsl_official",
+   2022,
+   "--pseudo-domain-triplet --run-tag fsl_official_pdtri --max-dev-samples 400 --max-test-samples 1000 --val-every 100 --log-every 20 --crossdata-limit 40",
+   "fsl_official_pdtri"
+  ],
+  [
+   "fsl_official",
+   2022,
+   "--run-tag fsl_official_ctrl --max-dev-samples 400 --max-test-samples 1000 --val-every 100 --log-every 20 --crossdata-limit 40",
+   "fsl_official_ctrl"
+  ]
+ ],
+ "par": 2,
+ "workers": 4,
+ "steps": 200,
+ "gpu": "GPU 0: Tesla T4 (UUID: GPU-f10632c1-f236-a5aa-5a8c-60385dd77234)\nGPU 1: Tesla T4 (UUID: GPU-bdee3f90-df68-a9e1-d065-5ed7733e7760)",
+ "nproc": 4,
+ "mem": "total        used        free      shared  buff/cache   available\nMem:              31           1          25           0           4          30",
+ "pip": [
+  0,
+  ""
+ ],
+ "pip_facenet": [
+  0,
+  ""
+ ],
+ "versions": "3.13.16 2.11.0+cu130 0.26.0+cu130 1.4.2 0.9.16 4.14.0",
+ "resnet18_bytes": 46827520,
+ "unidefense": "6213c4e7cf932c2bedd27711bac0df6a0fa08afb",
+ "ablation_patch": [
+  "patched: 'import math'",
+  "patched: 'self.mc_steps = mc_steps'",
+  "patched: 'if np.random.rand() > 0.5:'",
+  "patched: 'def attention_head(self, corr, feat):'"
+ ],
+ "zip": [
+  "/kaggle/input/notebooks/chinguyeen/bio-data-synthaspoof-fetch/SynthASpoof.zip"
+ ],
+ "nuaa": "ok",
+ "wall_h": 0.181,
+ "boxes_file": [
+  "/kaggle/input/notebooks/boymagic/bm-fin-boxes/synthaspoof_mtcnn_boxes.json.gz"
+ ],
+ "results": [
+  {
+   "model": "fsl_official",
+   "seed": 2022,
+   "gpu": 0,
+   "rc": 0,
+   "wall_min": 10.0,
+   "sec_per_step": 0.904,
+   "tail": [
+    "  state_dict = torch.load(state_dict_path)",
+    "ResExtractor init with random weights.",
+    "ResExtractor init with random weights.",
+    "Updated final results + per-image predictions at /kaggle/working/fsl_official_pdtri_s2022/results.json"
+   ]
+  },
+  {
+   "model": "fsl_official",
+   "seed": 2022,
+   "gpu": 1,
+   "rc": 0,
+   "wall_min": 10.0,
+   "sec_per_step": 0.904,
+   "tail": [
+    "  state_dict = torch.load(state_dict_path)",
+    "ResExtractor init with random weights.",
+    "ResExtractor init with random weights.",
+    "Updated final results + per-image predictions at /kaggle/working/fsl_official_ctrl_s2022/results.json"
+   ]
+  }
+ ],
+ "done": true
+}
