@@ -1,4 +1,186 @@
-% Đọc hiểu bài báo
+% Chương 1: Đọc hiểu bài báo (mục 2.1 của đề, tiêu chí R1).
 \chapter{Đọc hiểu bài báo}
-\label{ch:ch1-paper}
-\todo{nội dung chương}
+\label{ch:paper}
+
+Chương này diễn giải lại bài báo của Cao và Ma \cite{cao2025} để người đọc nắm được bài báo làm gì mà không cần mở bản gốc. Mỗi số liệu của bài báo được ghi kèm vị trí (bảng, hình và số trang in trong kỷ yếu WACV 2025, trang 1005 đến 1015).
+
+\section{Bài toán và động lực}
+\label{sec:problem}
+
+\textbf{Bài toán là phát hiện tấn công trình diễn khuôn mặt.} Một hệ thống nhận dạng khuôn mặt nhận ảnh từ camera và quyết định người đứng trước camera có đúng là người đã đăng ký hay không. Kẻ tấn công không cần phá hệ thống: chỉ cần đưa ra trước camera một ảnh in, một màn hình đang phát video hay một mặt nạ của nạn nhân. Bộ phát hiện tấn công trình diễn (PAD, bài báo gọi là \tn{face anti-spoofing}, FAS) trả lời một câu hỏi duy nhất: mẫu này đến từ người sống (\tn{bona fide}) hay từ vật giả (\tn{presentation attack}).
+
+\textbf{PAD là một quyết định nhị phân đứng trước bước so khớp, không phải bài toán định danh.} PAD không biết người trong ảnh là ai và không so ảnh với bất kỳ \tn{template} nào. Trong một hệ thống xác thực 1:1, PAD đóng vai một cổng chặn: chỉ mẫu được PAD cho qua mới được đem so với \tn{template} của danh tính khai báo (Hình~\ref{fig:pipeline}). Về hình thức, đầu ra của PAD giống đầu ra của bộ so khớp 1:1 (một điểm số so với một ngưỡng, hai loại lỗi), nên nhóm dùng các độ đo của ISO/IEC 30107-3 \cite{iso30107} cho PAD và các độ đo của ISO/IEC 19795-1 \cite{iso19795} cho bộ xác thực phía sau. PAD cũng không phải định danh 1:N: chi phí của nó không tăng theo số người đã đăng ký.
+
+\textbf{Bài toán là tập mở theo loại tấn công và theo miền dữ liệu.} Tập nhãn chỉ có hai lớp, nhưng lớp ``tấn công'' không đóng: khi triển khai, hệ thống sẽ gặp loại vật giả, camera, ánh sáng và nền ảnh không có trong dữ liệu huấn luyện. Bài báo đặt bài toán theo hướng tổng quát hóa miền (\tn{domain generalization}): học trên vài bộ dữ liệu nguồn rồi đánh giá trên một bộ dữ liệu chưa từng thấy \cite{cao2025}. Phần thực nghiệm của nhóm (Chương~\ref{ch:results}) cho thấy tính mở này là chỗ phương pháp dễ hỏng nhất.
+
+\textbf{Ví dụ thực tế của nhóm.} Một ứng dụng ngân hàng yêu cầu khách hàng quay mặt trước camera điện thoại trước khi chuyển một khoản tiền lớn. Ảnh chân dung của khách hàng thường có sẵn trên mạng xã hội. Nếu ứng dụng chỉ có bộ so khớp khuôn mặt, kẻ gian in ảnh đó ra hoặc mở ảnh trên một điện thoại khác, đưa trước camera, và bộ so khớp sẽ báo ``đúng người'' vì khuôn mặt trong ảnh đúng là của khách hàng. Bộ so khớp càng tốt thì cú lừa này càng dễ thành công. Chỉ có PAD chặn được trường hợp này. Thêm nữa, PAD được huấn luyện trên dữ liệu chụp bằng vài loại camera nhưng phải chạy trên hàng nghìn mẫu điện thoại khác nhau, nên khả năng tổng quát hóa sang camera mới quyết định nó có dùng được ngoài đời hay không.
+
+\section{Các hướng tiếp cận trước đó}
+\label{sec:prior}
+
+Bài báo chia các phương pháp FAS tổng quát hóa miền thành hai nhóm: tăng cường dữ liệu và tối ưu để tìm đặc trưng bất biến theo miền \cite{cao2025}. Nhóm chọn ba phương pháp mà bài báo so sánh trực tiếp ở Bảng 1 (tr. 1011) và phân tích ở Hình 3 (tr. 1008), cộng với hướng phân tích phổ Fourier mà chương sách dẫn lại.
+
+\textbf{SSDG: tổng quát hóa miền một phía \cite{jia2020ssdg}.} Ý tưởng là học một không gian đặc trưng trong đó ảnh thật từ mọi miền nguồn bị kéo lại gần nhau bằng học đối kháng miền, còn ảnh giả được phép phân tán theo từng miền. Phương pháp cần nhãn miền để huấn luyện bộ phân biệt miền. Hạn chế mà bài báo chỉ ra là SSDG vẫn dựa vào một dải tần hẹp: chỉ với 10\% đến 19\% số tần số trội, SSDG đã đạt 90\% AUC trên miền nguồn, nhưng AUC trên miền đích khi chỉ giữ các tần số đó chỉ còn 56\% đến 87\% (Hình 3, tr. 1008). Hệ quả thực tế là lỗi tăng mạnh khi đổi camera: HTER của SSDG là 7,38\% khi miền đích là MSU-MFSD nhưng lên 15,61\% khi miền đích là OULU-NPU (Bảng 1, tr. 1011). Với một ứng dụng ngân hàng, điều này có nghĩa là một dòng điện thoại mới có thể làm tỷ lệ lọt vật giả tăng gấp đôi mà không ai biết trước.
+
+\textbf{SA-FAS: tách lớp và căn chỉnh \cite{sun2023safas}.} SA-FAS giữ đặc trưng tách theo miền nhưng ép ranh giới thật và giả của các miền cùng hướng với nhau, cũng cần nhãn miền. Theo Hình 3 của bài báo, khi học trên I, C, M, SA-FAS chỉ cần 5\% số tần số để đạt 90\% AUC trên miền nguồn và chỉ đạt 66\% AUC trên miền đích O với các tần số đó; khi học trên O, C, M, nó lại dựa vào tần số trung và cao (tr. 1008). Tức là đường tắt thay đổi theo dữ liệu huấn luyện, khó đoán trước. Hệ quả thực tế: nhãn miền phải được định nghĩa trước (theo bộ dữ liệu, theo camera hay theo ánh sáng), trong khi dữ liệu thu thật ngoài đời không có ranh giới miền rõ ràng.
+
+\textbf{Phân tích phổ Fourier thủ công \cite{li2004}.} Chương 20 của sách \cite{nixon2008} dẫn công trình của Li và cộng sự: ảnh in khuôn mặt mất bớt thành phần tần số cao so với mặt thật, nên năng lượng phổ cao tần là một dấu hiệu phân biệt. Bài báo trích lại đúng công trình này làm căn cứ cho tiền đề ``khác biệt thật và giả là nhiễu mịn, thấy rõ ở miền tần số'' \cite{cao2025}. Hạn chế là dấu hiệu được chọn tay cho một loại vật giả và một điều kiện chụp; video phát lại trên màn hình độ phân giải cao hay ảnh in chất lượng cao có thể giữ đủ tần số cao. Hệ quả: khi đổi máy in hoặc màn hình, ngưỡng năng lượng phổ phải chỉnh lại, và loại vật giả mới có thể lọt qua hoàn toàn.
+
+\section{Đóng góp chính}
+\label{sec:contrib}
+
+Bài báo nêu ba đóng góp (tr. 1006). Nhóm phân loại lại như sau.
+
+\begin{enumerate}\setlength\itemsep{2pt}
+	\item \textbf{Đóng góp phân tích (gần với lý thuyết, nhưng là thực nghiệm).} Bài báo nhìn bài toán FAS từ góc ``đường tắt tần số'' và đưa ra một phép đo cụ thể (Thuật toán 1, tr. 1008): xóa lần lượt từng tần số, đo mất mát tăng bao nhiêu, rồi đếm cần bao nhiêu tần số để giữ 90\% AUC. Điểm mới so với các nghiên cứu đường tắt tần số trước đó là áp dụng cho FAS và chỉ ra rằng SSDG, SSAN, SA-FAS dựa vào những dải tần khác nhau tùy dữ liệu. Đây không phải định lý; bài báo không chứng minh đường tắt là nguyên nhân gây kém tổng quát hóa, chỉ cho thấy hai hiện tượng đi cùng nhau.
+	\item \textbf{Đóng góp kỹ thuật.} Ba thành phần gắn vào một mạng phân loại nhị phân: bộ tự mã hóa nhận biết tần số tái tạo ảnh xám với mất mát tính trên phổ theo từng mảnh ảnh; DFM che dải tần làm mất mát tăng nhiều nhất trong lúc huấn luyện; SIM giảm trọng số kênh mang nhiều thông tin phong cách. Điểm mới so với SSDG và SA-FAS là chỉ cần nhãn thật và giả, không cần nhãn miền. Điểm mới so với LMFD-PAD (chỉ đưa thông tin tần số làm đầu vào phụ) là can thiệp trực tiếp vào việc mô hình dựa vào dải tần nào (tr. 1010).
+	\item \textbf{Đóng góp thực nghiệm.} Đánh giá trên ba giao thức (OCIM, HQ-WMCA bỏ một loại tấn công, khác bộ và khác loại tấn công), có ablation từng thành phần (Bảng 4 và 5, tr. 1012), t-SNE và phân tích tương quan trong lớp (Hình 5 và 6, tr. 1011 đến 1012). Điểm mới là có kiểm tra trên mặt nạ 3D của HQ-WMCA, loại tấn công mà nhiều phương pháp trước không thử.
+\end{enumerate}
+
+\section{Phương pháp đề xuất}
+\label{sec:method}
+
+\subsection{Ký hiệu và phát biểu hình thức}
+
+\begin{fulltab}
+\captionof{table}{Ký hiệu dùng thống nhất trong báo cáo.}
+\label{tab:notation}
+\footnotesize\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.4cm}X>{\raggedright\arraybackslash}p{3.4cm}X@{}}
+\toprule
+\textbf{Ký hiệu} & \textbf{Ý nghĩa} & \textbf{Ký hiệu} & \textbf{Ý nghĩa} \\
+\midrule
+$\boldsymbol{X}\in\mathbb{R}^{256\times256\times3}$ & ảnh khuôn mặt màu đã cắt & $y\in\{0,1\}$ & nhãn: 0 thật, 1 tấn công \\
+$\tilde{\boldsymbol{X}}$, $\hat{\boldsymbol{X}}$ & ảnh xám đầu vào và ảnh xám tái tạo & $\mathcal{D}_1,\dots,\mathcal{D}_S$; $\mathcal{D}_T$ & các miền nguồn; miền đích chưa thấy \\
+$\boldsymbol{F}\in\mathbb{R}^{256\times16\times16}$ & đặc trưng đầu ra bộ mã hóa & $\boldsymbol{E}_{\mathrm{enc}}$, $\boldsymbol{E}_{\mathrm{dec}}$ & đặc trưng trung gian của bộ mã hóa, bộ giải mã \\
+$\mathcal{F}$, $\mathcal{F}^{-1}$ & biến đổi Fourier nhanh và biến đổi ngược & $\mathcal{P}_{i,j}(\cdot)$ & phép tách ảnh thành mảnh $P\times P$, mảnh thứ $(i,j)$ \\
+$\boldsymbol{W}_{i,j}$, $\alpha$ & trọng số nhấn tần số khó tái tạo; số mũ ($\alpha=1$) & $\boldsymbol{f}_a,\boldsymbol{f}_p,\boldsymbol{f}_n$ & đặc trưng gộp của mẫu neo, cùng nhãn, khác nhãn \\
+$\mathcal{B}_i$, $\mathcal{M}_i$ & dải tần có khoảng cách $\ell_1$ bằng $i$ tới tâm phổ; mặt nạ bằng 0 trên dải đó & $K$ & số mặt nạ chọn ngẫu nhiên mỗi bước \\
+$\boldsymbol{F}'$, $\boldsymbol{F}''$ & đặc trưng sau DFM; sau SIM & $\boldsymbol{r}$, $\tilde{\boldsymbol{r}}$ & mức phong cách theo kênh; trọng số giữ kênh \\
+$f_\theta$, $f_\phi$ & hai tích chập $1\times1$ của SIM & $\sigma$, $\odot$, $\otimes$ & softmax; nhân theo kênh; nhân từng phần tử \\
+$\lambda_1$, $\lambda_2$ & trọng số mất mát tái tạo và mất mát bộ ba & $s(\boldsymbol{X})\in[0,1]$ & điểm tấn công: xác suất lớp 1 \\
+$\tau$ & ngưỡng PAD, chọn trên tập phát triển & $g(\cdot)$, $\boldsymbol{t}_u$, $\theta$ & bộ trích đặc trưng khuôn mặt; \tn{template} của người $u$; ngưỡng so khớp \\
+\bottomrule
+\end{tabularx}
+\end{fulltab}
+
+\textbf{Phát biểu hình thức.} Cho $S$ miền nguồn, mỗi miền là một tập cặp $(\boldsymbol{X},y)$; nhãn miền không được dùng. Cần học một hàm điểm $s_\Theta:\boldsymbol{X}\mapsto[0,1]$ với tham số $\Theta$ và một ngưỡng $\tau$, quyết định ``tấn công'' khi $s_\Theta(\boldsymbol{X})\ge\tau$, sao cho trên miền đích $\mathcal{D}_T$ chưa từng thấy cả APCER xấu nhất lẫn BPCER đều thấp. Vì không có dữ liệu miền đích, $\Theta$ được học bằng cách cực tiểu mất mát tổng (\ref{eq:total}) trên các miền nguồn, và $\tau$ được chọn trên một tập phát triển tách riêng. Trong hệ thống đầy đủ, mẫu $\boldsymbol{X}$ khai báo danh tính $u$ được chấp nhận khi và chỉ khi $s_\Theta(\boldsymbol{X})<\tau$ và $\cos\bigl(g(\boldsymbol{X}),\boldsymbol{t}_u\bigr)\ge\theta$.
+
+\subsection{Sơ đồ quy trình tổng thể}
+
+\begin{figure*}[htbp]
+	\centering
+	\resizebox{\fullwidth}{!}{\input{fig-pipeline}}
+	\caption{Quy trình tổng thể do nhóm vẽ. Trên: đăng ký, ảnh phải qua kiểm chất lượng và cổng PAD rồi mới được tạo \tn{template}. Dưới: xác thực 1:1, cổng PAD (phần của bài báo, viền cam) chặn vật giả trước khi so khớp với \tn{template}. Bộ trích đặc trưng khuôn mặt là mô hình huấn luyện sẵn do nhóm thêm vào bản demo; bài báo chỉ đề xuất cổng PAD.}
+	\label{fig:pipeline}
+\end{figure*}
+
+Hình~\ref{fig:pipeline} đặt phương pháp của bài báo vào một hệ thống sinh trắc đầy đủ. Ở giai đoạn đăng ký, ảnh chân dung đi qua bộ dò mặt MTCNN \cite{zhang2016mtcnn}; ảnh không tìm được khuôn mặt đủ tin cậy bị tính vào FTE. Ảnh qua được cổng PAD mới được đưa vào bộ trích đặc trưng khuôn mặt để tạo \tn{template}, nhờ vậy kẻ gian không đăng ký được bằng ảnh in của người khác. Ở giai đoạn nhận dạng, các bước lặp lại nhưng kết quả cuối là một trong ba quyết định: từ chối vì là tấn công, từ chối vì khác người, hoặc chấp nhận. Bộ trích đặc trưng khuôn mặt trong bản demo là một mô hình huấn luyện sẵn cho vector 512 chiều \todo{tên và nguồn mô hình xác thực khuôn mặt mà nhánh demo chọn, ví dụ FaceNet \cite{schroff2015facenet}}.
+
+\begin{figure*}[htbp]
+	\centering
+	\includegraphics[page=3,trim=71.8bp 526.7bp 88.5bp 67.3bp,clip,width=0.92\fullwidth]{../../docs/Cao_Towards_Generalized_Face_Anti-Spoofing_from_a_Frequency_Shortcut_View_WACV_2025_paper.pdf}
+	\caption{Kiến trúc lúc huấn luyện của cổng PAD: (a) bộ tự mã hóa nhận biết tần số, (b) DFM, (c) SIM. Nguồn: Hình 2 của \cite{cao2025}, tr. 1007.}
+	\label{fig:paper-arch}
+\end{figure*}
+
+\subsection{Từng thành phần: làm gì, vì sao cần, hoạt động ra sao}
+
+\textbf{Bộ mã hóa.} Bộ mã hóa là ba tầng đầu của ResNet-18 \cite{he2016} khởi tạo từ ImageNet (tr. 1010). Nó biến ảnh $256\times256$ thành bản đồ đặc trưng $\boldsymbol{F}$ kích thước $256\times16\times16$. Dùng mạng nhỏ là để so sánh công bằng với các phương pháp trước cũng dùng cấu trúc này.
+
+\textbf{Bộ tự mã hóa nhận biết tần số.} Thành phần này buộc $\boldsymbol{F}$ giữ đủ thông tin của mọi tần số, không chỉ phần đủ để phân loại. Một bộ giải mã ba khối (mỗi khối gồm tích chập, tích chập chuyển vị, tích chập) tái tạo ảnh xám $\hat{\boldsymbol{X}}$ từ $\boldsymbol{F}$ và bị phạt theo sai khác trên phổ của từng mảnh (Công thức 1 và 2, tr. 1008):
+\begin{equation}
+	\mathcal{L}_{\mathrm{FR}}=\sum_{i}^{P}\sum_{j}^{P}\boldsymbol{W}_{i,j}\otimes\bigl|\mathcal{F}(\mathcal{P}_{i,j}(\hat{\boldsymbol{X}}))-\mathcal{F}(\mathcal{P}_{i,j}(\tilde{\boldsymbol{X}}))\bigr|,
+	\qquad
+	\boldsymbol{W}_{i,j}=\bigl|\mathcal{F}(\mathcal{P}_{i,j}(\hat{\boldsymbol{X}}))-\mathcal{F}(\mathcal{P}_{i,j}(\tilde{\boldsymbol{X}}))\bigr|^{\alpha}.
+	\label{eq:fr}
+\end{equation}
+Trong đó $\tilde{\boldsymbol{X}}$ là ảnh xám của đầu vào, $\hat{\boldsymbol{X}}$ là ảnh tái tạo, $\mathcal{P}_{i,j}$ lấy mảnh thứ $(i,j)$ kích thước $P\times P$ với $P=16$ \cite{cao2025supp}, $\mathcal{F}$ là biến đổi Fourier của mảnh, và $\boldsymbol{W}_{i,j}$ lớn ở tần số đang bị tái tạo sai nhiều, nên mô hình tập trung sửa đúng chỗ khó. Lý do tái tạo ảnh xám chứ không phải ảnh màu: sắc độ, độ bão hòa và sai lệch màu gắn với từng camera và từng miền, nên giữ chúng lại sẽ giữ cả thông tin miền. Lý do tính theo mảnh: phổ của cả ảnh lẫn chi tiết cục bộ của nhiều vùng vào nhau; ablation cho thấy bỏ tách mảnh làm AUC giảm 0,60 điểm (Bảng 5, tr. 1012).
+
+Cùng chỗ đó, mất mát bộ ba lề mềm (Công thức 3, tr. 1008) làm đặc trưng cùng nhãn co cụm lại:
+\begin{equation}
+	\mathcal{L}_{\mathrm{ST}}=\delta\Bigl(\sum_{p}\lVert\boldsymbol{f}_a-\boldsymbol{f}_p\rVert_2-\sum_{n}\lVert\boldsymbol{f}_a-\boldsymbol{f}_n\rVert_2\Bigr),\qquad \delta(z)=\ln(1+e^{z}),
+	\label{eq:st}
+\end{equation}
+với $\boldsymbol{f}_a$ là đặc trưng gộp của mẫu neo, $\boldsymbol{f}_p$ của các mẫu cùng nhãn thật hoặc giả, $\boldsymbol{f}_n$ của các mẫu khác nhãn. Hàm $\delta$ là phiên bản mềm của $\max(0,\cdot)$: mất mát vẫn còn nhỏ khi khoảng cách cùng nhãn đã nhỏ hơn khoảng cách khác nhãn, nên không có điểm gãy làm đạo hàm bằng 0 đột ngột.
+
+\textbf{Che tần số động (DFM).} DFM tìm và che dải tần mô hình đang dựa vào nhiều nhất, ngay trong lúc huấn luyện. Phổ của $\boldsymbol{F}$ được chia thành các dải $\mathcal{B}_i$, mỗi dải gồm các tần số có khoảng cách $\ell_1$ bằng $i$ tới tâm phổ; mặt nạ $\mathcal{M}_i$ bằng 0 trên $\mathcal{B}_i$ và bằng 1 ở nơi khác (tr. 1009). Ở mỗi bước, với mỗi mẫu, chọn ngẫu nhiên $K$ mặt nạ và tính
+\begin{equation}
+	\boldsymbol{F}_i=\mathcal{F}^{-1}\bigl(\mathcal{F}(\boldsymbol{F})\otimes\mathcal{M}_i\bigr),\qquad
+	\mathcal{M}'=\mathcal{M}_{i^\ast},\quad i^\ast=\arg\max_{i}\mathcal{L}_{\mathrm{CE}}\bigl(y,\,h(\boldsymbol{F}_i)\bigr),
+	\label{eq:dfm}
+\end{equation}
+trong đó $h$ là phần mạng phía sau và $\mathcal{L}_{\mathrm{CE}}$ là mất mát \tn{cross-entropy}. Mặt nạ làm mất mát tăng nhiều nhất được coi là đã xóa đúng đường tắt, và $\boldsymbol{F}'=\mathcal{F}^{-1}(\mathcal{F}(\boldsymbol{F})\otimes\mathcal{M}')$ đi tiếp. DFM chỉ chạy khi huấn luyện; khi suy luận $\boldsymbol{F}'=\boldsymbol{F}$. Lý do không dùng thẳng Thuật toán 1: Thuật toán 1 cần một lượt chạy mạng cho mỗi tần số của mỗi mẫu, tức chi phí $O(HWN)$ (tr. 1009), quá đắt để làm ở mỗi bước. DFM chỉ cần $K$ lượt chạy phần mạng phía sau.
+
+\textbf{Điều biến ức chế phong cách (SIM).} DFM chỉ chọn bỏ cả một dải, không tinh chỉnh bên trong dải, nên thông tin phong cách nằm rải trong các dải vẫn còn. SIM dựa trên quan sát: bộ mã hóa nhìn ảnh màu nên chứa đủ phong cách, còn bộ giải mã chỉ tái tạo ảnh xám nên mất phần lớn phong cách. Chênh lệch giữa hai bên vì vậy đo mức phong cách của từng kênh (Công thức 5 đến 9, tr. 1009):
+\begin{equation}
+	\boldsymbol{r}=\mathrm{Pool}\Bigl(\bigl|\mathcal{F}(f_\phi(\boldsymbol{E}_{\mathrm{dec}}))-\mathcal{F}(f_\theta(\boldsymbol{E}_{\mathrm{enc}}))\bigr|\Bigr),\qquad
+	\tilde{\boldsymbol{r}}=1-\sigma(\boldsymbol{r}),\qquad
+	\boldsymbol{F}''=\mathcal{F}^{-1}\bigl(\mathcal{F}(\boldsymbol{F}')\odot\tilde{\boldsymbol{r}}\bigr)+\boldsymbol{F}'.
+	\label{eq:sim}
+\end{equation}
+Ở đây $f_\theta,f_\phi$ chiếu hai đặc trưng trung gian về cùng không gian, $\mathrm{Pool}$ lấy trung bình toàn cục nên $\boldsymbol{r}$ có một giá trị cho mỗi kênh, $\sigma$ là softmax theo kênh. Kênh có $\boldsymbol{r}$ lớn (nhiều phong cách) nhận trọng số $\tilde{r}$ nhỏ. Phép cộng $+\boldsymbol{F}'$ giữ đường dư, nên SIM chỉ điều chỉnh, không thay thế đặc trưng.
+
+\textbf{Mất mát tổng.} Ba mất mát được cộng với mất mát phân loại (Công thức 10, tr. 1010):
+\begin{equation}
+	\mathcal{L}_{\mathrm{Total}}=\mathcal{L}_{\mathrm{CE}}+\lambda_1\mathcal{L}_{\mathrm{FR}}+\lambda_2\mathcal{L}_{\mathrm{ST}},\qquad \lambda_1=1{,}0,\ \lambda_2=0{,}1.
+	\label{eq:total}
+\end{equation}
+Các siêu tham số còn lại theo bài báo: AdamW, tốc độ học $10^{-4}$, giảm trọng số $5\times10^{-5}$, ảnh chuẩn hóa về $[-1,1]$, cắt ngẫu nhiên và lật ngang (tr. 1010); phụ lục ghi $P=16$ và $K=4$ \cite{cao2025supp}. Khi suy luận, điểm tấn công là $s(\boldsymbol{X})$, xác suất softmax của lớp tấn công.
+
+\subsection{Cơ sở lý thuyết và diễn giải trực quan}
+
+\textbf{Vì sao mạng học đường tắt.} Mạng huấn luyện bằng \tn{cross-entropy} ưu tiên quy tắc đơn giản nhất làm mất mát giảm nhanh (thiên lệch về sự đơn giản, bài báo dẫn ở tr. 1006). Nếu trên dữ liệu nguồn, vân Moiré ở một dải tần nào đó đủ để tách thật và giả, mạng sẽ dồn trọng số vào dải đó và ít học thêm dấu hiệu khác. Khi sang camera mới làm dải đó thay đổi, quyết định sụp theo.
+
+\textbf{Vì sao che dải tần làm mất mát lớn nhất lại giúp.} Nhóm diễn giải DFM như một bài toán tối ưu đối kháng trên tập mặt nạ: thay vì cực tiểu $\mathcal{L}_{\mathrm{CE}}$ trên đặc trưng nguyên vẹn, mô hình cực tiểu $\max_{i\in\mathcal{S}_K}\mathcal{L}_{\mathrm{CE}}(y,h(\boldsymbol{F}_i))$, với $\mathcal{S}_K$ là $K$ mặt nạ rút ngẫu nhiên. Mô hình chỉ đạt mất mát thấp khi dù bị mất bất kỳ dải nào trong số được rút, nó vẫn phân loại đúng; tức là nó buộc phải trải sự phụ thuộc ra nhiều dải. Cách nhìn này giống \tn{dropout} nhưng đặt trên dải tần và chọn phần tử xấu nhất thay vì ngẫu nhiên; Bảng 5 của bài báo cho thấy chọn ngẫu nhiên một mặt nạ kém hơn 1,59 điểm AUC so với chọn mặt nạ xấu nhất (Bảng 5, tr. 1012).
+
+\textbf{Vì sao tái tạo ảnh xám giữ được dấu hiệu tấn công nhưng bỏ phong cách.} Dấu hiệu tấn công như vân Moiré, chấm in, mất chi tiết cao tần nằm chủ yếu ở cấu trúc độ sáng, vẫn còn trong ảnh xám. Màu sắc phụ thuộc camera và ánh sáng thì mất đi. Buộc $\boldsymbol{F}$ tái tạo được ảnh xám ở mọi tần số giống như một ràng buộc ``không được vứt thông tin cấu trúc'', còn SIM dùng chính phần bị mất (phong cách) làm tín hiệu để giảm trọng số.
+
+\subsection{Độ phức tạp thời gian và bộ nhớ}
+
+\begin{fulltab}
+\captionof{table}{Chi phí của cổng PAD (ảnh $256\times256$, lô 1 ảnh, chế độ suy luận). Tham số và GFLOPs do nhóm đo trên mã gốc \cite{unidefense}; độ trễ chưa đo lại trên một máy cố định cho bản cuối.}
+\label{tab:cost}
+\footnotesize\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\linewidth}{@{}Xccc@{}}
+\toprule
+\textbf{Mô hình hoặc thành phần} & \textbf{Tham số (triệu)} & \textbf{GFLOPs} & \textbf{Độ trễ CPU (ms/ảnh)} \\
+\midrule
+Bộ mã hóa (ResNet-18, đến tầng 3) & \costEncParams & \costEncGflops & \\
+Khối giải mã 1 (SIM cần) & \costDecOneParams & \costDecOneGflops & \\
+Khối giải mã 2 và 3 (chỉ phục vụ mất mát tái tạo) & \costDecTwoThreeParams & \costDecTwoThreeGflops & \\
+Phép chiếu SIM ($f_\theta$, $f_\phi$) & \costSimParams & \costSimGflops & \\
+Hai khối 512 kênh và bộ phân loại & \costHeadParams & \costHeadGflops & \\
+\midrule
+FSL đầy đủ, như mã gốc & \textbf{\costParams} & \textbf{\costGflops} & \latFslCpu \\
+FSL bỏ khối giải mã 2 và 3 khi suy luận (logit không đổi) & \costPrunedParams & \costPrunedGflops & \latPrunedCpu \\
+Bản cải tiến gọn nhẹ của nhóm (Chương~\ref{ch:bonus}) & \costImprovedParams & \costImprovedGflops & \latImprovedCpu \\
+\bottomrule
+\end{tabularx}
+\end{fulltab}
+
+\textbf{Thời gian.} Khi suy luận, chi phí của cổng PAD là một lượt chạy mạng, \costGflops{} GFLOPs mỗi ảnh (Bảng~\ref{tab:cost}), không phụ thuộc số người đã đăng ký. Khi huấn luyện, DFM thêm $K$ lượt chạy phần mạng phía sau bộ mã hóa ở những bước DFM được bật; trong mã gốc DFM bật với xác suất 0,5 và $K=3$ (Chương~\ref{ch:code}), nên trung bình mỗi bước có thêm 1,5 lượt chạy phần sau. So với Thuật toán 1 ($O(HWN)$ lượt chạy cả mạng), đây là chi phí hằng số theo kích thước ảnh. Độ trễ đo được: \todo{đo độ trễ CPU và GPU của FSL, bản rút gọn và bản cải tiến trên cùng một máy, lô 1 ảnh, ghi vào numbers.tex}.
+
+\textbf{Bộ nhớ và \tn{template}.} Trọng số FSL có \costParams{} triệu tham số; lưu ở dạng số thực 32 bit chiếm khoảng 48 MB, khớp kích thước tệp checkpoint mà nhóm lưu. \textbf{Cổng PAD không có \tn{template}}: nó không lưu gì về người dùng, chỉ lưu trọng số mô hình dùng chung cho mọi người. \tn{Template} chỉ xuất hiện ở bộ xác thực khuôn mặt phía sau: mỗi người một vector \tplDim{} chiều số thực 32 bit, tức $512\times4=\tplBytes$ byte. Với $N$ người đăng ký, bộ nhớ là $2048N$ byte (khoảng 20 MB cho $N=10.000$).
+
+\textbf{So khớp 1:1 và 1:N.} So khớp 1:1 tính một tích vô hướng giữa hai vector chuẩn hóa, chi phí $O(d)$ với $d=512$. Định danh 1:N so với mọi \tn{template}, chi phí $O(N\cdot d)$ phép nhân cộng, tăng tuyến tính theo số người. Tổng chi phí một lần xác thực vì vậy là chi phí cố định của PAD và bộ trích đặc trưng cộng $O(d)$; với định danh là thêm $O(N\cdot d)$. Thời gian so khớp đo được khi tăng $N$: \todo{đo thời gian so khớp 1:N với $N$ từ $10^2$ đến $10^5$ \tn{template} giả lập, ghi \textbackslash latMatchOneToN}. So với phương pháp đi trước: SSDG và SA-FAS cũng là PAD nên cũng không có \tn{template}; khác biệt chi phí của FSL nằm ở bộ giải mã và SIM chạy cả khi suy luận (Chương~\ref{ch:code}), còn chi phí so khớp không đổi.
+
+\section{Thực nghiệm của bài báo}
+\label{sec:paper-exp}
+
+\textbf{Dữ liệu.} Năm bộ dữ liệu công khai: OULU-NPU (O), CASIA-MFSD (C), Replay-Attack (I), MSU-MFSD (M) và HQ-WMCA (tr. 1010). Bốn bộ đầu thu bằng nhiều thiết bị và ánh sáng khác nhau, chỉ có ảnh in và video phát lại. HQ-WMCA có thêm trang điểm, kính, hình xăm và mặt nạ 3D.
+
+\textbf{Giao thức.} Ba giao thức (tr. 1010). (1) Khác bộ dữ liệu theo OCIM: học trên ba bộ, kiểm tra trên bộ thứ tư. (2) Khác loại tấn công trên HQ-WMCA: bỏ một loại tấn công khỏi huấn luyện rồi kiểm tra đúng loại đó, ngưỡng chọn tại BPCER 1\% trên tập phát triển. (3) Vừa khác bộ vừa khác loại tấn công trên C, I, M. Với bài toán PAD không có cặp \tn{genuine} và \tn{impostor} như trong so khớp; đơn vị đánh giá là từng mẫu thật hoặc tấn công. Bài báo theo cách chia tập có sẵn của từng bộ dữ liệu và không nói rõ việc kiểm tra trùng người giữa các tập; mã gốc chọn ngưỡng EER và chọn checkpoint ngay trên tập kiểm thử của miền đích (Chương~\ref{ch:code}).
+
+\textbf{Độ đo.} AUC, HTER cho OCIM; ACER cho HQ-WMCA (tr. 1010).
+
+\textbf{Kết quả chính.} Trên OCIM, HTER trung bình \paperHterAvg\% và AUC \paperAucAvg\%, tốt nhất trong 16 phương pháp; phương pháp đứng sau là SA-FAS với \paperSecondHter\% và UDG-FAS \cite{liu2023udgfas} với \paperUdgHter\% (Bảng 1, tr. 1011). Phương pháp không đứng đầu ở mọi cột: HPDR có HTER 2,50\% so với 5,95\% khi miền đích là M (cùng bảng). Trên HQ-WMCA, ACER trung bình \paperHqAcer\% so với \paperHqAcerSecond\% của phương pháp đứng thứ hai (Bảng 2, tr. 1011). Trên giao thức khác bộ và khác loại tấn công, AUC \paperCdcsAuc\% so với \paperCdcsAucUdg\% của UDG-FAS (Bảng 3, tr. 1012). Ablation thêm lần lượt từng thành phần làm HTER trung bình giảm từ \paperAblBaseHter\% (mạng cơ sở) xuống \paperAblRecHter\%, \paperAblDfmHter\% và \paperHterAvg\% (Bảng 4, tr. 1012). Tỷ lệ tần số trội của phương pháp là \paperRatioOurs, so với \paperRatioPrior{} của các phương pháp trước (Hình 3, tr. 1008).
+
+\section{Liên hệ với chương sách}
+\label{sec:book-link}
+
+\textbf{Cùng một bài toán, hai thời kỳ.} Chương 20 \cite{nixon2008} và bài báo cùng giải bài toán phân biệt mẫu người sống với vật giả. Chương sách làm với vân tay bằng cảm biến đa phổ (MSI) và đặc trưng chọn tay, chỉ bộ phân loại Fisher tuyến tính được học. Bài báo làm với ảnh khuôn mặt RGB thường và học toàn bộ đặc trưng từ dữ liệu.
+
+\textbf{Điểm chung kỹ thuật là miền tần số.} Chương sách dùng phổ Fourier để lộ cấu trúc chấm in trên mống mắt giả và dẫn Li và cộng sự \cite{li2004} cho khuôn mặt (mục 20.2.3, tr. 413). Bài báo trích lại đúng công trình này. Bộ phát hiện vật giả MSI tóm tắt ảnh bằng độ lớn hệ số wavelet theo từng mức, tức thống kê theo từng dải tần, rồi để bộ phân loại tự dồn trọng số vào dải tốt nhất. Bài báo cũng làm việc theo dải tần (dải $\mathcal{B}_i$ của DFM), nhưng coi chính việc dồn trọng số vào một dải là đường tắt và che dải đó đi.
+
+\textbf{Bài báo mở rộng ở đâu.} Thứ nhất, câu hỏi bị đảo lại: chương sách hỏi tần số nào phân biệt thật giả, bài báo hỏi mô hình đang dựa vào tần số nào và tần số đó có còn đúng ở miền khác không. Thứ hai, chương sách kết thúc bằng câu hỏi mở về hiệu quả trước kiểu tấn công và điều kiện mới; bài báo kiểm tra trực tiếp câu hỏi đó bằng giao thức khác bộ và khác loại tấn công. \textbf{Bài báo khác ở đâu.} Chương sách cảnh báo rằng gộp mọi loại vật giả vào một đường ROC có thể che một loại vẫn lọt qua; trên OCIM bài báo vẫn báo HTER và AUC gộp. Nhóm dùng đúng cảnh báo này để thiết kế phần đánh giá theo từng loại vật giả (Chương~\ref{ch:results}).
