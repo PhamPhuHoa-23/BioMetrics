@@ -8,6 +8,9 @@ Người phụ trách: Huỳnh Trung Kiệt (23122039, `trungkiet2005`). Mọi s
 | `patches/ablation_switches.py`, `patches/test_ablation_switches.py` | Bản vá thêm công tắc tắt DFM và tắt SIM vào `docs/UniDefense/model/fsl.py`, kèm test | K2 |
 | `ablation/PREREG.md` | Đăng ký trước cho K3 (đọc cả mục Amendment cuối tệp) | K3 |
 | `ablation/smoke/` | Smoke 200 bước cho 4 cấu hình cắt bỏ | K2 |
+| `ablation/DESIGN_CHECK.md` | Kiểm thiết kế K3 trước khi chạy full: độ nhạy theo số seed, quy tắc quyết định báo sai trên NUAA, ba lựa chọn cho Hòa | K3 |
+| `ablation/aggregate_k3.py`, `ablation/test_aggregate_k3.py` | Tổng hợp K3: ghép mẫu theo khóa, có NUAA, tách Unidata/Axon theo ảnh và video, khoảng t theo seed | K4 |
+| `ablation/null_sim.py`, `ablation/null_sim_result.txt` | Mô phỏng tỷ lệ báo sai của các quy tắc quyết định | K3 |
 | `bonus/pseudo_domain/smoke/` | Smoke 200 bước của đề xuất, trong đó có lượt `fsl_official` đầy đủ làm đối chứng (dùng làm smoke cho cấu hình `full`) | K2 |
 | `number_audit.md` | Kiểm từng con số trong `seminar2/report/main.tex` với tệp nguồn | K4 |
 | `MSG_HOA.md` | Thời gian đo được và số lượt chạy, gửi Hòa để xin chạy full | K2 → K3 |

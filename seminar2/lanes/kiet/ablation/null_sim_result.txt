@@ -1,0 +1,3 @@
+check CI shared [-0.153  0.19 ] fast [-0.153  0.19 ]
+Unidata-like 75/62: seed AUC SD~0.048; false positive: bootstrap 0.01, t 0.06, both 0.01 (200 sims, 300 draws)
+NUAA-like 3362/5761: seed AUC SD~0.034; false positive: bootstrap 0.29, t 0.04, both 0.04 (200 sims, 300 draws)

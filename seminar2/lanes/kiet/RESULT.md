@@ -6,6 +6,8 @@
 
 **K3. Cắt bỏ đủ 3 seed: chưa chạy, chờ Hòa gật đầu.** Đăng ký trước ở `ablation/PREREG.md`. Điều quan trọng rút từ smoke: AUC test trong miền SynthASpoof đã bằng 1,0 sau 200 bước ở mọi cấu hình, nên chỉ số chính đổi sang AUC gộp khác bộ (Unidata/Axon), ghi trong mục Amendment trước khi có kết quả.
 
+**Kiểm thiết kế K3 (18/12).** Với 3 seed chỉ thấy được chênh AUC chéo miền từ khoảng 0,14; quy tắc bootstrap hai tầng báo khác biệt giả 29 % trên tập cỡ NUAA (mô phỏng). PREREG đã thêm Amendment 18/12 (cả bootstrap và khoảng t theo seed phải cùng loại 0). Chi tiết và ba lựa chọn số seed cho Hòa: `ablation/DESIGN_CHECK.md`.
+
 **K4. Kiểm số trong báo cáo Seminar 2: xong.** `number_audit.md` dò từng con số trong `seminar2/report/main.tex` với tệp và dòng nguồn. Không số nào sai giá trị. Một câu đã sửa chữ (lần chạy 2 bước là trên tệp ZIP giả lập của test, không phải dữ liệu thật). Còn 2 số chưa có nguồn trong kho: số người của bốn bộ OCIM (cần trích bài gốc, việc của Q4) và "16 GB VRAM" (thông số T4, giữ hoặc bỏ). Bảng cắt bỏ có khoảng tin cậy sẽ thêm vào tệp này khi K3 xong.
 
 **Phần thêm (điểm cộng), chi tiết ở `README.md`:**
