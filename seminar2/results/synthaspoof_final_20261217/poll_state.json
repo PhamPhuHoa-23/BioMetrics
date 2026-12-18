@@ -1,0 +1,28 @@
+{
+ "boymagic/bm-fin-probe": {
+  "status": "COMPLETE",
+  "checked": "2026-12-17 13:51:24",
+  "wave": "probe",
+  "runs": "smokes",
+  "pull": {
+   "files": 38,
+   "rc": 0,
+   "gpu": "GPU 0: Tesla T4 (UUID: GPU-ba75fe50-0e65-2ac5-b0a9-651c0a48701f)\nGPU 1: Tesla T4 (UUID: GPU-4323ca40-737b-2200-cf67-baffe908c345)",
+   "abort": null,
+   "nuaa": "ok",
+   "runs": []
+  },
+  "pulled": true
+ },
+ "boymagic/bm-fin-boxes": {
+  "status": "ERROR",
+  "checked": "2026-12-17 15:08:04",
+  "wave": "boxes",
+  "runs": "precompute-103797",
+  "pull": {
+   "files": 0,
+   "rc": 1
+  },
+  "pulled": true
+ }
+}
