@@ -1,5 +1,8 @@
 # BioMetrics: Seminar 1 (Sinh trắc học, HCMUS)
 
+## Now (2026-12-18, Minh + Claude Code)
+- Lane Minh M1 đến M4 bắt đầu 18/12: một agent làm M1 (đối chiếu bảng mã–công thức) và M2 (smoke 200 bước `fsl_official`, `erm` trên Kaggle), viết sẵn PREREG + lệnh M3 trong `seminar2/lanes/minh/`. M3 chỉ chạy khi Hòa trả lời "chạy". Không làm thay lane người khác (issue #2).
+
 ## Now (2026-12-17, Kiệt + Claude Code, chạy 4 lane song song)
 - Kiểm lại hôm nay: submodule `docs/UniDefense` checkout đúng 6213c4e; bộ test nhóm 26 pass, 1 skip (thiếu albumentations trên máy Windows); test khớp logit với mã tác giả chạy thật (chế độ eval, bias thừa của ResBlock2 đặt 0), sai khác < 1e-5.
 - Dữ liệu: mọi tài khoản Kaggle trong pool đọc được output `chinguyeen/bio-data-synthaspoof-fetch` (SynthASpoof.zip). Quota GPU còn khoảng 195 h RTX + 138 h T4 (reset 19/12 00:00 UTC).
