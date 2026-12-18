@@ -1,13 +1,12 @@
 """Kaggle kernel body for lane Minh (M2 smoke, M3 E1). Built by build_kernel.py.
 
 The builder prepends: RUNS ([[model, seed], ...]), STEPS, WORKERS, DEADLINE_H, NUAA_ID (or None),
-REV (git commit of the bundled code), EXTRA (extra CLI text for every run), BOXES_B64 (base64 of the
-MTCNN box file), BUNDLE ({repo path: text}).
+REV (git commit of the bundled code), EXTRA (extra CLI text for every run), BUNDLE ({repo path: text}).
+The MTCNN box file comes from the attached dataset <owner>/bm-minh-boxes (lane Minh data/, sha256 in RUN.md).
 
 Runs go one per GPU in parallel (CUDA_VISIBLE_DEVICES), the rest queue. Outputs in /kaggle/working:
 progress.log, status.json, <model>_s<seed>/{results.json,predictions.json.gz,train.log,plots/}.
 """
-import base64
 import glob
 import json
 import os
@@ -19,7 +18,8 @@ import time
 
 W, TMP = "/kaggle/working", "/kaggle/tmp"
 REPO, UNI = f"{TMP}/repo", f"{TMP}/UniDefense"
-WEIGHTS, BOXES = f"{TMP}/resnet18-5c106cde.pth", f"{TMP}/synthaspoof_mtcnn_boxes.json.gz"
+WEIGHTS = f"{TMP}/resnet18-5c106cde.pth"
+BOXES = None
 T0 = time.time()
 CHILDREN = []
 STATUS = {"rev": REV, "runs": RUNS, "steps": STEPS, "workers": WORKERS, "extra": EXTRA}  # noqa: F821
@@ -75,8 +75,14 @@ for rel, text in BUNDLE.items():  # noqa: F821
     dst = os.path.join(REPO, rel)
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     open(dst, "w", encoding="utf-8").write(text)
-open(BOXES, "wb").write(base64.b64decode(BOXES_B64))  # noqa: F821
-log(f"bundle: {len(BUNDLE)} files from rev {REV}; boxes {os.path.getsize(BOXES)} bytes")  # noqa: F821
+log(f"bundle: {len(BUNDLE)} files from rev {REV}")  # noqa: F821
+bx = sorted(glob.glob("/kaggle/input/**/synthaspoof_mtcnn_boxes.json.gz", recursive=True))
+if not bx:
+    STATUS["abort"] = "boxes dataset not attached"
+    save()
+    sys.exit(1)
+BOXES = bx[0]
+STATUS["boxes"] = [BOXES, os.path.getsize(BOXES)]
 
 rc, out = sh("pip install -q albumentations==1.4.2 timm==0.9.16 gdown 2>&1 | tail -3", timeout=1200)
 STATUS["pip"] = [rc, out.strip()[-300:]]
