@@ -11,6 +11,8 @@ file and baked only into the private kernel; never commit a built folder.
 from __future__ import annotations
 
 import argparse
+import gzip
+import hashlib
 import json
 import re
 import subprocess
@@ -57,6 +59,7 @@ def build(slug: str, runs: list[tuple[str, int]], *, rev: str, steps: int, worke
     body = (HERE / "kernel_main.py").read_text(encoding="utf-8")
     head = (f"RUNS = {[list(r) for r in runs]!r}\nSTEPS = {steps!r}\nWORKERS = {workers!r}\nDEADLINE_H = {deadline_h!r}\n"
             f"NUAA_ID = {(None if no_nuaa else nuaa_id())!r}\nREV = {sha!r}\nEXTRA = {extra!r}\n"
+            f"BOXES_SHA256 = {hashlib.sha256(gzip.open(BOXES, 'rb').read()).hexdigest()!r}\n"
             "")
     out = stage_root / slug
     out.mkdir(parents=True, exist_ok=True)

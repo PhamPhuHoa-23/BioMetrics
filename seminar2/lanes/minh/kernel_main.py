@@ -8,6 +8,8 @@ Runs go one per GPU in parallel (CUDA_VISIBLE_DEVICES), the rest queue. Outputs 
 progress.log, status.json, <model>_s<seed>/{results.json,predictions.json.gz,train.log,plots/}.
 """
 import glob
+import gzip
+import hashlib
 import json
 import os
 import re
@@ -76,13 +78,20 @@ for rel, text in BUNDLE.items():  # noqa: F821
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     open(dst, "w", encoding="utf-8").write(text)
 log(f"bundle: {len(BUNDLE)} files from rev {REV}")  # noqa: F821
-bx = sorted(glob.glob("/kaggle/input/**/synthaspoof_mtcnn_boxes.json.gz", recursive=True))
-if not bx:
-    STATUS["abort"] = "boxes dataset not attached"
+bx = sorted(glob.glob("/kaggle/input/**/synthaspoof_mtcnn_boxes.json*", recursive=True))
+if len(bx) != 1:
+    STATUS["abort"] = f"expected exactly one attached boxes file, found {len(bx)}"
     save()
     sys.exit(1)
 BOXES = bx[0]
 STATUS["boxes"] = [BOXES, os.path.getsize(BOXES)]
+with (gzip.open(BOXES, "rb") if BOXES.endswith(".gz") else open(BOXES, "rb")) as fh:
+    boxes_sha = hashlib.sha256(fh.read()).hexdigest()
+STATUS["boxes_sha256"] = boxes_sha
+if boxes_sha != BOXES_SHA256:  # noqa: F821
+    STATUS["abort"] = "mounted boxes differ from the pre-registered file"
+    save()
+    sys.exit(1)
 
 rc, out = sh("pip install -q albumentations==1.4.2 timm==0.9.16 gdown 2>&1 | tail -3", timeout=1200)
 STATUS["pip"] = [rc, out.strip()[-300:]]

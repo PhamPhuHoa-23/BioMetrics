@@ -6,7 +6,9 @@ set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 POOL=~/PhD_Farming/infra/kaggle_for_research/scripts/kaggle_pool.py
 STAGE="${TMPDIR:-/tmp}/minh-stage-m3"; rm -rf "$STAGE"; mkdir -p "$STAGE"
-python3 seminar2/lanes/minh/upload_boxes.py minh2duy daosyduyminh osduyminh
+if [ "${1:-}" != "--dry" ]; then
+  python3 seminar2/lanes/minh/upload_boxes.py minh2duy daosyduyminh osduyminh
+fi
 i=0
 for acct in minh2duy daosyduyminh osduyminh; do
   seed=$((2022 + i)); i=$((i + 1))

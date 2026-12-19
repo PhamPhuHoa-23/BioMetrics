@@ -16,17 +16,24 @@ SLUG = "bm-minh-boxes"
 
 def pool(*a):
     r = subprocess.run([sys.executable, str(POOL), *a], capture_output=True, text=True)
+    if r.returncode:
+        raise RuntimeError(f"pool command failed for {a[0]}: {(r.stdout + r.stderr)[-500:]}")
     return (r.stdout + r.stderr).strip()
 
 
 for acct in sys.argv[1:]:
     have = pool("run", acct, "--", "datasets", "files", f"{acct}/{SLUG}")
-    if BOX.name in have:
+    if BOX.name in have or BOX.name.removesuffix(".gz") in have:
         print(f"{acct}: present")
         continue
     d = Path(tempfile.mkdtemp())
     shutil.copy2(BOX, d / BOX.name)
     (d / "dataset-metadata.json").write_text(json.dumps(
         {"title": SLUG, "id": f"{acct}/{SLUG}", "licenses": [{"name": "CC-BY-NC-SA-4.0"}]}), encoding="utf-8")
-    print(f"{acct}: {pool('run', acct, '--', 'datasets', 'create', '-p', str(d), '-q')[-200:]}")
-    shutil.rmtree(d, ignore_errors=True)
+    try:
+        print(f"{acct}: {pool('run', acct, '--', 'datasets', 'create', '-p', str(d), '-q')[-200:]}")
+        listed = pool("run", acct, "--", "datasets", "files", f"{acct}/{SLUG}")
+        if BOX.name not in listed and BOX.name.removesuffix(".gz") not in listed:
+            raise RuntimeError(f"{acct}: dataset created but box file not listed")
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
