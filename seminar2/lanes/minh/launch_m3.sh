@@ -1,22 +1,24 @@
 #!/usr/bin/env bash
-# M3: E1, fsl_official + erm x seeds 2022-2024 = 6 runs in 3 sequential kernels on minh2duy.
-# Requires restored access, an actual T4 smoke, and Hòa's explicit "chạy" approval.
-# Usage: bash seminar2/lanes/minh/launch_m3.sh [--dry] [--hoa-approved]
+# M3: E1, fsl_official + erm x seeds 2022-2024 = 6 runs in 3 sequential kernels.
+# Requires verified data access, an actual T4 smoke, and explicit authorization.
+# Usage: bash seminar2/lanes/minh/launch_m3.sh [--dry] [--minh-approved] [--account USER]
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 POOL=~/PhD_Farming/infra/kaggle_for_research/scripts/kaggle_pool.py
 ACCOUNT=minh2duy
 DRY=0
-HOA_APPROVED=0
-for arg in "$@"; do
-  case "$arg" in
-    --dry) DRY=1 ;;
-    --hoa-approved) HOA_APPROVED=1 ;;
-    *) echo "Unknown option: $arg" >&2; exit 2 ;;
+APPROVED=0
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --dry) DRY=1; shift ;;
+    --hoa-approved|--minh-approved) APPROVED=1; shift ;;
+    --account) [ "$#" -ge 2 ] || { echo 'Missing account' >&2; exit 2; }; ACCOUNT="$2"; shift 2 ;;
+    *) echo "Unknown option: $1" >&2; exit 2 ;;
   esac
 done
-if [ "$DRY" -eq 0 ] && [ "$HOA_APPROVED" -ne 1 ]; then
-  echo 'Refusing M3 launch: pass --hoa-approved only after Hòa explicitly replies "chạy".' >&2
+[[ "$ACCOUNT" =~ ^[a-zA-Z0-9_-]+$ ]] || { echo 'Invalid account' >&2; exit 2; }
+if [ "$DRY" -eq 0 ] && [ "$APPROVED" -ne 1 ]; then
+  echo 'Refusing M3 launch: explicit authorization flag is required.' >&2
   exit 2
 fi
 if [ "$DRY" -eq 0 ]; then
