@@ -1,5 +1,17 @@
 # BioMetrics: Seminar 1 (Sinh trắc học, HCMUS)
 
+## Now (2026-12-19, Minh lane)
+- M1 complete: eight code/formula rows checked against UniDefense `6213c4e` in `seminar2/lanes/minh/code_mapping_check.md`.
+- M2 not run validly. The original `minh2duy` Kaggle account was reported suspended and fails the API check; under Minh's current rule it is unusable until the appeal/access issue is resolved. Do not move the same M2 workload to another account to bypass this restriction. The only earlier kernel was invalid because it expected `.json.gz` while Kaggle mounted `.json`.
+- Account triage: `vkhoinguyen` was separately verified to receive a standard Tesla T4 (`pool-gpu-probe`, complete). This was only an account-capability diagnostic, not a BioMetrics run; it is not a substitute account for M2. No L4 or competition GPU was requested.
+- M3 is prepared but remains gated on restored access, a valid T4 M2 smoke, and Hòa's explicit "chạy" approval. The launcher runs one seed kernel at a time, has a 3.5 h watchdog, and fails closed without `--hoa-approved`.
+- M4 awaits all six M3 outputs. No valid M2 or M3 result exists. The invalid first smoke's current Kaggle status cannot be checked while its owner credential is restricted.
+
+## Next steps (Minh lane)
+1. Resolve `minh2duy` access through Kaggle's appeal process; then verify the account and a standard Tesla T4.
+2. Check the invalid first smoke's status to avoid a duplicate; then run the registered 200-step M2 smoke on the original account. Retrieve and inspect both `results.json` files, logs, box count, and `nvidia-smi -L`; send measured time to Hòa.
+3. Launch M3 only after Hòa explicitly replies "chạy"; then retrieve all six runs and run the M4 aggregator.
+
 ## Now (2026-12-18, Minh + Claude Code)
 - Lane Minh M1 đến M4 bắt đầu 18/12: một agent làm M1 (đối chiếu bảng mã–công thức) và M2 (smoke 200 bước `fsl_official`, `erm` trên Kaggle), viết sẵn PREREG + lệnh M3 trong `seminar2/lanes/minh/`. M3 chỉ chạy khi Hòa trả lời "chạy". Không làm thay lane người khác (issue #2).
 
@@ -51,8 +63,10 @@ Trên TeX Live/TinyTeX cần `\usepackage[english,vietnamese]{babel}` và không
 1. Điền số nhóm: thay `XX` trong `seminar1/report/main.tex` (3 chỗ), build lại, đổi tên file nộp.
 2. Cả nhóm đọc lại chương 5 (TC5) và phụ lục B (khai báo AI); bổ sung công cụ AI khác nếu thành viên nào đã dùng.
 3. Trưởng nhóm nộp lên Moodle, mục Seminar 1.
+4. BioMetrics Minh lane: appeal/recover Kaggle access for `minh2duy` at [Kaggle account login](https://www.kaggle.com/account/login). After Kaggle confirms access, run from the BioMetrics repository root: `python3 ~/PhD_Farming/infra/kaggle_for_research/scripts/kaggle_pool.py run minh2duy -- kernels list --mine --page-size 1`. M3 also needs Hòa's explicit `chạy` approval after the M2 smoke is reported.
 
 ## Decisions ledger
+- 2026-12-19: for this Kaggle pool audit, Minh classifies accounts that fail the API check as banned/unusable. Use only standard Tesla T4 or APIs; no L4 or competition-provided GPU. A working T4 account probe is diagnostic and does not authorize moving a restricted account's same job to that account.
 - 2026-11-19: ablation 8 seed xong (13 kernel CPU, đều rc 0). Bỏ loss tần số và K=4 đều "chưa phát hiện khác biệt" theo quy tắc ghi trước (khoảng tin cậy chứa 0). Đưa vào slide 17 (chú thích), slide Hạn chế, slide dự phòng cuối và câu vấn đáp số 7; README dòng 16. Không chạy thử khác bộ với checkpoint ablation (ngoài phạm vi). Build: deck 34 trang, kịch bản 6 trang, 0 lỗi, không tràn.
 - 2026-11-19: mục 5.2 viết lại theo thí nghiệm thật (thay đề xuất đồng thuận dải tần, đã bỏ vì làm AUC giảm 0,971 → 0,957; bỏ `fig-consensus.tex`): khối toán tử Fourier thay `ResBlock2` của FSL (0,57M so với 4,7M tham số), Bảng 5.1, số lấy từ `seminar2/results/siw_cross_spoof_pilot_20261118/RESULTS.md` (SiW-Mv2 bỏ một loại tấn công, 3 seed, 6 biến thể; không biến thể nào khác V0 ngoài nhiễu, bộ lọc W gần như không học, đối chứng W khóa ≈ W học). Cập nhật cùng ngày: 5.1 viết gọn lại; Bảng 5.1 là bảng đủ 6 biến thể × 3 loại tấn công (± độ lệch chuẩn 3 seed); Hình 5.1(a) cắt từ Hình 2(b) của FNO (`seminar1/report/images/fno-fourier-layer.png`, có dẫn nguồn), 5.1(b) vẽ TikZ; thêm tài liệu [16] FNO, [17] GFNet, [18] SA-FAS, [19] SiW-Mv2, [20] ResNet (mục 5 đã cite hết); tài liệu tham khảo cỡ `\footnotesize` để báo cáo còn 17 trang, nội dung 10 trang. Phụ lục B mục (7) đã đổi theo; nhóm cần đọc và xác nhận. Chưa commit, chưa cập nhật `seminar1/submission/`. Mã: `seminar2/local/` (make_variants, run_siw_types, eval_frames, filter_profile), `seminar2/data/prepare_siw_types.py`. Dữ liệu và checkpoint ở `C:\Users\admin\Downloads\FAS_data\` (ngoài git).
 - 2026-11-20: 5.2 sửa cho trung thực và chặt hơn: Bảng 5.1 thêm hàng V7 (bộ lọc học nhanh gấp 20, 91,6; trước đó bị bỏ khỏi bảng dù đã chạy); đoạn thử nghiệm nêu chênh V5−V0 = +1,1 (sai số chuẩn 1,1, 9 cặp), luận điểm có số liệu đỡ là khối nhẹ hơn mà không kém (0,57M so với 4,7M), giả thuyết đặc trưng 8×8 đã mất tần số cao (chưa kiểm tra), bước tiếp theo đã bỏ mục "tốc độ học" vì đã thử. Phụ lục A bỏ cụm "che phổ động" cũ; còn lại cần nhóm điền ai chạy thí nghiệm/viết 5.2. `seminar1/submission/` đã thay bằng bản mới (17 trang, 10 trang nội dung). V8 (khởi tạo ngẫu nhiên kiểu GFNet) và V9 (giữ tần số thấp kiểu FNO) đã dựng trong `make_variants.py`, CHƯA chạy: Windows Application Control chặn `torchvision/_C.pyd` (WinError 4551). Chưa commit.
