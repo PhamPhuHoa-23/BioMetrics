@@ -10,6 +10,8 @@ The first smoke kernel, `minh2duy/bm-minh-smoke`, was queued on 2026-12-18. It w
 
 The builder now searches for either suffix and checks the SHA-256 of the decompressed file against the registered local box data before training. The Kaggle-mounted file was downloaded and its decompressed SHA-256 matched the registered source exactly. A rebuilt kernel compiles locally as a single Python source, but could not be pushed or polled on 2026-12-19 because the account-scoped Kaggle CLI returned `Authentication required`.
 
+On 2026-12-19, Kaggle's sign-in page reported the selected account as suspended or banned. Minh's existing guidance is to prioritize the appeal and not create new accounts or send multiple tickets. The OAuth attempt was stopped; no alternate profile was authenticated and no M2 rerun or M3 launch was made. Resume Kaggle work after the appeal path is clear; M3 additionally requires Hòa's explicit approval.
+
 After Kaggle API access is restored, from the repository root run:
 
 ```bash
