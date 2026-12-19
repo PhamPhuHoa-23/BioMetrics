@@ -74,7 +74,7 @@ pytest -p no:cacheprovider seminar2/data/test_synthaspoof.py seminar2/eval/test_
 | **NUAA Photograph Imposter** (12.614 ảnh, 15 người) | Tan et al. (ECCV 2010), nghiên cứu phi thương mại (cấm phát tán lại link tải) | Nhánh dữ liệu mở đầu tiên để kiểm tra độ ổn định nhiều seed. Ghi Google Drive ID tự xin vào file gitignore `seminar2/data/.nuaa_drive_id`, chuẩn bị bằng `seminar2/data/prepare_nuaa.py`. |
 | **Unidata và Axon Labs** (137 mẫu ảnh/video, khoảng 40 người thật: 75 thật, 62 giả gồm 9 in A4, 9 in cắt rời, 24 phát lại, 20 ma-nơ-canh 3D) | Mẫu công khai phi thương mại trên Kaggle | Tập kiểm thử khác bộ dữ liệu (*cross-dataset*) để tách đánh giá theo từng loại vật giả theo ISO/IEC 30107-3. |
 
-Chi tiết nguồn tải và điều khoản từng bộ nằm tại `seminar2/data/DATA_REQUESTS.md` và `seminar2/data/PUBLIC_ALTERNATIVES.md`.
+Danh sách đầy đủ link tải (mã gốc, trọng số, dữ liệu, trạng thái từng link) nằm ở [`docs/DOWNLOADS.md`](docs/DOWNLOADS.md). Chi tiết nguồn tải và điều khoản từng bộ nằm tại `seminar2/data/DATA_REQUESTS.md` và `seminar2/data/PUBLIC_ALTERNATIVES.md`.
 
 ## 5. Lệnh chạy dự kiến và cố định random seed
 
