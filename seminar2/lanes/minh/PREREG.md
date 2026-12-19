@@ -44,3 +44,7 @@ Lượt có mã thoát khác 0, `results.json` thiếu khóa `crossdata_unidata_
 ## Sửa đổi
 - 18/12/2026, trước mọi lượt dài: Kaggle gắn `synthaspoof_mtcnn_boxes.json.gz` từ Dataset thành `synthaspoof_mtcnn_boxes.json` (xác nhận bằng `datasets files` và so SHA-256 nội dung giải nén). Kernel M2/M3 tìm cả hai đuôi và kiểm SHA-256 nội dung trước khi huấn luyện; dữ liệu, tọa độ hộp và giao thức không đổi. Smoke cũ `bm-minh-smoke` đang chờ với glob chỉ nhận `.gz`; không xem nó là lượt hợp lệ.
 - 18/12/2026, trước mọi lượt dài: với ba seed, khoảng bootstrap hai tầng có thể báo quá nhiều khác biệt giả trên tập NUAA lớn vì phần tái lấy mẫu ảnh gần như triệt tiêu. Chỉ kết luận chiều khác biệt AUC nếu **cả** khoảng bootstrap hai tầng và khoảng t ghép cặp theo ba seed cùng loại 0 về một phía; vẫn báo cả hai khoảng. Chênh lệch nhỏ và khoảng chứa 0 được ghi "chưa phát hiện khác biệt". Giữ nguyên sáu lượt, dữ liệu, chỉ số chính và ngưỡng.
+
+
+## Amendment 2026-12-19: data source
+The registered zip (Nguyên, SHA-256 08a1422c...) is unreadable from live accounts (HTTP 403). The same public Drive file from the official README was fetched by `vkhoinguyen/bm-synthaspoof-fetch`; junk removed, 103,797 PNG, per-folder counts identical, SHA-256 02c3e1a8cdb6cf2349a802115374445f689fd28d37c1ceaadd17df340b57f66c. Splits are by identity stem, so the repack does not change them. Protocol, seeds and steps are unchanged.
