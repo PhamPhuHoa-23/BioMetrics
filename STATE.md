@@ -1,5 +1,11 @@
 # BioMetrics: Seminar 1 (Sinh trắc học, HCMUS)
 
+## Now (2026-12-19 21:35 VN, Claude Code, lane Minh)
+- Kaggle re-audit with a real API call on all 34 pool profiles: only `chiboiz`, `chinguyentran`, `huynhthitrang`, `loanothyphng`, `vkhoinguyen` authenticate; the other 29 return "Authentication required". Only `vkhoinguyen` has a GPU (Tesla T4, 29.99 h). No M2 or M3 run exists; nothing is running on Kaggle.
+- The single blocker for M2 to M4 is data: `SynthASpoof.zip` (12.37 GB) is only in the private output of `chinguyeen/bio-data-synthaspoof-fetch`, and all five live profiles get HTTP 403 on it. It is not on the Mac (3.4 GB free, no local compute for training by rule). The original source needs an e-mail form, so it cannot be refetched unattended.
+- Done this turn: report path fix (`seminar2/lanes/kiet/tests/pytest.log` replaces a path that did not exist), DFM ring coverage script and output re-run and reproduced byte-identical (142/256 frequency cells covered by the eight rings, 113 uncovered outer), report rebuilt twice with 0 errors.
+- Manual step for Nguyên (owner of the zip): on Kaggle open https://www.kaggle.com/code/chinguyeen/bio-data-synthaspoof-fetch, Share, add `vkhoinguyen` as viewer (or publish the zip as a private dataset shared with `vkhoinguyen`). Then run the commands in `seminar2/lanes/minh/RUN.md` with owner `vkhoinguyen`.
+
 ## Now (2026-12-19, latest Minh instruction)
 - Minh requests completion of the lane using remaining usable Kaggle accounts or local compute, without waiting for Hòa. M1 is complete; M2–M4 remain incomplete. Preserve the valid M2 smoke as the technical gate before full runs.
 - `vkhoinguyen/bm-minh-t4-device-check` completed: `nvidia-smi -L` reports two Tesla T4 devices. GPU quota was 29.99 h. The five accounts previously authenticating (`vkhoinguyen`, `chiboiz`, `chinguyentran`, `huynhthitrang`, `loanothyphng`) all returned HTTP 403 on `kernels files chinguyeen/bio-data-synthaspoof-fetch`. The 12.37 GB `SynthASpoof.zip` is not present in the project checkout; the MTCNN boxes exist locally. No M2 or M3 was launched in this session.

@@ -1,0 +1,31 @@
+{
+  "source_commit": "6213c4e7cf932c2bedd27711bac0df6a0fa08afb",
+  "grid": [
+    16,
+    16
+  ],
+  "norms": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "counts_per_ring": [
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    28,
+    30
+  ],
+  "covered": 142,
+  "dc": 1,
+  "uncovered_outer": 113,
+  "total": 256
+}
