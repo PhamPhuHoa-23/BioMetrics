@@ -10,7 +10,13 @@ The first smoke kernel, `minh2duy/bm-minh-smoke`, was queued on 2026-12-18. It w
 
 The builder now searches for either suffix and checks the SHA-256 of the decompressed file against the registered local box data before training. The Kaggle-mounted file was downloaded and its decompressed SHA-256 matched the registered source exactly. A rebuilt kernel compiles locally as a single Python source, but could not be pushed or polled on 2026-12-19 because the account-scoped Kaggle CLI returned `Authentication required`.
 
-On 2026-12-19, Kaggle's sign-in page reported the selected account as suspended or banned. Minh's existing guidance is to prioritize the appeal and not create new accounts or send multiple tickets. The OAuth attempt was stopped; no alternate profile was authenticated and no M2 rerun or M3 launch was made. Resume Kaggle work after the appeal path is clear; M3 additionally requires Hòa's explicit approval.
+On 2026-12-19, Kaggle's sign-in page for `minh2duy` reported the selected account as suspended or banned, and its read-only API call returned `Authentication required`. Minh's current account-audit rule classifies accounts that fail the API check as banned/unusable for this work. The account appeal remains the path to restoring the originally assigned M2 account. No M2 rerun or M3 launch was made.
+
+An OAuth check was also attempted for `daosyduyminh` (one of the profiles Minh had selected earlier), but its API check failed and Google's account chooser rendered blank. Do not spend more time on profiles that fail the API check or move this M2 job to another credential while `minh2duy` is restricted.
+
+M2 remains blocked on the appeal/access path for `minh2duy`; M3 additionally requires Hòa's explicit approval.
+
+Minh's account triage on 2026-12-19 tested 33 pool profiles with a read-only API call: 5 responded (`chiboiz`, `chinguyentran`, `huynhthitrang`, `loanothyphng`, `vkhoinguyen`), while the other 28 returned authentication failures. Per Minh's current operating rule, failed API profiles are treated as unusable/banned for this work. Of the five responding profiles, the existing T4 probe ledger marks the first four CPU-only; `vkhoinguyen` is the only candidate still needing a completed T4 probe. A fresh standard-T4-only `pool-gpu-probe` was accepted for `vkhoinguyen` on 2026-12-19 and remains `QUEUED`; its quota query showed 30.00 GPU hours remaining, and the two recent kernels checked were `COMPLETE`. This is an account diagnostic, not a BioMetrics run. Do not use `vkhoinguyen` to run the same M2 job while the originally assigned `minh2duy` account restriction is unresolved; do not duplicate the queued probe.
 
 After Kaggle API access is restored, from the repository root run:
 
@@ -29,4 +35,4 @@ When complete, retrieve the output with `kaggle_pool.py output minh2duy/bm-minh-
 
 ## M3 and M4
 
-M3 launch and output retrieval are scripted in `launch_m3.sh` and `aggregate_m4.sh`. `PREREG.md` fixes six runs: official FSL and ERM at seeds 2022–2024, 4,000 steps each. The M4 aggregator requires all six outputs, checks the registered protocol, checks matching sample keys and labels, recalculates AUC from per-item predictions, and reports both cross-domain endpoints as primary. No M3 output exists yet.
+`PREREG.md` fixes six runs: official FSL and ERM at seeds 2022–2024, 4,000 steps each. The launcher now uses only the originally assigned `minh2duy` account and runs one seed kernel at a time with a 3.5-hour watchdog. It refuses non-dry launches unless called with `--hoa-approved`; use that flag only after `minh2duy` access and the standard-T4 M2 smoke are verified and Hòa explicitly replies "chạy". Staging is unique, and each generated kernel specifies Tesla T4 with an empty `competition_sources` list. `aggregate_m4.py` requires all six outputs, validates the registered protocol and paired sample keys/labels, recalculates AUC from per-item predictions, and reports both cross-domain endpoints as primary. No M3 output exists yet.
