@@ -19,6 +19,32 @@ if [ "$DRY" -eq 0 ] && [ "$HOA_APPROVED" -ne 1 ]; then
   echo 'Refusing M3 launch: pass --hoa-approved only after Hòa explicitly replies "chạy".' >&2
   exit 2
 fi
+if [ "$DRY" -eq 0 ]; then
+  python3 - <<'PY'
+import json
+from pathlib import Path
+
+root = Path("seminar2/lanes/minh/smoke")
+log = root / "progress.log"
+if not log.is_file() or "nvidia-smi -L:" not in log.read_text(encoding="utf-8") or "Tesla T4" not in log.read_text(encoding="utf-8"):
+    raise SystemExit("Refusing M3 launch: M2 progress.log must confirm nvidia-smi Tesla T4.")
+for model in ("fsl_official", "erm"):
+    d = root / f"{model}_s2022"
+    res_path = d / "results.json"
+    pred_path = d / "predictions.json.gz"
+    train_path = d / "train.log"
+    if not all(p.is_file() for p in (res_path, pred_path, train_path)):
+        raise SystemExit(f"Refusing M3 launch: incomplete M2 smoke outputs for {model}.")
+    r = json.loads(res_path.read_text(encoding="utf-8"))
+    train_log = train_path.read_text(encoding="utf-8", errors="replace")
+    if (r.get("model") != model or r.get("base_model") != model or r.get("seed") != 2022 or
+            r.get("steps") != 200 or r.get("split_seed") != 2022 or r.get("device", "").split(":", 1)[0] != "cuda" or
+            (r.get("fta") or {}).get("box_key_count") != 103797 or
+            (r.get("checkpoints", {}).get("final") or {}).get("step") != 200 or
+            f"step 200/200" not in train_log):
+        raise SystemExit(f"Refusing M3 launch: M2 smoke protocol/evidence failed for {model}.")
+PY
+fi
 STAGE="$(mktemp -d "${TMPDIR:-/tmp}/minh-stage-m3.XXXXXX")"
 echo "Staging M3 kernels under $STAGE"
 if [ "$DRY" -eq 0 ]; then
