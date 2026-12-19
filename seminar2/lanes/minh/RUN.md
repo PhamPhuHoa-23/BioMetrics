@@ -6,6 +6,8 @@ Completed against `docs/UniDefense` commit `6213c4e`; see `code_mapping_check.md
 
 ## M2
 
+Latest instruction, 2026-12-19: Minh requests proceeding with available Kaggle accounts or local compute and without waiting for Hòa. The valid M2 smoke remains necessary to validate the runtime before M3. `vkhoinguyen/bm-minh-t4-device-check` completed with `nvidia-smi -L` showing two Tesla T4 GPUs. All five profiles that authenticated in the account audit returned HTTP 403 when listing the private `chinguyeen/bio-data-synthaspoof-fetch` kernel files; the registered `SynthASpoof.zip` is absent from this project checkout. M2 has not been submitted in this session. Access to the original zip must be granted to a usable account or an authorized local copy restored and its registered hash verified before running.
+
 The first smoke kernel, `minh2duy/bm-minh-smoke`, was queued on 2026-12-18. It was built before the attached Kaggle dataset's filename conversion was checked, and its code only searches for `.json.gz`; the mounted file is `.json`. Treat it as an invalid smoke attempt and do not use it to estimate runtime.
 
 The builder now searches for either suffix and checks the SHA-256 of the decompressed file against the registered local box data before training. The Kaggle-mounted file was downloaded and its decompressed SHA-256 matched the registered source exactly. A rebuilt kernel compiles locally as a single Python source, but could not be pushed or polled on 2026-12-19 because the account-scoped Kaggle CLI returned `Authentication required`.

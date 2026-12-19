@@ -1,5 +1,11 @@
 # BioMetrics: Seminar 1 (Sinh trắc học, HCMUS)
 
+## Now (2026-12-19, latest Minh instruction)
+- Minh requests completion of the lane using remaining usable Kaggle accounts or local compute, without waiting for Hòa. M1 is complete; M2–M4 remain incomplete. Preserve the valid M2 smoke as the technical gate before full runs.
+- `vkhoinguyen/bm-minh-t4-device-check` completed: `nvidia-smi -L` reports two Tesla T4 devices. GPU quota was 29.99 h. The five accounts previously authenticating (`vkhoinguyen`, `chiboiz`, `chinguyentran`, `huynhthitrang`, `loanothyphng`) all returned HTTP 403 on `kernels files chinguyeen/bio-data-synthaspoof-fetch`. The 12.37 GB `SynthASpoof.zip` is not present in the project checkout; the MTCNN boxes exist locally. No M2 or M3 was launched in this session.
+- Next: obtain authorized read access for the working T4 account to `https://www.kaggle.com/code/chinguyeen/bio-data-synthaspoof-fetch/output`, or restore an authorized local copy of the exact registered zip. Check the original smoke status if access becomes available, confirm the zip hash and data mounts, then execute the corrected M2 smoke. User has authorized proceeding without waiting for Hòa; record and validate smoke before full runs. M4 follows only after all six runs are retrieved.
+- No Kaggle diagnostic is currently running: `vkhoinguyen/bm-minh-t4-device-check` is `COMPLETE` and its device log is `seminar2/lanes/minh/t4_device_check/bm-minh-t4-device-check.log` (local ignored output).
+
 ## Now (2026-12-19, Minh lane)
 - M1 complete: eight code/formula rows checked against UniDefense `6213c4e` in `seminar2/lanes/minh/code_mapping_check.md`.
 - M2 not run validly. The original `minh2duy` Kaggle account was reported suspended and fails the API check; under Minh's current rule it is unusable until the appeal/access issue is resolved. Do not move the same M2 workload to another account to bypass this restriction. The only earlier kernel was invalid because it expected `.json.gz` while Kaggle mounted `.json`.
