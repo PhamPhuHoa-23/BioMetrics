@@ -22,7 +22,10 @@ def pool(*a):
 
 
 for acct in sys.argv[1:]:
-    have = pool("run", acct, "--", "datasets", "files", f"{acct}/{SLUG}")
+    try:
+        have = pool("run", acct, "--", "datasets", "files", f"{acct}/{SLUG}")
+    except RuntimeError:
+        have = ""
     if BOX.name in have or BOX.name.removesuffix(".gz") in have:
         print(f"{acct}: present")
         continue

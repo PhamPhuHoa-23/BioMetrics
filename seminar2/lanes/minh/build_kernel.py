@@ -52,7 +52,7 @@ def nuaa_id() -> str | None:
 
 
 def build(slug: str, runs: list[tuple[str, int]], *, rev: str, steps: int, workers: int, deadline_h: float,
-          extra: str, stage_root: Path, owner: str = "minh2duy", no_nuaa: bool = False) -> Path:
+          extra: str, stage_root: Path, owner: str = "minh2duy", no_nuaa: bool = False, synth_src: str = SYNTH_SRC) -> Path:
     assert len(slug) <= 50, slug
     sha = git("rev-parse", rev).strip()
     bundle = {p: git("show", f"{sha}:{p}") for p in BUNDLE_PATHS}
@@ -67,7 +67,7 @@ def build(slug: str, runs: list[tuple[str, int]], *, rev: str, steps: int, worke
     meta = {"id": f"{owner}/{slug}", "title": slug, "code_file": "kernel.py", "language": "python",
             "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
             "machine_shape": "NvidiaTeslaT4", "dataset_sources": list(CROSS) + [f"{owner}/{BOXES_SLUG}"], "competition_sources": [],
-            "kernel_sources": [SYNTH_SRC]}
+            "kernel_sources": [synth_src]}
     (out / "kernel-metadata.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
     return out
 
@@ -84,10 +84,11 @@ def main() -> None:
     ap.add_argument("--stage-root", type=Path, required=True)
     ap.add_argument("--owner", required=True, help="Kaggle account that will push (holds the boxes dataset)")
     ap.add_argument("--no-nuaa", action="store_true")
+    ap.add_argument("--synth-src", default=SYNTH_SRC, help="kernel whose output holds SynthASpoof.zip")
     a = ap.parse_args()
     runs = [(r.split(":")[0], int(r.split(":")[1])) for r in a.run]
     out = build(a.slug, runs, rev=a.rev, steps=a.steps, workers=a.workers, deadline_h=a.deadline_h, extra=a.extra,
-                stage_root=a.stage_root, owner=a.owner, no_nuaa=a.no_nuaa)
+                stage_root=a.stage_root, owner=a.owner, no_nuaa=a.no_nuaa, synth_src=a.synth_src)
     size = (out / "kernel.py").stat().st_size / 1e6
     print(f"built {out} (kernel.py {size:.2f} MB, rev {git('rev-parse', a.rev).strip()[:7]})")
 

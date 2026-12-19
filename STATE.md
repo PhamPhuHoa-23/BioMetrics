@@ -21,6 +21,7 @@
 - M4 awaits all six M3 outputs. No valid M2 or M3 result exists. The invalid first smoke's current Kaggle status cannot be checked while its owner credential is restricted.
 
 ## Running jobs (2026-12-19)
+- Kaggle `vkhoinguyen/bm-synthaspoof-fetch` (CPU, internet): downloads SynthASpoof from the public Drive id in the official README (pushed 21:45 VN), writes `SynthASpoof.zip` + `fetch_status.json`. Dataset `vkhoinguyen/bm-minh-boxes` is ready. Next: when COMPLETE, pull output, check `status=ok`, `final_pngs=103797`, record the new SHA-256 in PREREG and README, then build M2 smoke with `build_kernel.py --owner vkhoinguyen --synth-src vkhoinguyen/bm-synthaspoof-fetch`. If Drive refuses (quota), status=error in the JSON.
 - Kaggle diagnostic `vkhoinguyen/bm-minh-t4-device-check`: standard Tesla T4, no competition sources, contains only `nvidia-smi -L` and a CUDA device check. Current status `QUEUED`; quota was 29.99/30 GPU hours after submission. No log yet. Next: poll this exact kernel and retrieve its output if it completes; do not duplicate it. If it remains queued past 30 minutes, stop polling and leave its status recorded.
 
 ## Next steps (Minh lane)
