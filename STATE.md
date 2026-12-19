@@ -3,9 +3,12 @@
 ## Now (2026-12-19, Minh lane)
 - M1 complete: eight code/formula rows checked against UniDefense `6213c4e` in `seminar2/lanes/minh/code_mapping_check.md`.
 - M2 not run validly. The original `minh2duy` Kaggle account was reported suspended and fails the API check; under Minh's current rule it is unusable until the appeal/access issue is resolved. Do not move the same M2 workload to another account to bypass this restriction. The only earlier kernel was invalid because it expected `.json.gz` while Kaggle mounted `.json`.
-- Account triage: `vkhoinguyen` was separately verified to receive a standard Tesla T4 (`pool-gpu-probe`, complete). This was only an account-capability diagnostic, not a BioMetrics run; it is not a substitute account for M2. No L4 or competition GPU was requested.
+- Account triage: `vkhoinguyen` was separately verified to receive a standard Tesla T4 (`pool-gpu-probe`, complete; output reports `cuda=true`, `Tesla T4`, 2 devices). This was only an account-capability diagnostic, not a BioMetrics run; it is not a substitute account for M2. No L4 or competition GPU was requested.
 - M3 is prepared but remains gated on restored access, a valid T4 M2 smoke, and Hòa's explicit "chạy" approval. The launcher runs one seed kernel at a time, has a 3.5 h watchdog, and fails closed without `--hoa-approved`.
 - M4 awaits all six M3 outputs. No valid M2 or M3 result exists. The invalid first smoke's current Kaggle status cannot be checked while its owner credential is restricted.
+
+## Running jobs (2026-12-19)
+- Kaggle diagnostic `vkhoinguyen/bm-minh-t4-device-check`: standard Tesla T4, no competition sources, contains only `nvidia-smi -L` and a CUDA device check. Current status `QUEUED`; quota was 29.99/30 GPU hours after submission. No log yet. Next: poll this exact kernel and retrieve its output if it completes; do not duplicate it. If it remains queued past 30 minutes, stop polling and leave its status recorded.
 
 ## Next steps (Minh lane)
 1. Resolve `minh2duy` access through Kaggle's appeal process; then verify the account and a standard Tesla T4.
