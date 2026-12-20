@@ -1,0 +1,58 @@
+{
+ "rev": "a3f2bbbd6f81aa1560cde34924ed90daabac8b8d",
+ "runs": [
+  [
+   "fsl_official",
+   2022
+  ],
+  [
+   "erm",
+   2022
+  ]
+ ],
+ "steps": 200,
+ "workers": 4,
+ "extra": "--log-every 20 --val-every 200 --crossdata-limit 20",
+ "gpu": "GPU 0: Tesla T4 (UUID: GPU-2ca4e60d-306b-084f-d518-2458e5ea899c)\nGPU 1: Tesla T4 (UUID: GPU-d5286036-917e-f915-3894-13179ee5f3d5)",
+ "boxes": [
+  "/kaggle/input/datasets/vkhoinguyen/bm-minh-boxes/synthaspoof_mtcnn_boxes.json",
+  7831088
+ ],
+ "boxes_sha256": "bdfcafe7f898a100ce5a66fd48a21dae039fb2f6c9691fcbc3c5c2e9d4d241d2",
+ "pip": [
+  0,
+  ""
+ ],
+ "pip_facenet": [
+  0,
+  ""
+ ],
+ "versions": "3.13.16 2.11.0+cu130 0.26.0+cu130 1.4.2 0.9.16 4.14.0",
+ "unidefense": "6213c4e7cf932c2bedd27711bac0df6a0fa08afb",
+ "zip": "/kaggle/input/notebooks/vkhoinguyen/bm-synthaspoof-fetch/SynthASpoof.zip",
+ "nuaa": "ok",
+ "wall_h": 0.284,
+ "results": [
+  {
+   "model": "erm",
+   "seed": 2022,
+   "gpu": 1,
+   "rc": 0,
+   "wall_min": 15.33,
+   "last_step": 200,
+   "s_per_step_101_200": 0.872,
+   "s_per_step_cumulative": 1.099
+  },
+  {
+   "model": "fsl_official",
+   "seed": 2022,
+   "gpu": 0,
+   "rc": 0,
+   "wall_min": 16.33,
+   "last_step": 200,
+   "s_per_step_101_200": 0.872,
+   "s_per_step_cumulative": 1.089
+  }
+ ],
+ "done": true
+}
