@@ -109,6 +109,9 @@ if not os.path.exists(WEIGHTS) or os.path.getsize(WEIGHTS) < 40_000_000:
 rc, out = sh(f"git clone -q https://github.com/VISION-SJTU/UniDefense {UNI} && cd {UNI} && git checkout -q 6213c4e "
              f"&& git log -1 --format=%H", timeout=600)
 STATUS["unidefense"] = out.strip()[-120:]
+ABL = f"{REPO}/seminar2/lanes/kiet/patches/ablation_switches.py"
+if os.path.exists(ABL):
+    STATUS["ablation_patch"] = sh(f"{sys.executable} {ABL} {UNI}")[1].strip().splitlines()[-3:]
 if "6213c4e" not in STATUS["unidefense"]:
     STATUS["abort"] = f"UniDefense checkout failed: {out.strip()[-200:]}"
     save()
@@ -140,13 +143,13 @@ save()
 TRAIN = f"{REPO}/seminar2/train_synthaspoof.py"
 
 
-def cmd_for(model, seed, od):
+def cmd_for(model, seed, od, run_extra=""):
     c = (f"{sys.executable} {TRAIN} --model {model} --seed {seed} --split-seed 2022 --zip {ZIP} --steps {STEPS} "  # noqa: F821
          f"--pretrained {WEIGHTS} --unidefense-repo {UNI} --out-dir {od} --workers {WORKERS} "  # noqa: F821
          f"--boxes {BOXES} --require-boxes --expected-box-keys 103797 --crossdata-root /kaggle/input")
     if NUAA_DIR:
         c += f" --nuaa-dir {NUAA_DIR}"
-    return c + " " + EXTRA  # noqa: F821
+    return c + " " + EXTRA + " " + run_extra  # noqa: F821
 
 
 def step_times(od):
@@ -170,16 +173,19 @@ STATUS["results"] = []
 while queue or active:
     while queue and free:
         g = free.pop(0)
-        m, s = queue.pop(0)[:2]
-        od = f"{W}/{m}_s{s}"
+        item = queue.pop(0)
+        m, s = item[:2]
+        run_extra = item[2] if len(item) > 2 else ""
+        tag = item[3] if len(item) > 3 else m
+        od = f"{W}/{tag}_s{s}"
         os.makedirs(od, exist_ok=True)
         fh = open(f"{od}/train.log", "w")
         env = {**os.environ, "CUDA_VISIBLE_DEVICES": str(g), "PYTHONHASHSEED": "0", "PYTHONPATH": REPO,
                "TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD": "1"}
-        p = subprocess.Popen(cmd_for(m, s, od), shell=True, stdout=fh, stderr=subprocess.STDOUT, cwd=REPO, env=env)
+        p = subprocess.Popen(cmd_for(m, s, od, run_extra), shell=True, stdout=fh, stderr=subprocess.STDOUT, cwd=REPO, env=env)
         CHILDREN.append(p)
-        active[g] = (m, s, od, p, fh, time.time())
-        log(f"start {m} s{s} on GPU {g}")
+        active[g] = (tag, s, od, p, fh, time.time())
+        log(f"start {tag} s{s} on GPU {g}")
     time.sleep(20)
     for g in list(active):
         m, s, od, p, fh, t = active[g]

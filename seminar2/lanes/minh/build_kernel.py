@@ -29,6 +29,7 @@ BUNDLE_PATHS = [
     "seminar2/models/__init__.py",
     "seminar2/models/fsl_core.py",
     "seminar2/models/fsl_variants.py",
+    "seminar2/lanes/kiet/patches/ablation_switches.py",
 ]
 SYNTH_SRC = "chinguyeen/bio-data-synthaspoof-fetch"
 CROSS = ["tapakah68/anti-spoofing", "trainingdatapro/anti-spoofing-live", "tapakah68/monitors-replay-attacks-dataset",
@@ -51,7 +52,7 @@ def nuaa_id() -> str | None:
     return m.group(1) if m else txt.strip()
 
 
-def build(slug: str, runs: list[tuple[str, int]], *, rev: str, steps: int, workers: int, deadline_h: float,
+def build(slug: str, runs: list[tuple], *, rev: str, steps: int, workers: int, deadline_h: float,
           extra: str, stage_root: Path, owner: str = "minh2duy", no_nuaa: bool = False, synth_src: str = SYNTH_SRC) -> Path:
     assert len(slug) <= 50, slug
     sha = git("rev-parse", rev).strip()
@@ -86,7 +87,10 @@ def main() -> None:
     ap.add_argument("--no-nuaa", action="store_true")
     ap.add_argument("--synth-src", default=SYNTH_SRC, help="kernel whose output holds SynthASpoof.zip")
     a = ap.parse_args()
-    runs = [(r.split(":")[0], int(r.split(":")[1])) for r in a.run]
+    runs = []
+    for r in a.run:
+        p = r.split(":", 3)  # model:seed[:tag[:extra flags]]
+        runs.append((p[0], int(p[1])) + tuple(p[2:]) if len(p) > 2 else (p[0], int(p[1])))
     out = build(a.slug, runs, rev=a.rev, steps=a.steps, workers=a.workers, deadline_h=a.deadline_h, extra=a.extra,
                 stage_root=a.stage_root, owner=a.owner, no_nuaa=a.no_nuaa, synth_src=a.synth_src)
     size = (out / "kernel.py").stat().st_size / 1e6
