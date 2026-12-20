@@ -1,6 +1,7 @@
 # BioMetrics: Seminar 1 (Sinh trắc học, HCMUS)
 
 ## Now (2026-12-19 21:35 VN, Claude Code, lane Minh)
+- 2026-12-20 14:20: H2/Q3 audit COMPLETE and pulled. H2 (`seminar2/lanes/hoa/freq_audit/RESULT.md`): k* 8 (FSL) vs 22 (ERM), FSL more low-frequency-concentrated than ERM, opposite to the paper's claim; 1 seed, S not energy-matched, random control 2 draws. Q3 (`seminar2/lanes/quy/sim_batch/RESULT.md`): FSL score moves up to 0.147 between batch 96 and 1 (ERM 1e-8), 0/96 flips. K3 still RUNNING.
 - 2026-12-20 13:45: error analysis E1 (`seminar2/notes/error_analysis_e1.md`), H3 candidate survey (`survey_h3_candidates.md`) and format-bias survey (`survey_format_bias.md`) committed; K3 and H2/Q3 kernels RUNNING at 13:41.
 - Kaggle re-audit with a real API call on all 34 pool profiles: only `chiboiz`, `chinguyentran`, `huynhthitrang`, `loanothyphng`, `vkhoinguyen` authenticate; the other 29 return "Authentication required". Only `vkhoinguyen` has a GPU (Tesla T4, 29.99 h). No M2 or M3 run exists; nothing is running on Kaggle.
 - The single blocker for M2 to M4 is data: `SynthASpoof.zip` (12.37 GB) is only in the private output of `chinguyeen/bio-data-synthaspoof-fetch`, and all five live profiles get HTTP 403 on it. It is not on the Mac (3.4 GB free, no local compute for training by rule). The original source needs an e-mail form, so it cannot be refetched unattended.

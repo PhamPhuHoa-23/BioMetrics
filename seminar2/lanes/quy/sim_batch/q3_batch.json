@@ -1,0 +1,22 @@
+{
+ "fsl_official": {
+  "n": 96,
+  "max_abs_diff": 0.14728781580924988,
+  "mean_abs_diff": 0.0020949593745172024,
+  "spearman": 0.9798969072164948,
+  "auc_bs96": null,
+  "auc_bs1": null,
+  "label_flips_at_dev_threshold": 0
+ },
+ "erm": {
+  "n": 96,
+  "max_abs_diff": 1.0011717677116394e-08,
+  "mean_abs_diff": 3.610581555957282e-10,
+  "spearman": 1.0,
+  "auc_bs96": null,
+  "auc_bs1": null,
+  "label_flips_at_dev_threshold": 0
+ },
+ "source": "seminar2/lanes/hoa/freq_audit/h2_q3.json",
+ "kernel": "vkhoinguyen/bm-h2q3-audit"
+}
