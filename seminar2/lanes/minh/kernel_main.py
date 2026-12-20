@@ -142,6 +142,22 @@ save()
 
 TRAIN = f"{REPO}/seminar2/train_synthaspoof.py"
 
+if AUDIT:  # noqa: F821
+    env = {**os.environ, "PYTHONHASHSEED": "0", "PYTHONPATH": REPO, "TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD": "1"}
+    os.makedirs(f"{W}/audit", exist_ok=True)
+    nu = f" --nuaa-dir {NUAA_DIR}" if NUAA_DIR else ""
+    cmd = (f"{sys.executable} {REPO}/seminar2/lanes/minh/audit_h2q3.py --unidefense-repo {UNI} --zip {ZIP} --boxes {BOXES} "
+           f"--out {W}/audit{nu} > {W}/audit/audit.log 2>&1")
+    p = subprocess.Popen(cmd, shell=True, cwd=REPO, env=env)
+    CHILDREN.append(p)
+    p.wait()
+    STATUS["audit_rc"] = p.returncode
+    STATUS["audit_tail"] = open(f"{W}/audit/audit.log", errors="ignore").read().splitlines()[-25:]
+    STATUS["done"] = True
+    save()
+    log(f"audit finished rc={p.returncode}")
+    sys.exit(p.returncode)
+
 
 def cmd_for(model, seed, od, run_extra=""):
     c = (f"{sys.executable} {TRAIN} --model {model} --seed {seed} --split-seed 2022 --zip {ZIP} --steps {STEPS} "  # noqa: F821

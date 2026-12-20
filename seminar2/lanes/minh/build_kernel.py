@@ -30,6 +30,7 @@ BUNDLE_PATHS = [
     "seminar2/models/fsl_core.py",
     "seminar2/models/fsl_variants.py",
     "seminar2/lanes/kiet/patches/ablation_switches.py",
+    "seminar2/lanes/minh/audit_h2q3.py",
 ]
 SYNTH_SRC = "chinguyeen/bio-data-synthaspoof-fetch"
 CROSS = ["tapakah68/anti-spoofing", "trainingdatapro/anti-spoofing-live", "tapakah68/monitors-replay-attacks-dataset",
@@ -53,13 +54,14 @@ def nuaa_id() -> str | None:
 
 
 def build(slug: str, runs: list[tuple], *, rev: str, steps: int, workers: int, deadline_h: float,
-          extra: str, stage_root: Path, owner: str = "minh2duy", no_nuaa: bool = False, synth_src: str = SYNTH_SRC) -> Path:
+          extra: str, stage_root: Path, owner: str = "minh2duy", no_nuaa: bool = False, synth_src: str = SYNTH_SRC, audit_ckpt: str | None = None) -> Path:
     assert len(slug) <= 50, slug
     sha = git("rev-parse", rev).strip()
     bundle = {p: git("show", f"{sha}:{p}") for p in BUNDLE_PATHS}
     body = (HERE / "kernel_main.py").read_text(encoding="utf-8")
     head = (f"RUNS = {[list(r) for r in runs]!r}\nSTEPS = {steps!r}\nWORKERS = {workers!r}\nDEADLINE_H = {deadline_h!r}\n"
             f"NUAA_ID = {(None if no_nuaa else nuaa_id())!r}\nREV = {sha!r}\nEXTRA = {extra!r}\n"
+            f"AUDIT = {audit_ckpt is not None!r}\n"
             f"BOXES_SHA256 = {hashlib.sha256(gzip.open(BOXES, 'rb').read()).hexdigest()!r}\n"
             "")
     out = stage_root / slug
@@ -67,7 +69,7 @@ def build(slug: str, runs: list[tuple], *, rev: str, steps: int, workers: int, d
     (out / "kernel.py").write_text(head + "BUNDLE = " + json.dumps(bundle) + "\n\n" + body, encoding="utf-8")
     meta = {"id": f"{owner}/{slug}", "title": slug, "code_file": "kernel.py", "language": "python",
             "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
-            "machine_shape": "NvidiaTeslaT4", "dataset_sources": list(CROSS) + [f"{owner}/{BOXES_SLUG}"], "competition_sources": [],
+            "machine_shape": "NvidiaTeslaT4", "dataset_sources": list(CROSS) + [f"{owner}/{BOXES_SLUG}"] + ([audit_ckpt] if audit_ckpt else []), "competition_sources": [],
             "kernel_sources": [synth_src]}
     (out / "kernel-metadata.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
     return out
@@ -76,7 +78,7 @@ def build(slug: str, runs: list[tuple], *, rev: str, steps: int, workers: int, d
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--slug", required=True)
-    ap.add_argument("--run", action="append", required=True, help="model:seed (repeatable)")
+    ap.add_argument("--run", action="append", required=False, default=[], help="model:seed (repeatable)")
     ap.add_argument("--rev", default="HEAD")
     ap.add_argument("--steps", type=int, default=4000)
     ap.add_argument("--workers", type=int, default=4)
@@ -85,6 +87,7 @@ def main() -> None:
     ap.add_argument("--stage-root", type=Path, required=True)
     ap.add_argument("--owner", required=True, help="Kaggle account that will push (holds the boxes dataset)")
     ap.add_argument("--no-nuaa", action="store_true")
+    ap.add_argument("--audit-ckpt", default=None, help="dataset slug with *_final_s2022.pt; switches the kernel to H2/Q3 audit mode")
     ap.add_argument("--synth-src", default=SYNTH_SRC, help="kernel whose output holds SynthASpoof.zip")
     a = ap.parse_args()
     runs = []
@@ -92,7 +95,7 @@ def main() -> None:
         p = r.split(":", 3)  # model:seed[:tag[:extra flags]]
         runs.append((p[0], int(p[1])) + tuple(p[2:]) if len(p) > 2 else (p[0], int(p[1])))
     out = build(a.slug, runs, rev=a.rev, steps=a.steps, workers=a.workers, deadline_h=a.deadline_h, extra=a.extra,
-                stage_root=a.stage_root, owner=a.owner, no_nuaa=a.no_nuaa, synth_src=a.synth_src)
+                stage_root=a.stage_root, owner=a.owner, no_nuaa=a.no_nuaa, synth_src=a.synth_src, audit_ckpt=a.audit_ckpt)
     size = (out / "kernel.py").stat().st_size / 1e6
     print(f"built {out} (kernel.py {size:.2f} MB, rev {git('rev-parse', a.rev).strip()[:7]})")
 
