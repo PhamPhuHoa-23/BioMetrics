@@ -1,0 +1,158 @@
+{
+ "erm": {
+  "unidata_axon": {
+   "auc_all": 0.4310752688172043,
+   "auc_video_only": 0.32819794584500467,
+   "auc_image_only": 0.48373983739837395,
+   "auc_livevideo_vs_replay": 0.41911764705882354,
+   "auc_liveimage_vs_mannequin": 0.48373983739837395,
+   "auc_livevideo_vs_print": 0.20697167755991286,
+   "median_live_video": 0.9973951560400781,
+   "median_live_image": 0.34904854496320087
+  },
+  "unidata_axon_per_type": {
+   "live|image": {
+    "n": 41,
+    "median_score": 0.34904854496320087,
+    "share_scored_spoof_at_dev_threshold": 0.47154471544715443
+   },
+   "live|video": {
+    "n": 34,
+    "median_score": 0.9973951560400781,
+    "share_scored_spoof_at_dev_threshold": 0.7549019607843137
+   },
+   "mask_3d_mannequin|image": {
+    "n": 20,
+    "median_score": 0.3650528558840354,
+    "share_scored_spoof_at_dev_threshold": 0.39999999999999997
+   },
+   "print_a4|video": {
+    "n": 9,
+    "median_score": 0.09336858473141992,
+    "share_scored_spoof_at_dev_threshold": 0.14814814814814814
+   },
+   "print_cutout|video": {
+    "n": 9,
+    "median_score": 0.4664304995018202,
+    "share_scored_spoof_at_dev_threshold": 0.4444444444444444
+   },
+   "replay_screen|video": {
+    "n": 24,
+    "median_score": 0.8712108077725307,
+    "share_scored_spoof_at_dev_threshold": 0.8194444444444443
+   }
+  },
+  "nuaa": {
+   "auc": 0.28580120527772906,
+   "live_above_0.5": 1.0,
+   "spoof_above_0.5": 0.9964705201643232,
+   "live_ge_0.9999": 0.9948443386872894,
+   "spoof_ge_0.9999": 0.9033153966325291
+  },
+  "synthaspoof_test_per_attack_apcer_per_seed": {
+   "print": [
+    0.0,
+    0.005272407732864675,
+    0.0
+   ],
+   "replay_ipad": [
+    0.0,
+    0.0010672358591248667,
+    0.0005336179295624333
+   ],
+   "replay_samsung": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "replay_webcam": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bpcer": [
+    0.0018666666666666666,
+    0.0010666666666666667,
+    0.0
+   ]
+  }
+ },
+ "fsl_official": {
+  "unidata_axon": {
+   "auc_all": 0.4060931899641577,
+   "auc_video_only": 0.2822128851540616,
+   "auc_image_only": 0.5353658536585365,
+   "auc_livevideo_vs_replay": 0.39910130718954245,
+   "auc_liveimage_vs_mannequin": 0.5353658536585365,
+   "auc_livevideo_vs_print": 0.12636165577342048,
+   "median_live_video": 0.9768257206749348,
+   "median_live_image": 0.49628785252571106
+  },
+  "unidata_axon_per_type": {
+   "live|image": {
+    "n": 41,
+    "median_score": 0.49628785252571106,
+    "share_scored_spoof_at_dev_threshold": 0.4471544715447155
+   },
+   "live|video": {
+    "n": 34,
+    "median_score": 0.9768257206749348,
+    "share_scored_spoof_at_dev_threshold": 0.6960784313725491
+   },
+   "mask_3d_mannequin|image": {
+    "n": 20,
+    "median_score": 0.7351262817780176,
+    "share_scored_spoof_at_dev_threshold": 0.48333333333333334
+   },
+   "print_a4|video": {
+    "n": 9,
+    "median_score": 0.08208303286560945,
+    "share_scored_spoof_at_dev_threshold": 0.0
+   },
+   "print_cutout|video": {
+    "n": 9,
+    "median_score": 0.5130643572559902,
+    "share_scored_spoof_at_dev_threshold": 0.1111111111111111
+   },
+   "replay_screen|video": {
+    "n": 24,
+    "median_score": 0.9024224845304465,
+    "share_scored_spoof_at_dev_threshold": 0.6111111111111112
+   }
+  },
+  "nuaa": {
+   "auc": 0.20234045703736614,
+   "live_above_0.5": 1.0,
+   "spoof_above_0.5": 1.0,
+   "live_ge_0.9999": 0.8646638905413444,
+   "spoof_ge_0.9999": 0.3743563038824278
+  },
+  "synthaspoof_test_per_attack_apcer_per_seed": {
+   "print": [
+    0.005272407732864675,
+    0.05975395430579965,
+    0.005272407732864675
+   ],
+   "replay_ipad": [
+    0.00026680896478121667,
+    0.0008004268943436499,
+    0.0005336179295624333
+   ],
+   "replay_samsung": [
+    0.0008002133902373967,
+    0.00026673779674579886,
+    0.0005334755934915977
+   ],
+   "replay_webcam": [
+    0.000267022696929239,
+    0.005607476635514018,
+    0.0
+   ],
+   "bpcer": [
+    0.0002666666666666667,
+    0.005333333333333333,
+    0.0005333333333333334
+   ]
+  }
+ }
+}
