@@ -32,3 +32,16 @@ Nén lại tập thử SynthASpoof bằng JPEG và H.264 ở vài mức chất l
 
 ## 6. Hệ quả cho báo cáo
 Kết quả "FSL không hơn ResNet-18" nên đi cùng câu: cả hai chỉ học một đường tắt định dạng khi huấn luyện thuần tổng hợp, và đường tắt đó chính là loại mà bài gốc muốn loại bỏ. Câu này mạnh hơn "chéo miền thấp" vì có số theo từng loại mẫu. Giới hạn: 137 mẫu, ba seed không độc lập, giả thuyết cơ chế chưa kiểm.
+
+## Check: is the cross-domain error a threshold shift? (2026-12-20)
+
+Script `seminar2/lanes/minh/target_threshold.py`, output `seminar2/lanes/minh/target_threshold/summary.json`. HTER at the dev-EER threshold versus at the target set's own EER threshold (an oracle that no deployed system has), mean ± std over 3 seeds:
+
+| model | set | HTER, dev threshold | HTER, target-EER threshold |
+|---|---|---|---|
+| erm | Unidata/Axon | 0.534 ± 0.025 | 0.565 ± 0.028 |
+| fsl_official | Unidata/Axon | 0.576 ± 0.037 | 0.575 ± 0.015 |
+| erm | NUAA | 0.501 ± 0.002 | 0.708 ± 0.095 |
+| fsl_official | NUAA | 0.503 ± 0.004 | 0.762 ± 0.041 |
+
+Even the oracle threshold leaves HTER above 0.5. So the cross-domain failure is in the ranking (AUC below 0.5), not in a shifted score scale: recalibrating the threshold on target data cannot repair it. Dev thresholds also vary widely across seeds (erm 0.27 to 0.71, fsl 0.50 to 0.999), a second sign that the score scale is unstable. This supports keeping cross-domain AUC and per-slice AUC as the H3 gate and dropping cross-domain HTER as a gate.
