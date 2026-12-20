@@ -1319,3 +1319,14 @@ summary:focus-visible,
   padding: 0 6px;
   font-size: 13px;
 }
+
+/* privacy mode for screen recordings: blur all face pixels, keep scores and boxes */
+:root.privacy #preview,
+:root.privacy #video,
+:root.privacy #face,
+:root.privacy .sample-btn img,
+:root.privacy .samples-grid img,
+:root.privacy .face-thumb {
+  filter: blur(18px) saturate(0.8);
+}
+#privacy[aria-pressed="true"] { outline: 2px solid var(--accent, #4f8cff); }

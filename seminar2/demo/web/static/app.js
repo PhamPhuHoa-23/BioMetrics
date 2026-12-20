@@ -37,6 +37,16 @@ function applyTheme(mode) {
 }
 
 applyTheme(store("theme") || "dark");
+
+// ---------- privacy mode: blur every face image on screen, scores stay visible ----------
+function applyPrivacy(on) {
+  document.documentElement.classList.toggle("privacy", on);
+  $("privacy").setAttribute("aria-pressed", on ? "true" : "false");
+  $("privacy").textContent = on ? "Đang làm mờ khuôn mặt" : "Chế độ quay video";
+  store("privacy", on ? "1" : "0");
+}
+applyPrivacy(store("privacy") === "1");
+$("privacy").onclick = () => applyPrivacy(!document.documentElement.classList.contains("privacy"));
 $("theme").onclick = () => {
   const cur = document.documentElement.dataset.theme || "dark";
   applyTheme(cur === "dark" ? "light" : "dark");
