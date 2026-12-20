@@ -52,8 +52,16 @@ def load_split(preds: dict[str, Any], split: str, checkpoint: str) -> dict[str, 
     if not items:
         return None
     out: dict[str, tuple[int, float, str]] = {}
+    seen: dict[str, int] = {}
     for r in items:
         k = item_key(split, r)
+        if k in seen:
+            # Axon 3D mannequin has two folders with the same file names (10 pairs, 137 items in all);
+            # all runs enumerate the same ordered list (checked 2026-12-20), so the n-th repeat pairs with the n-th repeat.
+            seen[k] += 1
+            k = f"{k}#{seen[k]}"
+        else:
+            seen[k] = 0
         if k in out:
             raise ValueError(f"duplicate key {k} in {split}")
         fmt = "video" if _ext(r["file"]) in VIDEO_EXT else "image"
