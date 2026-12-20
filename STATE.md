@@ -1,6 +1,7 @@
 # BioMetrics: Seminar 1 (Sinh trắc học, HCMUS)
 
 ## Now (2026-12-19 21:35 VN, Claude Code, lane Minh)
+- 2026-12-20 14:50: references checked: `unidefense` entry is correct (repo by Junyi Cao/XJay18, commit 6213c4e of 2025-11-04); `cao2025supp` opens and its three uses in the final report (P=16, K=4, Limitations section 6) match. Notes in `seminar2/lanes/quy/refs_check.md`.
 - 2026-12-20 14:43: H3 launched per `seminar2/lanes/minh/H3_PREREG.md`: kernel `vkhoinguyen/bm-h3-simps` (rev 030174b; 6 runs: fsl_simps = fsl_official + `--sim-per-sample`, and same-kernel fsl_official control, seeds 2022-2024; expected ~2.5 h). Pull to `seminar2/lanes/minh/h3/`, aggregate with `aggregate_m4.py`-style paired CI, gates G2/G3 in the PREREG. Do not re-push.
 - 2026-12-20 14:10: NUAA split audit re-run on `vkhoinguyen/bm-ph-nuaa-audit` (CPU, list files only): 9 train subjects, all 9 in the 16-subject test lists; JSON in `seminar2/results/nuaa_split_audit_20261220/`, filled into the final report (\nuaaOverlapSubjects, ch3) with H3/H4 status in ch2. K3 `vkhoinguyen/bm-k3-ablation` RUNNING, expected ~18:00.
 - 2026-12-20 14:07: H2/Q3 audit COMPLETE and pulled. H2 (`seminar2/lanes/hoa/freq_audit/RESULT.md`): k* 8 (FSL) vs 22 (ERM), FSL more low-frequency-concentrated than ERM, opposite to the paper's claim; 1 seed, S not energy-matched, random control 2 draws. Q3 (`seminar2/lanes/quy/sim_batch/RESULT.md`): FSL score moves up to 0.147 between batch 96 and 1 (ERM 1e-8), 0/96 flips. K3 still RUNNING.

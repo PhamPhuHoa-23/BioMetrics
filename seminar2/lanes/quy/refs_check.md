@@ -16,3 +16,8 @@
 | rao2021gfnet | đúng | NeurIPS 2021 (Advances in Neural Information Processing Systems 34), trang 980-993; có thể thêm arXiv:2107.00645 |
 
 Còn lại cho người: `unidefense`, `cao2025supp`, quyết định bản ISO 30107-3.
+
+## Cập nhật 2026-12-20 (Claude Code, lane Minh)
+
+- `unidefense`: đúng. Kho `VISION-SJTU/UniDefense` do Junyi Cao (tài khoản XJay18) và nhóm của Chao Ma công bố; commit 6213c4e ngày 04/11/2025 (`git log` trong `docs/UniDefense`). Giữ "J. Cao and C. Ma, 2025". Bài IJCV 2024 (Cao, Zhang, Yao, Ding, Yang, Ma) là một bài khác cùng kho, báo cáo không trích nên không cần thêm.
+- `cao2025supp`: đã mở được (URL trong refs trả về PDF 977 KB). Ba chỗ báo cáo cuối trích đều khớp: P = 16 và K = 4 (mục Implementation details), hai hạn chế ở mục 6 Limitations (có thể không tổng quát khi khác biệt thật giả ở miền đích khác hẳn miền nguồn; vẫn dễ bị tấn công đối kháng).

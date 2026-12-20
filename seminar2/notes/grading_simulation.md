@@ -20,7 +20,7 @@
 | Kịch bản video: mẫu genuine, impostor, trường hợp sai, cách làm mờ | Đạt | Có trong `main.tex`; bản chi tiết `lanes/quy/script.md`; demo có chế độ làm mờ mới |
 | Phân công và mốc thời gian theo tuần | Đạt | Bảng tuần có trong báo cáo |
 | Rủi ro và phương án dự phòng | Đạt | Mục rủi ro |
-| Tài liệu tham khảo IEEE | Còn lỗi | `lanes/quy/refs_check.md`: Shao 2019 đã sửa; `unidefense` sai tác giả hoặc năm cần xác nhận; phụ lục `cao2025supp` chưa mở được |
+| Tài liệu tham khảo IEEE | Đạt | `lanes/quy/refs_check.md`: Shao 2019 đã sửa; `unidefense` đã xác nhận đúng (commit 6213c4e, 04/11/2025); `cao2025supp` đã mở, 3 chỗ trích khớp (20/12) |
 | Phụ lục: bảng phân công, tỷ lệ, khai báo AI | Có, một rủi ro lớn | Xem dưới |
 | Phản hồi góp ý TA Seminar 1 | **Thiếu** | Dòng 1 của bảng phản hồi để trống; chỉ Hòa lấy được từ Moodle |
 | README đủ 7 mục, requirements.txt, không đẩy dữ liệu hay trọng số | Đạt | Đã kiểm ở 16/12; link tải ở `docs/DOWNLOADS.md` |
