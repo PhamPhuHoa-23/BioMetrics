@@ -172,6 +172,7 @@ def build_model_and_losses(
     lambda_triplet: float = 0.1,
     disable_dfm: bool = False,
     disable_sim: bool = False,
+    sim_per_sample: bool = False,
 ) -> tuple[nn.Module, dict[str, Any]]:
     meta: dict[str, Any] = {
         "model_name": model_name,
@@ -179,8 +180,9 @@ def build_model_and_losses(
         "lambda_triplet": lambda_triplet,
         "disable_dfm": disable_dfm,
         "disable_sim": disable_sim,
+        "sim_per_sample": sim_per_sample,
     }
-    if (disable_dfm or disable_sim) and model_name != "fsl_official":
+    if (disable_dfm or disable_sim or sim_per_sample) and model_name != "fsl_official":
         raise ValueError("--disable-dfm / --disable-sim apply to fsl_official only (official-code ablation)")
     if model_name == "erm":
         net = torchvision.models.resnet18(weights=None)
@@ -209,6 +211,7 @@ def build_model_and_losses(
             pretrained=pre_str,
             disable_dfm=disable_dfm,
             disable_sim=disable_sim,
+            sim_per_sample=sim_per_sample,
         )
         # FSL(**kwargs) silently swallows unknown keywords: fail loudly if the ablation patch is missing
         if (disable_dfm or disable_sim) and (
@@ -216,6 +219,11 @@ def build_model_and_losses(
         ):
             raise RuntimeError(
                 "UniDefense FSL lacks the ablation switches: run seminar2/patches/ablation_switches.py on "
+                f"{unidefense_repo} first"
+            )
+        if sim_per_sample and getattr(net, "sim_per_sample", None) is not True:
+            raise RuntimeError(
+                "UniDefense FSL lacks the H3 switch: run seminar2/lanes/minh/patches/sim_per_sample.py on "
                 f"{unidefense_repo} first"
             )
         meta["kind"] = "fsl_official"
@@ -675,6 +683,7 @@ def train_and_evaluate(args: argparse.Namespace) -> dict[str, Any]:
         lambda_triplet=args.lambda_triplet,
         disable_dfm=args.disable_dfm,
         disable_sim=args.disable_sim,
+        sim_per_sample=args.sim_per_sample,
     )
     kind = meta["kind"]
     model = model.to(device)
@@ -897,6 +906,7 @@ def train_and_evaluate(args: argparse.Namespace) -> dict[str, Any]:
         "lambda_triplet": args.lambda_triplet,
         "disable_dfm": bool(args.disable_dfm),
         "disable_sim": bool(args.disable_sim),
+        "sim_per_sample": bool(args.sim_per_sample),
         "train_images": len(train_ds),
         "dev_images": len(dev_ds),
         "test_images": len(test_ds),
@@ -927,6 +937,7 @@ def train_and_evaluate(args: argparse.Namespace) -> dict[str, Any]:
             unidefense_repo=Path(args.unidefense_repo) if args.unidefense_repo else None,
             disable_dfm=args.disable_dfm,
             disable_sim=args.disable_sim,
+            sim_per_sample=args.sim_per_sample,
         )
         m_final.load_state_dict(torch.load(final_ckpt_path, map_location=device, weights_only=False)["state_dict"])
         m_final = m_final.to(device).eval()
@@ -936,6 +947,7 @@ def train_and_evaluate(args: argparse.Namespace) -> dict[str, Any]:
             unidefense_repo=Path(args.unidefense_repo) if args.unidefense_repo else None,
             disable_dfm=args.disable_dfm,
             disable_sim=args.disable_sim,
+            sim_per_sample=args.sim_per_sample,
         )
         m_best.load_state_dict(torch.load(best_ckpt_path, map_location=device, weights_only=False)["state_dict"])
         m_best = m_best.to(device).eval()
@@ -1056,6 +1068,7 @@ def build_argparser() -> argparse.ArgumentParser:
     ap.add_argument("--run-tag", default=None, help="Name stored as results.json 'model' (e.g. fsl_official_nolf for an ablation)")
     ap.add_argument("--disable-dfm", action="store_true", help="fsl_official ablation: DFM never masks (needs patches/ablation_switches.py)")
     ap.add_argument("--disable-sim", action="store_true", help="fsl_official ablation: SIM is identity on F' (needs patches/ablation_switches.py)")
+    ap.add_argument("--sim-per-sample", action="store_true", help="fsl_official H3: SIM max per sample, not over the batch (needs lanes/minh/patches/sim_per_sample.py)")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda"])
     return ap
