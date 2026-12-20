@@ -55,7 +55,7 @@ fi
 for seed in 2022 2023 2024; do
   slug="bm-minh-e1-s${seed}"
   python3 seminar2/lanes/minh/build_kernel.py --slug "$slug" --owner "$ACCOUNT" --run fsl_official:$seed --run erm:$seed \
-    --steps 4000 --deadline-h 3.5 --stage-root "$STAGE"
+    --steps 4000 --deadline-h 3.5 --stage-root "$STAGE" --synth-src "${SYNTH_SRC:-$ACCOUNT/bm-synthaspoof-fetch}"
   if [ "$DRY" -eq 0 ]; then
     python3 "$POOL" run "$ACCOUNT" -- kernels push -p "$STAGE/$slug"
     queued_since=-1
@@ -66,8 +66,8 @@ for seed in 2022 2023 2024; do
         *ERROR*|*CANCEL*) echo "$status" >&2; exit 1 ;;
         *QUEUED*)
           [ "$queued_since" -ge 0 ] || queued_since=$SECONDS
-          if [ $((SECONDS - queued_since)) -ge 1800 ]; then
-            echo "$status (queued for 30 minutes; stopping before the next seed, do not duplicate)" >&2
+          if [ $((SECONDS - queued_since)) -ge 5400 ]; then
+            echo "$status (queued for 90 minutes; stopping before the next seed, do not duplicate)" >&2
             exit 1
           fi
           ;;
