@@ -77,8 +77,10 @@ def test_same_file_under_two_attack_types_is_not_a_duplicate() -> None:
     b = dict(a, type="print_a4")
     out = ak.load_split({"crossdata_unidata_axon": [a, b]}, "crossdata_unidata_axon", "final")
     assert len(out) == 2
-    with pytest.raises(ValueError):
-        ak.load_split({"crossdata_unidata_axon": [a, dict(a)]}, "crossdata_unidata_axon", "final")
+    # a true repeat (Axon mannequin folders reuse file names) gets an occurrence index instead of colliding
+    rep = ak.load_split({"crossdata_unidata_axon": [a, dict(a, scores={"final": 0.9})]}, "crossdata_unidata_axon", "final")
+    k = ak.item_key("crossdata_unidata_axon", a)
+    assert rep[k][1] == 0.5 and rep[k + "#1"][1] == 0.9
 
 
 def test_missing_control_exits(tmp_path: Path) -> None:
