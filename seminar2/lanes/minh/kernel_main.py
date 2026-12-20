@@ -175,8 +175,8 @@ while queue or active:
         g = free.pop(0)
         item = queue.pop(0)
         m, s = item[:2]
-        run_extra = item[2] if len(item) > 2 else ""
-        tag = item[3] if len(item) > 3 else m
+        tag = item[2] if len(item) > 2 else m
+        run_extra = item[3] if len(item) > 3 else ""
         od = f"{W}/{tag}_s{s}"
         os.makedirs(od, exist_ok=True)
         fh = open(f"{od}/train.log", "w")
