@@ -1,2 +1,3 @@
 *.pt
 *.gz
+!predictions.json.gz
