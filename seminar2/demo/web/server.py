@@ -237,6 +237,24 @@ def _score_face(model, kind: str, face: np.ndarray, dev: str) -> float:
     return float(infer.spoof_prob(model, face, dev))
 
 
+def _decode(raw: bytes):
+    """BGR image, or None when the upload is empty or not an image (cv2.imdecode raises on an empty buffer)."""
+    return cv2.imdecode(np.frombuffer(raw, np.uint8), cv2.IMREAD_COLOR) if raw else None
+
+
+def _pad_label(p: float, threshold: float) -> str:
+    """Fails closed: only a score that is really below the threshold is live, so a NaN score is an attack."""
+    return "live" if p < threshold else "spoof"
+
+
+def _bad_threshold(threshold: float, match_threshold: Optional[float] = None) -> Optional[str]:
+    if not 0.0 <= threshold <= 1.0:
+        return "threshold must be a number in [0, 1]"
+    if match_threshold is not None and not -1.0 <= match_threshold < float("inf"):
+        return "match_threshold must be a finite number, at least -1"  # above 1 is allowed: it refuses everyone
+    return None
+
+
 def _facenet_installed() -> bool:
     return importlib.util.find_spec("facenet_pytorch") is not None
 
@@ -325,7 +343,9 @@ def create_app(
         model_id: str = Form("fsl_paper"),
     ):
         t0 = time.perf_counter()
-        img = cv2.imdecode(np.frombuffer(await image.read(), np.uint8), cv2.IMREAD_COLOR)
+        if _bad_threshold(threshold):
+            return JSONResponse({"error": _bad_threshold(threshold)}, status_code=400)
+        img = _decode(await image.read())
         if img is None:
             return JSONResponse({"error": "cannot decode image"}, status_code=400)
         h, w = img.shape[:2]
@@ -338,13 +358,15 @@ def create_app(
         chosen_id = model_id if model_id in loaded_models else "fsl_paper"
         net, kind = loaded_models[chosen_id]
         p = _score_face(net, kind, face, str(dev))
+        if not np.isfinite(p):
+            return JSONResponse({"error": "the model returned a non-finite score"}, status_code=500)
         ok, buf = cv2.imencode(".jpg", cv2.resize(face, (224, 224)), [cv2.IMWRITE_JPEG_QUALITY, 88])
         return {
             "found": True,
             "model_id": chosen_id,
             "spoof_prob": round(float(p), 4),
             "threshold": threshold,
-            "label": "spoof" if p >= threshold else "live",
+            "label": _pad_label(p, threshold),
             "box": [int(v) for v in tight_box],
             "crop_box": [int(v) for v in crop_box],
             "size": [w, h],
@@ -358,7 +380,9 @@ def create_app(
     async def _pad_stage(image: UploadFile, threshold: float, cropped: str, model_id: str):
         """Decode, detect, PAD-score. Returns (ctx dict, error JSONResponse or None)."""
         t0 = time.perf_counter()
-        img = cv2.imdecode(np.frombuffer(await image.read(), np.uint8), cv2.IMREAD_COLOR)
+        if _bad_threshold(threshold):
+            return None, JSONResponse({"error": _bad_threshold(threshold)}, status_code=400)
+        img = _decode(await image.read())
         if img is None:
             return None, JSONResponse({"error": "cannot decode image"}, status_code=400)
         h, w = img.shape[:2]
@@ -373,6 +397,8 @@ def create_app(
         chosen_id = model_id if model_id in loaded_models else "fsl_paper"
         net, kind = loaded_models[chosen_id]
         p = float(_score_face(net, kind, face, str(dev)))
+        if not np.isfinite(p):
+            return None, JSONResponse({"error": "the model returned a non-finite score"}, status_code=500)
         ok, buf = cv2.imencode(".jpg", cv2.resize(face, (160, 160)), [cv2.IMWRITE_JPEG_QUALITY, 85])
         ctx = {
             "img": img,
@@ -381,7 +407,7 @@ def create_app(
                 "model_id": chosen_id,
                 "spoof_prob": round(p, 4),
                 "threshold": float(threshold),
-                "label": "spoof" if p >= threshold else "live",
+                "label": _pad_label(p, threshold),
             },
             "face_jpeg_b64": base64.b64encode(buf.tobytes()).decode() if ok else None,
             "pad_ms": round((time.perf_counter() - t0) * 1000, 1),
@@ -473,6 +499,8 @@ def create_app(
         cropped: str = Form("0"),
         model_id: str = Form("fsl_paper"),
     ):
+        if _bad_threshold(threshold, match_threshold):
+            return JSONResponse({"error": _bad_threshold(threshold, match_threshold)}, status_code=400)
         mthr = default_match_thr if match_threshold is None else float(match_threshold)
         tmpl = gallery.template(name)
         if tmpl is None:
@@ -505,6 +533,8 @@ def create_app(
         model_id: str = Form("fsl_paper"),
         top_k: int = Form(5),
     ):
+        if _bad_threshold(threshold, match_threshold):
+            return JSONResponse({"error": _bad_threshold(threshold, match_threshold)}, status_code=400)
         mthr = default_match_thr if match_threshold is None else float(match_threshold)
         ctx, err = await _pad_stage(image, threshold, cropped, model_id)
         if err is not None:

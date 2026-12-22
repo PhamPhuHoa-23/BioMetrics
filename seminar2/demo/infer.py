@@ -49,6 +49,8 @@ def _boxes(frame, det):
 def crop_with_face_box(frame, det, scale=1.3):
     """Return (crop_1_3x, crop_box_1_3x, tight_face_box) or (None, None, None)."""
     H0, W0 = frame.shape[:2]
+    if min(H0, W0) < 16:  # the detectors raise on such frames
+        return None, None, None
     pad = int(0.25 * max(H0, W0))  # a face that fills the image (already cropped) is found only with a margin
     padded = cv2.copyMakeBorder(frame, pad, pad, pad, pad, cv2.BORDER_REPLICATE)
     faces = _boxes(padded, det)
@@ -61,6 +63,8 @@ def crop_with_face_box(frame, det, scale=1.3):
     tx2, ty2 = int(min(W, x + w)), int(min(H, y + h))
     cx, cy, s = x + w / 2, y + h / 2, max(w, h) * scale / 2
     a, b, c, d = int(max(0, cx - s)), int(max(0, cy - s)), int(min(W, cx + s)), int(min(H, cy + s))
+    if a >= c or b >= d:  # box entirely inside the replicated margin
+        return None, None, None
     return frame[b:d, a:c], (a, b, c, d), (tx1, ty1, tx2, ty2)
 
 

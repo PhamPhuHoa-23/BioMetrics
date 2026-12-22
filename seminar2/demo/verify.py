@@ -34,6 +34,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import threading
 import time
@@ -188,7 +189,9 @@ class Gallery:
             "embedding": "512-d L2-normalised, sum of enrollment embeddings",
             "entries": {n: {"sum": self._sums[n].tolist(), "count": self._counts[n]} for n in self._sums},
         }
-        self._file().write_text(json.dumps(data), encoding="utf-8")
+        tmp = self._file().with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(data), encoding="utf-8")
+        os.replace(tmp, self._file())  # a crash while writing leaves the previous gallery intact
 
     def append_log(self, row: dict[str, Any]) -> None:
         if self.persist_dir is None:
@@ -201,6 +204,8 @@ class Gallery:
     def enroll(self, name: str, emb: np.ndarray) -> dict[str, Any]:
         name = clean_name(name)
         e = l2_normalize(emb).reshape(-1)
+        if e.shape != (EMB_DIM,) or not np.all(np.isfinite(e)) or not np.any(e):
+            raise ValueError(f"embedding must be {EMB_DIM} finite values, not all zero")
         with self._lock:
             self._sums[name] = self._sums.get(name, np.zeros_like(e)) + e
             self._counts[name] = self._counts.get(name, 0) + 1
@@ -209,6 +214,7 @@ class Gallery:
         return {"name": name, "n_samples": n, "template_bytes": self.template_bytes()}
 
     def remove(self, name: str) -> bool:
+        name = (name or "").strip()
         with self._lock:
             ok = self._sums.pop(name, None) is not None
             self._counts.pop(name, None)
@@ -230,6 +236,7 @@ class Gallery:
             return [{"name": n, "n_samples": self._counts[n]} for n in sorted(self._sums)]
 
     def template(self, name: str) -> np.ndarray | None:
+        name = (name or "").strip()  # enroll strips too
         with self._lock:
             s = self._sums.get(name)
             return None if s is None else l2_normalize(s)

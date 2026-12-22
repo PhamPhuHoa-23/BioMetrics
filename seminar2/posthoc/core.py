@@ -51,6 +51,10 @@ def enrollment_threshold(enroll_scores, max_bpcer: float = 0.05) -> float:
 
     m = floor(max_bpcer * k) enrollment items may be rejected; threshold = just above the (m+1)-th largest score."""
     s = np.sort(np.asarray(enroll_scores, dtype=np.float64))[::-1]
+    if len(s) == 0 or not np.all(np.isfinite(s)):
+        raise ValueError("enrollment scores must be finite and not empty")
+    if not 0.0 <= max_bpcer < 1.0:
+        raise ValueError(f"max_bpcer must be in [0, 1), got {max_bpcer}")
     m = int(math.floor(max_bpcer * len(s) + 1e-9))
     return float(np.nextafter(s[m], np.inf))
 
@@ -79,6 +83,8 @@ def op_metrics(y, types, s, thr: float, w=None) -> dict:
         if m.any():
             out["apcer"][t] = float((w[m] * (s[m] < thr)).sum() / w[m].sum())
     live = (y == 0) & (w > 0)
+    if not out["apcer"] or not live.any():
+        raise ValueError("op_metrics needs at least one live item and one attack of a known type")
     out["bpcer"] = float((w[live] * (s[live] >= thr)).sum() / w[live].sum())
     out["worst_apcer"] = max(out["apcer"].values())
     out["acer"] = 0.5 * (out["worst_apcer"] + out["bpcer"])
@@ -102,6 +108,8 @@ def logit(p, eps: float = 1e-6):
 
 def zfuse(c, u, ref_c, ref_u):
     """(z(c) + z(u)) / 2 with mean and SD from the reference (NUAA) arrays only."""
+    if np.std(ref_c) == 0 or np.std(ref_u) == 0:
+        raise ValueError("the reference scores are constant, z-scores are undefined")
     zc = (np.asarray(c) - np.mean(ref_c)) / np.std(ref_c)
     zu = (np.asarray(u) - np.mean(ref_u)) / np.std(ref_u)
     return 0.5 * (zc + zu)
@@ -142,22 +150,28 @@ def adabn(model, batches, forward):
     state = copy.deepcopy(model.state_dict())
     bns = bn_layers(model)
     model.eval()
-    for m in bns:
-        m.reset_running_stats()
-        m.momentum = None
-        m.train()
+    momenta = [m.momentum for m in bns]
     n = 0
-    with torch.no_grad():
-        for x in batches:
-            if x.shape[0] < 2:
-                raise ValueError("AdaBN batch needs at least 2 crops")
-            forward(model, x)
-            n += x.shape[0]
-    for m in bns:
-        m.eval()
-        m.momentum = 0.1
-    if n == 0:
-        raise ValueError("no crops for AdaBN")
+    try:
+        for m in bns:
+            m.reset_running_stats()
+            m.momentum = None
+            m.train()
+        with torch.no_grad():
+            for x in batches:
+                if x.shape[0] < 2:
+                    raise ValueError("AdaBN batch needs at least 2 crops")
+                forward(model, x)
+                n += x.shape[0]
+        if n == 0:
+            raise ValueError("no crops for AdaBN")
+    except BaseException:
+        model.load_state_dict(state)
+        raise
+    finally:
+        for m, momentum in zip(bns, momenta):
+            m.eval()
+            m.momentum = momentum
     return state
 
 

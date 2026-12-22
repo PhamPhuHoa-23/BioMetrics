@@ -46,19 +46,30 @@ def _to_spoof_scores(scores: Sequence[float], score_is_spoof: bool = True) -> np
 
 
 def _to_binary_labels(y_true: Sequence[int]) -> np.ndarray:
-    arr = np.asarray(y_true, dtype=np.int64)
-    if arr.ndim != 1:
-        raise ValueError(f"y_true must be 1-D, got shape {arr.shape}")
-    uniq = set(np.unique(arr).tolist())
+    raw = np.asarray(y_true)
+    if raw.ndim != 1:
+        raise ValueError(f"y_true must be 1-D, got shape {raw.shape}")
+    uniq = set(np.unique(raw).tolist())
     if not uniq.issubset({0, 1}):
         raise ValueError(f"y_true must contain only 0 (live) and 1 (spoof), got {sorted(uniq)}")
-    return arr
+    return raw.astype(np.int64)
+
+
+def _check_same_length(y: np.ndarray, s: np.ndarray) -> None:
+    if len(y) != len(s):
+        raise ValueError(f"Length mismatch: y_true ({len(y)}) != scores ({len(s)})")
+
+
+def _just_above(v: float) -> float:
+    """A finite value strictly above v, also when v is so large that v + 1e-6 == v."""
+    return max(v + 1e-6, float(np.nextafter(v, np.inf)))
 
 
 def roc_auc_exact(y_true: Sequence[int], scores: Sequence[float], *, score_is_spoof: bool = True) -> float:
     """Exact Mann-Whitney U ROC-AUC with 0.5 tie credit (spoof=1 positive class)."""
     y = _to_binary_labels(y_true)
     s = _to_spoof_scores(scores, score_is_spoof=score_is_spoof)
+    _check_same_length(y, s)
     spoof = s[y == 1]
     live = s[y == 0]
     if len(spoof) == 0 or len(live) == 0:
@@ -117,7 +128,7 @@ def tpr_at_fpr_strict(
     return {
         "tpr": float(tpr[best_idx]),
         "actual_fpr": float(fpr[best_idx]),
-        "threshold": thr if np.isfinite(thr) else (float(np.max(np.concatenate([pos_scores, neg_scores]))) + 1e-6),
+        "threshold": thr if np.isfinite(thr) else _just_above(float(np.max(np.concatenate([pos_scores, neg_scores])))),
     }
 
 
@@ -142,8 +153,8 @@ def bpcer_at_apcer(
     """
     if not (0.0 <= max_apcer <= 1.0):
         raise ValueError(f"max_apcer must be in [0, 1], got {max_apcer}")
-    live = np.sort(np.asarray(live_scores, dtype=np.float64))
-    spoof = np.sort(np.asarray(spoof_scores, dtype=np.float64))
+    live = np.sort(_to_spoof_scores(live_scores))
+    spoof = np.sort(_to_spoof_scores(spoof_scores))
     if len(live) == 0 or len(spoof) == 0:
         raise ValueError("bpcer_at_apcer needs both live and spoof scores")
     cands = np.concatenate([np.unique(np.concatenate([live, spoof])), [np.inf]])
@@ -157,7 +168,7 @@ def bpcer_at_apcer(
     return {
         "bpcer": float(bpcer[best]),
         "actual_apcer": float(apcer[best]),
-        "threshold": thr if np.isfinite(thr) else float(cands[-2]) + 1e-6,
+        "threshold": thr if np.isfinite(thr) else _just_above(float(cands[-2])),
     }
 
 
@@ -172,26 +183,28 @@ def _find_eer_threshold(y: np.ndarray, s: np.ndarray) -> tuple[float, float]:
     max_live = float(np.max(live))
     min_spoof = float(np.min(spoof))
     if max_live < min_spoof:
-        return 0.0, 0.5 * (max_live + min_spoof)
+        mid = 0.5 * (max_live + min_spoof)
+        # For two neighbouring floats the midpoint rounds to one of them; `score >= thr` needs thr > max_live.
+        return 0.0, mid if mid > max_live else min_spoof
 
     uniq = np.unique(s)
     # Candidate thresholds: midpoints + endpoints so ties are handled cleanly
     if len(uniq) > 1:
         mids = 0.5 * (uniq[:-1] + uniq[1:])
-        cands = np.concatenate([[uniq[0] - 1e-6], uniq, mids, [uniq[-1] + 1e-6]])
+        cands = np.concatenate([[uniq[0] - 1e-6], uniq, mids, [_just_above(float(uniq[-1]))]])
     else:
-        cands = np.array([uniq[0] - 1e-6, uniq[0], uniq[0] + 1e-6])
+        cands = np.array([uniq[0] - 1e-6, uniq[0], _just_above(float(uniq[0]))])
 
     spoof_sorted = np.sort(spoof)
     live_sorted = np.sort(live)
     # Predict spoof when score >= thr -> APCER = P(spoof < thr), BPCER = P(live >= thr)
-    apcer = np.searchsorted(spoof_sorted, cands, side="left") / float(len(spoof_sorted))
-    bpcer = (len(live_sorted) - np.searchsorted(live_sorted, cands, side="left")) / float(len(live_sorted))
-    gap = np.abs(apcer - bpcer)
-    hter = 0.5 * (apcer + bpcer)
+    # Both rates are kept as integer counts over n_live * n_spoof: float rounding used to break exact ties at random
+    n_live, n_spoof = len(live_sorted), len(spoof_sorted)
+    apcer = np.searchsorted(spoof_sorted, cands, side="left") * n_live
+    bpcer = (n_live - np.searchsorted(live_sorted, cands, side="left")) * n_spoof
     # Minimize |APCER - BPCER|, breaking ties by lowest HTER
-    best_idx = int(np.lexsort((hter, gap))[0])
-    return float(hter[best_idx]), float(cands[best_idx])
+    best_idx = int(np.lexsort((apcer + bpcer, np.abs(apcer - bpcer)))[0])
+    return float((apcer + bpcer)[best_idx] / (2 * n_live * n_spoof)), float(cands[best_idx])
 
 
 def select_dev_threshold(
@@ -211,6 +224,7 @@ def select_dev_threshold(
     """
     y = _to_binary_labels(dev_y_true)
     s = _to_spoof_scores(dev_scores, score_is_spoof=score_is_spoof)
+    _check_same_length(y, s)
     spoof = s[y == 1]
     live = s[y == 0]
     if len(spoof) == 0 or len(live) == 0:
@@ -229,13 +243,13 @@ def select_dev_threshold(
             "dev_spoof_tpr": float(res["tpr"]),
         }
     if criterion == "apcer":
-        # Positive = live (higher = -score); FPR = APCER (-spoof >= -thr <=> spoof <= thr)
-        res = tpr_at_fpr_strict(-live, -spoof, target_rate)
+        # Same rule as everywhere else (score >= thr => attack), so a score equal to thr counts as an attack
+        res = bpcer_at_apcer(live, spoof, target_rate)
         return {
             "criterion": f"apcer<={target_rate}",
-            "threshold": float(-res["threshold"]),
-            "dev_apcer": float(res["actual_fpr"]),
-            "dev_live_tpr": float(res["tpr"]),
+            "threshold": float(res["threshold"]),
+            "dev_apcer": float(res["actual_apcer"]),
+            "dev_live_tpr": float(1.0 - res["bpcer"]),
         }
     raise ValueError(f"Unsupported criterion {criterion!r}; choose 'eer', 'bpcer', or 'apcer'")
 
@@ -265,8 +279,9 @@ def evaluate_predictions(
     """
     y = _to_binary_labels(y_true)
     s = _to_spoof_scores(scores, score_is_spoof=score_is_spoof)
-    if len(y) != len(s):
-        raise ValueError(f"Length mismatch: y_true ({len(y)}) != scores ({len(s)})")
+    _check_same_length(y, s)
+    if not np.isfinite(threshold):
+        raise ValueError(f"threshold must be finite, got {threshold} (NaN would report zero errors)")
     if attack_types is not None and len(attack_types) != len(y):
         raise ValueError(f"Length mismatch: attack_types ({len(attack_types)}) != y_true ({len(y)})")
 
@@ -393,6 +408,8 @@ def paired_bootstrap_ci(
     b = np.asarray(values_b, dtype=np.float64)
     if len(a) != len(b) or len(a) == 0:
         raise ValueError("values_a and values_b must have the same non-zero length")
+    if not (np.all(np.isfinite(a)) and np.all(np.isfinite(b))):
+        raise ValueError("values_a and values_b must be finite")
     diffs = a - b
     rng = np.random.default_rng(seed)
     idx = rng.integers(0, len(diffs), size=(n_boot, len(diffs)))

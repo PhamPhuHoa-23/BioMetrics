@@ -46,7 +46,7 @@ summary = {"label": a.label, "frames": len(rows), "with_face": len(ps), "detecto
            "frame_size": [int(frame.shape[1]), int(frame.shape[0])] if rows else None,
            "mean_p_spoof": round(sum(ps) / len(ps), 4) if ps else None,
            "min_p_spoof": round(min(ps), 4) if ps else None, "max_p_spoof": round(max(ps), 4) if ps else None,
-           "called_spoof@0.5": sum(p > 0.5 for p in ps), "called_spoof@0.057": sum(p > 0.057 for p in ps)}
+           "called_spoof@0.5": sum(p >= 0.5 for p in ps), "called_spoof@0.057": sum(p >= 0.057 for p in ps)}
 out = Path(a.out)
 out.mkdir(parents=True, exist_ok=True)
 (out / f"webcam_{a.label}.json").write_text(json.dumps({"summary": summary, "frames": rows}, indent=1) + "\n")

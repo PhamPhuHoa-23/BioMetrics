@@ -1,6 +1,6 @@
-"""Same code, same seed, three Kaggle kernels (E1, K3, H3): how far does fsl_official AUC move?
+"""Same code, same seed, four Kaggle kernels (E1, K3, H3, E2): how far does fsl_official AUC move?
 
-  python seminar2/lanes/minh/replicate_gap.py --json-out seminar2/lanes/minh/h3/replicate_gap.json
+  python seminar2/lanes/minh/replicate_gap.py --json-out seminar2/lanes/minh/e2/replicate_gap.json
 
 This is the run-to-run noise floor that any single-change difference has to clear.
 """
@@ -16,6 +16,7 @@ SOURCES = {
     "E1": LANES / "minh/e1/summary.json",
     "K3": LANES / "minh/k3/summary.json",
     "H3": LANES / "minh/h3/summary.json",
+    "E2": LANES / "minh/e2/summary.json",
 }
 SPLITS = ("test", "crossdata_unidata_axon", "crossdata_nuaa")
 SEEDS = (2022, 2023, 2024)

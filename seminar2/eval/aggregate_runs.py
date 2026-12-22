@@ -48,8 +48,12 @@ def aggregate_runs(
         per_seed_rows = []
         y_ref: list[int] | None = None
         score_rows: list[list[float]] = []
+        item_ref: list[Any] | None = None
+        used_seeds: list[int] = []
+        pred_seeds: list[int] = []
 
         for s, res, preds in entries:
+            y_cur: list[int] | None = None
             if split == "crossdata_unidata_axon":
                 cd = res.get("crossdata_unidata_axon")
                 rep = cd["reports"][checkpoint]["at_dev_threshold"] if (cd and checkpoint in cd.get("reports", {})) else None
@@ -57,17 +61,23 @@ def aggregate_runs(
                 if cd_items:
                     y_cur = [0 if r["type"] == "live" else 1 for r in cd_items]
                     sc_cur = [float(r["scores"][checkpoint]) for r in cd_items]
-                    y_ref = y_cur
-                    score_rows.append(sc_cur)
+                    items_cur = [[r["type"], r.get("source"), r.get("id"), r.get("file")] for r in cd_items]
             else:
                 rep = res["checkpoints"][checkpoint][f"{split}_report"]
                 sp_blob = preds.get(checkpoint, {}).get(split)
                 if sp_blob:
-                    y_ref = sp_blob["y"]
-                    score_rows.append(sp_blob["scores"])
+                    y_cur = items_cur = sp_blob["y"]
+                    sc_cur = sp_blob["scores"]
+            if y_cur is not None:
+                if item_ref is not None and items_cur != item_ref:
+                    raise ValueError(f"{mname} seed {s}: test items differ from the earlier seeds")
+                y_ref, item_ref = y_cur, items_cur
+                score_rows.append(sc_cur)
+                pred_seeds.append(s)
 
             if rep is None:
                 continue
+            used_seeds.append(s)
             aucs.append(float(rep["auc"]))
             hters.append(float(rep["hter"]))
             worst_apcers.append(float(rep["iso_30107_3"]["worst_case_apcer"]))
@@ -85,9 +95,9 @@ def aggregate_runs(
                 }
             )
 
-        def _ms(xs: list[float]) -> tuple[float, float]:
+        def _ms(xs: list[float]) -> tuple[float | None, float | None]:
             if not xs:
-                return 0.0, 0.0
+                return None, None
             return round(stats.mean(xs), 4), round(stats.stdev(xs), 4) if len(xs) > 1 else 0.0
 
         auc_m, auc_s = _ms(aucs)
@@ -96,8 +106,9 @@ def aggregate_runs(
         bp_m, bp_s = _ms(bpcers)
         ac_m, ac_s = _ms(acers)
         models_summary[mname] = {
-            "n_seeds": len(seeds),
-            "seeds": seeds,
+            "n_seeds": len(used_seeds),
+            "seeds": used_seeds,
+            "seeds_without_report": [x for x in seeds if x not in used_seeds],
             "auc_mean": auc_m,
             "auc_sd": auc_s,
             "hter_mean": hter_m,
@@ -110,6 +121,8 @@ def aggregate_runs(
             "acer_sd": ac_s,
             "per_seed": per_seed_rows,
             "_y": y_ref,
+            "_items": item_ref,
+            "_pred_seeds": pred_seeds,
             "_scores": score_rows,
         }
         if y_ref is not None and score_rows and len(set(y_ref)) == 2:
@@ -131,8 +144,8 @@ def aggregate_runs(
         for j in range(i + 1, len(mnames)):
             ma, mb = mnames[i], mnames[j]
             da, db = models_summary[ma], models_summary[mb]
-            if da["seeds"] == db["seeds"] and da["_y"] is not None and da["_scores"] and db["_scores"]:
-                if len(da["_y"]) == len(db["_y"]):
+            if da["_pred_seeds"] == db["_pred_seeds"] and da["_scores"] and db["_scores"]:
+                if da["_items"] == db["_items"]:
                     paired[f"{ma}_minus_{mb}"] = paired_cluster_bootstrap_ci(
                         da["_y"], da["_scores"], db["_scores"], n_boot=2000, seed=0, score_is_spoof=True
                     )

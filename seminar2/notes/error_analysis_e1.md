@@ -39,8 +39,8 @@ Script `seminar2/lanes/minh/target_threshold.py`, output `seminar2/lanes/minh/ta
 
 | model | set | HTER, dev threshold | HTER, target-EER threshold |
 |---|---|---|---|
-| erm | Unidata/Axon | 0.534 ± 0.025 | 0.565 ± 0.028 |
-| fsl_official | Unidata/Axon | 0.576 ± 0.037 | 0.575 ± 0.015 |
+| erm | Unidata/Axon | 0.534 ± 0.025 | 0.557 ± 0.018 |
+| fsl_official | Unidata/Axon | 0.576 ± 0.037 | 0.569 ± 0.010 |
 | erm | NUAA | 0.501 ± 0.002 | 0.708 ± 0.095 |
 | fsl_official | NUAA | 0.503 ± 0.004 | 0.762 ± 0.041 |
 

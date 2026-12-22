@@ -42,7 +42,7 @@ def scores(split):
 tr, te = scores("train"), scores("test")
 def eer_thr(rows):
     y = np.array([r[1] for r in rows]); s = np.array([r[2] for r in rows])
-    fpr, tpr, thr = roc_curve(y, s); i = np.argmin(np.abs((1 - tpr) - fpr)); return float(thr[i])
+    fpr, tpr, thr = roc_curve(y, s, drop_intermediate=False); i = np.argmin(np.abs((1 - tpr) - fpr)); return float(thr[i])
 def at(rows, t):
     y = np.array([r[1] for r in rows]); s = np.array([r[2] for r in rows]); pred = (s >= t).astype(int)  # roc_curve thresholds use >=
     apcer = float(((pred == 0) & (y == 1)).sum() / (y == 1).sum()); bpcer = float(((pred == 1) & (y == 0)).sum() / (y == 0).sum())

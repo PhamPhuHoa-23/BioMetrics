@@ -25,7 +25,7 @@ def hter(y, s, t):
 
 
 def eer_threshold(y, s):
-    fpr, tpr, thr = roc_curve(y, s)
+    fpr, tpr, thr = roc_curve(y, s, drop_intermediate=False)
     i = int(np.argmin(np.abs(fpr - (1 - tpr))))
     return float(thr[i])
 
