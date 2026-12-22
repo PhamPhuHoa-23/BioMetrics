@@ -7,7 +7,8 @@
 | SA-FAS | chính thức | bộ chạy xong, đã chạy thử | tăng cường ảnh viết lại trên GPU; ảnh test cắt giữa 0.9 diện tích thay vì cắt ngẫu nhiên |
 | CDCN | chính thức (mô hình) | bộ chạy xong, đã chạy thử | vòng huấn luyện viết lại (script gốc kiểu Python 2, gắn cứng OULU); cần `depth.npz` |
 | MADDG | chính thức (MADDoG) | bộ chạy xong, đã chạy thử | 2 giai đoạn như bản gốc; sửa 4 lỗi code gốc với PyTorch mới; cần `depth.npz` |
-| RFM, SSAN, ANRL | chính thức | chưa làm | cần bản đồ độ sâu (`make_depth.py`, MiDaS thay PRNet — ghi rõ trong báo cáo) |
+| RFM | chính thức | bộ chạy xong, đã chạy thử | vòng meta-learning giữ nguyên; cần `depth.npz` |
+| SSAN, ANRL | chính thức | chưa làm | cần bản đồ độ sâu (`make_depth.py`, MiDaS thay PRNet — ghi rõ trong báo cáo) |
 | LMFD-PAD | chính thức | bộ chạy xong, đã chạy thử | backbone ResNet-50 cần tải trọng số ImageNet (cần mạng) hoặc `--weights50`; chọn checkpoint/dừng sớm theo AUC trên val nguồn thay vì trên đích |
 | CF-PAD | chính thức | bộ chạy xong, đã chạy thử | dùng ResNet-18 (chuỗi mặc định resnet50d của tác giả không có trong bảng trọng số) |
 | PatchNet | mã cộng đồng (không chính thức) | bộ chạy xong, đã chạy thử | dùng hàm mất mát của repo cộng đồng + ResNet-18 như bài gốc; phải ghi "cài lại bởi cộng đồng" |
