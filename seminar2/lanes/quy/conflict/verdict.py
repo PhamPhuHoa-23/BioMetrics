@@ -1,11 +1,15 @@
-"""Apply the rules of PREREG.md to probe.json files.  python verdict.py probe_fsl.json [probe_erm.json]"""
+"""Apply the rules of PREREG.md to probe.json files.  python verdict.py FILE [FILE ...]"""
 import json
 import sys
 
 import numpy as np
 
-for path in sys.argv[1:]:
-    runs = json.load(open(path))["runs"]
+runs = {}
+for path in sys.argv[1:]:                                      # one file per machine and model; no run may appear twice
+    new = json.load(open(path))["runs"]
+    assert not set(new) & set(runs), path
+    runs.update(new)
+if runs:
     for fam in sorted({k.rsplit("_s", 1)[0] for k in runs}):
         rs = [runs[k] for k in sorted(runs) if k.rsplit("_s", 1)[0] == fam]
         g0 = [r["auc"]["crit_S@S"] >= 0.95 and r["auc"]["crit_N@N"] >= 0.9 and r["null"]["conflicts"] <= 1 for r in rs]

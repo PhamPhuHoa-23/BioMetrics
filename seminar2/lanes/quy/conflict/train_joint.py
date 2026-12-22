@@ -14,7 +14,8 @@ import cv2
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE.parents[3])]
+sys.path[:0] = [str(HERE.parent / "capture"), str(HERE.parents[3])]
+import framecache  # noqa: E402,F401
 from seminar2 import train_synthaspoof as T  # noqa: E402
 
 
