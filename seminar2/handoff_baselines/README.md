@@ -18,13 +18,14 @@ Kaggle (private): `haphmph/bio-ext-faces-private` (ext.npz), `haphmph/bio-ext2-f
 
 ## Chia việc: chi tiết ở `sources.md` (link bài báo, link mã, ai chạy gì)
 Lấy code: `bash clone_baselines.sh baselines` (đúng commit đã kiểm). Các phương pháp chưa có mã công khai thì tự cài lại phần lõi theo bài báo (quy tắc trong `sources.md`).
-| Người | Chạy mã có sẵn | Tự cài lõi |
+**Các bộ chạy đã được Hòa viết và chạy thử sẵn trong `seminar2/baselines/` (xem `README.md` và `STATUS.md` ở đó): chỉ cần pull, tải repo gốc bằng `clone_baselines.sh`, rồi `run_method.sh`.** Phương pháp chưa có bộ chạy (tự cài lõi) sẽ được thêm vào cùng thư mục.
+| Người | Chạy bộ chạy có sẵn (`run_method.sh <tên>`) | Tự cài lõi (Hòa chuẩn bị bộ chạy) |
 |---|---|---|
-| Nguyên | SSDG, MADDG, RFM | DR-MD-Net |
-| Kiệt | SSAN, SA-FAS, CDCN | NAS-FAS |
-| Minh | LMFD-PAD, CF-PAD, SimSiam | AMEL, HPDR |
-| Quý | PatchNet (mã cộng đồng) | D2AM, DTN |
-| Hòa | FSL, ResNet-18, ablation, phân tích phổ, bộ chấm điểm | ANRL, UDG-FAS |
+| Nguyên | ssdg, maddg, rfm | DR-MD-Net |
+| Kiệt | ssan, safas, cdcn | NAS-FAS |
+| Minh | lmfdpad, cfpad | AMEL, HPDR, SimSiam |
+| Quý | patchnet | D2AM, DTN |
+| Hòa | FSL, ResNet-18, ablation, phân tích phổ, bộ chấm điểm, anrl | UDG-FAS |
 Mã của nhiều repo viết cho PyTorch 0.4/Python 3.6; khi chuyển sang PyTorch mới ghi lại những gì đã sửa.
 
 ## Mốc thời gian
