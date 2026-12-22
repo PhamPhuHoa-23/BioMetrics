@@ -8,7 +8,7 @@ For whoever merges `final/report/` (H4, Hòa). Every number below comes from a J
 | Table `tab:remove`, rows "tắt riêng" (K3) and "SIM theo từng ảnh" (H3); `\kthree*`, `\hthree*`, `\noise*` | `k3/summary.json`, `k3/hter.json`, `h3/summary.json`, `h3/hter.json`, `h3/replicate_gap.json` | filled 2026-12-22 |
 | Figure `fig:roc-synth` | `plot_synth_curves.py` → `final/report/figures/roc_synth.png`, `det_synth.png` | filled 2026-12-22 |
 | `\synAblTestAuc`, `\synAblTestHter`, `\synAblCdAuc`, Table `tab:synth` row "FSL tắt ba thành phần" (E2) | `e2/summary.json`, `e2/hter.json` | running (`bm-e2-base`) |
-| `\synImpTestAuc`, `\synImpTestHter`, `\synImpCdAuc`, `\synImpDiff`, row "Bản cải tiến gọn nhẹ" (E3) | `e3/summary.json`, `e3/hter.json` | queued (`bm-e3-lite`) |
+| `\synImpTestAuc`, `\synImpTestHter`, `\synImpCdAuc`, `\synImpDiff`, row "Bản cải tiến gọn nhẹ" (E3) | `e3/summary.json`, `e3/hter.json` | running (`bm-e3-lite`) |
 | `\posthocBefore`, `\posthocAfter`, section `sec:res-posthoc` | `posthoc/out/` + `posthoc/RESULT.md` | running (`bm-ph-minh-fsl`, `-erm`) |
 | New evidence for the format-shortcut paragraph in `sec:res-synth` (C1) | `c1/verdict.json`, `c1/TABLE.md` | running (`bm-c1-compression`) |
 | `\varBestName`, `\varBestAuc` (5-variant screen) | none | not planned in lane Minh |
