@@ -1,0 +1,61 @@
+{
+ "source": {
+  "generate_disc": "docs/UniDefense/model/modules.py",
+  "commit": "6213c4e",
+  "fsl_py_lines": {
+   "rings 1..8 of a 16x16 grid": 100,
+   "DFM on with probability 0.5": 327,
+   "mc_steps default 3": 86,
+   "3 rings drawn without replacement": 208,
+   "fftshift before masking": 201,
+   "one ring per image (argmax of loss)": 236
+  }
+ },
+ "grid": "16x16 after fftshift, zero frequency at index (8, 8), frequency index -8..7 on each axis",
+ "cells_total": 256,
+ "cells_per_ring": {
+  "1": 4,
+  "2": 8,
+  "3": 12,
+  "4": 16,
+  "5": 20,
+  "6": 24,
+  "7": 28,
+  "8": 30
+ },
+ "cells_per_ring_if_not_clipped": {
+  "1": 4,
+  "2": 8,
+  "3": 12,
+  "4": 16,
+  "5": 20,
+  "6": 24,
+  "7": 28,
+  "8": 32
+ },
+ "cells_covered_by_some_ring": 142,
+ "cells_never_hidden": 114,
+ "never_hidden_breakdown": {
+  "zero_frequency_(l1=0)": 1,
+  "outer_(l1>8)": 113,
+  "other": 0
+ },
+ "axis_frequencies_covered": {
+  "row_axis_(j=0)": 15,
+  "col_axis_(i=0)": 15,
+  "of": 16
+ },
+ "share_of_grid_hidden_per_image_when_dfm_on": {
+  "1": 0.0156,
+  "2": 0.0312,
+  "3": 0.0469,
+  "4": 0.0625,
+  "5": 0.0781,
+  "6": 0.0938,
+  "7": 0.1094,
+  "8": 0.1172
+ },
+ "probability_a_given_ring_is_a_candidate_per_step": 0.1875,
+ "rings_drawn_per_step_when_on": 3,
+ "rings_hidden_per_image_when_on": 1
+}
