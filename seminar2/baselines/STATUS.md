@@ -6,6 +6,7 @@
 | SSDG | chính thức | bộ chạy xong, đã chạy thử | sửa 2 chỗ code gốc không chạy với PyTorch mới (lớp GRL, lệnh .cuda() cứng) |
 | SA-FAS | chính thức | bộ chạy xong, đã chạy thử | tăng cường ảnh viết lại trên GPU; ảnh test cắt giữa 0.9 diện tích thay vì cắt ngẫu nhiên |
 | MADDG, RFM, SSAN, ANRL, CDCN | chính thức | chưa làm | cần bản đồ độ sâu |
-| LMFD-PAD, CF-PAD | chính thức | chưa làm | |
+| LMFD-PAD | chính thức | bộ chạy xong, đã chạy thử | backbone ResNet-50 cần tải trọng số ImageNet (cần mạng) hoặc `--weights50`; chọn checkpoint/dừng sớm theo AUC trên val nguồn thay vì trên đích |
+| CF-PAD | chính thức | bộ chạy xong, đã chạy thử | dùng ResNet-18 (chuỗi mặc định resnet50d của tác giả không có trong bảng trọng số) |
 | PatchNet | mã cộng đồng | chưa làm | |
 | DR-MD-Net, NAS-FAS, D2AM, AMEL, UDG-FAS, HPDR, DTN | không có | chưa làm | tự cài lõi |
