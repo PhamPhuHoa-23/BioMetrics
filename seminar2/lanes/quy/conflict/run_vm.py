@@ -48,6 +48,10 @@ def study(tag, steps, pargs):
           f"--run-tag {m}_joint --out-dir {d(m)} --workers 5 --require-boxes --expected-box-keys 103797 {steps}") for m in MODELS])
     for m in MODELS:
         for kind, src in (("joint", d(m)), ("synth", f"{B}/ckpt")):
+            if not os.path.exists(f"{src}/{m}_final_s{SEED}.pt"):      # comparison only: the rules use the joint models
+                log(f"NO {kind} checkpoint for {m}, skipped")
+                assert kind == "synth"
+                continue
             os.makedirs(f"{B}/{tag}ck/{m}/{kind}", exist_ok=True)
             os.symlink(f"{src}/{m}_final_s{SEED}.pt", f"{B}/{tag}ck/{m}/{kind}/{m}_final_s{SEED}.pt")
     run([(f"{tag}probe_{m}_s{SEED}", f"{P}/probe.py {COMMON} --ckpt-root {B}/{tag}ck/{m} --out {OUT}/{tag}probe_{m}_s{SEED} {pargs}")
