@@ -1,4 +1,4 @@
-"""One seed on one A100 machine: self test, smoke, joint training of FSL and ResNet-18, probe.  python run_vm.py SEED"""
+"""One seed on one A100 machine: self test, smoke, joint training of FSL and ResNet-18, probe.  python run_vm.py SEED [--no-smoke]"""
 import glob
 import json
 import os
@@ -63,11 +63,12 @@ S["versions"] = subprocess.run([sys.executable, "-c", "import torch,cv2,timm,skl
                                 "cv2.__version__,timm.__version__,sklearn.__version__)"], capture_output=True, text=True).stdout.strip()
 log(S["versions"])
 run([("selftest", f"{P}/probe.py")])
-study("smoke_", "--steps 40 --val-every 40 --log-every 10 --max-dev-samples 200 --max-test-samples 200 --crossdata-limit 16",
-      "--n 40 --crossdata-limit 16")
-for f in glob.glob(f"{OUT}/smoke_*"):
-    shutil.rmtree(f)
-print("MARK_SMOKE_OK", flush=True)
+if "--no-smoke" not in sys.argv:
+    study("smoke_", "--steps 40 --val-every 40 --log-every 10 --max-dev-samples 200 --max-test-samples 200 --crossdata-limit 16",
+          "--n 40 --crossdata-limit 16")
+    for f in glob.glob(f"{OUT}/smoke_*"):
+        shutil.rmtree(f)
+    print("MARK_SMOKE_OK", flush=True)
 study("", "--steps 4000 --val-every 1000", "")
 S["wall_min"] = round((time.time() - T0) / 60, 1)
 json.dump(S, open(f"{OUT}/logs/status_s{SEED}.json", "w"), indent=1)
