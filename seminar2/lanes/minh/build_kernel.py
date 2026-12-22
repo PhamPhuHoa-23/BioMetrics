@@ -31,6 +31,7 @@ BUNDLE_PATHS = [
     "seminar2/models/fsl_variants.py",
     "seminar2/lanes/kiet/patches/ablation_switches.py",
     "seminar2/lanes/minh/patches/sim_per_sample.py",
+    "seminar2/lanes/minh/patches/spectral_block.py",
     "seminar2/lanes/minh/audit_h2q3.py",
 ]
 SYNTH_SRC = "chinguyeen/bio-data-synthaspoof-fetch"
