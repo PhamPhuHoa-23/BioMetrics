@@ -1,7 +1,8 @@
-"""Run the whole study on one multi-GPU machine:  python run_vm.py [--smoke] [--slots 2]
+"""Run the study on a GPU machine:  python run_vm.py [--smoke] [--slots 2] [--phase base|arms --seeds 2022 --mode energy]
 
 Order: fsl_official and erm x 3 seeds -> diagnosis per seed -> verdict.py. The five improvement arms start only if the
 pre-registered gate passes, with the DFI mode verdict.py names; their checkpoints are then diagnosed the same way.
+With --phase each machine takes its own seeds; merge_diag.py joins the diagnosis files and gives the gate and the mode.
 Every checkpoint (final and best) and every per-image score is kept under OUT/{base,arms}/s<seed>/<tag>_s<seed>/.
 """
 import argparse
@@ -12,11 +13,18 @@ import subprocess
 import sys
 import time
 
+from merge_diag import merge, summary
+
 ap = argparse.ArgumentParser()
 ap.add_argument("--root", default="/opt/b")
 ap.add_argument("--slots", type=int, default=2, help="jobs per GPU")
 ap.add_argument("--smoke", action="store_true", help="40 steps, one seed, every arm regardless of the gate")
+ap.add_argument("--phase", choices=["all", "base", "arms"], default="all")
+ap.add_argument("--seeds", type=int, nargs="+", default=[2022, 2023, 2024])
+ap.add_argument("--mode", choices=["energy", "amplitude"], help="DFI mode, required by --phase arms")
 a = ap.parse_args()
+if (a.phase == "arms") != bool(a.mode):
+    ap.error("--mode goes with --phase arms, and comes from verdict.py")
 B = a.root
 R, UNI, OUT = f"{B}/repo", f"{B}/UniDefense", f"{B}/{'smoke' if a.smoke else 'study'}"
 CAP = f"{R}/seminar2/lanes/quy/capture"
@@ -25,7 +33,7 @@ COMMON = (f"--unidefense-repo {UNI} --zip {B}/raw.zip --boxes {R}/seminar2/lanes
           f"--pretrained {B}/resnet18-5c106cde.pth --crossdata-root {B}/input --nuaa-dir {NUAA}")
 N_GPU = subprocess.run("nvidia-smi -L", shell=True, capture_output=True, text=True).stdout.count("GPU ")
 W = max(2, os.cpu_count() // (N_GPU * a.slots) - 1)
-SEEDS = (2022,) if a.smoke else (2022, 2023, 2024)
+SEEDS = (2022,) if a.smoke else tuple(a.seeds)
 STEPS = "--steps 40 --val-every 40 --log-every 10 --max-dev-samples 200 --max-test-samples 200 --crossdata-limit 16" if a.smoke else "--steps 4000"
 DIAG = "--n-per-group 40 --planted-steps 60 --crossdata-limit 40" if a.smoke else ""
 ENV = {**os.environ, "PYTHONPATH": R, "PYTHONHASHSEED": "0", "TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD": "1", "OMP_NUM_THREADS": "2"}
@@ -38,7 +46,7 @@ def log(m):
 
 def save():
     S["wall_min"] = round((time.time() - T0) / 60, 1)
-    json.dump(S, open(f"{OUT}/status.json", "w"), indent=1)
+    json.dump(S, open(f"{OUT}/status_{a.phase}.json", "w"), indent=1)
 
 
 def train(group, tag, model, seed, flags=""):
@@ -86,42 +94,30 @@ def run(jobs):
             done.add(j["name"])
 
 
-def merge(group):
-    """One diag.json per group: models from every seed; the planted controls are the same run in each part, keep the first."""
-    parts = [json.load(open(f"{OUT}/diag/{group}_s{s}/diag.json")) for s in SEEDS]
-    m = parts[0]
-    for p in parts[1:]:
-        m["models"].update(p["models"])
-    f = f"{OUT}/diag/{group}.json"
-    json.dump(m, open(f, "w"), indent=1)
-    v = subprocess.run([sys.executable, f"{CAP}/verdict.py", f], capture_output=True, text=True)
-    open(f"{OUT}/diag/{group}_verdict.json", "w").write(v.stdout)
-    if v.returncode:
-        print(v.stderr[-1500:], "\nMARK_FAIL verdict", group, flush=True)
-        sys.exit(1)
-    return json.loads(v.stdout)
-
-
-os.makedirs(OUT)          # refuses to overwrite an earlier study
+os.makedirs(OUT, exist_ok=a.phase == "arms")          # refuses to overwrite an earlier study
 S["versions"] = subprocess.run([sys.executable, "-c", "import torch,cv2,timm,albumentations as A,sys;print(sys.version.split()[0],torch.__version__,"
                                 "torch.cuda.get_device_name(0),cv2.__version__,timm.__version__,A.__version__)"], capture_output=True, text=True).stdout.strip()
 log(f"{N_GPU} GPU, {W} workers per job, {S['versions']}")
-base = [train("base", t, t, s) for s in SEEDS for t in ("fsl_official", "erm")]
-run(base + [diag("base", s, [f"base/fsl_official_s{s}", f"base/erm_s{s}"]) for s in SEEDS])
-v = merge("base")
-mode = v["models"]["fsl_official"]["dfi_mode"]
-S["gate"], S["dfi_mode"] = v["gate_to_improvement"], mode
+if a.phase != "arms":
+    base = [train("base", t, t, s) for s in SEEDS for t in ("fsl_official", "erm")]
+    run(base + [diag("base", s, [f"base/fsl_official_s{s}", f"base/erm_s{s}"]) for s in SEEDS])
+go, mode = a.phase == "arms", a.mode
+if a.phase == "all":
+    v = merge(OUT, "base", SEEDS)
+    go, mode = v["gate_to_improvement"], v["models"]["fsl_official"]["dfi_mode"]
+    log(summary(v))
+S["gate"], S["dfi_mode"] = go, mode
 save()
-log(f"GATE {S['gate']} A2 {v['anchors']['A2_pass']} D1 {v['models']['fsl_official']['D1_blind_spot']} D2 {v['models']['fsl_official']['D2_cause']} mode {mode}")
-if S["gate"] or a.smoke:
+if go or a.smoke:
     arms = [("fsl_dfi", "fsl_official", f"--dfi {mode}"), ("erm_dfi", "erm", f"--dfi {mode}"), ("fsl_codec", "fsl_official", "--codec-aug 0.5"),
             ("erm_codec", "erm", "--codec-aug 0.5"), ("erm_reallive", "erm", "--real-live 0.25 @NUAA")]
     if a.smoke:
         arms.append(("fsl_dfiother", "fsl_official", f"--dfi {'amplitude' if mode == 'energy' else 'energy'}"))
-    tr = [train("arms", t, m, s, f) for t, m, f in arms for s in SEEDS]
+    tr = [train("arms", t, m, s, f) for s in SEEDS for t, m, f in arms]
     run(tr + [diag("arms", s, [f"arms/{t}_s{s}" for t, _, _ in arms]) for s in SEEDS])
-    merge("arms")
+    if a.phase == "all":
+        merge(OUT, "arms", SEEDS)
 S["done"] = True
 save()
 log("finished")
-print("MARK_DONE", flush=True)
+print("MARK_DONE", a.phase, flush=True)
