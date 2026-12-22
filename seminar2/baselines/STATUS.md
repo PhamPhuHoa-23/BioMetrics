@@ -9,8 +9,10 @@
 | MADDG | chính thức (MADDoG) | bộ chạy xong, đã chạy thử | 2 giai đoạn như bản gốc; sửa 4 lỗi code gốc với PyTorch mới; cần `depth.npz` |
 | RFM | chính thức | bộ chạy xong, đã chạy thử | vòng meta-learning giữ nguyên; cần `depth.npz` |
 | SSAN (bản SSAN-R, ResNet-18) | chính thức | bộ chạy xong, đã chạy thử | KHÔNG cần depth. Lưu ý code phát hành: lớp GRL không đảo gradient (backward trong nn.Module không được autograd gọi) và khối AdaIN bỏ qua 2 conv; giữ nguyên làm mặc định, `--fix-grl` chạy đúng ý bài báo (báo cáo thành dòng riêng) |
-| ANRL | chính thức (TFace) | bộ chạy xong, đã chạy thử | repo để trống optimizer/lr/batch trong config → dùng Adam 1e-3, wd 5e-5, 10 thật + 10 giả/miền (ghi rõ trong báo cáo); cần `depth.npz`; chạy thử CPU rất chậm (bình thường, mô hình nặng) | cần bản đồ độ sâu (`make_depth.py`, MiDaS thay PRNet — ghi rõ trong báo cáo) |
+| ANRL | chính thức (TFace) | bộ chạy xong, đã chạy thử | repo để trống optimizer/lr/batch trong config → dùng Adam 1e-3, wd 5e-5, 10 thật + 10 giả/miền (ghi rõ trong báo cáo); cần `depth.npz`; chạy thử CPU rất chậm (bình thường, mô hình nặng)
 | LMFD-PAD | chính thức | bộ chạy xong, đã chạy thử | backbone ResNet-50 cần tải trọng số ImageNet (cần mạng) hoặc `--weights50`; chọn checkpoint/dừng sớm theo AUC trên val nguồn thay vì trên đích |
 | CF-PAD | chính thức | bộ chạy xong, đã chạy thử | dùng ResNet-18 (chuỗi mặc định resnet50d của tác giả không có trong bảng trọng số) |
 | PatchNet | mã cộng đồng (không chính thức) | bộ chạy xong, đã chạy thử | dùng hàm mất mát của repo cộng đồng + ResNet-18 như bài gốc; phải ghi "cài lại bởi cộng đồng" |
 | DR-MD-Net, NAS-FAS, D2AM, AMEL, UDG-FAS, HPDR, DTN | không có | chưa làm | tự cài lõi |
+
+Bản đồ độ sâu giả (cdcn, maddg, rfm, anrl): `make_depth.py` dùng MiDaS-small thay PRNet của bài gốc — đã chạy thử trên 40 ảnh, bản đồ chỉ là dạng "mái vòm" mượt (ít chi tiết); phải ghi rõ đây là sai khác so với bản gốc. Chưa chạy trên toàn bộ ảnh.
