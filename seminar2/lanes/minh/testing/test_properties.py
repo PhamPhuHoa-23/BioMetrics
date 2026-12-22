@@ -1,6 +1,7 @@
 """Property tests (Hypothesis) and cross-checks against scikit-learn, for rules that must hold on any input."""
 from __future__ import annotations
 
+import json
 import math
 import os
 
@@ -220,6 +221,26 @@ def test_identification_is_the_best_of_all_verifications(n, seed, thr):
     assert out["candidates"][0]["cosine"] == pytest.approx(max(cos.values()), abs=2e-4)
     assert sorted(c["name"] for c in out["candidates"]) == names
     assert out["accept"] == (out["identity"] is not None)
+
+
+def test_crop_for_the_embedder_by_hand():
+    img = np.arange(100 * 200, dtype=np.int64).reshape(100, 200)
+    crop = verify.face_for_embedding(img, (60, 30, 100, 70), margin=0.25)
+    assert crop.shape == (60, 60) and crop[0, 0] == img[20, 50] and crop[-1, -1] == img[79, 109]
+    crop = verify.face_for_embedding(img, (0, 5, 190, 95), margin=0.5)
+    assert crop.shape == img.shape
+    for tiny in ((10, 10, 13, 60), (10, 10, 60, 13)):
+        assert verify.face_for_embedding(img, tiny, margin=0.1).shape == img.shape
+    assert verify.face_for_embedding(img, None).shape == img.shape
+
+
+def test_match_log_is_one_json_object_per_line(tmp_path):
+    g = verify.Gallery(tmp_path)
+    for name in ("Đào Minh", "An"):
+        g.append_log({"claimed": name})
+    lines = (tmp_path / "match_log.jsonl").read_text(encoding="utf-8").splitlines()
+    assert [json.loads(x)["claimed"] for x in lines] == ["Đào Minh", "An"]
+    assert (tmp_path / ".gitignore").read_text(encoding="utf-8").splitlines()[-1] == "*"
 
 
 # ------------------------------------------------------------------ demo server fuzzing

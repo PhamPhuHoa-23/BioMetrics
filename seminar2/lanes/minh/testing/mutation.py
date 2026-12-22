@@ -27,9 +27,19 @@ TARGETS = {  # module file, import name, functions left out (cost timing, printi
                 {"measure_model_cost", "summarize_crossdata_json", "_print_crossdata_table", "main"},
                 ["eval/test_metrics.py"], "test_M or sklearn or report or promise or curves or both_boot"),
     "core": ("posthoc/core.py", "core", set(), ["posthoc/test_posthoc.py"], "test_P or weighted or enroll or fusion or posthoc"),
-    "verify": ("demo/verify.py", "verify", {"FaceNetEmbedder", "try_load_embedder", "benchmark_1toN", "main"},
-               ["demo/test_verify.py"], "test_S or identification or server"),
+    "verify": ("demo/verify.py", "verify", {"FacenetEmbedder", "try_load_embedder", "benchmark_1toN", "main"},
+               ["demo/test_verify.py"], "test_S or identification or server or embedder or match_log"),
 }
+
+
+def skeleton(source):
+    """The program without type annotations, which do nothing at run time."""
+    tree = ast.parse(source)
+    for node in ast.walk(tree):
+        for field in ("annotation", "returns"):
+            if getattr(node, field, None) is not None:
+                setattr(node, field, None if field == "returns" or isinstance(node, ast.arg) else ast.Constant(0))
+    return ast.dump(tree)
 
 
 def child(source, name, args):
@@ -67,7 +77,7 @@ def main(target, n, out):
     tree = ast.parse(source)
     spans = [(d.lineno, d.end_lineno) for d in tree.body if getattr(d, "name", None) in skip]
     owner = {ln: d.name for d in tree.body if hasattr(d, "name") for ln in range(d.lineno, d.end_lineno + 1)}
-    specs = []
+    specs, plain = [], skeleton(source)
     for op_name in operator_names():
         try:
             op, k = get_operator(op_name)(), 0
@@ -93,7 +103,7 @@ def main(target, n, out):
     for op_name, k, line in specs[:n]:
         mutated = mutate_code(source.decode(), get_operator(op_name)(), k)
         try:
-            same = mutated is None or ast.dump(ast.parse(mutated)) == ast.dump(tree)
+            same = mutated is None or skeleton(mutated) == plain
         except SyntaxError:
             same = True
         if same:
