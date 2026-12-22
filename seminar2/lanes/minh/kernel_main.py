@@ -67,7 +67,7 @@ wd.start()
 
 STATUS["gpu"] = sh("nvidia-smi -L")[1].strip()
 log("nvidia-smi -L: " + STATUS["gpu"].replace("\n", " | "))
-if "GPU" not in STATUS["gpu"]:
+if "GPU" not in STATUS["gpu"] and not globals().get("PROBE"):
     STATUS["abort"] = "no GPU"
     save()
     sys.exit(42)
@@ -147,6 +147,22 @@ log(f"nuaa: {STATUS['nuaa']}")
 save()
 
 TRAIN = f"{REPO}/seminar2/train_synthaspoof.py"
+
+if globals().get("PROBE"):
+    env = {**os.environ, "PYTHONHASHSEED": "0", "PYTHONPATH": REPO, "TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD": "1"}
+    os.makedirs(f"{W}/c1", exist_ok=True)
+    STATUS["ffmpeg"] = sh("ffmpeg -version | head -1")[1].strip()
+    cmd = (f"{sys.executable} {REPO}/seminar2/lanes/minh/compression_probe.py --unidefense-repo {UNI} --zip {ZIP} "
+           f"--boxes {BOXES} --out {W}/c1 > {W}/c1/probe.log 2>&1")
+    p = subprocess.Popen(cmd, shell=True, cwd=REPO, env=env)
+    CHILDREN.append(p)
+    p.wait()
+    STATUS["probe_rc"] = p.returncode
+    STATUS["probe_tail"] = open(f"{W}/c1/probe.log", errors="ignore").read().splitlines()[-25:]
+    STATUS["done"] = True
+    save()
+    log(f"probe finished rc={p.returncode}")
+    sys.exit(p.returncode)
 
 if AUDIT:  # noqa: F821
     env = {**os.environ, "PYTHONHASHSEED": "0", "PYTHONPATH": REPO, "TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD": "1"}
