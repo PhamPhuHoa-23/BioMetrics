@@ -4,7 +4,7 @@ rshaojimmy/MADDoG @ df11fc7 (the authors' later re-release of MADDG). Their main
 with the SAME updates: (1) per source domain, pre-train extractor + depth estimator on the depth loss; (2) train with the three domain discriminators (each fed the frozen per-domain
 extractor as its "real" features), cross-/intra-domain triplet (W_intra 0.1), classifier BCE (W_cls 1), generator weight 1/3, Adam lr 1e-4 (depth) / 1e-5 (others), betas (0.9, 0.999).
 Input = RGB + HSV (6 channels, [0,1]) at 256x256, depth label 32x32 (zero for attacks). Score = sigmoid(classifier logit). Patched: undefined `nettype` global, deprecated addmm_ call, cuda-only GANLoss tensor, BatchNorm init (uniform(1, 0.02) -> normal(1, 0.02)).
-Pseudo-depth from make_depth.py (MiDaS), not PRNet: state this deviation. The authors' schedule is 10 epochs of the largest (domain,class) loader; here steps are fixed (pre 300, main 2000, 10 images per (domain,class)).
+Pseudo-depth from make_depth.py (dense 3D face fit with 3DDFA-V2, not PRNet): state this deviation. The authors' schedule is 10 epochs of the largest (domain,class) loader; here steps are fixed (pre 300, main 2000, 10 images per (domain,class)).
 """
 import itertools, sys, time
 from pathlib import Path

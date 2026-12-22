@@ -2,7 +2,7 @@
 Model (CDCNpp with Conv2d_cd, theta 0.7) is the authors' (ZitongYu/CDCN @ fd8370e, CVPR2020_paper_codes/models/CDCNs.py). Their train_CDCN.py is Python-2 style (tabs) and hard-wired to
 OULU-NPU csv lists and .cuda(), so the training loop is rewritten here with the SAME loss (MSE on the 32x32 depth map + contrastive depth loss with the 8 difference kernels), Adam lr 1e-4,
 weight decay 5e-5, StepLR gamma 0.5, inputs (x-127.5)/128, depth labels /255, zero map for attacks. Score = mean of the predicted depth map (their `score_norm`).
-Pseudo-depth comes from make_depth.py (MiDaS), NOT PRNet: a deviation to state in the report. Batch 16 / 4000 steps instead of 7 x 1400 epochs of 16-frame clips.
+Pseudo-depth comes from make_depth.py (dense 3D face fit with 3DDFA-V2, same kind of source as the papers' PRNet but a different network): a deviation to state in the report. Batch 16 / 4000 steps instead of 7 x 1400 epochs of 16-frame clips.
 """
 import sys, time
 from pathlib import Path

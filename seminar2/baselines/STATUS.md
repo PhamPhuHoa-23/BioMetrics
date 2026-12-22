@@ -15,4 +15,4 @@
 | PatchNet | mã cộng đồng (không chính thức) | bộ chạy xong, đã chạy thử | dùng hàm mất mát của repo cộng đồng + ResNet-18 như bài gốc; phải ghi "cài lại bởi cộng đồng" |
 | DR-MD-Net, NAS-FAS, D2AM, AMEL, UDG-FAS, HPDR, DTN | không có | chưa làm | tự cài lõi |
 
-Bản đồ độ sâu giả (cdcn, maddg, rfm, anrl): `make_depth.py` dùng MiDaS-small thay PRNet của bài gốc — đã chạy thử trên 40 ảnh, bản đồ chỉ là dạng "mái vòm" mượt (ít chi tiết); phải ghi rõ đây là sai khác so với bản gốc. Chưa chạy trên toàn bộ ảnh.
+Bản đồ độ sâu giả (cdcn, maddg, rfm, anrl): `make_depth.py` dựng mặt 3D bằng 3DDFA-V2 (PyTorch, trọng số có sẵn trong repo) rồi lấy z của các đỉnh làm bản đồ 32x32. Cùng loại nguồn với PRNet của bài gốc (khớp mô hình mặt 3D) nhưng là mạng khác — phải ghi rõ trong báo cáo. Đã kiểm bằng mắt: ra hình mặt có mũi, đúng tư thế. Bản MiDaS (`--method midas`) chỉ ra hình mái vòm nên không dùng.

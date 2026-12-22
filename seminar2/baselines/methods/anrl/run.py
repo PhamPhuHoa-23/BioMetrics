@@ -4,7 +4,7 @@ Their train.py is a distributed task bound to csv lists / wandb, so the meta-lea
 + 0.001 inter-domain compatible + 0.001 inter-class separable loss, class centres updated by EMA 0.9), gradient step of size 1e-4 on the AttentionNet (balance-factor) parameters only, meta-test on the
 remaining domain with those fast weights, total loss = meta-train + meta-test. Input RGB+HSV (6 ch) normalised with mean/std 0.5, 256x256, depth 32x32 (zero for attacks).
 THE REPO'S CONFIGS LEAVE optimizer / lr / batch size / scheduler AS PLACEHOLDERS ("learning_rate", "batchsize"): we use Adam lr 1e-3, weight decay 5e-5, 10 real + 10 attack faces per domain and step,
-constant lr. State this in the report. Pseudo-depth from make_depth.py (MiDaS), NOT PRNet: a deviation to state. Score = softmax[:, 1]. Steps fixed (default 2000), final step used.
+constant lr. State this in the report. Pseudo-depth from make_depth.py (dense 3D face fit with 3DDFA-V2, not PRNet): a deviation to state. Score = softmax[:, 1]. Steps fixed (default 2000), final step used.
 """
 import importlib.util, random, sys, time
 from collections import OrderedDict

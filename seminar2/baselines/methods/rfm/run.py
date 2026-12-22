@@ -3,7 +3,7 @@ Networks (FeatExtractor / DepthEstmator / FeatEmbedder with the functional forwa
 Their main.py/core/train.py are hard-wired to DataParallel/.cuda()/file lists, so the loop is re-run here with the SAME update: shuffle the 3 source domains, meta-train on 2 (classifier + depth
 loss, inner step size 1e-3 on the FeatEmbedder through create_graph gradients), meta-test on the 3rd with the adapted classifier weights, loss = meta-train + W_metatest * meta-test with
 W_depth 10, W_metatest 1, Adam lr 1e-3, betas (0.9, 0.999), BN momentum 1 (their default). Input = RGB + HSV (6 channels, [0,1]) at 256x256, depth label 32x32 (zero for attacks).
-Score = sigmoid(classifier logit). Pseudo-depth from make_depth.py (MiDaS), NOT PRNet: state this deviation. BatchNorm init uniform(1, 0.02) (invalid range) replaced by normal(1, 0.02).
+Score = sigmoid(classifier logit). Pseudo-depth from make_depth.py (dense 3D face fit with 3DDFA-V2, not PRNet): state this deviation. BatchNorm init uniform(1, 0.02) (invalid range) replaced by normal(1, 0.02).
 Steps fixed (default 2000, 10 images per (domain,class)) instead of 10 epochs of the largest loader.
 """
 import random, sys, time
