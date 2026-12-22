@@ -8,7 +8,8 @@
 | CDCN | chính thức (mô hình) | bộ chạy xong, đã chạy thử | vòng huấn luyện viết lại (script gốc kiểu Python 2, gắn cứng OULU); cần `depth.npz` |
 | MADDG | chính thức (MADDoG) | bộ chạy xong, đã chạy thử | 2 giai đoạn như bản gốc; sửa 4 lỗi code gốc với PyTorch mới; cần `depth.npz` |
 | RFM | chính thức | bộ chạy xong, đã chạy thử | vòng meta-learning giữ nguyên; cần `depth.npz` |
-| SSAN, ANRL | chính thức | chưa làm | cần bản đồ độ sâu (`make_depth.py`, MiDaS thay PRNet — ghi rõ trong báo cáo) |
+| SSAN (bản SSAN-R, ResNet-18) | chính thức | bộ chạy xong, đã chạy thử | KHÔNG cần depth. Lưu ý code phát hành: lớp GRL không đảo gradient (backward trong nn.Module không được autograd gọi) và khối AdaIN bỏ qua 2 conv; giữ nguyên làm mặc định, `--fix-grl` chạy đúng ý bài báo (báo cáo thành dòng riêng) |
+| ANRL | chính thức (TFace) | chưa làm | cần bản đồ độ sâu (`make_depth.py`, MiDaS thay PRNet — ghi rõ trong báo cáo) |
 | LMFD-PAD | chính thức | bộ chạy xong, đã chạy thử | backbone ResNet-50 cần tải trọng số ImageNet (cần mạng) hoặc `--weights50`; chọn checkpoint/dừng sớm theo AUC trên val nguồn thay vì trên đích |
 | CF-PAD | chính thức | bộ chạy xong, đã chạy thử | dùng ResNet-18 (chuỗi mặc định resnet50d của tác giả không có trong bảng trọng số) |
 | PatchNet | mã cộng đồng (không chính thức) | bộ chạy xong, đã chạy thử | dùng hàm mất mát của repo cộng đồng + ResNet-18 như bài gốc; phải ghi "cài lại bởi cộng đồng" |
