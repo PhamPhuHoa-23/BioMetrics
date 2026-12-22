@@ -35,6 +35,10 @@ jobs:
       # which has no cv2.CascadeClassifier for the demo's Haar fallback.
       - name: Install Python packages (CPU torch)
         run: |
+          # run_all.sh expects the interpreter at seminar2/.venv/bin/python (it builds a relative path from PY)
+          python -m venv seminar2/.venv
+          echo "$PWD/seminar2/.venv/bin" >> "$GITHUB_PATH"
+          . seminar2/.venv/bin/activate
           python -m pip install --upgrade pip
           pip install "torch==2.11.*" "torchvision==0.26.*" --index-url https://download.pytorch.org/whl/cpu
           pip install -r requirements.txt "opencv-python-headless<5"
@@ -51,4 +55,4 @@ jobs:
         run: python seminar2/lanes/kiet/audit/check_numbers.py
 
       - name: Test suite
-        run: PY=python sh seminar2/lanes/minh/testing/run_all.sh
+        run: sh seminar2/lanes/minh/testing/run_all.sh
