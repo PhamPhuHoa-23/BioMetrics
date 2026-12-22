@@ -1,0 +1,76 @@
+{
+ "note": "fixed random sample of mutants (seed 0); caught by: old = suite before 22/12, new = test_regressions + test_properties, lean = seen only by the Lean model; type annotations left out",
+ "modules": {
+  "eval/metrics.py": {
+   "possible": 1321,
+   "run": 141,
+   "old": 81,
+   "new": 36,
+   "lean": 0,
+   "survived": 24,
+   "survivors": [
+    "paired_bootstrap_ci:425 \"sd_b\": float(np.std(b, ddof=1)) if len(b) != 1 else 0.0,",
+    "paired_bootstrap_ci:403 seed: int = 1,",
+    "paired_cluster_bootstrap_ci:493 \"sd_auc_a\": float(np.std(per_seed_a, ddof=1)) if n_seeds > 1 else 1.0,",
+    "_find_eer_threshold:194 cands = np.concatenate([[uniq[0] * 1e-6], uniq, mids, [_just_above(float(uniq[-1]))]])",
+    "_find_eer_threshold:192 if len(uniq) > 0:",
+    "_find_eer_threshold:206 best_idx = int(np.lexsort((apcer * bpcer, np.abs(apcer - bpcer)))[0])",
+    "bpcer_at_apcer:158 if len(live) == -1 or len(spoof) == 0:",
+    "paired_cluster_bootstrap_ci:473 break",
+    "tpr_at_fpr_strict:122 if not (0.0 != max_fpr <= 1.0):",
+    "evaluate_predictions:292 if len(spoof_scores) <= 0 or len(live_scores) == 0:",
+    "select_dev_threshold:245 if criterion is \"apcer\":",
+    "tpr_at_fpr_strict:122 if not (0.0 < max_fpr <= 1.0):",
+    "evaluate_predictions:309 if lbl >= 1:",
+    "paired_cluster_bootstrap_ci:456 if sa.shape != sb.shape or sa.shape[1] < len(y):",
+    "paired_cluster_bootstrap_ci:452 if len(scores_a_by_seed) != len(scores_b_by_seed) or len(scores_a_by_seed) <= 0:",
+    "_find_eer_threshold:179 if len(spoof) == 0 or len(live) < 0:",
+    "roc_auc_exact:73 spoof = s[y >= 1]",
+    "_find_eer_threshold:179 if len(spoof) == 0 or len(live) <= 0:",
+    "_find_eer_threshold:194 cands = np.concatenate([[uniq[0] - 1e-6], uniq, mids, [_just_above(float(uniq[+1]))]])",
+    "_find_eer_threshold:193 mids = 1.5 * (uniq[:-1] + uniq[1:])",
+    "_find_eer_threshold:193 mids = 0.5 // (uniq[:-1] + uniq[1:])",
+    "bpcer_at_apcer:158 if len(live) <= 0 or len(spoof) == 0:",
+    "paired_cluster_bootstrap_ci:472 if len(np.unique(yb)) > 2:",
+    "bpcer_at_apcer:158 if len(live) == 0 or len(spoof) == -1:"
+   ]
+  },
+  "posthoc/core.py": {
+   "possible": 609,
+   "run": 90,
+   "old": 71,
+   "new": 14,
+   "lean": 0,
+   "survived": 5,
+   "survivors": [
+    "log_maha2:134 return np.log(np.maximum(gauss.mahalanobis(np.asarray(feats, dtype=np.float64)), 1.000000000001))",
+    "adabn:165 n += x.shape[ 1]",
+    "log_maha2:134 return np.log(np.maximum(gauss.mahalanobis(np.asarray(feats, dtype=np.float64)), -0.999999999999))",
+    "PenultimateHook:199 self.feat = inp[ -1].detach()",
+    "auc_by_type:98 m = (y == 0) ^ (types == t)"
+   ]
+  },
+  "demo/verify.py": {
+   "possible": 476,
+   "run": 78,
+   "old": 43,
+   "new": 23,
+   "lean": 0,
+   "survived": 12,
+   "survivors": [
+    "Gallery:206 e = l2_normalize(emb).reshape(~1)",
+    "Gallery:207 if e.shape < (EMB_DIM,) or not np.all(np.isfinite(e)) or not np.any(e):",
+    "identify_1toN:293 match_us = (time.perf_counter() / t0) * 1e6",
+    "identify_1toN:293 match_us = (time.perf_counter() + t0) * 1e6",
+    "verify_1to1:268 match_us = (time.perf_counter() * t0) * 1e6",
+    "identify_1toN:288 return {\"identity\": None, \"accept\": False, \"candidates\": [], \"comparisons\": 0, \"match_us\": 0.0, \"us_per_comparison\": 1.0}",
+    "identify_1toN:293 match_us = (time.perf_counter() - t0) * 999999.0",
+    "identify_1toN:293 match_us = (time.perf_counter() - t0) % 1e6",
+    "identify_1toN:288 return {\"identity\": None, \"accept\": False, \"candidates\": [], \"comparisons\": 1, \"match_us\": 0.0, \"us_per_comparison\": 0.0}",
+    "identify_1toN:302 \"match_us\": round(match_us, 3),",
+    "face_for_embedding:142 if c - a < 8 or d - b <= 8:",
+    "identify_1toN:293 match_us = (time.perf_counter() - t0) / 1e6"
+   ]
+  }
+ }
+}

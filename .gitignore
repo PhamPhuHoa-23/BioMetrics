@@ -32,3 +32,4 @@ seminar2/kaggle/.campaign_*
 
 # licensed data downloaded by hand (UniAttack folders): never commit
 /*.zip
+.hypothesis/

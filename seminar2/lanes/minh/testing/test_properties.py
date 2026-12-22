@@ -98,6 +98,19 @@ def test_report_of_paired_differences_by_hand():
         M.paired_cluster_bootstrap_ci(y[:-1], [s], [s], n_boot=5)
 
 
+def test_report_refuses_a_missing_class_and_skips_one_class_draws():
+    for live, spoof in (([], [0.5]), ([0.5], [])):
+        y, s = stack(live, spoof)
+        for f in (M.roc_auc_exact, M.select_dev_threshold, M.evaluate_predictions, compute_roc_det_curves):
+            with pytest.raises(ValueError):
+                f(y, s)
+        with pytest.raises(ValueError):
+            M.bpcer_at_apcer(live, spoof, 0.05)
+    r = M.paired_cluster_bootstrap_ci([0, 1], [[0.1, 0.9]], [[0.9, 0.1]], n_boot=200)
+    assert 60 < r["n_boot_valid"] < 140 and r["sd_auc_a"] == 0.0  # half of the draws hold a single class
+    assert M.tpr_at_fpr_strict(np.array([0.9]), np.array([0.1]), 0.0)["tpr"] == 1.0
+
+
 def test_both_bootstrap_implementations_agree():
     fast = pull("lanes/nguyen/eval_nuaa_and_crossdata.py", "_roc_auc_rankdata", "fast_paired_cluster_bootstrap_ci")[1]
     rng = np.random.default_rng(3)

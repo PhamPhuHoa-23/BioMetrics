@@ -4,6 +4,11 @@
 - Nothing of lane Minh is running. E3, V1, V1b, V2 and the T4 latency (`latency/latency.json`) are pulled and written up (`e3/RESULT.md`, `v1/RESULT.md`) and are in the final report.
 - Decisions (user, "làm hết", 22/12): SiW-Mv2 and the 5-variant screen removed from the final report (last version with them: 9ee7605). Percentages, signatures and Gemini lines stay with the group: `seminar2/lanes/minh/nop_bai/`. The video belongs to Quý (`seminar2/lanes/quy/script.md`, `video/`).
 
+## Now (2026-12-22, Claude Code, lane Minh: testing)
+- Whole-repo test pass done (`seminar2/lanes/minh/testing/RESULT.md`, run `run_all.sh`): Lean 4 reference model, Hypothesis, scikit-learn, API fuzzing, mutation tests. Defects fixed in `demo/`, `eval/`, `posthoc/`; report numbers that could be recomputed are unchanged.
+- Issues: #6 and #7 fixed and closed; #8 (Quý, EER threshold), #9 (Nguyên, albumentations in a test), #10 (shared leftovers) open.
+- `notes/error_analysis_e1.md`: target-EER HTER on Unidata/Axon corrected (0.565 to 0.557, 0.575 to 0.569); not used in the final report.
+
 ## Now (2026-12-22 13:55 VN, Claude Code, lane Minh)
 - C1 (`seminar2/lanes/minh/c1/RESULT.md`): H1 supported. JPEG 95 makes 82 % of live synthetic faces flagged, JPEG 75 and below or H.264 about 100 %; downsampling control 1.3 %. Sensitivity, not proof of the cross-domain cause.
 - E2 (`seminar2/lanes/minh/e2/RESULT.md`): full FSL minus Base, no detectable difference (Unidata/Axon -0.001, NUAA -0.036). Same-seed noise over four kernels is now 0.139 and 0.097 (`e2/replicate_gap.json`).
