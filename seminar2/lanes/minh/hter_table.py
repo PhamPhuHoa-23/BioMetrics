@@ -1,6 +1,6 @@
 """HTER and worst-case APCER at the dev-EER threshold, per configuration, from results.json files.
 
-  python seminar2/lanes/minh/hter_table.py seminar2/lanes/kiet/ablation/k3/*_s20* --json-out k3_hter.json
+  python seminar2/lanes/minh/hter_table.py seminar2/lanes/minh/k3/runs/*_s20* --json-out seminar2/lanes/minh/k3/hter.json
   python seminar2/lanes/minh/hter_table.py seminar2/lanes/minh/h3/*_s20* --tag-from-sim --json-out h3_hter.json
 
 Also writes the same-seed control AUC across kernels when --replicates is given (E1, K3, H3 summary.json files).

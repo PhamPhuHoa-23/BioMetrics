@@ -4,9 +4,11 @@ State of play: all 15 runs finished (`vkhoinguyen/bm-k3-ablation`, rev 25baff2, 
 
 ## What was run
 
-Five configurations x seeds 2022 to 2024, same protocol as E1 (identity-disjoint 70/15/15 split, ImageNet ResNet-18 weights, MTCNN boxes 103,797 keys, dev-EER threshold, final checkpoint): `fsl_official` (control, same kernel), `_nolf` (lambda_lf 0, no patch-wise reconstruction loss), `_notri` (lambda_triplet 0), `_nodfm` (DFM off), `_nosim` (SIM off). Switches: `seminar2/lanes/kiet/patches/ablation_switches.py` on a fresh clone of UniDefense 6213c4e. Pre-registration: `PREREG.md` (amendments 12-17, 12-18, 12-20).
+Five configurations x seeds 2022 to 2024, same protocol as E1 (identity-disjoint 70/15/15 split, ImageNet ResNet-18 weights, MTCNN boxes 103,797 keys, dev-EER threshold, final checkpoint): `fsl_official` (control, same kernel), `_nolf` (lambda_lf 0, no patch-wise reconstruction loss), `_notri` (lambda_triplet 0), `_nodfm` (DFM off), `_nosim` (SIM off). Switches: `seminar2/lanes/kiet/patches/ablation_switches.py` on a fresh clone of UniDefense 6213c4e. Pre-registration: `seminar2/lanes/kiet/ablation/PREREG.md` (amendments 12-17, 12-18, 12-20).
 
-## Numbers (from `k3_summary.json`, `k3_hter.json`; tables `K3_TABLE.md`)
+## Numbers (from `summary.json`, `hter.json`; tables `TABLE.md`, all in `seminar2/lanes/minh/k3/`)
+
+Commands: `python seminar2/lanes/kiet/ablation/aggregate_k3.py seminar2/lanes/minh/k3/runs/fsl_official*_s20* --checkpoint final --control fsl_official --json-out seminar2/lanes/minh/k3/summary.json --md-out seminar2/lanes/minh/k3/TABLE.md` (Kiệt's aggregator, read only) and `python seminar2/lanes/minh/hter_table.py seminar2/lanes/minh/k3/runs/*_s20* --json-out seminar2/lanes/minh/k3/hter.json`. Kept in lane Minh because Minh launched the kernel and TASKS.md rule 2 keeps each member to their own folder; Kiệt's K4 write-up can cite these files.
 
 - In-domain SynthASpoof test is saturated for every configuration: AUC 0.9999 to 1.0000, HTER 0.14 % to 0.27 %. A drop could not show here.
 - Cross-domain AUC, control: Unidata/Axon 0.408 +- 0.010, NUAA 0.205 +- 0.061, both below chance as in E1.

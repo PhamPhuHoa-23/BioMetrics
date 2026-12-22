@@ -28,4 +28,4 @@ The same-kernel control `fsl_official` reproduces E1 and K3 only loosely: same c
 
 ## Conclusion for the report
 
-Normalising SIM per image is a correctness fix: scores no longer depend on the batch (Q3 measured up to 0.147 before), and in-domain accuracy is unchanged. It is not a generalisation gain. The report may call it a fix for H3, not an improvement of cross-domain performance.
+Normalising SIM per image is a correctness fix: scores no longer depend on the batch (Q3 measured up to 0.147 before; source `seminar2/lanes/minh/h2q3_audit/audit/h2_q3.json`, key `models.fsl_official.q3_batch`), and in-domain accuracy is unchanged. It is not a generalisation gain. The report may call it a fix for H3, not an improvement of cross-domain performance.

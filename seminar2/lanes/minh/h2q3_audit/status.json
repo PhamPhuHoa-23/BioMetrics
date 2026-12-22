@@ -1,0 +1,52 @@
+{
+ "rev": "a313ff83ddf29d43e89e64d5488be8c126bc3a17",
+ "runs": [],
+ "steps": 4000,
+ "workers": 4,
+ "extra": "",
+ "gpu": "GPU 0: Tesla T4 (UUID: GPU-516b89d1-ae33-8eeb-3f40-4f08003a8307)\nGPU 1: Tesla T4 (UUID: GPU-dd642516-e8fb-a3e2-7ff4-388fec7f17d5)",
+ "boxes": [
+  "/kaggle/input/datasets/vkhoinguyen/bm-minh-boxes/synthaspoof_mtcnn_boxes.json",
+  7831088
+ ],
+ "boxes_sha256": "bdfcafe7f898a100ce5a66fd48a21dae039fb2f6c9691fcbc3c5c2e9d4d241d2",
+ "pip": [
+  0,
+  ""
+ ],
+ "pip_facenet": [
+  0,
+  ""
+ ],
+ "versions": "3.13.16 2.11.0+cu130 0.26.0+cu130 1.4.2 0.9.16 4.14.0",
+ "unidefense": "6213c4e7cf932c2bedd27711bac0df6a0fa08afb",
+ "ablation_patch": [
+  "patched: 'self.mc_steps = mc_steps'",
+  "patched: 'if np.random.rand() > 0.5:'",
+  "patched: 'def attention_head(self, corr, feat):'"
+ ],
+ "zip": "/kaggle/input/notebooks/vkhoinguyen/bm-synthaspoof-fetch/SynthASpoof.zip",
+ "nuaa": "ok",
+ "wall_h": 0.855,
+ "audit_rc": 0,
+ "audit_tail": [
+  "source (500, 3, 256, 256) spoof share 0.8",
+  "checkpoints {'erm': PosixPath('/kaggle/input/datasets/vkhoinguyen/bm-e1-ckpt-s2022/erm_final_s2022.pt'), 'fsl_official': PosixPath('/kaggle/input/datasets/vkhoinguyen/bm-e1-ckpt-s2022/fsl_official_final_s2022.pt')}",
+  "ResExtractor init with random weights.",
+  "fsl_official clean 1.0 k* 8",
+  "/usr/local/lib/python3.13/dist-packages/facenet_pytorch/models/mtcnn.py:34: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.",
+  "  state_dict = torch.load(state_dict_path)",
+  "/usr/local/lib/python3.13/dist-packages/facenet_pytorch/models/mtcnn.py:79: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.",
+  "  state_dict = torch.load(state_dict_path)",
+  "/usr/local/lib/python3.13/dist-packages/facenet_pytorch/models/mtcnn.py:132: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.",
+  "  state_dict = torch.load(state_dict_path)",
+  "erm clean 1.0 k* 22",
+  "/usr/local/lib/python3.13/dist-packages/facenet_pytorch/models/mtcnn.py:34: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.",
+  "  state_dict = torch.load(state_dict_path)",
+  "/usr/local/lib/python3.13/dist-packages/facenet_pytorch/models/mtcnn.py:79: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.",
+  "  state_dict = torch.load(state_dict_path)",
+  "/usr/local/lib/python3.13/dist-packages/facenet_pytorch/models/mtcnn.py:132: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.",
+  "  state_dict = torch.load(state_dict_path)"
+ ],
+ "done": true
+}

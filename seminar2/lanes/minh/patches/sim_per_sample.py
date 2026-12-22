@@ -3,7 +3,7 @@
 Official UniDefense FSL (commit 6213c4e, model/fsl.py) ends the style weight with
     style_resi = style_resi / style_resi.max()
 where style_resi has shape (batch, channels), so one image's weights depend on the other images in its batch
-(measured: up to 0.147 score change between batch 96 and batch 1, seminar2/lanes/quy/sim_batch/RESULT.md).
+(measured: up to 0.147 score change between batch 96 and batch 1, seminar2/lanes/minh/h2q3_audit/audit/h2_q3.json, models.*.q3_batch).
 The switch divides by the per-sample maximum over channels instead.
 
 Switch: keyword `sim_per_sample` or environment variable FSL_SIM_PER_SAMPLE=1. Default off: the forward pass is the

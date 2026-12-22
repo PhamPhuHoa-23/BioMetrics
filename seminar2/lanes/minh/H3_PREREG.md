@@ -20,3 +20,7 @@ One kernel `vkhoinguyen/bm-h3-simps`, 2 × T4, two runs at a time, seed-major or
 - **Reported, not gated:** per-slice AUC on Unidata/Axon (live video vs replay, live video vs print), share of live video frames scored as spoof.
 
 No other variant is run under this registration. Numbers from this kernel reach the report only after the aggregation script writes them to a JSON file in the repo.
+
+## Note 2026-12-22 (after the runs; changes no gate)
+
+The Q3 file cited above was removed from lane Quý on 2026-12-22 (commit b7412a8, Quý will redo Q3 himself). The same numbers come from Minh's kernel output, re-pulled to `seminar2/lanes/minh/h2q3_audit/audit/h2_q3.json` (`models.fsl_official.q3_batch.max_abs_diff` = 0.1473).

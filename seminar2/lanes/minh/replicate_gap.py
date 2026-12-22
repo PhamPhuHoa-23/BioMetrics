@@ -14,7 +14,7 @@ from pathlib import Path
 LANES = Path(__file__).resolve().parents[1]
 SOURCES = {
     "E1": LANES / "minh/e1/summary.json",
-    "K3": LANES / "kiet/ablation/k3_summary.json",
+    "K3": LANES / "minh/k3/summary.json",
     "H3": LANES / "minh/h3/summary.json",
 }
 SPLITS = ("test", "crossdata_unidata_axon", "crossdata_nuaa")
