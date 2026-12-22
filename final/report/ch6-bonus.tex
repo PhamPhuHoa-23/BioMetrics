@@ -12,14 +12,14 @@ Bảng~\ref{tab:bonus} liệt kê phần mở rộng theo đúng bốn nhóm g�
 \toprule
 \textbf{Nhóm gợi ý của đề} & \textbf{Việc nhóm làm} & \textbf{Ở đâu} & \textbf{Trạng thái} \\
 \midrule
-Thí nghiệm chứng minh hạn chế & Ablation 8 seed trên NUAA (bỏ mất mát tái tạo, $K=4$), đăng ký trước quy tắc kết luận & Mục~\ref{sec:res-ablation} & Xong \\
+Thí nghiệm chứng minh hạn chế & Ablation 8 seed trên NUAA (bỏ mất mát tái tạo, $K=4$) và tắt riêng từng thành phần trên mã gốc với SynthASpoof (15 lượt), đăng ký trước quy tắc kết luận & Mục~\ref{sec:res-ablation}, Bảng~\ref{tab:remove} & Xong \\
  & Độ nhạy theo seed: 3 seed so với 8 seed lật ngược kết luận về độ ổn định & Mục~\ref{sec:res-nuaa} & Xong \\
- & SIM phụ thuộc kích thước lô (H3) & Mục~\ref{sec:limits} & \todo{kết quả đo} \\
+ & SIM phụ thuộc kích thước lô (H3): đo trên checkpoint, rồi sửa và chạy lại 3 seed & Mục~\ref{sec:limits}, Bảng~\ref{tab:remove} & Xong: điểm đổi tới 0,147 theo lô; bản sửa hết phụ thuộc lô, không kém trong bộ \\
  & Vùng phủ của DFM (H4), thêm dải ngoài & Mục~\ref{sec:res-siw} & Thử sơ bộ 1 seed \\
  & Thời gian so khớp khi tăng số người đăng ký & Mục~\ref{sec:method} & Đã đo: $N=10^5$ mất \latMatchOneToN{} ms một lần tìm \\
 \addlinespace[2pt]
 Đánh giá khác bộ dữ liệu & Học trên NUAA, chấm trên mẫu Unidata và Axon theo từng loại vật giả, 6 seed, khoảng tin cậy bootstrap & Mục~\ref{sec:res-crossdata} & Xong \\
- & Học trên SynthASpoof, chấm trên Unidata, Axon và NUAA & Mục~\ref{sec:res-synth} & \todo{chờ kết quả} \\
+ & Học trên SynthASpoof, chấm trên Unidata, Axon và NUAA & Mục~\ref{sec:res-synth} & Xong, 3 seed: cả hai mô hình dưới mức ngẫu nhiên \\
 \addlinespace[2pt]
 Chống giả mạo trên bộ PAD công khai & Toàn bộ thực nghiệm dùng bộ PAD công khai đúng giấy phép (NUAA, SynthASpoof, mẫu Unidata và Axon) & Chương~\ref{ch:setup} & Xong \\
 \addlinespace[2pt]

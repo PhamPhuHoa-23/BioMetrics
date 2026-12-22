@@ -10,7 +10,11 @@
 \section{Tái lập cốt lõi trên SynthASpoof}
 \label{sec:res-synth}
 
-\todobox[: SynthASpoof]{Ba nhóm lượt chạy đã đăng ký trước (3 seed mỗi mô hình, 4.000 bước, ngưỡng EER trên \code{dev}, checkpoint bước cuối): ResNet-18 so với FSL (tái lập phép so sánh của Bảng 4 bài báo), FSL tắt cả ba thành phần, và bản cải tiến gọn nhẹ. Khi có kết quả, điền các macro trong numbers.tex và viết hai đoạn đọc kết quả: (1) FSL có hơn ResNet-18 trên tập thử trong bộ và trên tập khác bộ không, hiệu số ghép cặp và khoảng tin cậy; (2) loại vật giả nào có APCER xấu nhất.}
+\textbf{Trong bộ, SynthASpoof quá dễ để phân biệt FSL với ResNet-18.} Trên tập thử chia theo danh tính, AUC là \synFslTestAuc{} với FSL và \synErmTestAuc{} với ResNet-18 (Bảng~\ref{tab:synth}); khoảng tin cậy của hiệu ghép cặp theo seed chứa 0. Khi cả hai mô hình gần chạm trần, phép so sánh của Bảng 4 bài báo không còn chỗ để hiện ra. Sai số ít ỏi còn lại tập trung ở ảnh in: APCER của FSL trên ảnh in là 0,53\%, 5,98\% và 0,53\% ở ba seed, còn ba loại phát lại không quá 0,56\%. Ảnh in chỉ chiếm 3,7\% bộ dữ liệu, và một seed tạo ra gần hết sai số, nên APCER xấu nhất của FSL (\synFslWorstApcer\%) cao hơn ResNet-18 (\synErmWorstApcer\%) mà không chứng tỏ FSL kém hơn.
+
+\textbf{Đổi bộ, cả hai mô hình xếp hạng ngược: mẫu thật bị chấm giống tấn công hơn mẫu giả.} AUC trên Unidata, Axon là \synFslCdAuc{} (FSL) và \synErmCdAuc{} (ResNet-18), trên NUAA là \synFslNuaaAuc{} và \synErmNuaaAuc, đều dưới mức đoán ngẫu nhiên 50. Hiệu FSL trừ ResNet-18 không khác 0 ở tập nào. Một nguyên nhân đo được là định dạng: ở ngưỡng chọn trên \code{dev}, FSL chấm 70\% khung hình lấy từ video người thật là tấn công, so với 45\% ảnh chụp người thật; ngược lại, ảnh in A4 quay thành video gần như lọt hết (0 trên 9 mẫu bị bắt). Mô hình học từ ảnh tĩnh do máy sinh nên coi dấu vết nén video là dấu hiệu giả. Vì \code{dev} đã bão hòa, HTER khác bộ quanh 50\% chỉ cho thấy ngưỡng không mang sang được; phần hỏng thật nằm ở thứ hạng.
+
+\textbf{Tắt từng thành phần hay sửa SIM đều không đổi được bức tranh này.} Tắt riêng DFM, SIM, mất mát bộ ba hoặc mất mát tái tạo trên mã gốc (15 lượt) và chuẩn hóa SIM theo từng ảnh (6 lượt) đều cho AUC trong bộ 99,99 đến 100 và AUC khác bộ vẫn dưới 50 (Bảng~\ref{tab:remove}). Không hiệu số nào vượt mức FSL gốc tự dao động khi chạy lại cùng seed ở kernel khác, tới \noiseUaMax{} điểm trên Unidata, Axon. Bản SIM theo từng ảnh đạt AUC khác bộ \hthreeUaAuc{} trên Unidata, Axon, nhỉnh hơn FSL gốc ở cả ba lát cắt định dạng, nhưng khoảng tin cậy của hiệu số (\hthreeUaDiff) vẫn chứa 0, nên nhóm chỉ gọi đây là sửa lỗi phụ thuộc lô, không gọi là cải thiện tổng quát hóa.
 
 \begin{fulltab}
 \captionof{table}{SynthASpoof: tập thử trong bộ (chia theo danh tính) và kiểm thử khác bộ không tinh chỉnh. Trung bình 3 seed; ngưỡng là điểm EER trên \code{dev}.}
@@ -32,9 +36,9 @@ FSL tắt ba thành phần & \synAblTestAuc & \synAblTestHter & \pending & \pend
 
 \begin{figure*}[htbp]
 	\centering
-	\begin{minipage}{0.48\fullwidth}\figslot{Đường ROC trên tập thử SynthASpoof, bốn mô hình, xuất từ bộ đánh giá của nhóm}\end{minipage}\hfill
-	\begin{minipage}{0.48\fullwidth}\figslot{Đường DET cùng dữ liệu, thang phân vị chuẩn}\end{minipage}
-	\caption{Đường ROC và DET trên tập thử SynthASpoof. \todo{chèn hình xuất từ kết quả SynthASpoof}}
+	\includegraphics[width=\linewidth]{figures/roc_synth.png}\\[4pt]
+	\includegraphics[width=\linewidth]{figures/det_synth.png}
+	\caption{Đường ROC (trên) và DET (dưới, thang phân vị chuẩn) của ResNet-18, FSL và FSL chuẩn hóa SIM theo từng ảnh, mỗi mô hình 3 seed (mỗi seed một đường). Trái: tập thử SynthASpoof, trục BPCER thang log. Phải: Unidata, Axon khi học trên SynthASpoof; các đường nằm dưới đường chéo, tức xếp hạng ngược. Hình sinh bằng \code{seminar2/lanes/minh/plot\_synth\_curves.py}.}
 	\label{fig:roc-synth}
 \end{figure*}
 
@@ -164,7 +168,7 @@ FSL so với mạng cơ sở, AUC & 97,86 so với 93,36 (+4,8\%) & NUAA, quy t�
 FSL so với mạng cơ sở, tổng quát hóa & Có lợi trên cả 3 giao thức & Khác bộ: AUC 0,475 so với 0,521 ($-$8,8\%) & & Học trên một bộ hẹp; mạng cơ sở của nhóm là ResNet-18 đầy đủ, cùng bộ tối ưu \\
 FSL, HTER trong điều kiện tốt nhất & 7,40 (OCIM) & 7,65 (NUAA, quy tắc mã) & +3,4\% & Khác dữ liệu; cả hai đều chọn ngưỡng trên tập thử \\
 FSL, AUC khác bộ và khác loại tấn công & 94,08 (C, I, M) & 47,5 (Unidata, Axon) & $-$49,5\% & Một nguồn huấn luyện chỉ có ảnh in; tập thử có ma-nơ-canh 3D chưa từng gặp \\
-FSL so với mạng cơ sở, SynthASpoof & 7,40 so với 14,95 & \synFslTestHter{} so với \synErmTestHter & \pending & \todo{giải thích sau khi có kết quả} \\
+FSL so với mạng cơ sở, SynthASpoof & 7,40 so với 14,95 & HTER \synFslTestHter{} so với \synErmTestHter; AUC khác bộ \synFslCdAuc{} so với \synErmCdAuc & & Tập thử trong bộ bão hòa nên HTER rất nhỏ ở cả hai, hiệu số không khác 0; đổi bộ thì cả hai dưới mức ngẫu nhiên. Sai khác tương đối không có nghĩa khi cả hai số gần 0 \\
 \bottomrule
 \end{tabularx}
 \end{fulltab}
