@@ -7,8 +7,9 @@ pip install -r requirements.txt                                                 
 # dữ liệu: dataset Kaggle private bio-ext-faces-private (ext.npz) + bio-ext2-faces-private (ext2.npz); trọng số ResNet-18 ở bio-siw-pilot-private
 bash seminar2/baselines/run_method.sh ssdg  EXT.npz,EXT2.npz  resnet18-5c106cde.pth  "2022 2023"
 bash seminar2/baselines/run_method.sh safas EXT.npz,EXT2.npz  resnet18-5c106cde.pth  "2022 2023"
-# tên phương pháp hợp lệ: ssdg safas cfpad lmfdpad patchnet ssan   (không cần depth)
-#                         cdcn maddg rfm anrl                       (cần depth: thêm tham số thứ 5 "--depth depth.npz")
+# tên phương pháp hợp lệ: ssdg safas cfpad lmfdpad patchnet ssan hpdr udgfas drmdnet   (không cần depth)
+#                         cdcn maddg rfm anrl amel d2am nasfas                          (cần depth: thêm tham số thứ 5 "--depth depth.npz")
+# udgfas: thêm "--mode simsiam" để chạy dòng SimSiam. Các phương pháp hpdr amel d2am udgfas drmdnet nasfas là TỰ CÀI theo bài báo (xem STATUS.md)
 bash seminar2/baselines/run_method.sh maddg EXT.npz,EXT2.npz  resnet18-5c106cde.pth  "2022 2023"  "--depth depth.npz"
 ```
 Bản đồ độ sâu giả (cho cdcn/maddg/rfm/anrl): `python seminar2/baselines/make_depth.py --faces EXT.npz,EXT2.npz --out depth.npz` (chạy MỘT lần, vài phút trên GPU; Hòa sẽ chia sẻ sẵn file `depth.npz` trong nhóm, dữ liệu suy ra từ ảnh mặt nên để private, không commit).

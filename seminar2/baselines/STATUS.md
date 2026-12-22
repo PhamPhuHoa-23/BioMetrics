@@ -17,6 +17,8 @@
 | HPDR | KHÔNG có mã — tự cài theo bài báo | bộ chạy xong, đã chạy thử | cài đủ 4 thành phần trong bài (prototype siêu cầu c=0.01, L_PI, L_II, L_PP/LCA, bộ phân loại prototype); encoder và augmentation do nhóm chọn; không cần depth |
 | D2AM | KHÔNG có mã — tự cài theo bài báo | bộ chạy xong, đã chạy thử | K-means miền giả + meta-learning + MMD; BỎ phần chọn kênh/entropy của DRLM (bài tự đo ~1 điểm HTER); dựng trên mạng của RFM; cần `depth.npz` |
 | UDG-FAS, SimSiam | KHÔNG có mã — tự cài theo bài báo | bộ chạy xong, đã chạy thử | tiền huấn luyện không nhãn (SRM + láng giềng trong/khác miền) rồi tinh chỉnh có nhãn; `--mode simsiam` cho dòng SimSiam; số bước thay cho 100 epoch; không cần depth |
-| DR-MD-Net, NAS-FAS, DTN | không có | chưa làm | tự cài lõi |
+| DR-MD-Net | KHÔNG có mã — tự cài, BẢN RÚT GỌN | bộ chạy xong, đã chạy thử | giữ cấu trúc cốt lõi (mã hóa PAD/ID theo miền, đặc trưng chéo miền, giải mã L1, bộ phân loại cuối); BỎ phần GAN; ảnh 128×128; nhãn danh tính (ID) lấy từ tên video |
+| NAS-FAS | KHÔNG có mã; mạng tìm được không tái tạo được | bộ chạy xong, đã chạy thử | chỉ chạy "mạng CDC + meta-learning theo miền" (KHÔNG tìm kiến trúc): dòng bảng phải ghi "NAS-FAS (không tìm kiến trúc)" |
+| DTN (chỉ Bảng 3) | không có | chưa làm | |
 
 Bản đồ độ sâu giả (cdcn, maddg, rfm, anrl): `make_depth.py` dựng mặt 3D bằng 3DDFA-V2 (PyTorch, trọng số có sẵn trong repo) rồi lấy z của các đỉnh làm bản đồ 32x32. Cùng loại nguồn với PRNet của bài gốc (khớp mô hình mặt 3D) nhưng là mạng khác — phải ghi rõ trong báo cáo. Đã kiểm bằng mắt: ra hình mặt có mũi, đúng tư thế. Bản MiDaS (`--method midas`) chỉ ra hình mái vòm nên không dùng.
