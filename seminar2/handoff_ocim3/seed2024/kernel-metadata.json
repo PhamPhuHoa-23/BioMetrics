@@ -1,0 +1,1 @@
+{"id": "USERNAME/bio-ocim4-2024", "title": "bio-ocim4-2024", "code_file": "kernel.py", "language": "python", "kernel_type": "script", "is_private": true, "enable_gpu": true, "enable_internet": true, "dataset_sources": ["haphmph/bio-ext-faces-private", "haphmph/bio-ext2-faces-private", "haphmph/bio-siw-pilot-private"], "competition_sources": [], "kernel_sources": []}

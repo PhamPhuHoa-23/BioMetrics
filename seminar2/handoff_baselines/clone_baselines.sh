@@ -1,0 +1,15 @@
+#!/bin/bash
+# Tải đúng phiên bản code của các phương pháp mà nhóm đã kiểm (không có dữ liệu, không có trọng số). Chạy: bash clone_baselines.sh [thư mục đích]
+D=${1:-baselines}; mkdir -p "$D"; cd "$D"
+get() { # tên repo commit
+  [ -d "$1" ] || git clone -q "$2" "$1"; git -C "$1" checkout -q "$3" && echo "OK $1 @ ${3:0:7}"; }
+get SSDG-CVPR2020   https://github.com/taylover-pei/SSDG-CVPR2020      c268920a7408ca78fb425954de2bf5745d1c660a
+get MADDoG          https://github.com/rshaojimmy/MADDoG               df11fc7d25252c1205d7ab4b057a0fc0ba697e51
+get RFMetaFAS       https://github.com/rshaojimmy/AAAI2020-RFMetaFAS   7bf0809423541643079bfd658bce569bf5c671b6
+get SSAN            https://github.com/wangzhuo2019/SSAN               f4c2cbcd351a57766fc2ee7b83bde620c5cb00fc
+get SAFAS           https://github.com/sunyiyou/SAFAS                  72436d496d40c826dc1dc3b5e3c3bb2d6e1deb44
+get CDCN            https://github.com/ZitongYu/CDCN                   fd8370e8f32bdd090a3552f5a1fe4c301fa99f2b
+get LMFD-PAD        https://github.com/meilfang/LMFD-PAD               47d699ad7e3ba1b199e8bbaa1e60cb64930d8ea8
+get CF-PAD          https://github.com/meilfang/CF-PAD                 4036580cad5057068c9cbb3e85d5c791115bf1ce
+get simsiam         https://github.com/facebookresearch/simsiam        a7bc1772896d0dad0806c51f0bb6f3b16d290468
+get fas-patchnet    https://github.com/filonenkoa/fas-patchnet         6183db39164072659c813839e25f15aae2f21701   # bản cài lại của cộng đồng, KHÔNG phải của tác giả PatchNet
