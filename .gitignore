@@ -33,3 +33,7 @@ seminar2/kaggle/.campaign_*
 # licensed data downloaded by hand (UniAttack folders): never commit
 /*.zip
 .hypothesis/
+
+# cloned third-party baselines (code is fetched by clone_baselines.sh, never committed)
+seminar2/baselines/repos/
+seminar2/baselines/scores/

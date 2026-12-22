@@ -10,7 +10,7 @@ Cột "Nguồn mã": **chính thức** = repo của tác giả; **cộng đồng
 | RFM | AAAI 2020 | chính thức: github.com/rshaojimmy/AAAI2020-RFMetaFAS | Nguyên |
 | NAS-FAS | TPAMI 2020, arXiv 2011.02062 | không tìm thấy (repo CDCN chỉ chứa CDCN) | tự cài lõi (Kiệt) |
 | D2AM | AAAI 2021, arXiv 2105.02453 | không tìm thấy | tự cài lõi (Quý) |
-| ANRL | ACM MM 2021, arXiv 2108.02667 | không tìm thấy | tự cài lõi (Hòa) |
+| ANRL | ACM MM 2021, arXiv 2108.02667 | chính thức: github.com/Tencent/TFace, thư mục security/tasks/Face-Anti-Spoofing/ANRL (repo SleepingZky/ANRL_for_FAS chỉ có README trỏ sang TFace); cần bản đồ độ sâu | Hòa |
 | AMEL | ACM MM 2022, arXiv 2207.09868 | không tìm thấy | tự cài lõi (Minh) |
 | LMFD-PAD | WACV 2022, arXiv 2109.07950 | chính thức: github.com/meilfang/LMFD-PAD | Minh |
 | SSAN | CVPR 2022, arXiv 2203.05340 | chính thức: github.com/wangzhuo2019/SSAN | Kiệt |
@@ -23,7 +23,7 @@ Cột "Nguồn mã": **chính thức** = repo của tác giả; **cộng đồng
 
 | Bảng 3 thêm | Nguồn mã | Người chạy |
 |---|---|---|
-| DTN | không tìm thấy (arXiv 1901.05633) | tự cài lõi (Quý) |
+| DTN (Deep Tree Learning for Zero-shot Face Anti-spoofing, CVPR 2019, Liu et al.) | không tìm thấy | tự cài lõi (Quý) |
 | CDCN | chính thức: github.com/ZitongYu/CDCN | Kiệt |
 | SimSiam | chính thức (học tự giám sát chung, không riêng chống giả mạo): github.com/facebookresearch/simsiam | Minh |
 | ResNet-18 | của nhóm (đã có) | Hòa |

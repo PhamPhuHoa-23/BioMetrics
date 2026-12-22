@@ -13,3 +13,7 @@ get LMFD-PAD        https://github.com/meilfang/LMFD-PAD               47d699ad7
 get CF-PAD          https://github.com/meilfang/CF-PAD                 4036580cad5057068c9cbb3e85d5c791115bf1ce
 get simsiam         https://github.com/facebookresearch/simsiam        a7bc1772896d0dad0806c51f0bb6f3b16d290468
 get fas-patchnet    https://github.com/filonenkoa/fas-patchnet         6183db39164072659c813839e25f15aae2f21701   # bản cài lại của cộng đồng, KHÔNG phải của tác giả PatchNet
+# ANRL: mã chính thức nằm trong kho TFace của Tencent (phần chống giả mạo); repo ANRL_for_FAS chỉ có README
+[ -d TFace ] || git clone -q --depth 1 --filter=blob:none --sparse https://github.com/Tencent/TFace TFace
+git -C TFace sparse-checkout set security/tasks/Face-Anti-Spoofing security/common
+git -C TFace fetch -q --depth 1 origin 171ec1434aca0972e111663ac646c9c1e3e44b5b 2>/dev/null; git -C TFace checkout -q 171ec1434aca0972e111663ac646c9c1e3e44b5b && echo "OK TFace @ 171ec14"
