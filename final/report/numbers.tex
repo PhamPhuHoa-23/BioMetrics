@@ -56,7 +56,11 @@
 \newcommand{\latPrunedCpu}{62,2}
 \newcommand{\latImprovedCpu}{53,1}
 \newcommand{\latErmCpu}{48,2}
-\newcommand{\latFslGpu}{\pending}      % chưa đo trên GPU cố định
+% Tesla T4, lô 1 ảnh, trung vị 1.000 lần: seminar2/lanes/minh/latency/latency.json
+\newcommand{\latFslGpu}{5,7}
+\newcommand{\latPrunedGpu}{4,4}
+\newcommand{\latImprovedGpu}{4,0}
+\newcommand{\latErmGpu}{3,5}
 \newcommand{\latVerifierCpu}{\pending} % chưa đo riêng bộ trích đặc trưng khuôn mặt
 % So khớp 1:N trên template giả lập 512 chiều (cosine, numpy), N = 10^5: 15,7 ms một lần tìm,
 % 0,16 micro giây mỗi lần so. Nguồn: analysis/results/match_1toN_20261217.json (seminar2/demo/verify.py --bench).

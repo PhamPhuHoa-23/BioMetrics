@@ -1,8 +1,7 @@
 # BioMetrics: Seminar 1 (Sinh trắc học, HCMUS)
 
-## Running jobs (2026-12-22 18:05 VN)
-- `vkhoinguyen/bm-lat-gpu` (GPU latency on T4, `seminar2/lanes/minh/latency/kernel_main.py`): QUEUED. When COMPLETE: pull `latency.json`, fill `\latFslGpu` in `final/report/numbers.tex` and the last todo of ch1.
-- Nothing else of lane Minh is running. E3, V1, V1b, V2 are pulled and written up (`e3/RESULT.md`, `v1/RESULT.md`) and are in the final report.
+## Running jobs (2026-12-22 18:23 VN)
+- Nothing of lane Minh is running. E3, V1, V1b, V2 and the T4 latency (`latency/latency.json`) are pulled and written up (`e3/RESULT.md`, `v1/RESULT.md`) and are in the final report.
 - Decisions (user, "làm hết", 22/12): SiW-Mv2 and the 5-variant screen removed from the final report (last version with them: 9ee7605). Percentages, signatures and Gemini lines stay with the group: `seminar2/lanes/minh/nop_bai/`. The video belongs to Quý (`seminar2/lanes/quy/script.md`, `video/`).
 
 ## Now (2026-12-22 13:55 VN, Claude Code, lane Minh)

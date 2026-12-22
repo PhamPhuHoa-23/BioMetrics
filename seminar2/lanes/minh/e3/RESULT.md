@@ -19,6 +19,6 @@ Cost of one 256x256 image: 7.87 M parameters against 12.02 M (-35 %), 4.81 again
 
 - The claim is "cheaper at the same in-domain accuracy", not "better". The in-domain test is saturated, so G2 is an easy gate.
 - Both cross-domain means are slightly negative and inside the registered noise floor (0.093 and 0.085). Three seeds cannot exclude a loss of up to about 0.10 on Unidata/Axon.
-- The runs' own GPU timing is too noisy to use (median 4.7 to 9.6 ms for lite, 6.3 to 9.1 ms for the control, two jobs sharing the machine), so no GPU speed-up is claimed from it. The clean measurement is prepared in `../latency/`.
+- The runs' own GPU timing is too noisy to use (median 4.7 to 9.6 ms for lite, 6.3 to 9.1 ms for the control, two jobs sharing the machine), so no GPU speed-up is claimed from it. A clean measurement on one T4 (batch 1, median of 1,000, `../latency/latency.json`) gives 5.68 ms for full FSL, 4.42 ms without decoders 2 and 3, 3.96 ms for the lite model (-30 %) and 3.55 ms for ResNet-18. The lite model there is our own implementation (`fsl_improved` in `seminar2/models/fsl_core.py`), with random weights; full FSL is the official code.
 - The control here is a fifth run of `fsl_official`; the largest same-seed gap across kernels stays 0.139 and 0.097.
 - The three changes were stacked, so nothing here shows that the spectral filter itself helps.
