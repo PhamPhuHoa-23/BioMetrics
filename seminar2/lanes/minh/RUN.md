@@ -42,3 +42,19 @@ When complete, retrieve the output with `kaggle_pool.py output minh2duy/bm-minh-
 Update 2026-12-19: `launch_m3.sh --account USER --minh-approved` records Minh's explicit instruction to proceed without waiting for Hòa; it still requires a valid M2 smoke and authorized access to all inputs. `aggregate_m4.sh USER` retrieves all three seed kernels from the same owner specified for the sequential M3 launch. The earlier retrieval script incorrectly assumed three different owners. Do not launch before resolving the source dataset's HTTP 403 and verifying all mounts.
 
 `PREREG.md` fixes six runs: official FSL and ERM at seeds 2022–2024, 4,000 steps each. The launcher runs one seed kernel at a time with a 3.5-hour watchdog. It requires an authorization flag and validates both 200-step M2 outputs, the box count, final step, CUDA device, training logs, and T4 evidence in `progress.log`. Staging is unique, and each generated kernel specifies Tesla T4 with an empty `competition_sources` list. `aggregate_m4.py` requires all six outputs, validates the registered protocol and paired sample keys/labels, recalculates AUC from per-item predictions, and reports both cross-domain endpoints as primary. No M3 output exists yet.
+
+## After E1 (2026-12-20 to 2026-12-22)
+
+Every run below was pre-registered before launch; the PREREG file names the gates. All kernels are owned by `vkhoinguyen` (the only account with a GPU and internet that authenticates from the Mac). Build a kernel with `build_kernel.py` from the main checkout (the gitignored NUAA id lives there), push with `kaggle_pool.py run vkhoinguyen -- kernels push -p <dir>`, and never re-push a slug that `kaggle_pool.py status` already knows.
+
+| Run | PREREG | Kernel | Output | Aggregation |
+|---|---|---|---|---|
+| K3, one part off at a time (15 runs) | `seminar2/lanes/kiet/ablation/PREREG.md` | `bm-k3-ablation` | `k3/runs/` | `aggregate_k3.py --control fsl_official` → `k3/summary.json`; `hter_table.py` → `k3/hter.json` |
+| H2 and Q3 audit (CPU work on GPU kernel) | `TASKS.md` H2, Q3 | `bm-h2q3-audit` | `h2q3_audit/` | inside the kernel (`audit_h2q3.py`) |
+| H3, SIM per image (6 runs) | `H3_PREREG.md` | `bm-h3-simps` | `h3/` | `aggregate_h3.py`, `hter_table.py --tag-from-sim`, `h3_slices.py`, `replicate_gap.py` |
+| E2, FSL Base (6 runs) | `E2_PREREG.md` | `bm-e2-base` | `e2/runs/` | `zsh pull_and_aggregate.sh e2` |
+| E3, lightweight FSL (6 runs) | `E3_PREREG.md` | `bm-e3-lite` | `e3/runs/` | `zsh pull_and_aggregate.sh e3` |
+| C1, compression probe (CPU, inference only) | `C1_PREREG.md` | `bm-c1-compression` (`build_kernel.py --probe --audit-ckpt vkhoinguyen/bm-e1-ckpt-all --no-nuaa`) | `c1/` | `zsh pull_and_aggregate.sh c1` (runs `c1_verdict.py`) |
+| Post-enrolment calibration (CPU, 12 NUAA checkpoints) | `seminar2/results/posthoc_20261217/PREREG.md` + `posthoc/PREREG_NOTE.md` | `bm-ph-minh-fsl`, `bm-ph-minh-erm` (`seminar2/posthoc/kaggle/build.py --posthoc`) | `posthoc/out/` | `seminar2/posthoc/analyze.py`, after the plain-arm reproduction check |
+
+Figures for the final report: `python3 seminar2/lanes/minh/plot_synth_curves.py` (ROC and DET from E1 and H3 predictions).
