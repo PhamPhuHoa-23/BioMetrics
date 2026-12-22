@@ -1,9 +1,9 @@
 # BioMetrics: Seminar 1 (Sinh trắc học, HCMUS)
 
-## Running jobs (2026-12-22 10:45 VN, Claude Code, lane Minh, multi-agent)
-- E2 `vkhoinguyen/bm-e2-base` (prereg `seminar2/lanes/minh/E2_PREREG.md`, commit 4a9e9ed) built in `$TMPDIR/minh-stage-e2/`, NOT yet on Kaggle: vkhoinguyen's 2 GPU sessions are held by Realtime-Robotics kernels `rtr-w264-s3/-s4` (running since 09:47 VN, not ours, do not stop them). A background loop retries the push every 10 min (max 8 h) and stops at the first accepted push. Before any manual push: `kaggle_pool.py status vkhoinguyen/bm-e2-base`.
-- Agent lane E3 (worktree): spectral-block patch on the official code + tests + `E3_PREREG.md`; no launch.
-- Agent lane posthoc (worktree): `seminar2/lanes/minh/posthoc/`, CPU kernel on chiboiz/chinguyentran/huynhthitrang/loanothyphng (vkhoinguyen excluded).
+## Running jobs (2026-12-22 11:15 VN, Claude Code, lane Minh)
+- GPU, waiting for a slot: E2 `bm-e2-base` (prereg `E2_PREREG.md`, rev 4a9e9ed) and E3 `bm-e3-lite` (prereg `E3_PREREG.md`, rev 875986f, spectral block + SIM per sample + decoder skip; patch tests 10 passed). vkhoinguyen's 2 GPU sessions are held by Realtime-Robotics `rtr-w264-s3/-s4` (not ours, do not stop). Two background loops retry `kernels push` every 10 min (max 8 h) from `/tmp/claude-501/minh-stage-e2/` and `/tmp/claude-501/e3-stage/`; each stops after its first accepted push. Always `kaggle_pool.py status vkhoinguyen/<slug>` before any manual push.
+- CPU, RUNNING on vkhoinguyen: C1 `bm-c1-compression` (prereg `C1_PREREG.md`, compression probe on the six E1 final checkpoints, dataset `vkhoinguyen/bm-e1-ckpt-all`); post-hoc `bm-ph-minh-fsl` and `bm-ph-minh-erm` (PREREG `seminar2/results/posthoc_20261217/PREREG.md` + `seminar2/lanes/minh/posthoc/PREREG_NOTE.md`, checkpoints `vkhoinguyen/bm-ph-ckpt-12`, sha256 in `posthoc/ckpt_sha256.txt`). Pull to `seminar2/lanes/minh/c1/` and `seminar2/lanes/minh/posthoc/out/`; post-hoc: plain arm must reproduce `seminar2/results/crossdata_allseeds_20261113/crossdata_results.json` before any adapted number is read.
+- chiboiz and chinguyentran have no internet (no phone verification); huynhthitrang and loanothyphng tokens fail on this Mac. A stray dataset `chiboiz/bm-ph-ckpt-12` exists (copy of the 12 NUAA checkpoints, private).
 
 ## Now (2026-12-22 10:27 VN, Claude Code, lane Minh)
 - K3 and H3 kernels were both COMPLETE; outputs pulled to `seminar2/lanes/minh/k3/runs/` (15 runs, rc 0; first pulled into lane Kiệt, moved to lane Minh the same session to respect TASKS.md rule 2) and `seminar2/lanes/minh/h3/` (6 runs, rc 0). Local `.pt` checkpoints deleted after aggregation (still in the Kaggle kernel outputs); `predictions.json.gz` kept locally, not committed (as E1).
