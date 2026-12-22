@@ -1,5 +1,10 @@
 # BioMetrics: Seminar 1 (Sinh trắc học, HCMUS)
 
+## Running jobs (2026-12-22 10:45 VN, Claude Code, lane Minh, multi-agent)
+- E2 `vkhoinguyen/bm-e2-base` (prereg `seminar2/lanes/minh/E2_PREREG.md`, commit 4a9e9ed) built in `$TMPDIR/minh-stage-e2/`, NOT yet on Kaggle: vkhoinguyen's 2 GPU sessions are held by Realtime-Robotics kernels `rtr-w264-s3/-s4` (running since 09:47 VN, not ours, do not stop them). A background loop retries the push every 10 min (max 8 h) and stops at the first accepted push. Before any manual push: `kaggle_pool.py status vkhoinguyen/bm-e2-base`.
+- Agent lane E3 (worktree): spectral-block patch on the official code + tests + `E3_PREREG.md`; no launch.
+- Agent lane posthoc (worktree): `seminar2/lanes/minh/posthoc/`, CPU kernel on chiboiz/chinguyentran/huynhthitrang/loanothyphng (vkhoinguyen excluded).
+
 ## Now (2026-12-22 10:27 VN, Claude Code, lane Minh)
 - K3 and H3 kernels were both COMPLETE; outputs pulled to `seminar2/lanes/minh/k3/runs/` (15 runs, rc 0; first pulled into lane Kiệt, moved to lane Minh the same session to respect TASKS.md rule 2) and `seminar2/lanes/minh/h3/` (6 runs, rc 0). Local `.pt` checkpoints deleted after aggregation (still in the Kaggle kernel outputs); `predictions.json.gz` kept locally, not committed (as E1).
 - K3 result (`seminar2/lanes/minh/k3/RESULT.md`): removing DFM, SIM, triplet or reconstruction loss gives no detectable difference in any of 20 paired comparisons; in-domain saturated (AUC 0.9999 to 1.0000).
