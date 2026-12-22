@@ -1,0 +1,44 @@
+{
+  "n": 7701,
+  "fta": 0,
+  "pad_flagged": 200,
+  "pad_bpcer": 0.025970653161927024,
+  "pad_bpcer_at_05": 0.011297234125438255,
+  "pad_median": 0.0002748335828073323,
+  "genuine": 3000,
+  "gen_accept": 2178,
+  "gen_reject_pad": 119,
+  "gen_reject_match": 703,
+  "imp_accept": 0,
+  "imp_reach_match": 2792,
+  "ex": {
+    "genuine_accepted": {
+      "y": 1,
+      "a": "Abel_Pacheco/Abel_Pacheco_0001.jpg",
+      "b": "Abel_Pacheco/Abel_Pacheco_0004.jpg",
+      "s": 0.7238501310348511,
+      "ok": true
+    },
+    "impostor_rejected": {
+      "y": 0,
+      "a": "Abdul_Rahman/Abdul_Rahman_0001.jpg",
+      "b": "Portia_de_Rossi/Portia_de_Rossi_0001.jpg",
+      "s": 0.004290927201509476,
+      "ok": true
+    },
+    "genuine_rejected_match": {
+      "y": 1,
+      "a": "Angela_Bassett/Angela_Bassett_0003.jpg",
+      "b": "Angela_Bassett/Angela_Bassett_0004.jpg",
+      "s": -0.062413640320301056,
+      "ok": true
+    },
+    "genuine_rejected_pad": {
+      "y": 1,
+      "a": "Benjamin_Netanyahu/Benjamin_Netanyahu_0001.jpg",
+      "b": "Benjamin_Netanyahu/Benjamin_Netanyahu_0004.jpg",
+      "s": 0.8678470849990845,
+      "ok": false
+    }
+  }
+}

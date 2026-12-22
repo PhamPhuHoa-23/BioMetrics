@@ -5,7 +5,7 @@
 \section{Độ đo và cách đọc}
 \label{sec:metrics}
 
-\textbf{PAD được chấm bằng độ đo của ISO/IEC 30107-3, không phải EER của bài toán so khớp.} Cổng PAD ra một quyết định nhị phân trên từng mẫu, nên nhóm báo APCER cho từng loại vật giả và APCER xấu nhất, BPCER, ACER, BPCER tại APCER 5\% \cite{iso30107} (định nghĩa ở Bảng thuật ngữ). AUC và HTER được giữ để so với bài báo. Các độ đo phụ thuộc ngưỡng luôn dùng ngưỡng chọn trước khi nhìn tập thử (Mục~\ref{sec:protocol}). Tỷ lệ không thu được mẫu (FTA) theo ISO/IEC 19795-1 \cite{iso19795}: trên tập khác bộ, bộ dò mặt tìm được khuôn mặt ở mọi mẫu, tức FTA bằng 0; NUAA dùng ảnh đã cắt sẵn nên không áp dụng; trên SynthASpoof, FTA là \synFta. Bộ xác thực khuôn mặt sau cổng PAD trong bản demo được chấm bằng FMR, FNMR và TAR tại FAR cố định: \todo{số liệu của bộ xác thực khuôn mặt do nhánh demo cung cấp}.
+\textbf{PAD được chấm bằng độ đo của ISO/IEC 30107-3, không phải EER của bài toán so khớp.} Cổng PAD ra một quyết định nhị phân trên từng mẫu, nên nhóm báo APCER cho từng loại vật giả và APCER xấu nhất, BPCER, ACER, BPCER tại APCER 5\% \cite{iso30107} (định nghĩa ở Bảng thuật ngữ). AUC và HTER được giữ để so với bài báo. Các độ đo phụ thuộc ngưỡng luôn dùng ngưỡng chọn trước khi nhìn tập thử (Mục~\ref{sec:protocol}). Tỷ lệ không thu được mẫu (FTA) theo ISO/IEC 19795-1 \cite{iso19795}: trên tập khác bộ, bộ dò mặt tìm được khuôn mặt ở mọi mẫu, tức FTA bằng 0; NUAA dùng ảnh đã cắt sẵn nên không áp dụng; trên SynthASpoof, FTA là \synFta. Bộ xác thực khuôn mặt sau cổng PAD trong bản demo được chấm bằng FMR, FNMR và TAR tại FAR cố định trên LFW (Mục~\ref{sec:res-verify}).
 
 \section{Tái lập cốt lõi trên SynthASpoof}
 \label{sec:res-synth}
@@ -149,6 +149,30 @@ Kết hợp điểm một lớp & 63,6 & 31,1 & 83,2 & 57,2 & 58,1 & 28,9 & 99,2
 \end{fulltab}
 
 \textbf{Phương án một lớp là hướng duy nhất cải thiện được thứ hạng, nhưng chưa đủ dùng.} Cộng thêm điểm đo độ lệch khỏi ảnh người thật nâng AUC trên ma-nơ-canh 26,4 điểm với ResNet-18 và 28,2 điểm với FSL, cả hai khoảng tin cậy không chứa 0. AUC gộp cao nhất vẫn chỉ 63,6, dưới mức 80 mà nhóm đặt trước cho triển khai. Ma-nơ-canh được chụp ở bối cảnh khác người thật, nên một phần lợi ích có thể đến từ bối cảnh.
+
+\section{Bộ xác thực khuôn mặt sau cổng PAD}
+\label{sec:res-verify}
+
+\textbf{Bộ xác thực trong bản demo không để lọt người lạ, nhưng từ chối nhầm khoảng một phần tư số lần của đúng chủ.} Ngưỡng cosine 0,70 của bản demo mượn từ thư viện DeepFace và chưa từng được kiểm. Nhóm chấm đúng mã demo trên 6.000 cặp chuẩn của LFW \cite{huang2008lfw}, với tiêu chí đọc kết quả ghi trước khi chạy (Bảng~\ref{tab:verify}). Kết quả cho thấy ngưỡng này quá chặt: ngưỡng khoảng 0,55 đã đủ cho FAR 0,1\%. Bản demo vẫn giữ 0,70 và nêu rõ hạn chế này.
+
+\begin{fulltab}
+\captionof{table}{Bộ xác thực khuôn mặt của bản demo trên LFW, 3.000 cặp \tn{genuine} và 3.000 cặp \tn{impostor}, FTA bằng 0. Phần trăm; TAR tính bằng kiểm chéo 10 phần. Cột cuối là phép chẩn đoán làm sau khi thấy kết quả.}
+\label{tab:verify}
+\footnotesize\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\linewidth}{@{}Xcc@{}}
+\toprule
+\textbf{Độ đo} & \textbf{Mã demo (mặt lớn nhất)} & \textbf{Chọn mặt gần tâm ảnh} \\
+\midrule
+FMR tại ngưỡng 0,70 & 0,00 (0,00; 0,12) & 0,00 (0,00; 0,12) \\
+FNMR tại ngưỡng 0,70 & 24,83 (23,30; 26,42) & 20,97 (19,52; 22,47) \\
+EER & 4,57 & 0,63 \\
+TAR tại FAR 1\% & 94,87 & 99,53 \\
+TAR tại FAR 0,1\% & 91,07 & 98,13 \\
+\bottomrule
+\end{tabularx}
+\end{fulltab}
+
+\textbf{Phần lớn lỗi tại điểm EER là do chọn nhầm khuôn mặt.} Bản demo giữ khuôn mặt lớn nhất, còn ảnh LFW đôi khi có người đứng cạnh to hơn. Đổi sang khuôn mặt gần tâm ảnh thì EER giảm từ 4,57\% xuống 0,63\%. Với ảnh tự chụp chỉ có một người, cột bên phải sát thực tế hơn. Khi chạy trọn chuỗi, cổng PAD rồi mới so khớp, hệ thống chấp nhận 72,6\% cặp \tn{genuine} và không chấp nhận cặp \tn{impostor} nào; riêng cổng PAD chặn nhầm 2,6\% ảnh người thật. LFW không có ảnh tấn công nên phép đo này không nói gì về khả năng chống giả mạo.
 
 \section{So sánh với bài báo}
 \label{sec:compare}

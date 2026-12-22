@@ -8,7 +8,7 @@ Lập ngày 22/12/2026 từ lịch sử commit và thư mục lane. Đây là đ
 | Huỳnh Trung Kiệt | Khung báo cáo cuối, kiểm thử tự động, bản vá tắt từng thành phần và chạy thử, đo chi phí mô hình, kiểm số liệu | 4 | 15 lượt cắt bỏ thành phần (K3) chạy từ phiên của Minh, dựa trên bản vá của Kiệt; ghi thế nào? |
 | Đào Sỹ Duy Minh | Tái lập trên SynthASpoof (E1), cắt bỏ thành phần (K3), sửa SIM (H3), mạng cơ sở (E2), bản gọn nhẹ (E3), thử nén ảnh (C1), hiệu chỉnh sau đăng ký, đo bộ xác thực khuôn mặt (V1, V2) | 5 | |
 | Trần Chí Nguyên | Kiểm hộp mặt, đánh giá chéo 30 checkpoint, ROC và DET, web demo LiveCheck, bộ đánh giá | 3 và phần demo | Bản nháp ghi "bản cải tiến gọn nhẹ" cho Nguyên, nhưng lượt chạy E3 nằm ở lane Minh; ghi thế nào? |
-| Nguyễn Lâm Phú Quý | 1 commit: dọn lane để tự làm lại Q1 đến Q5 | 1, 2 và video | Q1 đến Q5 chưa có trong kho. Cần commit bằng tài khoản `NLPQuy` trước khi nộp |
+| Nguyễn Lâm Phú Quý | Kiểm trùng người NUAA, vùng phủ DFM, SIM phụ thuộc lô, kiểm tài liệu tham khảo (Q1 đến Q4); kịch bản và bộ dựng video (Q5); nghiên cứu chèn dải tần | 2 và video | Chương 1 do Quý hay Hòa phụ trách? |
 
 ## Cột "Tỷ lệ hoàn thành": đừng chép số 20 % trong README
 
