@@ -1,0 +1,74 @@
+[
+ {
+  "model": "erm",
+  "seed": 2022,
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "test_auc": 0.9999965004374454,
+  "test_hter": 0.001327000254000508,
+  "unidata_axon_auc": 0.3608602150537634,
+  "unidata_axon_hter": 0.6236559139784946,
+  "nuaa_auc": 0.2697622353677485,
+  "nuaa_hter": 0.5010414858531504,
+  "train_seconds": 322.4
+ },
+ {
+  "model": "fsl_official",
+  "seed": 2022,
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "test_auc": 0.9995970310162843,
+  "test_hter": 0.004950673101346203,
+  "unidata_axon_auc": 0.3632258064516129,
+  "unidata_axon_hter": 0.575268817204301,
+  "nuaa_auc": 0.21773138958437735,
+  "nuaa_hter": 0.506248915118903,
+  "train_seconds": 494.37
+ },
+ {
+  "model": "erm",
+  "seed": 2023,
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "test_auc": 0.9998991222871335,
+  "test_hter": 0.0036256709846753023,
+  "unidata_axon_auc": 0.41956989247311827,
+  "unidata_axon_hter": 0.5331182795698924,
+  "nuaa_auc": 0.2213507491191101,
+  "nuaa_hter": 0.5042658221743965,
+  "train_seconds": 286.56
+ },
+ {
+  "model": "fsl_official",
+  "seed": 2023,
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "test_auc": 0.9999967487934975,
+  "test_hter": 0.00046566759800186267,
+  "unidata_axon_auc": 0.45505376344086024,
+  "unidata_axon_hter": 0.5555913978494624,
+  "nuaa_auc": 0.19195301418046082,
+  "nuaa_hter": 0.5007811143898628,
+  "train_seconds": 435.14
+ },
+ {
+  "model": "erm",
+  "seed": 2024,
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "test_auc": 0.9999863855727712,
+  "test_hter": 0.0012170011006688679,
+  "unidata_axon_auc": 0.4070967741935484,
+  "unidata_axon_hter": 0.5447311827956989,
+  "nuaa_auc": 0.25123342139048377,
+  "nuaa_hter": 0.5000867904877625,
+  "train_seconds": 283.66
+ },
+ {
+  "model": "fsl_official",
+  "seed": 2024,
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "test_auc": 0.9999816555188666,
+  "test_hter": 0.0016656675980018625,
+  "unidata_axon_auc": 0.3735483870967742,
+  "unidata_axon_hter": 0.6155913978494624,
+  "nuaa_auc": 0.6793719817588183,
+  "nuaa_hter": 0.5,
+  "train_seconds": 423.79
+ }
+]
