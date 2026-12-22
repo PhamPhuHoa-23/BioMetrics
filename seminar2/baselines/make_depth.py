@@ -1,0 +1,50 @@
+"""Pseudo-depth maps for the methods that train a depth head (MADDG, RFM, SSAN, ANRL, CDCN and the re-implemented D2AM / AMEL / NAS-FAS).
+The original papers get the live-face depth from PRNet (3D face reconstruction) and use an all-zero map for attacks. PRNet needs an old TensorFlow stack, so here the live-face
+depth comes from the monocular depth network MiDaS-small (Ranftl et al.), as an estimate of the face's relief; the map is cropped, rescaled to [0,1] per face and resized to 32x32.
+This is a DEVIATION from the original recipe and has to be said so in the report. Spoof faces are zero maps at training time (the methods zero them by label), but the file stores a
+map for every face so the order matches load_faces(): depth uint8 [N,32,32].
+Run once (a few minutes on a GPU, ~15 min on CPU for 13.8k faces), then share depth.npz inside the team like the face data (it is derived from faces: keep it PRIVATE, never commit).
+  python make_depth.py --faces ext.npz,ext2.npz --out depth.npz            (needs the cached MiDaS repo+weights or internet)
+"""
+import argparse, sys, time
+from pathlib import Path
+import numpy as np, torch, torch.nn.functional as F
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fasbench as fb
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--faces", required=True)
+ap.add_argument("--out", default="depth.npz")
+ap.add_argument("--midas-repo", default="", help="local clone of intel-isl/MiDaS (default: torch hub cache, else downloaded)")
+ap.add_argument("--batch", type=int, default=32)
+ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+ap.add_argument("--limit", type=int, default=0, help="only the first N faces (smoke test)")
+args = ap.parse_args()
+
+d = fb.load_faces(args.faces)
+x = d["x"]; n = len(x) if not args.limit else args.limit
+repo = args.midas_repo or str(Path.home() / ".cache/torch/hub/intel-isl_MiDaS_master")
+if Path(repo).exists():
+    midas = torch.hub.load(repo, "MiDaS_small", source="local", trust_repo=True)
+else:
+    midas = torch.hub.load("intel-isl/MiDaS", "MiDaS_small", trust_repo=True)
+midas.to(args.device).eval()
+mean = torch.tensor([0.485, 0.456, 0.406], device=args.device).view(1, 3, 1, 1); std = torch.tensor([0.229, 0.224, 0.225], device=args.device).view(1, 3, 1, 1)
+# soft elliptical face mask: the crops are tight around the face, background corners carry no relief
+yy, xx = torch.meshgrid(torch.linspace(-1, 1, 32), torch.linspace(-1, 1, 32), indexing="ij")
+mask = (1 - ((xx / 0.95) ** 2 + (yy / 1.05) ** 2)).clamp(0, 1).sqrt().to(args.device)
+out = np.zeros((n, 32, 32), np.uint8)
+t0 = time.time()
+with torch.no_grad():
+    for i in range(0, n, args.batch):
+        b = torch.from_numpy(np.ascontiguousarray(x[i:min(i + args.batch, n)])).to(args.device).permute(0, 3, 1, 2).float() / 255.0
+        b = F.interpolate(b, size=(256, 256), mode="bilinear", align_corners=False)
+        inv = midas((b - mean) / std).unsqueeze(1)                       # relative inverse depth: larger = closer to the camera
+        inv = F.interpolate(inv, size=(32, 32), mode="bilinear", align_corners=False)[:, 0]
+        lo = inv.flatten(1).min(1)[0].view(-1, 1, 1); hi = inv.flatten(1).max(1)[0].view(-1, 1, 1)
+        m = ((inv - lo) / (hi - lo + 1e-6)) * mask
+        out[i:i + len(b)] = (m * 255).round().byte().cpu().numpy()
+        if (i // args.batch) % 20 == 0:
+            print(f"{i}/{n}  {(time.time()-t0)/60:.1f} min", flush=True)
+np.savez_compressed(args.out, depth=out)
+print("saved", args.out, out.shape, "mean", out.mean())
