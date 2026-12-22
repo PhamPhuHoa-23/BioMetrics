@@ -1,0 +1,147 @@
+[
+ {
+  "key": "nixon2008",
+  "source": "crossref",
+  "ok": false,
+  "notes": [
+   "year None not in entry"
+  ],
+  "record": {
+   "title": "Spoof Detection Schemes",
+   "first_author": "Nixon",
+   "year": "None",
+   "pages": "403-423",
+   "venue": "Handbook of Biometrics"
+  },
+  "title_similarity": 1.0
+ },
+ {
+  "key": "cao2025",
+  "source": "crossref",
+  "ok": true,
+  "notes": [],
+  "record": {
+   "title": "Towards Generalized Face Anti-Spoofing from a Frequency Shortcut View",
+   "first_author": "Cao",
+   "year": "2025",
+   "pages": "1005-1015",
+   "venue": "2025 IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)"
+  },
+  "title_similarity": 1.0
+ },
+ {
+  "key": "cao2025supp",
+  "source": null,
+  "ok": true,
+  "notes": [],
+  "url": {
+   "status": 200,
+   "final": "https://openaccess.thecvf.com/content/WACV2025/supplemental/Cao_Towards_Generalized_Face_WACV_2025_supplemental.pdf",
+   "bytes": 977141
+  }
+ },
+ {
+  "key": "unidefense",
+  "source": null,
+  "ok": true,
+  "notes": [],
+  "url": {
+   "status": 200,
+   "final": "https://github.com/VISION-SJTU/UniDefense",
+   "bytes": 261131
+  }
+ },
+ {
+  "key": "shao2019",
+  "source": "crossref",
+  "ok": false,
+  "notes": [
+   "pages: entry 10023-10031, record 10015-10023"
+  ],
+  "record": {
+   "title": "Multi-Adversarial Discriminative Deep Domain Generalization for Face Presentation Attack Detection",
+   "first_author": "Shao",
+   "year": "2019",
+   "pages": "10015-10023",
+   "venue": "2019 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
+  },
+  "title_similarity": 1.0
+ },
+ {
+  "key": "he2016",
+  "source": "crossref",
+  "ok": true,
+  "notes": [],
+  "record": {
+   "title": "Deep Residual Learning for Image Recognition",
+   "first_author": "He",
+   "year": "2016",
+   "pages": "770-778",
+   "venue": "2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)"
+  },
+  "title_similarity": 1.0
+ },
+ {
+  "key": "iso30107",
+  "source": null,
+  "ok": false,
+  "notes": [
+   "no DOI, arXiv id or URL"
+  ]
+ },
+ {
+  "key": "iso19795",
+  "source": null,
+  "ok": false,
+  "notes": [
+   "no DOI, arXiv id or URL"
+  ]
+ },
+ {
+  "key": "tan2010",
+  "source": "crossref",
+  "ok": true,
+  "notes": [],
+  "record": {
+   "title": "Face Liveness Detection from a Single Image with Sparse Low Rank Bilinear Discriminative Model",
+   "first_author": "Tan",
+   "year": "2010",
+   "pages": "504-517",
+   "venue": "Lecture Notes in Computer Science"
+  },
+  "title_similarity": 1.0
+ },
+ {
+  "key": "fang2023synthaspoof",
+  "source": "crossref",
+  "ok": true,
+  "notes": [],
+  "record": {
+   "title": "SynthASpoof: Developing Face Presentation Attack Detection Based on Privacy-friendly Synthetic Data",
+   "first_author": "Fang",
+   "year": "2023",
+   "pages": "1061-1070",
+   "venue": "2023 IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)"
+  },
+  "title_similarity": 1.0
+ },
+ {
+  "key": "li2021fno",
+  "source": "arxiv",
+  "ok": true,
+  "notes": [],
+  "record": {
+   "title": "Fourier Neural Operator for Parametric Partial Differential Equations",
+   "first_author": "Li"
+  },
+  "title_similarity": 1.0
+ },
+ {
+  "key": "rao2021gfnet",
+  "source": null,
+  "ok": false,
+  "notes": [
+   "no DOI, arXiv id or URL"
+  ]
+ }
+]
