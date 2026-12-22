@@ -1,0 +1,252 @@
+{
+ "fsl_official": {
+  "test": {
+   "hter_per_seed": [
+    0.002997,
+    0.003827,
+    0.000859
+   ],
+   "hter_mean": 0.002561002455338244,
+   "hter_sd": 0.0015309612226699079,
+   "worst_apcer_per_seed": [
+    0.005601,
+    0.035149,
+    0.003515
+   ],
+   "worst_apcer_mean": 0.014755272368667575,
+   "worst_apcer_sd": 0.017692605721476382
+  },
+  "crossdata_unidata_axon": {
+   "hter_per_seed": [
+    0.527957,
+    0.572043,
+    0.588172
+   ],
+   "hter_mean": 0.5627240143369175,
+   "hter_sd": 0.03117043383691309,
+   "worst_apcer_per_seed": [
+    0.777778,
+    1.0,
+    1.0
+   ],
+   "worst_apcer_mean": 0.9259259259259259,
+   "worst_apcer_sd": 0.12830005981991682
+  },
+  "crossdata_nuaa": {
+   "hter_per_seed": [
+    0.5,
+    0.504786,
+    0.501376
+   ],
+   "hter_mean": 0.502054187829485,
+   "hter_sd": 0.002463992795512677,
+   "worst_apcer_per_seed": [
+    0.0,
+    0.010762,
+    0.003645
+   ],
+   "worst_apcer_mean": 0.004802406989527282,
+   "worst_apcer_sd": 0.005473537830831346
+  }
+ },
+ "fsl_official_nodfm": {
+  "test": {
+   "hter_per_seed": [
+    0.004445,
+    0.001911,
+    0.001454
+   ],
+   "hter_mean": 0.0026033358733384133,
+   "hter_sd": 0.001610954152344467,
+   "worst_apcer_per_seed": [
+    0.029877,
+    0.033392,
+    0.00703
+   ],
+   "worst_apcer_mean": 0.023432923257176334,
+   "worst_apcer_sd": 0.01431375714454671
+  },
+  "crossdata_unidata_axon": {
+   "hter_per_seed": [
+    0.557312,
+    0.485806,
+    0.589247
+   ],
+   "hter_mean": 0.5441218637992832,
+   "hter_sd": 0.05296682222267774,
+   "worst_apcer_per_seed": [
+    1.0,
+    0.888889,
+    1.0
+   ],
+   "worst_apcer_mean": 0.9629629629629629,
+   "worst_apcer_sd": 0.06415002990995845
+  },
+  "crossdata_nuaa": {
+   "hter_per_seed": [
+    0.517011,
+    0.500174,
+    0.500372
+   ],
+   "hter_mean": 0.5058523516022921,
+   "hter_sd": 0.009664573677278144,
+   "worst_apcer_per_seed": [
+    0.095296,
+    0.000347,
+    0.001041
+   ],
+   "worst_apcer_mean": 0.03222820112249031,
+   "worst_apcer_sd": 0.05461938080088557
+  }
+ },
+ "fsl_official_nolf": {
+  "test": {
+   "hter_per_seed": [
+    0.005414,
+    0.002313,
+    0.000267
+   ],
+   "hter_mean": 0.002664668529337059,
+   "hter_sd": 0.0025915915104971553,
+   "worst_apcer_per_seed": [
+    0.01406,
+    0.008787,
+    0.0
+   ],
+   "worst_apcer_mean": 0.007615700058582308,
+   "worst_apcer_sd": 0.007102727388976064
+  },
+  "crossdata_unidata_axon": {
+   "hter_per_seed": [
+    0.498065,
+    0.546129,
+    0.496022
+   ],
+   "hter_mean": 0.5134050179211469,
+   "hter_sd": 0.028358231767442607,
+   "worst_apcer_per_seed": [
+    1.0,
+    0.777778,
+    0.777778
+   ],
+   "worst_apcer_mean": 0.8518518518518519,
+   "worst_apcer_sd": 0.12830005981991682
+  },
+  "crossdata_nuaa": {
+   "hter_per_seed": [
+    0.516604,
+    0.500372,
+    0.5
+   ],
+   "hter_mean": 0.5056588327366078,
+   "hter_sd": 0.009481030247625595,
+   "worst_apcer_per_seed": [
+    0.045999,
+    0.001041,
+    0.0
+   ],
+   "worst_apcer_mean": 0.015680148122432448,
+   "worst_apcer_sd": 0.02626202335830438
+  }
+ },
+ "fsl_official_nosim": {
+  "test": {
+   "hter_per_seed": [
+    0.000739,
+    0.00396,
+    0.002732
+   ],
+   "hter_mean": 0.0024770016651144413,
+   "hter_sd": 0.001625775976957111,
+   "worst_apcer_per_seed": [
+    0.001757,
+    0.008538,
+    0.01406
+   ],
+   "worst_apcer_mean": 0.008118370023864318,
+   "worst_apcer_sd": 0.006161862385806252
+  },
+  "crossdata_unidata_axon": {
+   "hter_per_seed": [
+    0.595914,
+    0.629247,
+    0.494194
+   ],
+   "hter_mean": 0.5731182795698925,
+   "hter_sd": 0.07035348372316186,
+   "worst_apcer_per_seed": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "worst_apcer_mean": 1.0,
+   "worst_apcer_sd": 0.0
+  },
+  "crossdata_nuaa": {
+   "hter_per_seed": [
+    0.50305,
+    0.5,
+    0.509572
+   ],
+   "hter_mean": 0.5042073767061352,
+   "hter_sd": 0.004889682535957652,
+   "worst_apcer_per_seed": [
+    0.00729,
+    0.0,
+    0.019441
+   ],
+   "worst_apcer_mean": 0.008910490076954231,
+   "worst_apcer_sd": 0.00982126824866921
+  }
+ },
+ "fsl_official_notri": {
+  "test": {
+   "hter_per_seed": [
+    0.000212,
+    0.000599,
+    0.003401
+   ],
+   "hter_mean": 0.0014040019191149493,
+   "hter_sd": 0.0017405515362223522,
+   "worst_apcer_per_seed": [
+    0.000534,
+    0.005272,
+    0.049209
+   ],
+   "worst_apcer_mean": 0.018338530655597818,
+   "worst_apcer_sd": 0.02683950179629537
+  },
+  "crossdata_unidata_axon": {
+   "hter_per_seed": [
+    0.573118,
+    0.485806,
+    0.624624
+   ],
+   "hter_mean": 0.5611827956989247,
+   "hter_sd": 0.0701740399572179,
+   "worst_apcer_per_seed": [
+    1.0,
+    0.888889,
+    1.0
+   ],
+   "worst_apcer_mean": 0.9629629629629629,
+   "worst_apcer_sd": 0.06415002990995845
+  },
+  "crossdata_nuaa": {
+   "hter_per_seed": [
+    0.501674,
+    0.500694,
+    0.51667
+   ],
+   "hter_mean": 0.5063461865519456,
+   "hter_sd": 0.00895439814620998,
+   "worst_apcer_per_seed": [
+    0.003645,
+    0.001389,
+    0.064572
+   ],
+   "worst_apcer_mean": 0.023201990395186018,
+   "worst_apcer_sd": 0.03584534704548287
+  }
+ }
+}

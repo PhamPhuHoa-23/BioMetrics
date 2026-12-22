@@ -1,0 +1,102 @@
+{
+ "fsl_official": {
+  "test": {
+   "hter_per_seed": [
+    0.018699,
+    0.001471,
+    0.007992
+   ],
+   "hter_mean": 0.009387339485790083,
+   "hter_sd": 0.008698349079774665,
+   "worst_apcer_per_seed": [
+    0.189807,
+    0.01406,
+    0.035149
+   ],
+   "worst_apcer_mean": 0.07967193907439953,
+   "worst_apcer_sd": 0.09596061033131
+  },
+  "crossdata_unidata_axon": {
+   "hter_per_seed": [
+    0.475699,
+    0.587849,
+    0.647097
+   ],
+   "hter_mean": 0.5702150537634408,
+   "hter_sd": 0.08704903776114722,
+   "worst_apcer_per_seed": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "worst_apcer_mean": 1.0,
+   "worst_apcer_sd": 0.0
+  },
+  "crossdata_nuaa": {
+   "hter_per_seed": [
+    0.509026,
+    0.505579,
+    0.510082
+   ],
+   "hter_mean": 0.5082292544488859,
+   "hter_sd": 0.0023547439910977246,
+   "worst_apcer_per_seed": [
+    0.018052,
+    0.011456,
+    0.029682
+   ],
+   "worst_apcer_mean": 0.01973037088468437,
+   "worst_apcer_sd": 0.00922813236051739
+  }
+ },
+ "fsl_simps": {
+  "test": {
+   "hter_per_seed": [
+    0.000521,
+    0.00069,
+    0.005293
+   ],
+   "hter_mean": 0.002168001580447605,
+   "hter_sd": 0.002707943550748575,
+   "worst_apcer_per_seed": [
+    0.005272,
+    0.010545,
+    0.047452
+   ],
+   "worst_apcer_mean": 0.0210896309314587,
+   "worst_apcer_sd": 0.022981892496699508
+  },
+  "crossdata_unidata_axon": {
+   "hter_per_seed": [
+    0.48828,
+    0.423763,
+    0.558387
+   ],
+   "hter_mean": 0.49014336917562723,
+   "hter_sd": 0.06733117772426998,
+   "worst_apcer_per_seed": [
+    0.888889,
+    0.444444,
+    1.0
+   ],
+   "worst_apcer_mean": 0.7777777777777778,
+   "worst_apcer_sd": 0.2939723678960656
+  },
+  "crossdata_nuaa": {
+   "hter_per_seed": [
+    0.497523,
+    0.5,
+    0.51406
+   ],
+   "hter_mean": 0.5038610924697144,
+   "hter_sd": 0.008918957381136773,
+   "worst_apcer_per_seed": [
+    0.009026,
+    0.0,
+    0.02812
+   ],
+   "worst_apcer_mean": 0.012382109587455881,
+   "worst_apcer_sd": 0.014357290915982339
+  }
+ }
+}
