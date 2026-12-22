@@ -47,8 +47,8 @@ Các điểm nhỏ còn lại ở #10.
 
 - Ngưỡng EER theo cách cũ và cách mới trùng nhau trên cả 420 bộ điểm đã lưu, nên M2 chưa từng làm sai số nào.
 - Mọi lần chạy trong cùng một đợt dùng đúng cùng danh sách ảnh, nên A1 và A2 cũng chưa gây hại.
-- Bootstrap post-hoc (2000 lần) chạy lại với code đã sửa: trùng khít file đã commit. Bảng theo seed của H3, E2, E3, K3 và các bảng HTER cũng trùng. Khoảng tin cậy bootstrap của bốn đợt này chưa chạy lại đủ 2000 lần.
-- Ngưỡng 0,057 của demo lấy từ code có lỗi E1. Không có điểm gốc trong repo để tính lại, nên ngưỡng được giữ nguyên.
+- Bootstrap post-hoc (2000 lần) chạy lại với code đã sửa: trùng khít file đã commit. Bảng theo seed của H3, E2, E3, K3 và các bảng HTER cũng trùng. Khoảng tin cậy bootstrap 2000 lần của bốn đợt này cũng đã chạy lại và trùng (`../issue17/RESULT.md`).
+- Ngưỡng 0,057 của demo lấy từ code có lỗi E1. Đã chạy lại trên Kaggle với code đã sửa: ngưỡng không đổi (`../issue17/RESULT.md`).
 - Q3 của Quý: tại ngưỡng EER đúng, số ảnh FSL đổi quyết định là 5, 5, 4, 3 thay vì 2, 3, 1, 2 (tính từ điểm đã làm tròn). Kết luận của Q3 mạnh hơn chứ không yếu đi.
 
 ## 4. Vì sao test cũ bỏ sót

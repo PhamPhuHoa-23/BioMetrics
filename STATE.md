@@ -7,7 +7,7 @@
 ## Now (2026-12-22, Claude Code, lane Minh: testing)
 - Whole-repo test pass done (`seminar2/lanes/minh/testing/RESULT.md`, run `run_all.sh`): Lean 4 reference model, Hypothesis, scikit-learn, API fuzzing, mutation tests. Defects fixed in `demo/`, `eval/`, `posthoc/`; report numbers that could be recomputed are unchanged.
 - Issues: #6 and #7 fixed and closed; #8 (Quý, EER threshold), #9 (Nguyên, albumentations in a test), #10 (shared leftovers) closed, split into the issues below.
-- Remaining work assigned on GitHub (22/12, deadlines are proposals): #11 Hòa Seminar 2 (31/12), #12 everyone (shares, AI use, signatures), #13 Hòa final submission (15/01), #14 Kiệt number audit and CI, #15 Nguyên demo and clean-machine README, #16 Quý video, #17 Minh demo threshold 0.057, prediction files, bootstrap reruns.
+- Remaining work assigned on GitHub (22/12, deadlines are proposals): #11 Hòa Seminar 2 (31/12), #12 everyone (shares, AI use, signatures), #13 Hòa final submission (15/01), #14 Kiệt number audit and CI, #15 Nguyên demo and clean-machine README, #16 Quý video, #17 Minh done (`seminar2/lanes/minh/issue17/RESULT.md`: demo threshold 0.057 confirmed, no report number changes; E1 and H3 predictions committed; 2000-draw CIs reproduced).
 - `notes/error_analysis_e1.md`: target-EER HTER on Unidata/Axon corrected (0.565 to 0.557, 0.575 to 0.569); not used in the final report.
 
 ## Now (2026-12-22 13:55 VN, Claude Code, lane Minh)

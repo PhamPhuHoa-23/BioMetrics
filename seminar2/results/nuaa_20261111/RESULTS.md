@@ -62,10 +62,10 @@ Chạy đúng mã demo (`seminar2/demo/infer.py`) với checkpoint trên, chấm
 |---|---|---|---|
 | 0,5 (mặc định của demo) | 26,58% | 0,00% | 13,29% |
 | 0,057, chọn tại điểm EER trên tập **train** | 15,93% | 0,00% | **7,97%** |
-| chọn tại điểm EER trên tập test (lạc quan, như mã gốc) | 7,79% | 7,76% | 7,78% |
+| chọn tại điểm EER trên tập test (lạc quan, như mã gốc) | 7,78% | 7,76% | 7,77% |
 
 AUC trên test: 97,34%, khớp lần đánh giá chọn checkpoint lúc huấn luyện (97,0%). Trên tập train mô hình gần như
-không sai (HTER 0,03%, AUC 1,0), tức đã học thuộc, nên ngưỡng train rất thấp (0,057). Ở mọi ngưỡng, lỗi chủ yếu là
+không sai (HTER 0%, AUC 1,0; chạy lại 22/12, xem `../../lanes/minh/issue17/RESULT.md`), tức đã học thuộc, nên ngưỡng train rất thấp (0,057). Ở mọi ngưỡng, lỗi chủ yếu là
 **để lọt ảnh giả**, không phải từ chối người thật: đúng loại lỗi chương 20 cảnh báo là nguy hiểm cho an ninh.
 Lưu ý: checkpoint này vẫn được chọn bằng tập test (quy tắc của mã gốc), nên cả ba dòng đều hơi lạc quan.
 

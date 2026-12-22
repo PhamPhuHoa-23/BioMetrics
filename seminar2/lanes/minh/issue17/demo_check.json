@@ -1,0 +1,46 @@
+{
+ "gpu": "/bin/sh: 1: nvidia-smi: not found",
+ "ckpt": [
+  "/kaggle/input/datasets/vkhoinguyen/bm-demo-ckpt/v1_fsl_best_s2022.bin"
+ ],
+ "ckpt_sha256": "942e7b1b53881f4ada7b3a62dc6e9d0c87500219cfde077aea9f0965530691e2",
+ "device": "cpu",
+ "threshold_from_train_eer": 0.057484809309244156,
+ "threshold_old_rule_drop_intermediate": 0.057484809309244156,
+ "train_at_train_thr": {
+  "apcer": 0.0,
+  "bpcer": 0.0,
+  "hter": 0.0,
+  "auc": 1.0
+ },
+ "test_at_train_thr": {
+  "apcer": 0.15934733553202568,
+  "bpcer": 0.0,
+  "hter": 0.07967366776601284,
+  "auc": 0.9734443824766443
+ },
+ "test_at_0.5": {
+  "apcer": 0.26575247352890125,
+  "bpcer": 0.0,
+  "hter": 0.13287623676445062,
+  "auc": 0.9734443824766443
+ },
+ "test_at_test_eer_thr_(optimistic)": {
+  "apcer": 0.07776427703523693,
+  "bpcer": 0.07763236168947055,
+  "hter": 0.07769831936235375,
+  "auc": 0.9734443824766443
+ },
+ "cli_live": {
+  "rc": 0,
+  "out": [
+   "spoof probability 0.000 -> LIVE"
+  ]
+ },
+ "cli_spoof": {
+  "rc": 0,
+  "out": [
+   "spoof probability 0.996 -> SPOOF"
+  ]
+ }
+}
