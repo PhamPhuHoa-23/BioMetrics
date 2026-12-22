@@ -65,6 +65,7 @@ def main() -> None:
         if split == "final":
             a.set_xscale("log")
             a.set_xlim(1e-4, 1)
+            a.set_ylim(0.6, 1.01)
         a.grid(alpha=0.3)
         d = ax_d[j]
         d.plot(norm.ppf([0.001, 0.999]), norm.ppf([0.999, 0.001]), ls=":", color="grey", lw=0.8)
@@ -79,7 +80,7 @@ def main() -> None:
         d.set_ylabel("APCER")
         d.grid(alpha=0.3)
     ax_r[1].legend(loc="lower right", fontsize=8, frameon=False)
-    ax_d[1].legend(loc="upper right", fontsize=8, frameon=False)
+    ax_d[1].legend(loc="lower left", fontsize=8, frameon=False)
     for f, name in ((fig_r, "roc_synth.png"), (fig_d, "det_synth.png")):
         f.tight_layout()
         f.savefig(OUT / name, dpi=200)
