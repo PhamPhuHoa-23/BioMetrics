@@ -13,6 +13,10 @@
 | LMFD-PAD | chính thức | bộ chạy xong, đã chạy thử | backbone ResNet-50 cần tải trọng số ImageNet (cần mạng) hoặc `--weights50`; chọn checkpoint/dừng sớm theo AUC trên val nguồn thay vì trên đích |
 | CF-PAD | chính thức | bộ chạy xong, đã chạy thử | dùng ResNet-18 (chuỗi mặc định resnet50d của tác giả không có trong bảng trọng số) |
 | PatchNet | mã cộng đồng (không chính thức) | bộ chạy xong, đã chạy thử | dùng hàm mất mát của repo cộng đồng + ResNet-18 như bài gốc; phải ghi "cài lại bởi cộng đồng" |
-| DR-MD-Net, NAS-FAS, D2AM, AMEL, UDG-FAS, HPDR, DTN | không có | chưa làm | tự cài lõi |
+| AMEL | KHÔNG có mã — tự cài theo bài báo | bộ chạy xong, đã chạy thử | cài lõi từ bài (chuyên gia theo miền + tổng hợp attention + meta-learning); các chi tiết bài không nêu (batch, số bước, độ rộng) do nhóm chọn; cần `depth.npz` |
+| HPDR | KHÔNG có mã — tự cài theo bài báo | bộ chạy xong, đã chạy thử | cài đủ 4 thành phần trong bài (prototype siêu cầu c=0.01, L_PI, L_II, L_PP/LCA, bộ phân loại prototype); encoder và augmentation do nhóm chọn; không cần depth |
+| D2AM | KHÔNG có mã — tự cài theo bài báo | bộ chạy xong, đã chạy thử | K-means miền giả + meta-learning + MMD; BỎ phần chọn kênh/entropy của DRLM (bài tự đo ~1 điểm HTER); dựng trên mạng của RFM; cần `depth.npz` |
+| UDG-FAS, SimSiam | KHÔNG có mã — tự cài theo bài báo | bộ chạy xong, đã chạy thử | tiền huấn luyện không nhãn (SRM + láng giềng trong/khác miền) rồi tinh chỉnh có nhãn; `--mode simsiam` cho dòng SimSiam; số bước thay cho 100 epoch; không cần depth |
+| DR-MD-Net, NAS-FAS, DTN | không có | chưa làm | tự cài lõi |
 
 Bản đồ độ sâu giả (cdcn, maddg, rfm, anrl): `make_depth.py` dựng mặt 3D bằng 3DDFA-V2 (PyTorch, trọng số có sẵn trong repo) rồi lấy z của các đỉnh làm bản đồ 32x32. Cùng loại nguồn với PRNet của bài gốc (khớp mô hình mặt 3D) nhưng là mạng khác — phải ghi rõ trong báo cáo. Đã kiểm bằng mắt: ra hình mặt có mũi, đúng tư thế. Bản MiDaS (`--method midas`) chỉ ra hình mái vòm nên không dùng.
