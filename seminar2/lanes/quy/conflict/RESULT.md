@@ -8,7 +8,7 @@ Chạy 22/12/2026, 3 seed, A100. Quy tắc: `PREREG.md`; chỗ khác: `DEVIATION
 G1 và G2 có đạt về mặt con số (tương quan với chỗ hỏng ở Unidata/Axon, mâu thuẫn so với quan trọng: 0,69 / 0,47 / 0,38 so với 0,22 / -0,11 / 0,13; đối chứng âm 0 nhóm). Vì G0 trượt nên **không tính là bằng chứng ủng hộ**.
 
 ## Vì sao G0 trượt: mô hình học gộp không nhận ra phiên chụp mới của NUAA
-AUC toàn bộ NUAA test và Unidata/Axon, checkpoint `final`, bộ chấm chung của nhóm, seed 2022 / 2023 / 2024:
+AUC toàn bộ NUAA test và Unidata/Axon (`results/joint_*.json`), checkpoint `final`, bộ chấm chung của nhóm, seed 2022 / 2023 / 2024:
 
 | Học trên cả hai bộ | SynthASpoof test | NUAA test | Unidata/Axon |
 |---|---|---|---|
