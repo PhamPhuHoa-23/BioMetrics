@@ -115,6 +115,9 @@ if os.path.exists(ABL):
 H3P = f"{REPO}/seminar2/lanes/minh/patches/sim_per_sample.py"
 if os.path.exists(H3P):
     STATUS["h3_patch"] = sh(f"{sys.executable} {H3P} {UNI}")[1].strip().splitlines()[-2:]
+E3P = f"{REPO}/seminar2/lanes/minh/patches/spectral_block.py"
+if os.path.exists(E3P):
+    STATUS["e3_patch"] = sh(f"{sys.executable} {E3P} {UNI}")[1].strip().splitlines()[-4:]
 if "6213c4e" not in STATUS["unidefense"]:
     STATUS["abort"] = f"UniDefense checkout failed: {out.strip()[-200:]}"
     save()
