@@ -22,6 +22,7 @@ import torch.nn.functional as Fn
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parents[3])]
 import bands as B  # noqa: E402
+import framecache  # noqa: E402,F401
 from seminar2 import train_synthaspoof as T  # noqa: E402
 
 K = 3

@@ -6,3 +6,4 @@
 2. **Số học.** PyTorch mặc định tính tích chập ở TF32 trên A100, T4 không có TF32. Mã huấn luyện không đổi.
 3. **Chia theo seed.** Google Cloud hết máy nhiều GPU, nên mỗi seed chạy trên một máy 1 x A100 riêng, cùng loại và cùng môi trường. Mọi nhánh của một seed ở cùng một máy. Chẩn đoán cũng chia theo seed (`merge_diag.py` gộp lại); mẫu ảnh và đối chứng cài sẵn dùng cùng seed ngẫu nhiên ở mọi phần. Các quy tắc trong `verdict.py` không đổi.
 4. **Giữ mọi checkpoint** (`final` và `best`) để phân tích tiếp. Phân tích thêm ngoài PREREG phải ghi là thăm dò.
+5. **Lưu sẵn khung hình video đánh giá** (`framecache.py`) để mỗi lượt khỏi giải mã lại. Lưu nguyên từng điểm ảnh; script tự giải mã lại 1/10 số video và so từng điểm ảnh trước khi dùng.
