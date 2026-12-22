@@ -1,0 +1,86 @@
+{
+ "fsl_official": {
+  "auc_livevideo_vs_replay": {
+   "per_seed": [
+    0.3983,
+    0.3848,
+    0.5025
+   ],
+   "mean": 0.4285
+  },
+  "auc_livevideo_vs_print": {
+   "per_seed": [
+    0.1405,
+    0.1144,
+    0.2337
+   ],
+   "mean": 0.1629
+  },
+  "auc_liveimage_vs_mannequin": {
+   "per_seed": [
+    0.5098,
+    0.5902,
+    0.3817
+   ],
+   "mean": 0.4939
+  },
+  "share_live_video_scored_spoof": {
+   "per_seed": [
+    0.7059,
+    0.7647,
+    0.5588
+   ],
+   "mean": 0.6765
+  },
+  "share_live_image_scored_spoof": {
+   "per_seed": [
+    0.439,
+    0.439,
+    0.3902
+   ],
+   "mean": 0.4228
+  }
+ },
+ "fsl_lite": {
+  "auc_livevideo_vs_replay": {
+   "per_seed": [
+    0.4877,
+    0.4118,
+    0.3885
+   ],
+   "mean": 0.4293
+  },
+  "auc_livevideo_vs_print": {
+   "per_seed": [
+    0.2402,
+    0.1699,
+    0.1176
+   ],
+   "mean": 0.1759
+  },
+  "auc_liveimage_vs_mannequin": {
+   "per_seed": [
+    0.4402,
+    0.4366,
+    0.3854
+   ],
+   "mean": 0.4207
+  },
+  "share_live_video_scored_spoof": {
+   "per_seed": [
+    0.7059,
+    0.6765,
+    0.6471
+   ],
+   "mean": 0.6765
+  },
+  "share_live_image_scored_spoof": {
+   "per_seed": [
+    0.561,
+    0.4634,
+    0.439
+   ],
+   "mean": 0.4878
+  }
+ }
+}

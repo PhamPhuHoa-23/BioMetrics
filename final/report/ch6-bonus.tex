@@ -23,7 +23,7 @@ Thí nghiệm chứng minh hạn chế & Ablation 8 seed trên NUAA (bỏ mất 
 \addlinespace[2pt]
 Chống giả mạo trên bộ PAD công khai & Toàn bộ thực nghiệm dùng bộ PAD công khai đúng giấy phép (NUAA, SynthASpoof, mẫu Unidata và Axon) & Chương~\ref{ch:setup} & Xong \\
 \addlinespace[2pt]
-Cải tiến phương pháp gốc & Bản gọn nhẹ, không phụ thuộc lô (\costImprovedParams{} triệu tham số, \costImprovedGflops{} GFLOPs so với \costParams{} và \costGflops) & Mục~\ref{sec:improve}, \ref{sec:res-synth} & \todo{kết quả 3 seed} \\
+Cải tiến phương pháp gốc & Bản gọn nhẹ, không phụ thuộc lô (\costImprovedParams{} triệu tham số, \costImprovedGflops{} GFLOPs so với \costParams{} và \costGflops) & Mục~\ref{sec:improve}, \ref{sec:res-synth} & Xong, 3 seed: không kém trong bộ, đổi bộ không khác biệt đo được \\
  & Hiệu chỉnh tại lúc đăng ký bằng vài ảnh thật của camera mới & Mục~\ref{sec:res-posthoc} & Xong, 6 seed: bớt chặn nhầm người thật nhưng vẫn lọt tấn công, chưa đủ triển khai \\
 \addlinespace[2pt]
 Hệ thống đầy đủ & Ghép cổng PAD với bộ xác thực khuôn mặt huấn luyện sẵn, có đăng ký và xác thực 1:1 trong bản demo & Hình~\ref{fig:pipeline}, video & \todo{trạng thái bản demo} \\
@@ -31,4 +31,4 @@ Hệ thống đầy đủ & Ghép cổng PAD với bộ xác thực khuôn mặt
 \end{tabularx}
 \end{fulltab}
 
-\textbf{Điều nhóm muốn người chấm thấy ở phần này.} Đóng góp thêm chính của nhóm không phải một con số cao hơn bài báo, mà là cách đo trung thực: chọn ngưỡng trên tập riêng, nhiều seed với khoảng tin cậy, đăng ký trước quy tắc kết luận, và tách lỗi theo từng loại vật giả. Chính cách đo này cho thấy hai điều mà bảng gộp của bài báo không cho thấy: kết luận rút từ 3 seed có thể bị lật, và một loại vật giả chưa gặp có thể lọt 100\% trong khi AUC gộp vẫn không báo động. \todo{bổ sung một đoạn tóm tắt kết quả cải tiến khi có số liệu}.
+\textbf{Điều nhóm muốn người chấm thấy ở phần này.} Đóng góp thêm chính của nhóm không phải một con số cao hơn bài báo, mà là cách đo trung thực: chọn ngưỡng trên tập riêng, nhiều seed với khoảng tin cậy, đăng ký trước quy tắc kết luận, và tách lỗi theo từng loại vật giả. Chính cách đo này cho thấy hai điều mà bảng gộp của bài báo không cho thấy: kết luận rút từ 3 seed có thể bị lật, và một loại vật giả chưa gặp có thể lọt 100\% trong khi AUC gộp vẫn không báo động. Về cải tiến, bản gọn nhẹ bớt 35\% tham số mà không kém trong bộ. Chỉnh ngưỡng bằng vài ảnh đăng ký giúp bớt chặn nhầm người thật nhưng không chặn được kẻ tấn công. Cả hai chưa giải quyết được việc đổi bộ dữ liệu.

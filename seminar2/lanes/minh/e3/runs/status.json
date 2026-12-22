@@ -1,0 +1,135 @@
+{
+ "rev": "875986fc1121b6d80ea76ecba13c25cdf8bf785b",
+ "runs": [
+  [
+   "fsl_official",
+   2022,
+   "fsl_lite",
+   "--sim-per-sample --spectral-block --run-tag fsl_lite"
+  ],
+  [
+   "fsl_official",
+   2022
+  ],
+  [
+   "fsl_official",
+   2023,
+   "fsl_lite",
+   "--sim-per-sample --spectral-block --run-tag fsl_lite"
+  ],
+  [
+   "fsl_official",
+   2023
+  ],
+  [
+   "fsl_official",
+   2024,
+   "fsl_lite",
+   "--sim-per-sample --spectral-block --run-tag fsl_lite"
+  ],
+  [
+   "fsl_official",
+   2024
+  ]
+ ],
+ "steps": 4000,
+ "workers": 4,
+ "extra": "",
+ "gpu": "GPU 0: Tesla T4 (UUID: GPU-1fa23cfd-04d3-5aa6-1164-25dec5909c3e)\nGPU 1: Tesla T4 (UUID: GPU-a50ddaab-d6af-855f-e471-6f084b036401)",
+ "boxes": [
+  "/kaggle/input/bm-minh-boxes/synthaspoof_mtcnn_boxes.json",
+  7831088
+ ],
+ "boxes_sha256": "bdfcafe7f898a100ce5a66fd48a21dae039fb2f6c9691fcbc3c5c2e9d4d241d2",
+ "pip": [
+  0,
+  ""
+ ],
+ "pip_facenet": [
+  0,
+  ""
+ ],
+ "versions": "3.13.16 2.11.0+cu130 0.26.0+cu130 1.4.2 0.9.16 4.14.0",
+ "unidefense": "6213c4e7cf932c2bedd27711bac0df6a0fa08afb",
+ "ablation_patch": [
+  "patched: 'self.mc_steps = mc_steps'",
+  "patched: 'if np.random.rand() > 0.5:'",
+  "patched: 'def attention_head(self, corr, feat):'"
+ ],
+ "h3_patch": [
+  "patched: 'self.mc_steps = mc_steps'",
+  "patched: 'style_resi = style_resi / style_resi.max()'"
+ ],
+ "e3_patch": [
+  "patched: 'class FSL(nn.Module):'",
+  "patched: 'self.emb_block2 = ResBlock2(mid_depth, enc_norm, affine, act'",
+  "patched: 'dec_feat2 = self.dec_block2(dec_feat1)\\n        dec_feat3 = s'",
+  "patched: 'im_gray_ds = F.interpolate(im_gray, dec_feat3.shape[-2:], mo'"
+ ],
+ "zip": "/kaggle/input/bm-synthaspoof-fetch/SynthASpoof.zip",
+ "nuaa": "ok",
+ "wall_h": 1.845,
+ "results": [
+  {
+   "model": "fsl_lite",
+   "seed": 2022,
+   "gpu": 0,
+   "rc": 0,
+   "wall_min": 40.0,
+   "last_step": 4000,
+   "s_per_step_101_200": 0.625,
+   "s_per_step_cumulative": 0.396
+  },
+  {
+   "model": "fsl_official",
+   "seed": 2022,
+   "gpu": 1,
+   "rc": 0,
+   "wall_min": 40.67,
+   "last_step": 4000,
+   "s_per_step_101_200": 0.627,
+   "s_per_step_cumulative": 0.4
+  },
+  {
+   "model": "fsl_lite",
+   "seed": 2023,
+   "gpu": 0,
+   "rc": 0,
+   "wall_min": 34.33,
+   "last_step": 4000,
+   "s_per_step_101_200": 0.311,
+   "s_per_step_cumulative": 0.338
+  },
+  {
+   "model": "fsl_official",
+   "seed": 2023,
+   "gpu": 1,
+   "rc": 0,
+   "wall_min": 35.0,
+   "last_step": 4000,
+   "s_per_step_101_200": 0.309,
+   "s_per_step_cumulative": 0.346
+  },
+  {
+   "model": "fsl_lite",
+   "seed": 2024,
+   "gpu": 0,
+   "rc": 0,
+   "wall_min": 34.67,
+   "last_step": 4000,
+   "s_per_step_101_200": 0.3,
+   "s_per_step_cumulative": 0.34
+  },
+  {
+   "model": "fsl_official",
+   "seed": 2024,
+   "gpu": 1,
+   "rc": 0,
+   "wall_min": 34.33,
+   "last_step": 4000,
+   "s_per_step_101_200": 0.308,
+   "s_per_step_cumulative": 0.346
+  }
+ ],
+ "done": true
+}

@@ -1,0 +1,102 @@
+{
+ "fsl_lite": {
+  "test": {
+   "hter_per_seed": [
+    0.001168,
+    0.000889,
+    0.000514
+   ],
+   "hter_mean": 0.0008572234922247623,
+   "hter_sd": 0.00032815630529014036,
+   "worst_apcer_per_seed": [
+    0.001335,
+    0.005272,
+    0.003515
+   ],
+   "worst_apcer_mean": 0.00337415323536244,
+   "worst_apcer_sd": 0.0019724190388721867
+  },
+  "crossdata_unidata_axon": {
+   "hter_per_seed": [
+    0.523011,
+    0.578387,
+    0.62957
+   ],
+   "hter_mean": 0.576989247311828,
+   "hter_sd": 0.05329332092548282,
+   "worst_apcer_per_seed": [
+    0.888889,
+    1.0,
+    1.0
+   ],
+   "worst_apcer_mean": 0.9629629629629629,
+   "worst_apcer_sd": 0.06415002990995845
+  },
+  "crossdata_nuaa": {
+   "hter_per_seed": [
+    0.500608,
+    0.500521,
+    0.500694
+   ],
+   "hter_mean": 0.5006075334143378,
+   "hter_sd": 8.679048776255582e-05,
+   "worst_apcer_per_seed": [
+    0.001215,
+    0.001041,
+    0.001389
+   ],
+   "worst_apcer_mean": 0.001215066828675577,
+   "worst_apcer_sd": 0.00017358097552508248
+  }
+ },
+ "fsl_official": {
+  "test": {
+   "hter_per_seed": [
+    0.001126,
+    0.002724,
+    0.000787
+   ],
+   "hter_mean": 0.001545779358225383,
+   "hter_sd": 0.0010343269259975739,
+   "worst_apcer_per_seed": [
+    0.015817,
+    0.012302,
+    0.00703
+   ],
+   "worst_apcer_mean": 0.011716461628588167,
+   "worst_apcer_sd": 0.004422867273152168
+  },
+  "crossdata_unidata_axon": {
+   "hter_per_seed": [
+    0.538065,
+    0.59172,
+    0.555914
+   ],
+   "hter_mean": 0.561899641577061,
+   "hter_sd": 0.027324172414169193,
+   "worst_apcer_per_seed": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "worst_apcer_mean": 1.0,
+   "worst_apcer_sd": 0.0
+  },
+  "crossdata_nuaa": {
+   "hter_per_seed": [
+    0.501773,
+    0.5,
+    0.500521
+   ],
+   "hter_mean": 0.5007646873582211,
+   "hter_sd": 0.000911480589229548,
+   "worst_apcer_per_seed": [
+    0.005034,
+    0.0,
+    0.001041
+   ],
+   "worst_apcer_mean": 0.002025111381125962,
+   "worst_apcer_sd": 0.002657168895030963
+  }
+ }
+}

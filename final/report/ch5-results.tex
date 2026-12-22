@@ -18,6 +18,8 @@
 
 \textbf{Tắt từng thành phần hay sửa SIM đều không đổi được bức tranh này.} Tắt riêng DFM, SIM, mất mát bộ ba hoặc mất mát tái tạo trên mã gốc (15 lượt) và chuẩn hóa SIM theo từng ảnh (6 lượt) đều cho AUC trong bộ 99,99 đến 100 và AUC khác bộ vẫn dưới 50 (Bảng~\ref{tab:remove}). Không hiệu số nào vượt mức FSL gốc tự dao động khi chạy lại cùng seed ở kernel khác, tới \noiseUaMax{} điểm trên Unidata, Axon. Bản SIM theo từng ảnh đạt AUC khác bộ \hthreeUaAuc{} trên Unidata, Axon, nhỉnh hơn FSL gốc ở cả ba lát cắt định dạng, nhưng khoảng tin cậy của hiệu số (\hthreeUaDiff) vẫn chứa 0, nên nhóm chỉ gọi đây là sửa lỗi phụ thuộc lô, không gọi là cải thiện tổng quát hóa. Tắt cả ba thành phần cùng lúc, tức mạng cơ sở của bài báo, cũng vậy: trong cùng kernel, AUC trên Unidata, Axon là \synAblCdAuc{} so với \synAblCtrlCdAuc{} của FSL gốc, và khoảng tin cậy của hiệu số chứa 0 ở cả hai tập khác bộ.
 
+\textbf{Bản gọn nhẹ giữ được độ chính xác trong bộ với ít hơn 35\% tham số.} Bản này gộp ba thay đổi ở Mục~\ref{sec:improve} và đạt tiêu chí không kém đã đăng ký: HTER trong bộ là \synImpTestHter\% so với \synImpCtrlTestHter\% của FSL gốc chạy cùng kernel. Khi đổi bộ, hiệu AUC là \synImpDiff{} điểm trên Unidata, Axon và \synImpNuaaDiff{} điểm trên NUAA; cả hai khoảng tin cậy chứa 0 nhưng trung bình hơi âm. Nhóm vì vậy chỉ nói bản này rẻ hơn, không nói nó tổng quát hóa tốt hơn, và chưa loại trừ được một mức giảm nhỏ.
+
 \begin{fulltab}
 \captionof{table}{SynthASpoof: tập thử trong bộ (chia theo danh tính) và kiểm thử khác bộ không tinh chỉnh. Trung bình 3 seed; ngưỡng là điểm EER trên \code{dev}.}
 \label{tab:synth}
@@ -31,7 +33,7 @@
 ResNet-18 & \synErmTestAuc & \synErmTestHter & \synErmWorstApcer & \synErmBpcerAtApcerFive & \synErmCdAuc & \synErmNuaaAuc \\
 FSL & \synFslTestAuc & \synFslTestHter & \synFslWorstApcer & \synFslBpcerAtApcerFive & \synFslCdAuc & \synFslNuaaAuc \\
 FSL tắt ba thành phần & \synAblTestAuc & \synAblTestHter & \synAblWorstApcer & \synAblBpcerAtApcerFive & \synAblCdAuc & \synAblNuaaAuc \\
-\rowcolor{ourrow}Bản cải tiến gọn nhẹ & \synImpTestAuc & \synImpTestHter & \pending & \pending & \synImpCdAuc & \pending \\
+\rowcolor{ourrow}Bản cải tiến gọn nhẹ & \synImpTestAuc & \synImpTestHter & \synImpWorstApcer & \synImpBpcerAtApcerFive & \synImpCdAuc & \synImpNuaaAuc \\
 \bottomrule
 \end{tabularx}
 \end{fulltab}

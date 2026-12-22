@@ -1,0 +1,23 @@
+# E3 result: the lite FSL keeps in-domain accuracy with 35 % fewer parameters (2026-12-22)
+
+Kernel `vkhoinguyen/bm-e3-lite`, 6 of 6 runs finished (4,000 steps, exit code 0), patch applied four times as registered. Numbers: `summary.json`, `hter.json`, `slices.json`; table: `TABLE.md` (its words "removing hurts / helps" mean "lite harms / improves").
+
+| Gate (`E3_PREREG.md`) | Result |
+|---|---|
+| G1, mechanism | met before the run (10 tests) |
+| G2, in-domain non-inferiority | **PASS**: test AUC 100.00 (needs at least 99.90); HTER 0.09 ± 0.03 % against 0.15 ± 0.10 % for the control (allowed: control + 1.0 point) |
+| G3, cross-domain | **no detectable difference** on both sets |
+
+| Test set | fsl_lite AUC | fsl_official AUC | Difference | Bootstrap 95 % CI | t 95 % CI |
+|---|---:|---:|---:|---|---|
+| Unidata/Axon | 0.382 ± 0.043 | 0.428 ± 0.018 | -0.045 | [-0.102, +0.018] | [-0.169, +0.078] |
+| NUAA | 0.186 ± 0.030 | 0.201 ± 0.012 | -0.015 | [-0.045, +0.030] | [-0.113, +0.084] |
+
+Cost of one 256x256 image: 7.87 M parameters against 12.02 M (-35 %), 4.81 against 6.42 GFLOPs (-25 %).
+
+## How to read it
+
+- The claim is "cheaper at the same in-domain accuracy", not "better". The in-domain test is saturated, so G2 is an easy gate.
+- Both cross-domain means are slightly negative and inside the registered noise floor (0.093 and 0.085). Three seeds cannot exclude a loss of up to about 0.10 on Unidata/Axon.
+- **Fewer GFLOPs did not mean lower latency in the runs' own GPU timing** (T4, while two jobs shared the machine): median 8.9 ms for lite against 6.3 ms for the control, seed 2022. A clean measurement is in `../latency/`.
+- The three changes were stacked, so nothing here shows that the spectral filter itself helps.
