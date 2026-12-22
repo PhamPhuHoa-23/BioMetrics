@@ -1,9 +1,10 @@
 # BioMetrics: Seminar 1 (Sinh trắc học, HCMUS)
 
-## Running jobs (2026-12-22 13:55 VN)
-- GPU, RUNNING on vkhoinguyen: E3 `vkhoinguyen/bm-e3-lite` (prereg `seminar2/lanes/minh/E3_PREREG.md`). When COMPLETE: `zsh seminar2/lanes/minh/pull_and_aggregate.sh e3`, apply the registered gates, write `e3/RESULT.md`, fill the `\synImp*` macros, the ch2 and ch6 todos, rebuild. `rtr-*` kernels on that account belong to another project, do not stop them.
-- Done and pulled: C1, E2, both post-hoc kernels. Private dataset copy `chiboiz/bm-ph-ckpt-12` still exists.
-- The Mac RAM gate refuses Python while another project's 3.7 GB Python job runs (pid 69672, not ours); wait for it before aggregating E3.
+## Running jobs (2026-12-22 14:07 VN)
+- RUNNING on vkhoinguyen (ours): `bm-e3-lite` (GPU), `bm-v1-verifier` and `bm-v2-chain` (CPU). When E3 is COMPLETE: `zsh seminar2/lanes/minh/pull_and_aggregate.sh e3`, apply `E3_PREREG.md`, write `e3/RESULT.md`, fill `\synImp*`, ch2 and ch6 todos, and rewrite the two ch4 spots on the spectral block that still quote SiW-Mv2.
+- V1 and V2: pull `scores.json` into `seminar2/lanes/minh/v1/` and `v2/`, run `v1/analyze.py`, fill ch3 (pair counts), ch5 (FMR, FNMR, TAR), ch6 (demo status) and the `@@DEMO@@` block of `nop_bai/KICH_BAN_VIDEO.md`.
+- NOT pushed yet: `bm-lat-gpu` (`latency/kernel_main.py`, built in `/tmp/claude-501/minh-lat`), both GPU sessions are taken; push when E3 ends. `rtr-*` kernels are not ours.
+- Decisions (user, "làm hết", 22/12): SiW-Mv2 and the 5-variant screen removed from the final report (last version with them: 9ee7605). Percentages, signatures, Gemini lines and the video recording stay with the group: `seminar2/lanes/minh/nop_bai/`.
 
 ## Now (2026-12-22 13:55 VN, Claude Code, lane Minh)
 - C1 (`seminar2/lanes/minh/c1/RESULT.md`): H1 supported. JPEG 95 makes 82 % of live synthetic faces flagged, JPEG 75 and below or H.264 about 100 %; downsampling control 1.3 %. Sensitivity, not proof of the cross-domain cause.
