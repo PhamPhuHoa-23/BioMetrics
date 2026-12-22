@@ -1,0 +1,629 @@
+{
+ "n": 1000,
+ "per_species": {
+  "bonafide": 200,
+  "print": 200,
+  "replay_ipad": 200,
+  "replay_samsung": 200,
+  "replay_webcam": 200
+ },
+ "conditions": [
+  "clean",
+  "jpeg95",
+  "jpeg75",
+  "jpeg50",
+  "jpeg30",
+  "h264_crf23",
+  "h264_crf35",
+  "down2x"
+ ],
+ "runs": {
+  "erm_s2022": {
+   "dev_threshold": 0.267573,
+   "conditions": {
+    "clean": {
+     "auc": 1.0,
+     "live_mean_score": 0.0002839461376424879,
+     "live_median_score": 2.3272124963114038e-05,
+     "live_flagged": 0.0,
+     "apcer_per_species": {
+      "print": 0.0,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "jpeg95": {
+     "auc": 0.99018125,
+     "live_mean_score": 0.8891109228134155,
+     "live_median_score": 0.9970051050186157,
+     "live_flagged": 0.925,
+     "apcer_per_species": {
+      "print": 0.0,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "jpeg75": {
+     "auc": 0.7905375,
+     "live_mean_score": 0.999936044216156,
+     "live_median_score": 0.9999992251396179,
+     "live_flagged": 1.0,
+     "apcer_per_species": {
+      "print": 0.0,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "jpeg50": {
+     "auc": 0.643428125,
+     "live_mean_score": 0.9999994039535522,
+     "live_median_score": 0.9999998807907104,
+     "live_flagged": 1.0,
+     "apcer_per_species": {
+      "print": 0.0,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "jpeg30": {
+     "auc": 0.5742031249999999,
+     "live_mean_score": 0.9999998211860657,
+     "live_median_score": 1.0,
+     "live_flagged": 1.0,
+     "apcer_per_species": {
+      "print": 0.0,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "h264_crf23": {
+     "auc": 0.71031875,
+     "live_mean_score": 0.9999984502792358,
+     "live_median_score": 0.9999998807907104,
+     "live_flagged": 1.0,
+     "apcer_per_species": {
+      "print": 0.0,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "h264_crf35": {
+     "auc": 0.65351875,
+     "live_mean_score": 0.9999991059303284,
+     "live_median_score": 1.0,
+     "live_flagged": 1.0,
+     "apcer_per_species": {
+      "print": 0.0,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "down2x": {
+     "auc": 0.9999374999999999,
+     "live_mean_score": 0.0155034139752388,
+     "live_median_score": 0.0003741675755009055,
+     "live_flagged": 0.015,
+     "apcer_per_species": {
+      "print": 0.01,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    }
+   }
+  },
+  "erm_s2023": {
+   "dev_threshold": 0.402779,
+   "conditions": {
+    "clean": {
+     "auc": 1.0,
+     "live_mean_score": 0.00041724875336512923,
+     "live_median_score": 3.9994283724809065e-06,
+     "live_flagged": 0.0,
+     "apcer_per_species": {
+      "print": 0.005,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "jpeg95": {
+     "auc": 0.998321875,
+     "live_mean_score": 0.7674490213394165,
+     "live_median_score": 0.971008837223053,
+     "live_flagged": 0.8,
+     "apcer_per_species": {
+      "print": 0.0,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "jpeg75": {
+     "auc": 0.89765,
+     "live_mean_score": 0.9998132586479187,
+     "live_median_score": 0.999995231628418,
+     "live_flagged": 1.0,
+     "apcer_per_species": {
+      "print": 0.0,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "jpeg50": {
+     "auc": 0.7888625,
+     "live_mean_score": 0.9999912977218628,
+     "live_median_score": 0.9999991655349731,
+     "live_flagged": 1.0,
+     "apcer_per_species": {
+      "print": 0.0,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "jpeg30": {
+     "auc": 0.749865625,
+     "live_mean_score": 0.9999969005584717,
+     "live_median_score": 0.9999996423721313,
+     "live_flagged": 1.0,
+     "apcer_per_species": {
+      "print": 0.0,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "h264_crf23": {
+     "auc": 0.7949125000000001,
+     "live_mean_score": 0.9999458193778992,
+     "live_median_score": 0.9999994039535522,
+     "live_flagged": 1.0,
+     "apcer_per_species": {
+      "print": 0.0,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "h264_crf35": {
+     "auc": 0.78755625,
+     "live_mean_score": 0.9999939203262329,
+     "live_median_score": 0.9999996423721313,
+     "live_flagged": 1.0,
+     "apcer_per_species": {
+      "print": 0.0,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "down2x": {
+     "auc": 0.9987750000000001,
+     "live_mean_score": 0.0019983507227152586,
+     "live_median_score": 1.8101265595760196e-05,
+     "live_flagged": 0.0,
+     "apcer_per_species": {
+      "print": 0.185,
+      "replay_ipad": 0.015,
+      "replay_samsung": 0.005,
+      "replay_webcam": 0.0
+     }
+    }
+   }
+  },
+  "erm_s2024": {
+   "dev_threshold": 0.711683,
+   "conditions": {
+    "clean": {
+     "auc": 1.0,
+     "live_mean_score": 0.00027392475749365985,
+     "live_median_score": 2.088692781399004e-06,
+     "live_flagged": 0.0,
+     "apcer_per_species": {
+      "print": 0.0,
+      "replay_ipad": 0.005,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "jpeg95": {
+     "auc": 0.9984843750000001,
+     "live_mean_score": 0.7012336850166321,
+     "live_median_score": 0.9642828106880188,
+     "live_flagged": 0.675,
+     "apcer_per_species": {
+      "print": 0.0,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "jpeg75": {
+     "auc": 0.883253125,
+     "live_mean_score": 0.9994986057281494,
+     "live_median_score": 0.9999969601631165,
+     "live_flagged": 1.0,
+     "apcer_per_species": {
+      "print": 0.0,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "jpeg50": {
+     "auc": 0.732334375,
+     "live_mean_score": 0.9999956488609314,
+     "live_median_score": 0.9999994039535522,
+     "live_flagged": 1.0,
+     "apcer_per_species": {
+      "print": 0.0,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "jpeg30": {
+     "auc": 0.671453125,
+     "live_mean_score": 0.9999991655349731,
+     "live_median_score": 0.9999997615814209,
+     "live_flagged": 1.0,
+     "apcer_per_species": {
+      "print": 0.0,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "h264_crf23": {
+     "auc": 0.7857624999999999,
+     "live_mean_score": 0.9999799132347107,
+     "live_median_score": 0.9999992847442627,
+     "live_flagged": 1.0,
+     "apcer_per_species": {
+      "print": 0.0,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "h264_crf35": {
+     "auc": 0.748809375,
+     "live_mean_score": 0.9999971985816956,
+     "live_median_score": 0.9999994039535522,
+     "live_flagged": 1.0,
+     "apcer_per_species": {
+      "print": 0.0,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "down2x": {
+     "auc": 0.999925,
+     "live_mean_score": 0.01619350165128708,
+     "live_median_score": 4.1352712287334725e-05,
+     "live_flagged": 0.015,
+     "apcer_per_species": {
+      "print": 0.01,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    }
+   }
+  },
+  "fsl_official_s2022": {
+   "dev_threshold": 0.503323,
+   "conditions": {
+    "clean": {
+     "auc": 1.0,
+     "live_mean_score": 0.00017624115571379662,
+     "live_median_score": 8.961596176959574e-05,
+     "live_flagged": 0.0,
+     "apcer_per_species": {
+      "print": 0.005,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "jpeg95": {
+     "auc": 0.99719375,
+     "live_mean_score": 0.8143963813781738,
+     "live_median_score": 0.9929541945457458,
+     "live_flagged": 0.83,
+     "apcer_per_species": {
+      "print": 0.0,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "jpeg75": {
+     "auc": 0.9520937500000001,
+     "live_mean_score": 0.9990383982658386,
+     "live_median_score": 0.9998766183853149,
+     "live_flagged": 1.0,
+     "apcer_per_species": {
+      "print": 0.0,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "jpeg50": {
+     "auc": 0.8970625,
+     "live_mean_score": 0.9998177886009216,
+     "live_median_score": 0.9999303817749023,
+     "live_flagged": 1.0,
+     "apcer_per_species": {
+      "print": 0.0,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "jpeg30": {
+     "auc": 0.8770968750000001,
+     "live_mean_score": 0.9998844861984253,
+     "live_median_score": 0.9999441504478455,
+     "live_flagged": 1.0,
+     "apcer_per_species": {
+      "print": 0.0,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "h264_crf23": {
+     "auc": 0.9133625000000001,
+     "live_mean_score": 0.9985264539718628,
+     "live_median_score": 0.9998977184295654,
+     "live_flagged": 1.0,
+     "apcer_per_species": {
+      "print": 0.0,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "h264_crf35": {
+     "auc": 0.789075,
+     "live_mean_score": 0.9996646046638489,
+     "live_median_score": 0.9999142289161682,
+     "live_flagged": 1.0,
+     "apcer_per_species": {
+      "print": 0.0,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "down2x": {
+     "auc": 0.99994375,
+     "live_mean_score": 0.005205226596444845,
+     "live_median_score": 0.00017360414494760334,
+     "live_flagged": 0.0,
+     "apcer_per_species": {
+      "print": 0.025,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    }
+   }
+  },
+  "fsl_official_s2023": {
+   "dev_threshold": 0.999341,
+   "conditions": {
+    "clean": {
+     "auc": 1.0,
+     "live_mean_score": 0.08304586261510849,
+     "live_median_score": 0.0013728709891438484,
+     "live_flagged": 0.0,
+     "apcer_per_species": {
+      "print": 0.045,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.005,
+      "replay_webcam": 0.0
+     }
+    },
+    "jpeg95": {
+     "auc": 0.840640625,
+     "live_mean_score": 0.9949474930763245,
+     "live_median_score": 0.9998969435691833,
+     "live_flagged": 0.93,
+     "apcer_per_species": {
+      "print": 0.0,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "jpeg75": {
+     "auc": 0.7072031249999999,
+     "live_mean_score": 0.999940037727356,
+     "live_median_score": 0.9999520182609558,
+     "live_flagged": 1.0,
+     "apcer_per_species": {
+      "print": 0.0,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "jpeg50": {
+     "auc": 0.6783250000000001,
+     "live_mean_score": 0.9999526739120483,
+     "live_median_score": 0.9999598860740662,
+     "live_flagged": 1.0,
+     "apcer_per_species": {
+      "print": 0.0,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "jpeg30": {
+     "auc": 0.66600625,
+     "live_mean_score": 0.9999575614929199,
+     "live_median_score": 0.9999632835388184,
+     "live_flagged": 1.0,
+     "apcer_per_species": {
+      "print": 0.0,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "h264_crf23": {
+     "auc": 0.69933125,
+     "live_mean_score": 0.9999504089355469,
+     "live_median_score": 0.9999613761901855,
+     "live_flagged": 1.0,
+     "apcer_per_species": {
+      "print": 0.0,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "h264_crf35": {
+     "auc": 0.67976875,
+     "live_mean_score": 0.9999485611915588,
+     "live_median_score": 0.9999584555625916,
+     "live_flagged": 1.0,
+     "apcer_per_species": {
+      "print": 0.0,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "down2x": {
+     "auc": 0.99285,
+     "live_mean_score": 0.4840860664844513,
+     "live_median_score": 0.4442980885505676,
+     "live_flagged": 0.05,
+     "apcer_per_species": {
+      "print": 0.055,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.005,
+      "replay_webcam": 0.0
+     }
+    }
+   }
+  },
+  "fsl_official_s2024": {
+   "dev_threshold": 0.849708,
+   "conditions": {
+    "clean": {
+     "auc": 1.0,
+     "live_mean_score": 0.00018333591287955642,
+     "live_median_score": 6.713696348015219e-05,
+     "live_flagged": 0.0,
+     "apcer_per_species": {
+      "print": 0.005,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "jpeg95": {
+     "auc": 0.989446875,
+     "live_mean_score": 0.8335185050964355,
+     "live_median_score": 0.997347354888916,
+     "live_flagged": 0.76,
+     "apcer_per_species": {
+      "print": 0.0,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "jpeg75": {
+     "auc": 0.852234375,
+     "live_mean_score": 0.9973384737968445,
+     "live_median_score": 0.99994295835495,
+     "live_flagged": 0.995,
+     "apcer_per_species": {
+      "print": 0.0,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "jpeg50": {
+     "auc": 0.7817999999999999,
+     "live_mean_score": 0.9987815022468567,
+     "live_median_score": 0.9999644756317139,
+     "live_flagged": 0.995,
+     "apcer_per_species": {
+      "print": 0.0,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "jpeg30": {
+     "auc": 0.728940625,
+     "live_mean_score": 0.9997841119766235,
+     "live_median_score": 0.9999707937240601,
+     "live_flagged": 1.0,
+     "apcer_per_species": {
+      "print": 0.0,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "h264_crf23": {
+     "auc": 0.7792625,
+     "live_mean_score": 0.9950470924377441,
+     "live_median_score": 0.9999555945396423,
+     "live_flagged": 0.995,
+     "apcer_per_species": {
+      "print": 0.0,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "h264_crf35": {
+     "auc": 0.65129375,
+     "live_mean_score": 0.9982679486274719,
+     "live_median_score": 0.9999613761901855,
+     "live_flagged": 0.995,
+     "apcer_per_species": {
+      "print": 0.0,
+      "replay_ipad": 0.0,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    },
+    "down2x": {
+     "auc": 0.99978125,
+     "live_mean_score": 0.009269077330827713,
+     "live_median_score": 0.0001612722553545609,
+     "live_flagged": 0.0,
+     "apcer_per_species": {
+      "print": 0.055,
+      "replay_ipad": 0.005,
+      "replay_samsung": 0.0,
+      "replay_webcam": 0.0
+     }
+    }
+   }
+  }
+ },
+ "elapsed_s": 5285.520872116089
+}

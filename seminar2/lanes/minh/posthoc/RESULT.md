@@ -1,55 +1,41 @@
-# Post-hoc calibration study: result (Minh lane, 2026-12-22)
+# Post-hoc calibration on the 12 NUAA checkpoints: result (Minh lane, 2026-12-22)
 
-**Status: not run. No number exists yet.** `\posthocBefore` and `\posthocAfter` in `final/report/numbers.tex` must stay
-unfilled. The study is blocked on compute access, not on code: every step up to the push is ready.
+**In one line: a few enrolment photos stop the system from rejecting real users, but almost every attack type still gets through somewhere, so this is not a usable fix.** Every AUC stays below the 0.80 that the PREREG sets as the minimum for deployment.
 
-## What blocks it
+Protocol: `seminar2/results/posthoc_20261217/PREREG.md`, unchanged, plus `PREREG_NOTE.md`. Kernels `vkhoinguyen/bm-ph-minh-fsl` and `-erm` (CPU, 6 checkpoints each). 137 Unidata/Axon items, 75 live. Numbers: `out/posthoc_summary.json`, `before_after.json`, `plain_check.json`.
 
-The study needs a CPU kernel with **internet on**, because the kernel fetches NUAA from the official Drive archive
-(the PREREG forbids staging NUAA images anywhere else), clones UniDefense and installs `timm` and `facenet-pytorch`.
+## Check made before reading any adapted number
 
-| Check (2026-12-22) | Result |
-|---|---|
-| `huynhthitrang`, `loanothyphng` | Kaggle API answers "Authentication required": their tokens do not work from this Mac, so they cannot push or read anything |
-| `chiboiz`, `chinguyentran` | Authenticate, CPU only, but `pool_inventory.json` records `internet: false` (kernel DNS failed with `enable_internet true`, 2026-10-27; the accounts lack phone verification, `ACCOUNT_CAPABILITIES.md`). `kaggle_pool.py push` therefore refuses an internet kernel for them: output "no account accepted the kernel", dry run and real run |
-| `vkhoinguyen` | The only authenticating account with internet (its `bm-ph-nuaa-audit` fetched NUAA on 2026-12-20), but it is excluded by the coordinator because its sessions are reserved for GPU runs |
-| `trunkdabest` (owner of the checkpoint dataset and of the earlier `bm-ph-fsl-a`) | does not authenticate from this Mac, so that kernel's output (2 checkpoints, never analysed) cannot be pulled either |
-| Checkpoint dataset `trunkdabest/biometrics-s2-nuaa-allseeds-ckpt` | `kaggle_pool.py datasets`: no account can read it |
-| GitHub Release `checkpoints-nuaa-20261113` | repository private (404 without a token) and the local `gh` token is invalid; no token is baked into a kernel |
-| Public `aleksandrpikul222/nuaaaa` as a NUAA substitute | contains only `raw/ClientRaw` and `raw/ImposterRaw` frames, no `Detectedface` crops and no official `client_*_face.txt` lists; not the PREREG data, not used |
+- ResNet-18: the plain arm reproduces the 2026-11-13 item scores (largest difference 1.2e-7).
+- **FSL: it does not.** Largest item difference 0.053 to 0.665, mean 0.004 to 0.041, depending on the checkpoint. The old script scored one image at a time; the new kernel scores in batches, and FSL's SIM divides by the batch maximum, so batch dependence is the likely cause (not tested separately). As `PREREG_NOTE.md` prescribes, the new plain arm is the reference for this study, not the old one.
 
-Working around this would mean either staging NUAA images in a Kaggle dataset (against the PREREG design and the NUAA
-terms) or using `vkhoinguyen` against the coordinator's instruction. Neither was done.
+## Registered endpoints (paired difference from plain, 95 % bootstrap CI)
 
-## What is ready
+| Endpoint | ResNet-18 | FSL |
+|---|---|---|
+| P1: threshold from k live photos, ACER, k = 5 | -12.7 [-18.5, -7.3], improvement | -24.5 [-32.5, -15.7], improvement |
+| P1, k = 10 | -14.5 [-20.9, -8.6], improvement | -25.0 [-33.3, -16.3], improvement |
+| P2: AdaBN from k live photos, AUC, k = 5 | -4.2 [-8.4, -0.0], worse | -0.7 [-5.5, +4.2], no detectable difference |
+| P3: one-class fusion, AUC on 3D mannequins | +26.4 [+16.9, +36.8], improvement | +28.2 [+19.1, +38.1], improvement |
 
-- `PREREG_NOTE.md` (commit 32c2203): PREREG adopted unchanged, execution amendments dated 2026-12-22 before any run.
-- 14/14 unit tests of `seminar2/posthoc/test_posthoc.py` pass on the Mac.
-- The 12 "best" checkpoints (FSL and ResNet-18, seeds 2022, 2025 to 2029) are staged as the private Kaggle dataset
-  `chiboiz/bm-ph-ckpt-12` (about 560 MB, hashes in `ckpt_sha256.txt`). It is readable only by `chiboiz`, so the kernel
-  must run on `chiboiz`, or the dataset must be copied to an internet-capable account.
-- Two kernels (FSL, ResNet-18; 6 checkpoints each, so each finishes inside the session limit) were built outside the
-  repository with the unmodified `seminar2/posthoc/kaggle/build.py` and are not pushed:
+Values in points (x 100).
 
-```
-python3 seminar2/posthoc/kaggle/build.py <OUTDIR_OUTSIDE_REPO>/k_fsl --posthoc --owner <ACCOUNT> --slug bm-ph-minh-fsl \
-  --nuaa-id-file seminar2/data/.nuaa_drive_id --ckpt-dataset <ACCOUNT>/bm-ph-ckpt-12 --budget-h 9 \
-  --models fsl_nuaa_best_s2022,fsl_nuaa_best_s2025,fsl_nuaa_best_s2026,fsl_nuaa_best_s2027,fsl_nuaa_best_s2028,fsl_nuaa_best_s2029
-(same with erm_nuaa_best_* and slug bm-ph-minh-erm)
-python3 ~/PhD_Farming/infra/kaggle_for_research/scripts/kaggle_pool.py push <dir> --prefer <ACCOUNT> --require-dataset <ACCOUNT>/bm-ph-ckpt-12
-python3 seminar2/posthoc/analyze.py seminar2/lanes/minh/posthoc/out
-```
+## Absolute values (%, mean over 6 seeds)
 
-## Unblock options (one needed)
+| Model, method | AUC | BPCER | Worst APCER | ACER | BPCER drops and worst APCER does not rise |
+|---|---:|---:|---:|---:|---|
+| ResNet-18, before | 52.1 | 41.8 | 96.7 | 69.2 | |
+| threshold, k = 5 | 52.3 | 12.9 | 99.9 | 56.4 | no |
+| threshold, k = 10 | 51.8 | 10.1 | 100.0 | 55.1 | no |
+| one-class fusion | 63.6 | 31.1 | 83.2 | 57.2 | yes on means; BPCER CI includes 0 |
+| FSL, before | 47.0 | 62.9 | 98.3 | 80.6 | |
+| threshold, k = 5 | 47.2 | 11.8 | 100.0 | 55.9 | no |
+| threshold, k = 10 | 46.6 | 11.7 | 100.0 | 55.9 | no |
+| one-class fusion | 58.1 | 28.9 | 99.2 | 64.0 | no |
 
-1. Allow one CPU kernel on `vkhoinguyen` (it has internet; the study is CPU only and needs one session for a few hours),
-   after copying `bm-ph-ckpt-12` to that account.
-2. Phone-verify `chiboiz` (or `chinguyentran`) at kaggle.com/settings, so internet works there; the dataset is already on `chiboiz`.
-3. Regenerate the tokens of `huynhthitrang` and `loanothyphng` if they are phone-verified.
+## How to read it
 
-## Pre-registered reading, unchanged for when numbers exist
-
-Per method (threshold recalibration, AdaBN, one-class) and per family: BPCER and worst-case APCER before and after,
-mean and SD over the 6 seeds; success in the coordinator sense = BPCER drops and worst-case APCER does not rise,
-shown beside the PREREG CI verdicts (P1 to P3). Before reading any adapted number, the plain arm must reproduce
-`seminar2/results/crossdata_allseeds_20261113/crossdata_results.json` item scores, which also verifies the checkpoint copies.
+- **The P1 "improvement" is not a security gain.** A system that accepts everyone has ACER 50 %. Recalibration moves both models towards that point: BPCER falls by 29 to 52 points while worst APCER reaches about 100 %. The registered verdict stands, but it must not be quoted without the worst APCER.
+- **Moving a threshold cannot repair a wrong ranking.** AUC is near 50 % before and after.
+- **The one-class direction carries the only ranking signal.** The Mahalanobis score alone (secondary, not a registered endpoint) reaches AUC 72.9 (ResNet-18) and 66.3 (FSL), with worst APCER 71.5 and 93.3. Mannequins were photographed in a different setting from the live faces, so part of this may be the scene and not the face.
+- Small set: 9 to 24 items per attack type.

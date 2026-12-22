@@ -132,9 +132,17 @@
 \newcommand{\synFslNuaaAuc}{20,23 $\pm$ 4,60}
 \newcommand{\synFta}{0,06}
 % E2: ablation (tắt cả ba thành phần) trên SynthASpoof
-\newcommand{\synAblTestAuc}{\pending}
-\newcommand{\synAblTestHter}{\pending}
-\newcommand{\synAblCdAuc}{\pending}
+% seminar2/lanes/minh/e2/summary.json, hter.json: fsl_base, 3 seed; BPCER@APCER 5% từ predictions.json.gz
+\newcommand{\synAblTestAuc}{100,00 $\pm$ 0,00}
+\newcommand{\synAblTestHter}{0,12 $\pm$ 0,09}
+\newcommand{\synAblWorstApcer}{0,14 $\pm$ 0,18}
+\newcommand{\synAblBpcerAtApcerFive}{0,00 $\pm$ 0,00}
+\newcommand{\synAblNuaaAuc}{18,53 $\pm$ 4,65}
+\newcommand{\synAblCtrlCdAuc}{43,05 $\pm$ 4,65}
+\newcommand{\synAblCtrlNuaaAuc}{14,94 $\pm$ 1,68}
+\newcommand{\synAblCdDiff}{$-$0,14 ($-$8,91; 7,96)}
+\newcommand{\synAblNuaaDiff}{$-$3,58 ($-$8,73; 3,18)}
+\newcommand{\synAblCdAuc}{43,19 $\pm$ 4,40}
 % E3: bản cải tiến gọn nhẹ trên SynthASpoof
 \newcommand{\synImpTestAuc}{\pending}
 \newcommand{\synImpTestHter}{\pending}
@@ -144,8 +152,9 @@
 \newcommand{\varBestName}{\pending}
 \newcommand{\varBestAuc}{\pending}
 % Thích nghi sau đăng ký / một lớp
-\newcommand{\posthocBefore}{\pending}
-\newcommand{\posthocAfter}{\pending}
+% seminar2/lanes/minh/posthoc/before_after.json: FSL, trung bình 6 seed; trước = plain, sau = ngưỡng từ k = 5 ảnh thật
+\newcommand{\posthocBefore}{BPCER 62,9\%, APCER xấu nhất 98,3\%}
+\newcommand{\posthocAfter}{BPCER 11,8\%, APCER xấu nhất 100\%}
 % K3: tắt từng thành phần trên mã gốc, SynthASpoof, 3 seed (seminar2/lanes/minh/k3/summary.json, hter.json)
 % Hiệu AUC (điểm %) = cấu hình − FSL gốc cùng kernel, khoảng tin cậy bootstrap 95% hai tầng (seed + ảnh)
 \newcommand{\kthreeCtrlUa}{40,75 $\pm$ 0,99}
@@ -168,8 +177,9 @@
 \newcommand{\hthreeUaAuc}{46,48 $\pm$ 4,33}
 \newcommand{\hthreeNuaaAuc}{19,67 $\pm$ 4,69}
 % Nhiễu giữa các kernel: cùng mã, cùng seed, FSL gốc ở E1, K3, H3 (seminar2/lanes/minh/h3/replicate_gap.json)
-\newcommand{\noiseUaMax}{9,3}
-\newcommand{\noiseNuaaMax}{8,5}
+% Từ E2: 4 kernel (E1, K3, H3, E2), seminar2/lanes/minh/e2/replicate_gap.json
+\newcommand{\noiseUaMax}{13,9}
+\newcommand{\noiseNuaaMax}{9,7}
 % Kiểm tra trùng người giữa train và test của NUAA
 % seminar2/results/nuaa_split_audit_20261220/nuaa_split_audit.json (kernel vkhoinguyen/bm-ph-nuaa-audit, list files only)
 \newcommand{\nuaaOverlapSubjects}{9/9}

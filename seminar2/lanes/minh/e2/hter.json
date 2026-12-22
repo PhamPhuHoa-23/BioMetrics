@@ -1,0 +1,102 @@
+{
+ "fsl_base": {
+  "test": {
+   "hter_per_seed": [
+    0.000485,
+    0.000872,
+    0.002176
+   ],
+   "hter_mean": 0.00117744475488951,
+   "hter_sd": 0.0008859132247569054,
+   "worst_apcer_per_seed": [
+    0.000534,
+    0.003515,
+    0.000267
+   ],
+   "worst_apcer_mean": 0.0014384551276400333,
+   "worst_apcer_sd": 0.00180322880331539
+  },
+  "crossdata_unidata_axon": {
+   "hter_per_seed": [
+    0.529677,
+    0.511075,
+    0.516344
+   ],
+   "hter_mean": 0.5190322580645161,
+   "hter_sd": 0.009587997854391765,
+   "worst_apcer_per_seed": [
+    0.777778,
+    1.0,
+    0.777778
+   ],
+   "worst_apcer_mean": 0.8518518518518519,
+   "worst_apcer_sd": 0.12830005981991682
+  },
+  "crossdata_nuaa": {
+   "hter_per_seed": [
+    0.500459,
+    0.5,
+    0.5
+   ],
+   "hter_mean": 0.5001529374716442,
+   "hter_sd": 0.0002648954712689539,
+   "worst_apcer_per_seed": [
+    0.001215,
+    0.0,
+    0.0
+   ],
+   "worst_apcer_mean": 0.00040502227622519235,
+   "worst_apcer_sd": 0.0007015191606192293
+  }
+ },
+ "fsl_official": {
+  "test": {
+   "hter_per_seed": [
+    0.001592,
+    0.003547,
+    0.00138
+   ],
+   "hter_mean": 0.0021730025682273587,
+   "hter_sd": 0.0011949048317973698,
+   "worst_apcer_per_seed": [
+    0.004801,
+    0.043937,
+    0.02812
+   ],
+   "worst_apcer_mean": 0.025619173119080536,
+   "worst_apcer_sd": 0.019687169227825176
+  },
+  "crossdata_unidata_axon": {
+   "hter_per_seed": [
+    0.49043,
+    0.593118,
+    0.55871
+   ],
+   "hter_mean": 0.5474193548387096,
+   "hter_sd": 0.05226680311024403,
+   "worst_apcer_per_seed": [
+    0.555556,
+    1.0,
+    1.0
+   ],
+   "worst_apcer_mean": 0.8518518518518519,
+   "worst_apcer_sd": 0.25660011963983365
+  },
+  "crossdata_nuaa": {
+   "hter_per_seed": [
+    0.5,
+    0.506378,
+    0.504278
+   ],
+   "hter_mean": 0.5035518787688162,
+   "hter_sd": 0.0032503619987210223,
+   "worst_apcer_per_seed": [
+    0.0,
+    0.037146,
+    0.008853
+   ],
+   "worst_apcer_mean": 0.015332986171382285,
+   "worst_apcer_sd": 0.01940254363799483
+  }
+ }
+}

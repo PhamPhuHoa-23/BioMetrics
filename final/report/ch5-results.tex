@@ -12,9 +12,11 @@
 
 \textbf{Trong bộ, SynthASpoof quá dễ để phân biệt FSL với ResNet-18.} Trên tập thử chia theo danh tính, AUC là \synFslTestAuc{} với FSL và \synErmTestAuc{} với ResNet-18 (Bảng~\ref{tab:synth}); khoảng tin cậy của hiệu ghép cặp theo seed chứa 0. Khi cả hai mô hình gần chạm trần, phép so sánh của Bảng 4 bài báo không còn chỗ để hiện ra. Sai số ít ỏi còn lại tập trung ở ảnh in: APCER của FSL trên ảnh in là 0,53\%, 5,98\% và 0,53\% ở ba seed, còn ba loại phát lại không quá 0,56\%. Ảnh in chỉ chiếm 3,7\% bộ dữ liệu, và một seed tạo ra gần hết sai số, nên APCER xấu nhất của FSL (\synFslWorstApcer\%) cao hơn ResNet-18 (\synErmWorstApcer\%) mà không chứng tỏ FSL kém hơn.
 
-\textbf{Đổi bộ, cả hai mô hình xếp hạng ngược: mẫu thật bị chấm giống tấn công hơn mẫu giả.} AUC trên Unidata, Axon là \synFslCdAuc{} (FSL) và \synErmCdAuc{} (ResNet-18), trên NUAA là \synFslNuaaAuc{} và \synErmNuaaAuc, đều dưới mức đoán ngẫu nhiên 50. Hiệu FSL trừ ResNet-18 không khác 0 ở tập nào. Một nguyên nhân đo được là định dạng: ở ngưỡng chọn trên \code{dev}, FSL chấm 70\% khung hình lấy từ video người thật là tấn công, so với 45\% ảnh chụp người thật; ngược lại, ảnh in A4 quay thành video gần như lọt hết (0 trên 9 mẫu bị bắt). Mô hình học từ ảnh tĩnh do máy sinh nên coi dấu vết nén video là dấu hiệu giả. Vì \code{dev} đã bão hòa, HTER khác bộ quanh 50\% chỉ cho thấy ngưỡng không mang sang được; phần hỏng thật nằm ở thứ hạng.
+\textbf{Đổi bộ, cả hai mô hình xếp hạng ngược: mẫu thật bị chấm giống tấn công hơn mẫu giả.} AUC trên Unidata, Axon là \synFslCdAuc{} (FSL) và \synErmCdAuc{} (ResNet-18), trên NUAA là \synFslNuaaAuc{} và \synErmNuaaAuc, đều dưới mức đoán ngẫu nhiên 50. Hiệu FSL trừ ResNet-18 không khác 0 ở tập nào. Một dấu hiệu đo được nằm ở định dạng: ở ngưỡng chọn trên \code{dev}, FSL chấm 70\% khung hình lấy từ video người thật là tấn công, so với 45\% ảnh chụp người thật; ngược lại, ảnh in A4 quay thành video gần như lọt hết (0 trên 9 mẫu bị bắt). Vì \code{dev} đã bão hòa, HTER khác bộ quanh 50\% chỉ cho thấy ngưỡng không mang sang được; phần hỏng thật nằm ở thứ hạng.
 
-\textbf{Tắt từng thành phần hay sửa SIM đều không đổi được bức tranh này.} Tắt riêng DFM, SIM, mất mát bộ ba hoặc mất mát tái tạo trên mã gốc (15 lượt) và chuẩn hóa SIM theo từng ảnh (6 lượt) đều cho AUC trong bộ 99,99 đến 100 và AUC khác bộ vẫn dưới 50 (Bảng~\ref{tab:remove}). Không hiệu số nào vượt mức FSL gốc tự dao động khi chạy lại cùng seed ở kernel khác, tới \noiseUaMax{} điểm trên Unidata, Axon. Bản SIM theo từng ảnh đạt AUC khác bộ \hthreeUaAuc{} trên Unidata, Axon, nhỉnh hơn FSL gốc ở cả ba lát cắt định dạng, nhưng khoảng tin cậy của hiệu số (\hthreeUaDiff) vẫn chứa 0, nên nhóm chỉ gọi đây là sửa lỗi phụ thuộc lô, không gọi là cải thiện tổng quát hóa.
+\textbf{Chỉ cần nén ảnh là cả hai mô hình coi người thật là giả.} Nhóm kiểm giả thuyết ``dấu vết nén là đường tắt'' bằng một phép thử đăng ký trước: lấy 1.000 ảnh thử SynthASpoof, nén lại rồi chấm bằng sáu checkpoint ở trên. Trên ảnh gốc, không mô hình nào chặn nhầm người thật. Nén JPEG chất lượng 95 làm trung bình 82\% ảnh người thật bị chấm là tấn công; từ JPEG 75 trở xuống và với H.264, con số này gần 100\%. Giảm độ phân giải một nửa rồi phóng lại chỉ gây 1,3\%, nên nguyên nhân không đơn thuần là mất chi tiết. FSL không bền hơn ResNet-18. Phép thử cho thấy mô hình rất nhạy với nén, nhưng chưa chứng minh nén là nguyên nhân của thất bại khác bộ: trên ảnh chụp người thật của Unidata và Axon, FSL chỉ chặn nhầm 45\%.
+
+\textbf{Tắt từng thành phần hay sửa SIM đều không đổi được bức tranh này.} Tắt riêng DFM, SIM, mất mát bộ ba hoặc mất mát tái tạo trên mã gốc (15 lượt) và chuẩn hóa SIM theo từng ảnh (6 lượt) đều cho AUC trong bộ 99,99 đến 100 và AUC khác bộ vẫn dưới 50 (Bảng~\ref{tab:remove}). Không hiệu số nào vượt mức FSL gốc tự dao động khi chạy lại cùng seed ở kernel khác, tới \noiseUaMax{} điểm trên Unidata, Axon. Bản SIM theo từng ảnh đạt AUC khác bộ \hthreeUaAuc{} trên Unidata, Axon, nhỉnh hơn FSL gốc ở cả ba lát cắt định dạng, nhưng khoảng tin cậy của hiệu số (\hthreeUaDiff) vẫn chứa 0, nên nhóm chỉ gọi đây là sửa lỗi phụ thuộc lô, không gọi là cải thiện tổng quát hóa. Tắt cả ba thành phần cùng lúc, tức mạng cơ sở của bài báo, cũng vậy: trong cùng kernel, AUC trên Unidata, Axon là \synAblCdAuc{} so với \synAblCtrlCdAuc{} của FSL gốc, và khoảng tin cậy của hiệu số chứa 0 ở cả hai tập khác bộ.
 
 \begin{fulltab}
 \captionof{table}{SynthASpoof: tập thử trong bộ (chia theo danh tính) và kiểm thử khác bộ không tinh chỉnh. Trung bình 3 seed; ngưỡng là điểm EER trên \code{dev}.}
@@ -28,7 +30,7 @@
 \midrule
 ResNet-18 & \synErmTestAuc & \synErmTestHter & \synErmWorstApcer & \synErmBpcerAtApcerFive & \synErmCdAuc & \synErmNuaaAuc \\
 FSL & \synFslTestAuc & \synFslTestHter & \synFslWorstApcer & \synFslBpcerAtApcerFive & \synFslCdAuc & \synFslNuaaAuc \\
-FSL tắt ba thành phần & \synAblTestAuc & \synAblTestHter & \pending & \pending & \synAblCdAuc & \pending \\
+FSL tắt ba thành phần & \synAblTestAuc & \synAblTestHter & \synAblWorstApcer & \synAblBpcerAtApcerFive & \synAblCdAuc & \synAblNuaaAuc \\
 \rowcolor{ourrow}Bản cải tiến gọn nhẹ & \synImpTestAuc & \synImpTestHter & \pending & \pending & \synImpCdAuc & \pending \\
 \bottomrule
 \end{tabularx}
@@ -150,7 +152,27 @@ FSL gốc & 88,5 $\pm$ 2,5 & 94,2 $\pm$ 1,8 & 92,9 $\pm$ 3,2 & 91,88 \\
 \section{Hiệu chỉnh sau đăng ký và phương án một lớp}
 \label{sec:res-posthoc}
 
-\todobox[: hiệu chỉnh sau đăng ký]{Dùng lại 12 checkpoint NUAA (6 seed, FSL và ResNet-18), không huấn luyện lại. Lúc đăng ký lấy $k\in\{5,10\}$ ảnh thật từ camera mới để (a) chỉnh lại ngưỡng và (b) ước lượng lại thống kê chuẩn hóa của mô hình; cộng thêm phương án một lớp. Điền BPCER và APCER xấu nhất trước và sau hiệu chỉnh (\posthocBefore, \posthocAfter) trên tập khác bộ, với các mẫu dùng để đăng ký được loại khỏi tập chấm.}
+\textbf{Vài ảnh đăng ký giúp hệ thống bớt chặn nhầm người thật, nhưng không giúp nó chặn kẻ tấn công.} Nhóm dùng lại 12 checkpoint NUAA (6 seed, FSL và ResNet-18), không huấn luyện lại, và loại các ảnh đăng ký khỏi tập chấm. Khi chọn lại ngưỡng từ 5 ảnh thật của camera mới, FSL đi từ \posthocBefore{} đến \posthocAfter{} (Bảng~\ref{tab:posthoc}). ACER giảm và đạt tiêu chí đã đăng ký, nhưng một hệ thống cho tất cả mọi người qua cũng có ACER 50\%, và hiệu chỉnh đang kéo mô hình về đúng điểm đó. Lý do là AUC quanh 50 trước lẫn sau: đổi ngưỡng không sửa được thứ hạng sai. Ước lượng lại thống kê chuẩn hóa từ 5 ảnh cũng không giúp: AUC của ResNet-18 giảm 4,2 điểm, của FSL không đổi một cách đo được.
+
+\begin{fulltab}
+\captionof{table}{Hiệu chỉnh sau đăng ký trên Unidata, Axon, mô hình học trên NUAA. Phần trăm, trung bình 6 seed; ``trước'' dùng ngưỡng EER của NUAA.}
+\label{tab:posthoc}
+\footnotesize\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\linewidth}{@{}Xcccccccc@{}}
+\toprule
+& \multicolumn{4}{c}{\textbf{ResNet-18}} & \multicolumn{4}{c}{\textbf{FSL}} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+\textbf{Cách làm} & \textbf{AUC} & \textbf{BPCER} & \textbf{APCER xấu nhất} & \textbf{ACER} & \textbf{AUC} & \textbf{BPCER} & \textbf{APCER xấu nhất} & \textbf{ACER} \\
+\midrule
+Trước hiệu chỉnh & 52,1 & 41,8 & 96,7 & 69,2 & 47,0 & 62,9 & 98,3 & 80,6 \\
+Ngưỡng từ 5 ảnh thật & 52,3 & 12,9 & 99,9 & 56,4 & 47,2 & 11,8 & 100,0 & 55,9 \\
+Ngưỡng từ 10 ảnh thật & 51,8 & 10,1 & 100,0 & 55,1 & 46,6 & 11,7 & 100,0 & 55,9 \\
+Kết hợp điểm một lớp & 63,6 & 31,1 & 83,2 & 57,2 & 58,1 & 28,9 & 99,2 & 64,0 \\
+\bottomrule
+\end{tabularx}
+\end{fulltab}
+
+\textbf{Phương án một lớp là hướng duy nhất cải thiện được thứ hạng, nhưng chưa đủ dùng.} Cộng thêm điểm đo độ lệch khỏi ảnh người thật nâng AUC trên ma-nơ-canh 26,4 điểm với ResNet-18 và 28,2 điểm với FSL, cả hai khoảng tin cậy không chứa 0. AUC gộp cao nhất vẫn chỉ 63,6, dưới mức 80 mà nhóm đặt trước cho triển khai. Ma-nơ-canh được chụp ở bối cảnh khác người thật, nên một phần lợi ích có thể đến từ bối cảnh.
 
 \section{So sánh với bài báo}
 \label{sec:compare}

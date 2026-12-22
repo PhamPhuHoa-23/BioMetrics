@@ -1,0 +1,1175 @@
+{
+  "model": "fsl_base",
+  "base_model": "fsl_official",
+  "seed": 2023,
+  "split_seed": 2022,
+  "split_ratios": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "primary_checkpoint": "final",
+  "device": "cuda",
+  "gpu_name": "Tesla T4",
+  "steps": 4000,
+  "batch_size": 40,
+  "lr": 0.0001,
+  "weight_decay": 5e-05,
+  "lambda_lf": 0.0,
+  "lambda_triplet": 0.1,
+  "disable_dfm": true,
+  "disable_sim": true,
+  "sim_per_sample": false,
+  "train_images": 72620,
+  "dev_images": 3768,
+  "test_images": 15561,
+  "train_seconds": 1274.19,
+  "sec_per_step": 0.3185,
+  "fta": {
+    "boxes_used": true,
+    "box_key_count": 103797,
+    "crop_scale": 1.3,
+    "min_prob": 0.9,
+    "train_no_face": 34,
+    "train_fta_pct": 0.047,
+    "dev_no_face": 7,
+    "dev_fta_pct": 0.045,
+    "test_no_face": 9,
+    "test_fta_pct": 0.058
+  },
+  "cost": {
+    "device": "cuda",
+    "input_shape": [
+      1,
+      3,
+      256,
+      256
+    ],
+    "params": 12023970,
+    "trainable_params": 12021410,
+    "params_m": 12.024,
+    "trainable_params_m": 12.0214,
+    "flops": 6416238592,
+    "gflops": 6.4162,
+    "median_ms_per_image": 5.71,
+    "mean_ms_per_image": 5.77
+  },
+  "best_dev_step": 3500,
+  "checkpoints": {
+    "final": {
+      "step": 4000,
+      "dev_eer_threshold": 0.9527581930160522,
+      "dev_report": {
+        "n_total": 3768,
+        "n_live": 800,
+        "n_spoof": 2968,
+        "threshold": 0.9527581930160522,
+        "threshold_source": "dev_eer_final",
+        "auc": 0.9999991576819407,
+        "per_attack_auc": {
+          "print": 0.9999978031634447,
+          "replay_ipad": 1.0,
+          "replay_samsung": 1.0,
+          "replay_webcam": 0.9999984355444306
+        },
+        "hter": 0.0009619272237196766,
+        "tpr_at_fpr_5pct": 1.0,
+        "tpr_at_fpr_1pct": 1.0,
+        "spoof_tpr_at_bpcer_5pct": 1.0,
+        "spoof_tpr_at_bpcer_1pct": 1.0,
+        "bpcer_at_apcer_5pct": 0.0,
+        "bpcer_at_apcer_1pct": 0.0,
+        "operating_points": {
+          "live_tar_at_far_5pct": {
+            "tpr": 1.0,
+            "actual_fpr": 0.0006738544474393531,
+            "threshold": -0.9527581930160522
+          },
+          "live_tar_at_far_1pct": {
+            "tpr": 1.0,
+            "actual_fpr": 0.0006738544474393531,
+            "threshold": -0.9527581930160522
+          },
+          "spoof_recall_at_bpcer_5pct": {
+            "tpr": 1.0,
+            "actual_fpr": 0.00125,
+            "threshold": 0.9187065958976746
+          },
+          "spoof_recall_at_bpcer_1pct": {
+            "tpr": 1.0,
+            "actual_fpr": 0.00125,
+            "threshold": 0.9187065958976746
+          },
+          "bpcer_at_apcer_5pct": {
+            "bpcer": 0.0,
+            "actual_apcer": 0.04986522911051213,
+            "threshold": 0.9996403455734253
+          },
+          "bpcer_at_apcer_1pct": {
+            "bpcer": 0.0,
+            "actual_apcer": 0.00977088948787062,
+            "threshold": 0.9983071088790894
+          }
+        },
+        "iso_30107_3": {
+          "bpcer": 0.00125,
+          "pooled_apcer": 0.0006738544474393531,
+          "worst_case_apcer": 0.0017574692442882249,
+          "worst_attack_type": "print",
+          "worst_attack_types": [
+            "print"
+          ],
+          "iso_acer": 0.0015037346221441123,
+          "bpcer_at_apcer_5pct": 0.0,
+          "bpcer_at_apcer_1pct": 0.0,
+          "bpcer20": 0.0,
+          "bpcer100": 0.0,
+          "per_attack_apcer": {
+            "print": 0.0017574692442882249,
+            "replay_ipad": 0.0,
+            "replay_samsung": 0.0,
+            "replay_webcam": 0.0012515644555694619
+          },
+          "per_attack_counts": {
+            "print": 569,
+            "replay_ipad": 800,
+            "replay_samsung": 800,
+            "replay_webcam": 799
+          }
+        }
+      },
+      "test_report": {
+        "n_total": 15561,
+        "n_live": 3750,
+        "n_spoof": 11811,
+        "threshold": 0.9527581930160522,
+        "threshold_source": "dev_eer_final",
+        "auc": 0.9999970423051957,
+        "per_attack_auc": {
+          "print": 0.9999882835383714,
+          "replay_ipad": 0.9999997154037709,
+          "replay_samsung": 0.9999987907886547,
+          "replay_webcam": 0.9999939474855363
+        },
+        "hter": 0.0008720006773346881,
+        "tpr_at_fpr_5pct": 1.0,
+        "tpr_at_fpr_1pct": 1.0,
+        "spoof_tpr_at_bpcer_5pct": 1.0,
+        "spoof_tpr_at_bpcer_1pct": 1.0,
+        "bpcer_at_apcer_5pct": 0.0,
+        "bpcer_at_apcer_1pct": 0.0,
+        "operating_points": {
+          "live_tar_at_far_5pct": {
+            "tpr": 1.0,
+            "actual_fpr": 0.00448734230801795,
+            "threshold": -0.997258186340332
+          },
+          "live_tar_at_far_1pct": {
+            "tpr": 1.0,
+            "actual_fpr": 0.00448734230801795,
+            "threshold": -0.997258186340332
+          },
+          "spoof_recall_at_bpcer_5pct": {
+            "tpr": 1.0,
+            "actual_fpr": 0.0048,
+            "threshold": 0.3321831524372101
+          },
+          "spoof_recall_at_bpcer_1pct": {
+            "tpr": 1.0,
+            "actual_fpr": 0.0048,
+            "threshold": 0.3321831524372101
+          },
+          "bpcer_at_apcer_5pct": {
+            "bpcer": 0.0,
+            "actual_apcer": 0.04995343324019982,
+            "threshold": 0.9996905326843262
+          },
+          "bpcer_at_apcer_1pct": {
+            "bpcer": 0.0,
+            "actual_apcer": 0.009990686648039962,
+            "threshold": 0.9988154172897339
+          }
+        },
+        "iso_30107_3": {
+          "bpcer": 0.0010666666666666667,
+          "pooled_apcer": 0.0006773346880027093,
+          "worst_case_apcer": 0.0035149384885764497,
+          "worst_attack_type": "print",
+          "worst_attack_types": [
+            "print"
+          ],
+          "iso_acer": 0.002290802577621558,
+          "bpcer_at_apcer_5pct": 0.0,
+          "bpcer_at_apcer_1pct": 0.0,
+          "bpcer20": 0.0,
+          "bpcer100": 0.0,
+          "per_attack_apcer": {
+            "print": 0.0035149384885764497,
+            "replay_ipad": 0.0,
+            "replay_samsung": 0.0005334755934915977,
+            "replay_webcam": 0.001068090787716956
+          },
+          "per_attack_counts": {
+            "print": 569,
+            "replay_ipad": 3748,
+            "replay_samsung": 3749,
+            "replay_webcam": 3745
+          }
+        },
+        "table1_parity_optimistic": {
+          "note": "Threshold chosen on target test set (EER); use ONLY for Table 1 parity, not deployment.",
+          "test_eer": 0.000781000762001524,
+          "test_eer_threshold": 0.9747412800788879,
+          "hter_at_test_eer": 0.000781000762001524,
+          "apcer_at_test_eer": 0.000762001524003048,
+          "bpcer_at_test_eer": 0.0008
+        }
+      }
+    },
+    "best_dev": {
+      "step": 3500,
+      "dev_eer_threshold": 0.1553267054259777,
+      "dev_report": {
+        "n_total": 3768,
+        "n_live": 800,
+        "n_spoof": 2968,
+        "threshold": 0.1553267054259777,
+        "threshold_source": "dev_eer_best_dev",
+        "auc": 1.0,
+        "per_attack_auc": {
+          "print": 1.0,
+          "replay_ipad": 1.0,
+          "replay_samsung": 1.0,
+          "replay_webcam": 1.0
+        },
+        "hter": 0.0,
+        "tpr_at_fpr_5pct": 1.0,
+        "tpr_at_fpr_1pct": 1.0,
+        "spoof_tpr_at_bpcer_5pct": 1.0,
+        "spoof_tpr_at_bpcer_1pct": 1.0,
+        "bpcer_at_apcer_5pct": 0.0,
+        "bpcer_at_apcer_1pct": 0.0,
+        "operating_points": {
+          "live_tar_at_far_5pct": {
+            "tpr": 1.0,
+            "actual_fpr": 0.0,
+            "threshold": -0.1133900061249733
+          },
+          "live_tar_at_far_1pct": {
+            "tpr": 1.0,
+            "actual_fpr": 0.0,
+            "threshold": -0.1133900061249733
+          },
+          "spoof_recall_at_bpcer_5pct": {
+            "tpr": 1.0,
+            "actual_fpr": 0.0,
+            "threshold": 0.19726340472698212
+          },
+          "spoof_recall_at_bpcer_1pct": {
+            "tpr": 1.0,
+            "actual_fpr": 0.0,
+            "threshold": 0.19726340472698212
+          },
+          "bpcer_at_apcer_5pct": {
+            "bpcer": 0.0,
+            "actual_apcer": 0.04986522911051213,
+            "threshold": 0.9992782473564148
+          },
+          "bpcer_at_apcer_1pct": {
+            "bpcer": 0.0,
+            "actual_apcer": 0.00977088948787062,
+            "threshold": 0.9924112558364868
+          }
+        },
+        "iso_30107_3": {
+          "bpcer": 0.0,
+          "pooled_apcer": 0.0,
+          "worst_case_apcer": 0.0,
+          "worst_attack_type": "print",
+          "worst_attack_types": [
+            "print",
+            "replay_ipad",
+            "replay_samsung",
+            "replay_webcam"
+          ],
+          "iso_acer": 0.0,
+          "bpcer_at_apcer_5pct": 0.0,
+          "bpcer_at_apcer_1pct": 0.0,
+          "bpcer20": 0.0,
+          "bpcer100": 0.0,
+          "per_attack_apcer": {
+            "print": 0.0,
+            "replay_ipad": 0.0,
+            "replay_samsung": 0.0,
+            "replay_webcam": 0.0
+          },
+          "per_attack_counts": {
+            "print": 569,
+            "replay_ipad": 800,
+            "replay_samsung": 800,
+            "replay_webcam": 799
+          }
+        }
+      },
+      "test_report": {
+        "n_total": 15561,
+        "n_live": 3750,
+        "n_spoof": 11811,
+        "threshold": 0.1553267054259777,
+        "threshold_source": "dev_eer_best_dev",
+        "auc": 0.9999983518189258,
+        "per_attack_auc": {
+          "print": 0.999973755125952,
+          "replay_ipad": 0.9999989327641409,
+          "replay_samsung": 1.0,
+          "replay_webcam": 0.999999857587895
+        },
+        "hter": 0.0009756667513335026,
+        "tpr_at_fpr_5pct": 1.0,
+        "tpr_at_fpr_1pct": 1.0,
+        "spoof_tpr_at_bpcer_5pct": 1.0,
+        "spoof_tpr_at_bpcer_1pct": 0.9999153331639996,
+        "bpcer_at_apcer_5pct": 0.0,
+        "bpcer_at_apcer_1pct": 0.0,
+        "operating_points": {
+          "live_tar_at_far_5pct": {
+            "tpr": 1.0,
+            "actual_fpr": 0.000762001524003048,
+            "threshold": -0.8227519989013672
+          },
+          "live_tar_at_far_1pct": {
+            "tpr": 1.0,
+            "actual_fpr": 0.000762001524003048,
+            "threshold": -0.8227519989013672
+          },
+          "spoof_recall_at_bpcer_5pct": {
+            "tpr": 1.0,
+            "actual_fpr": 0.014933333333333333,
+            "threshold": 0.0031350567005574703
+          },
+          "spoof_recall_at_bpcer_1pct": {
+            "tpr": 0.9999153331639996,
+            "actual_fpr": 0.0013333333333333333,
+            "threshold": 0.19865676760673523
+          },
+          "bpcer_at_apcer_5pct": {
+            "bpcer": 0.0,
+            "actual_apcer": 0.04995343324019982,
+            "threshold": 0.9992430210113525
+          },
+          "bpcer_at_apcer_1pct": {
+            "bpcer": 0.0,
+            "actual_apcer": 0.009990686648039962,
+            "threshold": 0.9949577450752258
+          }
+        },
+        "iso_30107_3": {
+          "bpcer": 0.0018666666666666666,
+          "pooled_apcer": 8.466683600033866e-05,
+          "worst_case_apcer": 0.0017574692442882249,
+          "worst_attack_type": "print",
+          "worst_attack_types": [
+            "print"
+          ],
+          "iso_acer": 0.0018120679554774457,
+          "bpcer_at_apcer_5pct": 0.0,
+          "bpcer_at_apcer_1pct": 0.0,
+          "bpcer20": 0.0,
+          "bpcer100": 0.0,
+          "per_attack_apcer": {
+            "print": 0.0017574692442882249,
+            "replay_ipad": 0.0,
+            "replay_samsung": 0.0,
+            "replay_webcam": 0.0
+          },
+          "per_attack_counts": {
+            "print": 569,
+            "replay_ipad": 3748,
+            "replay_samsung": 3749,
+            "replay_webcam": 3745
+          }
+        },
+        "table1_parity_optimistic": {
+          "note": "Threshold chosen on target test set (EER); use ONLY for Table 1 parity, not deployment.",
+          "test_eer": 0.0004783337566675133,
+          "test_eer_threshold": 0.5716455578804016,
+          "hter_at_test_eer": 0.0004783337566675133,
+          "apcer_at_test_eer": 0.00042333418000169333,
+          "bpcer_at_test_eer": 0.0005333333333333334
+        }
+      }
+    }
+  },
+  "crossdata_unidata_axon": {
+    "n_discovered": 137,
+    "n_evaluated": 137,
+    "n_no_face": 0,
+    "fta_pct": 0.0,
+    "min_prob": 0.9,
+    "reports": {
+      "final": {
+        "at_dev_threshold": {
+          "n_total": 137,
+          "n_live": 75,
+          "n_spoof": 62,
+          "threshold": 0.9527581930160522,
+          "threshold_source": "synthaspoof_dev_eer_final",
+          "auc": 0.4810752688172043,
+          "per_attack_auc": {
+            "mask_3d_mannequin": 0.6473333333333333,
+            "print_a4": 0.16148148148148148,
+            "print_cutout": 0.2651851851851852,
+            "replay_screen": 0.5433333333333333
+          },
+          "hter": 0.5110752688172043,
+          "tpr_at_fpr_5pct": 0.10666666666666667,
+          "tpr_at_fpr_1pct": 0.0,
+          "spoof_tpr_at_bpcer_5pct": 0.04838709677419355,
+          "spoof_tpr_at_bpcer_1pct": 0.016129032258064516,
+          "bpcer_at_apcer_5pct": 0.8933333333333333,
+          "bpcer_at_apcer_1pct": 1.0,
+          "operating_points": {
+            "live_tar_at_far_5pct": {
+              "tpr": 0.10666666666666667,
+              "actual_fpr": 0.016129032258064516,
+              "threshold": -0.11593691259622574
+            },
+            "live_tar_at_far_1pct": {
+              "tpr": 0.0,
+              "actual_fpr": 0.0,
+              "threshold": -0.00021300601690402255
+            },
+            "spoof_recall_at_bpcer_5pct": {
+              "tpr": 0.04838709677419355,
+              "actual_fpr": 0.013333333333333334,
+              "threshold": 0.999968945980072
+            },
+            "spoof_recall_at_bpcer_1pct": {
+              "tpr": 0.016129032258064516,
+              "actual_fpr": 0.0,
+              "threshold": 0.9999802112579346
+            },
+            "bpcer_at_apcer_5pct": {
+              "bpcer": 0.8933333333333333,
+              "actual_apcer": 0.04838709677419355,
+              "threshold": 0.13104031225520885
+            },
+            "bpcer_at_apcer_1pct": {
+              "bpcer": 1.0,
+              "actual_apcer": 0.0,
+              "threshold": 0.00021400601690402254
+            }
+          },
+          "iso_30107_3": {
+            "bpcer": 0.5866666666666667,
+            "pooled_apcer": 0.43548387096774194,
+            "worst_case_apcer": 1.0,
+            "worst_attack_type": "print_a4",
+            "worst_attack_types": [
+              "print_a4"
+            ],
+            "iso_acer": 0.7933333333333333,
+            "bpcer_at_apcer_5pct": 0.8933333333333333,
+            "bpcer_at_apcer_1pct": 1.0,
+            "bpcer20": 0.8933333333333333,
+            "bpcer100": 1.0,
+            "per_attack_apcer": {
+              "mask_3d_mannequin": 0.05,
+              "print_a4": 1.0,
+              "print_cutout": 0.8888888888888888,
+              "replay_screen": 0.375
+            },
+            "per_attack_counts": {
+              "mask_3d_mannequin": 20,
+              "print_a4": 9,
+              "print_cutout": 9,
+              "replay_screen": 24
+            }
+          },
+          "table1_parity_optimistic": {
+            "note": "Threshold chosen on target test set (EER); use ONLY for Table 1 parity, not deployment.",
+            "test_eer": 0.5180645161290323,
+            "test_eer_threshold": 0.9982509016990662,
+            "hter_at_test_eer": 0.5180645161290323,
+            "apcer_at_test_eer": 0.5161290322580645,
+            "bpcer_at_test_eer": 0.52
+          }
+        },
+        "at_fixed_05": {
+          "n_total": 137,
+          "n_live": 75,
+          "n_spoof": 62,
+          "threshold": 0.5,
+          "threshold_source": "fixed_0.5",
+          "auc": 0.4810752688172043,
+          "per_attack_auc": {
+            "mask_3d_mannequin": 0.6473333333333333,
+            "print_a4": 0.16148148148148148,
+            "print_cutout": 0.2651851851851852,
+            "replay_screen": 0.5433333333333333
+          },
+          "hter": 0.47956989247311826,
+          "tpr_at_fpr_5pct": 0.10666666666666667,
+          "tpr_at_fpr_1pct": 0.0,
+          "spoof_tpr_at_bpcer_5pct": 0.04838709677419355,
+          "spoof_tpr_at_bpcer_1pct": 0.016129032258064516,
+          "bpcer_at_apcer_5pct": 0.8933333333333333,
+          "bpcer_at_apcer_1pct": 1.0,
+          "operating_points": {
+            "live_tar_at_far_5pct": {
+              "tpr": 0.10666666666666667,
+              "actual_fpr": 0.016129032258064516,
+              "threshold": -0.11593691259622574
+            },
+            "live_tar_at_far_1pct": {
+              "tpr": 0.0,
+              "actual_fpr": 0.0,
+              "threshold": -0.00021300601690402255
+            },
+            "spoof_recall_at_bpcer_5pct": {
+              "tpr": 0.04838709677419355,
+              "actual_fpr": 0.013333333333333334,
+              "threshold": 0.999968945980072
+            },
+            "spoof_recall_at_bpcer_1pct": {
+              "tpr": 0.016129032258064516,
+              "actual_fpr": 0.0,
+              "threshold": 0.9999802112579346
+            },
+            "bpcer_at_apcer_5pct": {
+              "bpcer": 0.8933333333333333,
+              "actual_apcer": 0.04838709677419355,
+              "threshold": 0.13104031225520885
+            },
+            "bpcer_at_apcer_1pct": {
+              "bpcer": 1.0,
+              "actual_apcer": 0.0,
+              "threshold": 0.00021400601690402254
+            }
+          },
+          "iso_30107_3": {
+            "bpcer": 0.7333333333333333,
+            "pooled_apcer": 0.22580645161290322,
+            "worst_case_apcer": 0.7777777777777778,
+            "worst_attack_type": "print_a4",
+            "worst_attack_types": [
+              "print_a4"
+            ],
+            "iso_acer": 0.7555555555555555,
+            "bpcer_at_apcer_5pct": 0.8933333333333333,
+            "bpcer_at_apcer_1pct": 1.0,
+            "bpcer20": 0.8933333333333333,
+            "bpcer100": 1.0,
+            "per_attack_apcer": {
+              "mask_3d_mannequin": 0.05,
+              "print_a4": 0.7777777777777778,
+              "print_cutout": 0.4444444444444444,
+              "replay_screen": 0.08333333333333333
+            },
+            "per_attack_counts": {
+              "mask_3d_mannequin": 20,
+              "print_a4": 9,
+              "print_cutout": 9,
+              "replay_screen": 24
+            }
+          }
+        }
+      },
+      "best_dev": {
+        "at_dev_threshold": {
+          "n_total": 137,
+          "n_live": 75,
+          "n_spoof": 62,
+          "threshold": 0.1553267054259777,
+          "threshold_source": "synthaspoof_dev_eer_best_dev",
+          "auc": 0.44881720430107525,
+          "per_attack_auc": {
+            "mask_3d_mannequin": 0.5493333333333333,
+            "print_a4": 0.06666666666666667,
+            "print_cutout": 0.2222222222222222,
+            "replay_screen": 0.5933333333333334
+          },
+          "hter": 0.5212903225806451,
+          "tpr_at_fpr_5pct": 0.0,
+          "tpr_at_fpr_1pct": 0.0,
+          "spoof_tpr_at_bpcer_5pct": 0.04838709677419355,
+          "spoof_tpr_at_bpcer_1pct": 0.03225806451612903,
+          "bpcer_at_apcer_5pct": 1.0,
+          "bpcer_at_apcer_1pct": 1.0,
+          "operating_points": {
+            "live_tar_at_far_5pct": {
+              "tpr": 0.0,
+              "actual_fpr": 0.0,
+              "threshold": -0.00028651720674335954
+            },
+            "live_tar_at_far_1pct": {
+              "tpr": 0.0,
+              "actual_fpr": 0.0,
+              "threshold": -0.00028651720674335954
+            },
+            "spoof_recall_at_bpcer_5pct": {
+              "tpr": 0.04838709677419355,
+              "actual_fpr": 0.04,
+              "threshold": 0.999894360701243
+            },
+            "spoof_recall_at_bpcer_1pct": {
+              "tpr": 0.03225806451612903,
+              "actual_fpr": 0.0,
+              "threshold": 0.9999275207519531
+            },
+            "bpcer_at_apcer_5pct": {
+              "bpcer": 1.0,
+              "actual_apcer": 0.04838709677419355,
+              "threshold": 0.0008415605461777886
+            },
+            "bpcer_at_apcer_1pct": {
+              "bpcer": 1.0,
+              "actual_apcer": 0.0,
+              "threshold": 0.00028751720674335957
+            }
+          },
+          "iso_30107_3": {
+            "bpcer": 0.72,
+            "pooled_apcer": 0.3225806451612903,
+            "worst_case_apcer": 0.8888888888888888,
+            "worst_attack_type": "print_a4",
+            "worst_attack_types": [
+              "print_a4"
+            ],
+            "iso_acer": 0.8044444444444444,
+            "bpcer_at_apcer_5pct": 1.0,
+            "bpcer_at_apcer_1pct": 1.0,
+            "bpcer20": 1.0,
+            "bpcer100": 1.0,
+            "per_attack_apcer": {
+              "mask_3d_mannequin": 0.15,
+              "print_a4": 0.8888888888888888,
+              "print_cutout": 0.7777777777777778,
+              "replay_screen": 0.08333333333333333
+            },
+            "per_attack_counts": {
+              "mask_3d_mannequin": 20,
+              "print_a4": 9,
+              "print_cutout": 9,
+              "replay_screen": 24
+            }
+          },
+          "table1_parity_optimistic": {
+            "note": "Threshold chosen on target test set (EER); use ONLY for Table 1 parity, not deployment.",
+            "test_eer": 0.5475268817204301,
+            "test_eer_threshold": 0.8222696185112,
+            "hter_at_test_eer": 0.5475268817204301,
+            "apcer_at_test_eer": 0.5483870967741935,
+            "bpcer_at_test_eer": 0.5466666666666666
+          }
+        },
+        "at_fixed_05": {
+          "n_total": 137,
+          "n_live": 75,
+          "n_spoof": 62,
+          "threshold": 0.5,
+          "threshold_source": "fixed_0.5",
+          "auc": 0.44881720430107525,
+          "per_attack_auc": {
+            "mask_3d_mannequin": 0.5493333333333333,
+            "print_a4": 0.06666666666666667,
+            "print_cutout": 0.2222222222222222,
+            "replay_screen": 0.5933333333333334
+          },
+          "hter": 0.5163440860215054,
+          "tpr_at_fpr_5pct": 0.0,
+          "tpr_at_fpr_1pct": 0.0,
+          "spoof_tpr_at_bpcer_5pct": 0.04838709677419355,
+          "spoof_tpr_at_bpcer_1pct": 0.03225806451612903,
+          "bpcer_at_apcer_5pct": 1.0,
+          "bpcer_at_apcer_1pct": 1.0,
+          "operating_points": {
+            "live_tar_at_far_5pct": {
+              "tpr": 0.0,
+              "actual_fpr": 0.0,
+              "threshold": -0.00028651720674335954
+            },
+            "live_tar_at_far_1pct": {
+              "tpr": 0.0,
+              "actual_fpr": 0.0,
+              "threshold": -0.00028651720674335954
+            },
+            "spoof_recall_at_bpcer_5pct": {
+              "tpr": 0.04838709677419355,
+              "actual_fpr": 0.04,
+              "threshold": 0.999894360701243
+            },
+            "spoof_recall_at_bpcer_1pct": {
+              "tpr": 0.03225806451612903,
+              "actual_fpr": 0.0,
+              "threshold": 0.9999275207519531
+            },
+            "bpcer_at_apcer_5pct": {
+              "bpcer": 1.0,
+              "actual_apcer": 0.04838709677419355,
+              "threshold": 0.0008415605461777886
+            },
+            "bpcer_at_apcer_1pct": {
+              "bpcer": 1.0,
+              "actual_apcer": 0.0,
+              "threshold": 0.00028751720674335957
+            }
+          },
+          "iso_30107_3": {
+            "bpcer": 0.6133333333333333,
+            "pooled_apcer": 0.41935483870967744,
+            "worst_case_apcer": 1.0,
+            "worst_attack_type": "print_a4",
+            "worst_attack_types": [
+              "print_a4"
+            ],
+            "iso_acer": 0.8066666666666666,
+            "bpcer_at_apcer_5pct": 1.0,
+            "bpcer_at_apcer_1pct": 1.0,
+            "bpcer20": 1.0,
+            "bpcer100": 1.0,
+            "per_attack_apcer": {
+              "mask_3d_mannequin": 0.25,
+              "print_a4": 1.0,
+              "print_cutout": 0.8888888888888888,
+              "replay_screen": 0.16666666666666666
+            },
+            "per_attack_counts": {
+              "mask_3d_mannequin": 20,
+              "print_a4": 9,
+              "print_cutout": 9,
+              "replay_screen": 24
+            }
+          }
+        }
+      }
+    }
+  },
+  "crossdata_nuaa": {
+    "preprocessing": "nuaa_detectedface_precropped",
+    "n_discovered": 9123,
+    "n_evaluated": 9123,
+    "n_no_face": 0,
+    "fta_pct": 0.0,
+    "reports": {
+      "final": {
+        "at_dev_threshold": {
+          "n_total": 9123,
+          "n_live": 3362,
+          "n_spoof": 5761,
+          "threshold": 0.9527581930160522,
+          "threshold_source": "synthaspoof_dev_eer_final",
+          "auc": 0.1366530169994737,
+          "per_attack_auc": {
+            "print_nuaa": 0.1366530169994737
+          },
+          "hter": 0.5,
+          "tpr_at_fpr_5pct": 0.0,
+          "tpr_at_fpr_1pct": 0.0,
+          "spoof_tpr_at_bpcer_5pct": 0.008158305849678875,
+          "spoof_tpr_at_bpcer_1pct": 0.0026037146328762367,
+          "bpcer_at_apcer_5pct": 1.0,
+          "bpcer_at_apcer_1pct": 1.0,
+          "operating_points": {
+            "live_tar_at_far_5pct": {
+              "tpr": 0.0,
+              "actual_fpr": 0.0,
+              "threshold": -0.9776989354362488
+            },
+            "live_tar_at_far_1pct": {
+              "tpr": 0.0,
+              "actual_fpr": 0.0,
+              "threshold": -0.9776989354362488
+            },
+            "spoof_recall_at_bpcer_5pct": {
+              "tpr": 0.008158305849678875,
+              "actual_fpr": 0.047888161808447356,
+              "threshold": 0.9999879598617554
+            },
+            "spoof_recall_at_bpcer_1pct": {
+              "tpr": 0.0026037146328762367,
+              "actual_fpr": 0.008328375966686495,
+              "threshold": 0.9999918937683105
+            },
+            "bpcer_at_apcer_5pct": {
+              "bpcer": 1.0,
+              "actual_apcer": 0.049991320951223744,
+              "threshold": 0.9998705387115479
+            },
+            "bpcer_at_apcer_1pct": {
+              "bpcer": 1.0,
+              "actual_apcer": 0.0098941156049297,
+              "threshold": 0.9997614026069641
+            }
+          },
+          "iso_30107_3": {
+            "bpcer": 1.0,
+            "pooled_apcer": 0.0,
+            "worst_case_apcer": 0.0,
+            "worst_attack_type": "print_nuaa",
+            "worst_attack_types": [
+              "print_nuaa"
+            ],
+            "iso_acer": 0.5,
+            "bpcer_at_apcer_5pct": 1.0,
+            "bpcer_at_apcer_1pct": 1.0,
+            "bpcer20": 1.0,
+            "bpcer100": 1.0,
+            "per_attack_apcer": {
+              "print_nuaa": 0.0
+            },
+            "per_attack_counts": {
+              "print_nuaa": 5761
+            }
+          },
+          "table1_parity_optimistic": {
+            "note": "Threshold chosen on target test set (EER); use ONLY for Table 1 parity, not deployment.",
+            "test_eer": 0.8082831168699747,
+            "test_eer_threshold": 0.9999682903289795,
+            "hter_at_test_eer": 0.8082831168699747,
+            "apcer_at_test_eer": 0.8087137649713592,
+            "bpcer_at_test_eer": 0.8078524687685901
+          }
+        },
+        "at_fixed_05": {
+          "n_total": 9123,
+          "n_live": 3362,
+          "n_spoof": 5761,
+          "threshold": 0.5,
+          "threshold_source": "fixed_0.5",
+          "auc": 0.1366530169994737,
+          "per_attack_auc": {
+            "print_nuaa": 0.1366530169994737
+          },
+          "hter": 0.5,
+          "tpr_at_fpr_5pct": 0.0,
+          "tpr_at_fpr_1pct": 0.0,
+          "spoof_tpr_at_bpcer_5pct": 0.008158305849678875,
+          "spoof_tpr_at_bpcer_1pct": 0.0026037146328762367,
+          "bpcer_at_apcer_5pct": 1.0,
+          "bpcer_at_apcer_1pct": 1.0,
+          "operating_points": {
+            "live_tar_at_far_5pct": {
+              "tpr": 0.0,
+              "actual_fpr": 0.0,
+              "threshold": -0.9776989354362488
+            },
+            "live_tar_at_far_1pct": {
+              "tpr": 0.0,
+              "actual_fpr": 0.0,
+              "threshold": -0.9776989354362488
+            },
+            "spoof_recall_at_bpcer_5pct": {
+              "tpr": 0.008158305849678875,
+              "actual_fpr": 0.047888161808447356,
+              "threshold": 0.9999879598617554
+            },
+            "spoof_recall_at_bpcer_1pct": {
+              "tpr": 0.0026037146328762367,
+              "actual_fpr": 0.008328375966686495,
+              "threshold": 0.9999918937683105
+            },
+            "bpcer_at_apcer_5pct": {
+              "bpcer": 1.0,
+              "actual_apcer": 0.049991320951223744,
+              "threshold": 0.9998705387115479
+            },
+            "bpcer_at_apcer_1pct": {
+              "bpcer": 1.0,
+              "actual_apcer": 0.0098941156049297,
+              "threshold": 0.9997614026069641
+            }
+          },
+          "iso_30107_3": {
+            "bpcer": 1.0,
+            "pooled_apcer": 0.0,
+            "worst_case_apcer": 0.0,
+            "worst_attack_type": "print_nuaa",
+            "worst_attack_types": [
+              "print_nuaa"
+            ],
+            "iso_acer": 0.5,
+            "bpcer_at_apcer_5pct": 1.0,
+            "bpcer_at_apcer_1pct": 1.0,
+            "bpcer20": 1.0,
+            "bpcer100": 1.0,
+            "per_attack_apcer": {
+              "print_nuaa": 0.0
+            },
+            "per_attack_counts": {
+              "print_nuaa": 5761
+            }
+          }
+        }
+      },
+      "best_dev": {
+        "at_dev_threshold": {
+          "n_total": 9123,
+          "n_live": 3362,
+          "n_spoof": 5761,
+          "threshold": 0.1553267054259777,
+          "threshold_source": "synthaspoof_dev_eer_best_dev",
+          "auc": 0.32545340930693484,
+          "per_attack_auc": {
+            "print_nuaa": 0.32545340930693484
+          },
+          "hter": 0.5000867904877625,
+          "tpr_at_fpr_5pct": 0.046698393813206424,
+          "tpr_at_fpr_1pct": 0.000594883997620464,
+          "spoof_tpr_at_bpcer_5pct": 0.010935601458080195,
+          "spoof_tpr_at_bpcer_1pct": 0.0055545912168026386,
+          "bpcer_at_apcer_5pct": 0.9533016061867936,
+          "bpcer_at_apcer_1pct": 0.9994051160023796,
+          "operating_points": {
+            "live_tar_at_far_5pct": {
+              "tpr": 0.046698393813206424,
+              "actual_fpr": 0.0494705780246485,
+              "threshold": -0.9989700317382812
+            },
+            "live_tar_at_far_1pct": {
+              "tpr": 0.000594883997620464,
+              "actual_fpr": 0.008852629751779206,
+              "threshold": -0.9741542935371399
+            },
+            "spoof_recall_at_bpcer_5pct": {
+              "tpr": 0.010935601458080195,
+              "actual_fpr": 0.04937537180249851,
+              "threshold": 0.9999626874923706
+            },
+            "spoof_recall_at_bpcer_1pct": {
+              "tpr": 0.0055545912168026386,
+              "actual_fpr": 0.009815585960737656,
+              "threshold": 0.9999668598175049
+            },
+            "bpcer_at_apcer_5pct": {
+              "bpcer": 0.9533016061867936,
+              "actual_apcer": 0.049991320951223744,
+              "threshold": 0.99899822473526
+            },
+            "bpcer_at_apcer_1pct": {
+              "bpcer": 0.9994051160023796,
+              "actual_apcer": 0.0098941156049297,
+              "threshold": 0.9800776243209839
+            }
+          },
+          "iso_30107_3": {
+            "bpcer": 1.0,
+            "pooled_apcer": 0.00017358097552508245,
+            "worst_case_apcer": 0.00017358097552508245,
+            "worst_attack_type": "print_nuaa",
+            "worst_attack_types": [
+              "print_nuaa"
+            ],
+            "iso_acer": 0.5000867904877625,
+            "bpcer_at_apcer_5pct": 0.9533016061867936,
+            "bpcer_at_apcer_1pct": 0.9994051160023796,
+            "bpcer20": 0.9533016061867936,
+            "bpcer100": 0.9994051160023796,
+            "per_attack_apcer": {
+              "print_nuaa": 0.00017358097552508245
+            },
+            "per_attack_counts": {
+              "print_nuaa": 5761
+            }
+          },
+          "table1_parity_optimistic": {
+            "note": "Threshold chosen on target test set (EER); use ONLY for Table 1 parity, not deployment.",
+            "test_eer": 0.6311313142661361,
+            "test_eer_threshold": 0.9999215602874756,
+            "hter_at_test_eer": 0.6311313142661361,
+            "apcer_at_test_eer": 0.6307932650581496,
+            "bpcer_at_test_eer": 0.6314693634741225
+          }
+        },
+        "at_fixed_05": {
+          "n_total": 9123,
+          "n_live": 3362,
+          "n_spoof": 5761,
+          "threshold": 0.5,
+          "threshold_source": "fixed_0.5",
+          "auc": 0.32545340930693484,
+          "per_attack_auc": {
+            "print_nuaa": 0.32545340930693484
+          },
+          "hter": 0.5005207429265752,
+          "tpr_at_fpr_5pct": 0.046698393813206424,
+          "tpr_at_fpr_1pct": 0.000594883997620464,
+          "spoof_tpr_at_bpcer_5pct": 0.010935601458080195,
+          "spoof_tpr_at_bpcer_1pct": 0.0055545912168026386,
+          "bpcer_at_apcer_5pct": 0.9533016061867936,
+          "bpcer_at_apcer_1pct": 0.9994051160023796,
+          "operating_points": {
+            "live_tar_at_far_5pct": {
+              "tpr": 0.046698393813206424,
+              "actual_fpr": 0.0494705780246485,
+              "threshold": -0.9989700317382812
+            },
+            "live_tar_at_far_1pct": {
+              "tpr": 0.000594883997620464,
+              "actual_fpr": 0.008852629751779206,
+              "threshold": -0.9741542935371399
+            },
+            "spoof_recall_at_bpcer_5pct": {
+              "tpr": 0.010935601458080195,
+              "actual_fpr": 0.04937537180249851,
+              "threshold": 0.9999626874923706
+            },
+            "spoof_recall_at_bpcer_1pct": {
+              "tpr": 0.0055545912168026386,
+              "actual_fpr": 0.009815585960737656,
+              "threshold": 0.9999668598175049
+            },
+            "bpcer_at_apcer_5pct": {
+              "bpcer": 0.9533016061867936,
+              "actual_apcer": 0.049991320951223744,
+              "threshold": 0.99899822473526
+            },
+            "bpcer_at_apcer_1pct": {
+              "bpcer": 0.9994051160023796,
+              "actual_apcer": 0.0098941156049297,
+              "threshold": 0.9800776243209839
+            }
+          },
+          "iso_30107_3": {
+            "bpcer": 1.0,
+            "pooled_apcer": 0.0010414858531504947,
+            "worst_case_apcer": 0.0010414858531504947,
+            "worst_attack_type": "print_nuaa",
+            "worst_attack_types": [
+              "print_nuaa"
+            ],
+            "iso_acer": 0.5005207429265752,
+            "bpcer_at_apcer_5pct": 0.9533016061867936,
+            "bpcer_at_apcer_1pct": 0.9994051160023796,
+            "bpcer20": 0.9533016061867936,
+            "bpcer100": 0.9994051160023796,
+            "per_attack_apcer": {
+              "print_nuaa": 0.0010414858531504947
+            },
+            "per_attack_counts": {
+              "print_nuaa": 5761
+            }
+          }
+        }
+      }
+    }
+  },
+  "history": [
+    {
+      "step": 500,
+      "train_total_loss": 0.0012,
+      "dev_auc": 0.99998,
+      "dev_hter": 0.00096,
+      "dev_eer_threshold": 0.049681,
+      "dev_tar_far5": 1.0,
+      "dev_tar_far1": 1.0,
+      "dev_worst_apcer": 0.00125,
+      "dev_worst_types": [
+        "replay_webcam"
+      ],
+      "dev_iso_acer": 0.00125
+    },
+    {
+      "step": 1000,
+      "train_total_loss": 0.01721,
+      "dev_auc": 0.99747,
+      "dev_hter": 0.02254,
+      "dev_eer_threshold": 0.967959,
+      "dev_tar_far5": 0.99,
+      "dev_tar_far1": 0.95625,
+      "dev_worst_apcer": 0.07009,
+      "dev_worst_types": [
+        "replay_webcam"
+      ],
+      "dev_iso_acer": 0.04629
+    },
+    {
+      "step": 1500,
+      "train_total_loss": 0.00055,
+      "dev_auc": 0.99999,
+      "dev_hter": 0.00147,
+      "dev_eer_threshold": 0.663838,
+      "dev_tar_far5": 1.0,
+      "dev_tar_far1": 1.0,
+      "dev_worst_apcer": 0.00375,
+      "dev_worst_types": [
+        "replay_samsung"
+      ],
+      "dev_iso_acer": 0.0025
+    },
+    {
+      "step": 2000,
+      "train_total_loss": 0.00043,
+      "dev_auc": 0.99991,
+      "dev_hter": 0.00503,
+      "dev_eer_threshold": 0.936005,
+      "dev_tar_far5": 1.0,
+      "dev_tar_far1": 0.99875,
+      "dev_worst_apcer": 0.00879,
+      "dev_worst_types": [
+        "print"
+      ],
+      "dev_iso_acer": 0.00689
+    },
+    {
+      "step": 2500,
+      "train_total_loss": 0.00014,
+      "dev_auc": 0.99999,
+      "dev_hter": 0.00113,
+      "dev_eer_threshold": 0.146632,
+      "dev_tar_far5": 1.0,
+      "dev_tar_far1": 1.0,
+      "dev_worst_apcer": 0.00176,
+      "dev_worst_types": [
+        "print"
+      ],
+      "dev_iso_acer": 0.0015
+    },
+    {
+      "step": 3000,
+      "train_total_loss": 0.00044,
+      "dev_auc": 1.0,
+      "dev_hter": 0.00017,
+      "dev_eer_threshold": 0.451332,
+      "dev_tar_far5": 1.0,
+      "dev_tar_far1": 1.0,
+      "dev_worst_apcer": 0.00125,
+      "dev_worst_types": [
+        "replay_ipad"
+      ],
+      "dev_iso_acer": 0.00063
+    },
+    {
+      "step": 3500,
+      "train_total_loss": 0.00013,
+      "dev_auc": 1.0,
+      "dev_hter": 0.0,
+      "dev_eer_threshold": 0.155327,
+      "dev_tar_far5": 1.0,
+      "dev_tar_far1": 1.0,
+      "dev_worst_apcer": 0.0,
+      "dev_worst_types": [
+        "print",
+        "replay_ipad",
+        "replay_samsung",
+        "replay_webcam"
+      ],
+      "dev_iso_acer": 0.0
+    },
+    {
+      "step": 4000,
+      "train_total_loss": 9e-05,
+      "dev_auc": 1.0,
+      "dev_hter": 0.00096,
+      "dev_eer_threshold": 0.952758,
+      "dev_tar_far5": 1.0,
+      "dev_tar_far1": 1.0,
+      "dev_worst_apcer": 0.00176,
+      "dev_worst_types": [
+        "print"
+      ],
+      "dev_iso_acer": 0.0015
+    }
+  ],
+  "elapsed_seconds": 1951.63
+}

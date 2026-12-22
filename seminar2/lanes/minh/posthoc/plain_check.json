@@ -1,0 +1,50 @@
+{
+ "fsl_nuaa_best_s2022": {
+  "max_abs_diff": 0.6650650948286057,
+  "mean_abs_diff": 0.04088340787463943
+ },
+ "fsl_nuaa_best_s2025": {
+  "max_abs_diff": 0.16802912135608494,
+  "mean_abs_diff": 0.02348565598397505
+ },
+ "fsl_nuaa_best_s2026": {
+  "max_abs_diff": 0.14707737416028976,
+  "mean_abs_diff": 0.007774990371912744
+ },
+ "fsl_nuaa_best_s2027": {
+  "max_abs_diff": 0.052559530013240874,
+  "mean_abs_diff": 0.0036060947586551953
+ },
+ "fsl_nuaa_best_s2028": {
+  "max_abs_diff": 0.40183934569358826,
+  "mean_abs_diff": 0.03611049766768316
+ },
+ "fsl_nuaa_best_s2029": {
+  "max_abs_diff": 0.37615765165537596,
+  "mean_abs_diff": 0.02707885258947144
+ },
+ "erm_nuaa_best_s2022": {
+  "max_abs_diff": 6.386211937048358e-08,
+  "mean_abs_diff": 6.360744124157327e-09
+ },
+ "erm_nuaa_best_s2025": {
+  "max_abs_diff": 5.4016709327697754e-08,
+  "mean_abs_diff": 3.78091502550891e-09
+ },
+ "erm_nuaa_best_s2026": {
+  "max_abs_diff": 1.1920928955078125e-07,
+  "mean_abs_diff": 9.221205460158791e-09
+ },
+ "erm_nuaa_best_s2027": {
+  "max_abs_diff": 2.9802322387695312e-08,
+  "mean_abs_diff": 1.6883852564636891e-09
+ },
+ "erm_nuaa_best_s2028": {
+  "max_abs_diff": 5.681067705154419e-08,
+  "mean_abs_diff": 3.5982338819242167e-09
+ },
+ "erm_nuaa_best_s2029": {
+  "max_abs_diff": 1.1920928955078125e-07,
+  "mean_abs_diff": 4.9182678947058315e-09
+ }
+}

@@ -66,7 +66,7 @@ $K=4$ thay vì 3 & NUAA, 8 & HTER bước cuối \ablKfourDiffFinal; theo quy t�
 Tắt DFM & SiW-Mv2, 3 & AUC trung bình 92,3 so với 91,9 & Không tách khỏi nhiễu \\
 Thay \code{ResBlock2} (4,7 triệu tham số) bằng khối lọc phổ (0,57 triệu) & SiW-Mv2, 3 & AUC trung bình 92,95 so với 91,88; hiệu ghép cặp +1,06 (sai số chuẩn 1,11) & Không kém đi dù nhẹ hơn 8 lần; phần lọc phổ chưa chứng minh có tác dụng \\
 Bỏ khối giải mã 2 và 3 khi suy luận & Đo trên mã, không cần dữ liệu & Logit trùng, GFLOPs giảm từ \costGflops{} xuống \costPrunedGflops & An toàn để bỏ \\
-Tắt cả ba thành phần (mạng cơ sở) & SynthASpoof, 3 & AUC \synAblTestAuc{} so với \synFslTestAuc & \todo{kết quả cắt bỏ trên SynthASpoof} \\
+Tắt cả ba thành phần (mạng cơ sở) & SynthASpoof, 3 & FSL gốc trừ mạng cơ sở, AUC khác bộ: Unidata, Axon \synAblCdDiff, NUAA \synAblNuaaDiff & Chưa phát hiện khác biệt; tập thử trong bộ bão hòa ở cả hai \\
 Tắt riêng DFM, riêng SIM, riêng mất mát bộ ba, riêng mất mát tái tạo trên mã gốc & SynthASpoof, 3 & AUC khác bộ Unidata, Axon: bỏ DFM \kthreeDfmUa, bỏ SIM \kthreeSimUa, bỏ bộ ba \kthreeTriUa, bỏ tái tạo \kthreeLfUa; tập thử trong bộ bão hòa (AUC 99,99 đến 100) & Chưa phát hiện khác biệt ở cả 20 phép so ghép cặp; mọi hiệu số nhỏ hơn mức FSL gốc tự dao động khi chạy lại cùng seed (\noiseUaMax{} điểm) \\
 Chuẩn hóa SIM theo từng ảnh thay vì theo cả lô (H3) & SynthASpoof, 3 & AUC khác bộ Unidata, Axon \hthreeUaDiff, NUAA \hthreeNuaaDiff; tập thử AUC \hthreeTestAuc, HTER \hthreeTestHter\% so với \hthreeCtrlTestHter\% & Hết phụ thuộc lô mà không kém trong bộ; chưa phát hiện lợi khi đổi bộ \\
 \bottomrule

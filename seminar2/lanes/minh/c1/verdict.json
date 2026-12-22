@@ -1,0 +1,81 @@
+{
+ "validity_clean_auc_ok": true,
+ "clean_auc_below_0.99": {},
+ "delta_pp": {
+  "clean": {
+   "erm_s2022": 0.0,
+   "erm_s2023": 0.0,
+   "erm_s2024": 0.0,
+   "fsl_official_s2022": 0.0,
+   "fsl_official_s2023": 0.0,
+   "fsl_official_s2024": 0.0
+  },
+  "jpeg95": {
+   "erm_s2022": 92.5,
+   "erm_s2023": 80.0,
+   "erm_s2024": 67.5,
+   "fsl_official_s2022": 83.0,
+   "fsl_official_s2023": 93.0,
+   "fsl_official_s2024": 76.0
+  },
+  "jpeg75": {
+   "erm_s2022": 100.0,
+   "erm_s2023": 100.0,
+   "erm_s2024": 100.0,
+   "fsl_official_s2022": 100.0,
+   "fsl_official_s2023": 100.0,
+   "fsl_official_s2024": 99.5
+  },
+  "jpeg50": {
+   "erm_s2022": 100.0,
+   "erm_s2023": 100.0,
+   "erm_s2024": 100.0,
+   "fsl_official_s2022": 100.0,
+   "fsl_official_s2023": 100.0,
+   "fsl_official_s2024": 99.5
+  },
+  "jpeg30": {
+   "erm_s2022": 100.0,
+   "erm_s2023": 100.0,
+   "erm_s2024": 100.0,
+   "fsl_official_s2022": 100.0,
+   "fsl_official_s2023": 100.0,
+   "fsl_official_s2024": 100.0
+  },
+  "h264_crf23": {
+   "erm_s2022": 100.0,
+   "erm_s2023": 100.0,
+   "erm_s2024": 100.0,
+   "fsl_official_s2022": 100.0,
+   "fsl_official_s2023": 100.0,
+   "fsl_official_s2024": 99.5
+  },
+  "h264_crf35": {
+   "erm_s2022": 100.0,
+   "erm_s2023": 100.0,
+   "erm_s2024": 100.0,
+   "fsl_official_s2022": 100.0,
+   "fsl_official_s2023": 100.0,
+   "fsl_official_s2024": 99.5
+  },
+  "down2x": {
+   "erm_s2022": 1.5,
+   "erm_s2023": 0.0,
+   "erm_s2024": 1.5,
+   "fsl_official_s2022": 0.0,
+   "fsl_official_s2023": 5.0,
+   "fsl_official_s2024": 0.0
+  }
+ },
+ "mean_delta_pp": {
+  "clean": 0.0,
+  "jpeg95": 82.0,
+  "jpeg75": 99.91666666666667,
+  "jpeg50": 99.91666666666667,
+  "jpeg30": 100.0,
+  "h264_crf23": 99.91666666666667,
+  "h264_crf35": 99.91666666666667,
+  "down2x": 1.3333333333333333
+ },
+ "verdict": "H1 supported"
+}
