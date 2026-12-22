@@ -19,5 +19,6 @@ Cost of one 256x256 image: 7.87 M parameters against 12.02 M (-35 %), 4.81 again
 
 - The claim is "cheaper at the same in-domain accuracy", not "better". The in-domain test is saturated, so G2 is an easy gate.
 - Both cross-domain means are slightly negative and inside the registered noise floor (0.093 and 0.085). Three seeds cannot exclude a loss of up to about 0.10 on Unidata/Axon.
-- **Fewer GFLOPs did not mean lower latency in the runs' own GPU timing** (T4, while two jobs shared the machine): median 8.9 ms for lite against 6.3 ms for the control, seed 2022. A clean measurement is in `../latency/`.
+- The runs' own GPU timing is too noisy to use (median 4.7 to 9.6 ms for lite, 6.3 to 9.1 ms for the control, two jobs sharing the machine), so no GPU speed-up is claimed from it. The clean measurement is prepared in `../latency/`.
+- The control here is a fifth run of `fsl_official`; the largest same-seed gap across kernels stays 0.139 and 0.097.
 - The three changes were stacked, so nothing here shows that the spectral filter itself helps.
