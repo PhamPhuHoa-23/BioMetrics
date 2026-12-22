@@ -37,3 +37,6 @@ seminar2/kaggle/.campaign_*
 # cloned third-party baselines (code is fetched by clone_baselines.sh, never committed)
 seminar2/baselines/repos/
 seminar2/baselines/scores/
+
+# local work files (checkpoints, videos, VM logs): never commit
+/.work/

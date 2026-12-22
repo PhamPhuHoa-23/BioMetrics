@@ -1,0 +1,324 @@
+{
+ "family": "joint_erm",
+ "seeds": 3,
+ "G0 instrument valid": [
+  false,
+  false,
+  false
+ ],
+ "G1 conflict exists": true,
+ "groups in >= 2 seeds": {
+  "S_to_N": [
+   [
+    3,
+    6
+   ],
+   [
+    3,
+    8
+   ],
+   [
+    3,
+    10
+   ],
+   [
+    3,
+    12
+   ],
+   [
+    3,
+    14
+   ],
+   [
+    3,
+    16
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    5,
+    8
+   ],
+   [
+    5,
+    10
+   ],
+   [
+    5,
+    12
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    7,
+    10
+   ]
+  ],
+  "N_to_S": []
+ },
+ "G2 conflict beats importance": true,
+ "rho (conflict, importance)": [
+  [
+   0.57,
+   -0.52
+  ],
+  [
+   0.42,
+   -0.75
+  ],
+  [
+   0.42,
+   -0.26
+  ]
+ ],
+ "null conflicts": [
+  0,
+  0,
+  0
+ ],
+ "Unidata/Axon AUC": [
+  0.353,
+  0.387,
+  0.499
+ ],
+ "NUAA test AUC": [
+  0.426,
+  0.388,
+  0.416
+ ],
+ "one backward spearman": [
+  [
+   0.72,
+   0.21
+  ],
+  [
+   0.81,
+   0.06
+  ],
+  [
+   0.5,
+   0.09
+  ]
+ ]
+}
+{
+ "family": "joint_fsl_official",
+ "seeds": 3,
+ "G0 instrument valid": [
+  false,
+  false,
+  false
+ ],
+ "G1 conflict exists": true,
+ "groups in >= 2 seeds": {
+  "S_to_N": [
+   [
+    3,
+    6
+   ],
+   [
+    3,
+    8
+   ],
+   [
+    3,
+    10
+   ],
+   [
+    3,
+    12
+   ],
+   [
+    3,
+    14
+   ],
+   [
+    3,
+    16
+   ],
+   [
+    5,
+    8
+   ],
+   [
+    5,
+    10
+   ]
+  ],
+  "N_to_S": []
+ },
+ "G2 conflict beats importance": true,
+ "rho (conflict, importance)": [
+  [
+   0.69,
+   0.22
+  ],
+  [
+   0.47,
+   -0.11
+  ],
+  [
+   0.38,
+   0.13
+  ]
+ ],
+ "null conflicts": [
+  0,
+  0,
+  0
+ ],
+ "Unidata/Axon AUC": [
+  0.393,
+  0.367,
+  0.416
+ ],
+ "NUAA test AUC": [
+  0.505,
+  0.455,
+  0.564
+ ],
+ "one backward spearman": [
+  [
+   0.55,
+   -0.07
+  ],
+  [
+   0.11,
+   0.05
+  ],
+  [
+   0.96,
+   0.05
+  ]
+ ],
+ "DECISION": "instrument not valid, no conclusion"
+}
+{
+ "family": "synth_erm",
+ "seeds": 3,
+ "G0 instrument valid": [
+  true,
+  true,
+  true
+ ],
+ "G1 conflict exists": false,
+ "groups in >= 2 seeds": {
+  "S_to_N": [],
+  "N_to_S": []
+ },
+ "G2 conflict beats importance": true,
+ "rho (conflict, importance)": [
+  [
+   0.54,
+   -0.15
+  ],
+  [
+   0.09,
+   -0.31
+  ],
+  [
+   0.16,
+   -0.23
+  ]
+ ],
+ "null conflicts": [
+  0,
+  0,
+  0
+ ],
+ "Unidata/Axon AUC": [
+  0.372,
+  0.394,
+  0.414
+ ],
+ "NUAA test AUC": [
+  0.298,
+  0.202,
+  0.252
+ ],
+ "one backward spearman": [
+  [
+   -0.44,
+   0.26
+  ],
+  [
+   -0.31,
+   0.56
+  ],
+  [
+   0.09,
+   0.14
+  ]
+ ]
+}
+{
+ "family": "synth_fsl_official",
+ "seeds": 3,
+ "G0 instrument valid": [
+  false,
+  false,
+  false
+ ],
+ "G1 conflict exists": true,
+ "groups in >= 2 seeds": {
+  "S_to_N": [],
+  "N_to_S": [
+   [
+    1,
+    10
+   ],
+   [
+    1,
+    12
+   ]
+  ]
+ },
+ "G2 conflict beats importance": false,
+ "rho (conflict, importance)": [
+  [
+   0.56,
+   0.46
+  ],
+  [
+   0.45,
+   0.47
+  ],
+  [
+   0.53,
+   0.1
+  ]
+ ],
+ "null conflicts": [
+  0,
+  0,
+  0
+ ],
+ "Unidata/Axon AUC": [
+  0.345,
+  0.443,
+  0.409
+ ],
+ "NUAA test AUC": [
+  0.28,
+  0.198,
+  0.546
+ ],
+ "one backward spearman": [
+  [
+   0.24,
+   0.34
+  ],
+  [
+   0.08,
+   0.55
+  ],
+  [
+   0.19,
+   0.56
+  ]
+ ]
+}
