@@ -8,5 +8,5 @@
 | MADDG, RFM, SSAN, ANRL, CDCN | chính thức | chưa làm | cần bản đồ độ sâu |
 | LMFD-PAD | chính thức | bộ chạy xong, đã chạy thử | backbone ResNet-50 cần tải trọng số ImageNet (cần mạng) hoặc `--weights50`; chọn checkpoint/dừng sớm theo AUC trên val nguồn thay vì trên đích |
 | CF-PAD | chính thức | bộ chạy xong, đã chạy thử | dùng ResNet-18 (chuỗi mặc định resnet50d của tác giả không có trong bảng trọng số) |
-| PatchNet | mã cộng đồng | chưa làm | |
+| PatchNet | mã cộng đồng (không chính thức) | bộ chạy xong, đã chạy thử | dùng hàm mất mát của repo cộng đồng + ResNet-18 như bài gốc; phải ghi "cài lại bởi cộng đồng" |
 | DR-MD-Net, NAS-FAS, D2AM, AMEL, UDG-FAS, HPDR, DTN | không có | chưa làm | tự cài lõi |
