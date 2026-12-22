@@ -1,0 +1,23 @@
+# How the TTS should say each abbreviation (VieNeu reads English words itself; only acronyms, codes and
+# numbers are respelled) (make_audio.py applies it to the text sent to the voice only; narration.md keeps
+# the real spelling). Tab-separated: written form<TAB>spoken form. Whole-word, case-sensitive, longest first.
+T4	ti-pho
+6213c4e	sáu hai một ba xê bốn e
+WACV	đáp-bồ ây xi vi
+GPU	gi-pi-iu
+CPU	xi-pi-iu
+FSL	ép-ét-eo
+DFM	đi-ép-em
+NUAA	nu-a
+AUC	ây-iu-xi
+HTER	ếch-ti-i-a
+E1	i một
+MTCNN	em-ti-xi-en-en
+ROC	rốc
+DET	đét
+OCIM	ô-xim
+0004	số bốn
+0006	số sáu
+0007	số bảy
+103.797	một trăm linh ba nghìn bảy trăm chín mươi bảy
+SIM	ét-ai-em

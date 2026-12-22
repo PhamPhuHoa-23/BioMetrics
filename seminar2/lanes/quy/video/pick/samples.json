@@ -1,0 +1,79 @@
+{
+ "enrolled": {
+  "0004": [
+   "0004/0004_01_00_02_52.jpg",
+   "0004/0004_01_00_01_417.jpg"
+  ],
+  "0006": [
+   "0006/0006_00_00_01_194.jpg",
+   "0006/0006_00_00_01_357.jpg"
+  ],
+  "0007": [
+   "0007/0007_00_00_01_401.jpg",
+   "0007/0007_01_00_02_127.jpg"
+  ]
+ },
+ "selected": {
+  "genuine_accept": {
+   "api": "verify",
+   "name": "nguoi_0007",
+   "file": "0007/0007_01_05_03_432.jpg",
+   "status": 200,
+   "decision": "accept",
+   "reason": "match",
+   "cosine": 0.9133,
+   "identity": null,
+   "n_samples": null,
+   "spoof_prob": 0.0002
+  },
+  "impostor_reject": {
+   "api": "verify",
+   "name": "nguoi_0006",
+   "file": "0004/0004_01_06_03_448.jpg",
+   "status": 200,
+   "decision": "reject",
+   "reason": "below_match_threshold",
+   "cosine": 0.1475,
+   "identity": null,
+   "n_samples": null,
+   "spoof_prob": 0.0016
+  },
+  "error": {
+   "kind": "genuine_below_match",
+   "api": "verify",
+   "name": "nguoi_0004",
+   "file": "0004/0004_01_06_03_410.jpg",
+   "status": 200,
+   "decision": "reject",
+   "reason": "below_match_threshold",
+   "cosine": 0.6968,
+   "identity": null,
+   "n_samples": null,
+   "spoof_prob": 0.0002
+  }
+ },
+ "summary": {
+  "pad_threshold": 0.057,
+  "enroll_rejected_by_pad": 0,
+  "genuine_accepted": {
+   "n": 36,
+   "k": 23
+  },
+  "genuine_blocked_by_pad": {
+   "n": 36,
+   "k": 0
+  },
+  "impostor_accepted": {
+   "n": 36,
+   "k": 0
+  },
+  "attack_accepted": {
+   "n": 36,
+   "k": 0
+  },
+  "attack_blocked_by_pad": {
+   "n": 36,
+   "k": 36
+  }
+ }
+}
