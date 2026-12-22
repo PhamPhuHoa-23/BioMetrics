@@ -15,7 +15,7 @@ Bảng~\ref{tab:bonus} liệt kê phần mở rộng theo đúng bốn nhóm g�
 Thí nghiệm chứng minh hạn chế & Ablation 8 seed trên NUAA (bỏ mất mát tái tạo, $K=4$) và tắt riêng từng thành phần trên mã gốc với SynthASpoof (15 lượt), đăng ký trước quy tắc kết luận & Mục~\ref{sec:res-ablation}, Bảng~\ref{tab:remove} & Xong \\
  & Độ nhạy theo seed: 3 seed so với 8 seed lật ngược kết luận về độ ổn định & Mục~\ref{sec:res-nuaa} & Xong \\
  & SIM phụ thuộc kích thước lô (H3): đo trên checkpoint, rồi sửa và chạy lại 3 seed & Mục~\ref{sec:limits}, Bảng~\ref{tab:remove} & Xong: điểm đổi tới 0,147 theo lô; bản sửa hết phụ thuộc lô, không kém trong bộ \\
- & Vùng phủ của DFM (H4), thêm dải ngoài & Mục~\ref{sec:res-siw} & Thử sơ bộ 1 seed \\
+ & Vùng phủ của DFM (H4) & Mục~\ref{sec:limits} & Đã đếm trên mã: 113 trên 256 vị trí không bao giờ bị che \\
  & Thời gian so khớp khi tăng số người đăng ký & Mục~\ref{sec:method} & Đã đo: $N=10^5$ mất \latMatchOneToN{} ms một lần tìm \\
 \addlinespace[2pt]
 Đánh giá khác bộ dữ liệu & Học trên NUAA, chấm trên mẫu Unidata và Axon theo từng loại vật giả, 6 seed, khoảng tin cậy bootstrap & Mục~\ref{sec:res-crossdata} & Xong \\
@@ -25,7 +25,6 @@ Chống giả mạo trên bộ PAD công khai & Toàn bộ thực nghiệm dùng
 \addlinespace[2pt]
 Cải tiến phương pháp gốc & Bản gọn nhẹ, không phụ thuộc lô (\costImprovedParams{} triệu tham số, \costImprovedGflops{} GFLOPs so với \costParams{} và \costGflops) & Mục~\ref{sec:improve}, \ref{sec:res-synth} & \todo{kết quả 3 seed} \\
  & Hiệu chỉnh tại lúc đăng ký bằng vài ảnh thật của camera mới & Mục~\ref{sec:res-posthoc} & Xong, 6 seed: bớt chặn nhầm người thật nhưng vẫn lọt tấn công, chưa đủ triển khai \\
- & Sàng lọc 5 biến thể một seed & Mục~\ref{sec:res-variants} & \todo{chờ kết quả} \\
 \addlinespace[2pt]
 Hệ thống đầy đủ & Ghép cổng PAD với bộ xác thực khuôn mặt huấn luyện sẵn, có đăng ký và xác thực 1:1 trong bản demo & Hình~\ref{fig:pipeline}, video & \todo{trạng thái bản demo} \\
 \bottomrule

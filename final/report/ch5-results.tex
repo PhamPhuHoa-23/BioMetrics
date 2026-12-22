@@ -123,32 +123,6 @@ Ma-nơ-canh 3D & 20 & 0,095 (0,04; 0,16) & 0,127 (0,07; 0,20) & $-$0,033 ($-$0,1
 	\label{fig:roc-cd}
 \end{figure*}
 
-\section{Thử nghiệm sơ bộ trên SiW-Mv2}
-\label{sec:res-siw}
-
-\todo{xin giảng viên duyệt hoặc bỏ: dữ liệu SiW-Mv2 lấy từ bản phát hành lại trong UniAttack, giấy phép chưa được xác nhận; nếu không được duyệt thì xóa mục này và các dòng liên quan ở Bảng~\ref{tab:remove}}
-
-\textbf{Trên giao thức bỏ một loại tấn công, không biến thể nào tách khỏi nhiễu giữa các seed.} Học trên ảnh thật và 13 loại tấn công, thử trên loại thứ 14 bị bỏ ra (phát lại, giấy, ma-nơ-canh), 3 seed, 2.000 bước, chấm theo khung ảnh ở checkpoint bước cuối. FSL gốc đạt AUC trung bình 91,9; tắt DFM 92,3; thay khối quyết định bằng khối lọc phổ nhẹ 92,9 (Bảng~\ref{tab:siw}). Độ lệch chuẩn của hiệu số ghép cặp khoảng 3 điểm AUC, lớn hơn mọi khác biệt. Kết quả không tái hiện được lợi ích của DFM mà bài báo báo cáo, nhưng đây chỉ là thử nghiệm nhỏ trên một bộ dữ liệu.
-
-\begin{fulltab}
-\captionof{table}{SiW-Mv2, bỏ một loại tấn công, AUC theo khung (\%), trung bình $\pm$ độ lệch chuẩn mẫu của 3 seed. Thử nghiệm sơ bộ, không tái hiện bảng nào của bài báo.}
-\label{tab:siw}
-\footnotesize\renewcommand{\arraystretch}{1.05}
-\begin{tabularx}{\linewidth}{@{}Xcccc@{}}
-\toprule
-\textbf{Biến thể} & \textbf{Phát lại} & \textbf{Giấy} & \textbf{Ma-nơ-canh} & \textbf{Trung bình} \\
-\midrule
-FSL gốc & 88,5 $\pm$ 2,5 & 94,2 $\pm$ 1,8 & 92,9 $\pm$ 3,2 & 91,88 \\
-\rowcolor{ourrow}Khối lọc phổ thay \code{ResBlock2} & 89,7 $\pm$ 2,6 & 94,4 $\pm$ 0,8 & 94,8 $\pm$ 0,1 & 92,95 \\
-\bottomrule
-\end{tabularx}
-\end{fulltab}
-
-\section{Sàng lọc biến thể}
-\label{sec:res-variants}
-
-\todobox[: sàng lọc biến thể]{Năm biến thể (chuẩn hóa sắc độ, trộn biên độ phổ, tích chập vi sai trung tâm, chuẩn hóa theo mẫu kèm SAM, phổ theo mảnh) chạy 1 seed trên SynthASpoof theo cùng giao thức. Điền tên biến thể tốt nhất (\varBestName) và AUC (\varBestAuc); ghi rõ đây là vòng sàng lọc một seed, chỉ biến thể vượt quy tắc thăng hạng đã đăng ký mới được chạy thêm seed.}
-
 \section{Hiệu chỉnh sau đăng ký và phương án một lớp}
 \label{sec:res-posthoc}
 

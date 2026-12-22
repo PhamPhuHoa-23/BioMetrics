@@ -5,9 +5,9 @@
 \section{Phạm vi và cách thực hiện}
 \label{sec:scope}
 
-\textbf{Phạm vi: cốt lõi.} Thực nghiệm quan trọng nhất của bài báo là so sánh mạng cơ sở với FSL đầy đủ, vì nó trả lời câu hỏi ba thành phần mới có giúp tổng quát hóa hay không (Bảng 4, tr. 1012: HTER \paperAblBaseHter\% so với \paperHterAvg\%). Nhóm tái lập đúng phép so sánh này. Nhóm không chọn phạm vi toàn phần vì bốn bộ dữ liệu của OCIM và HQ-WMCA đều cần giảng viên ký thỏa thuận sử dụng; đơn đã chuẩn bị nhưng dữ liệu chưa về kịp \todo{cập nhật nếu nhận được dữ liệu OCIM}. Giảng viên đã đồng ý cho dùng bộ dữ liệu mở thay thế và giải trình khác biệt. Các thực nghiệm còn lại của bài báo được thay bằng phân tích do nhóm tự thiết kế: kiểm tra khác bộ dữ liệu theo từng loại vật giả, chạy nhiều seed để đo nhiễu, và ablation trên dữ liệu mở.
+\textbf{Phạm vi: cốt lõi.} Thực nghiệm quan trọng nhất của bài báo là so sánh mạng cơ sở với FSL đầy đủ, vì nó trả lời câu hỏi ba thành phần mới có giúp tổng quát hóa hay không (Bảng 4, tr. 1012: HTER \paperAblBaseHter\% so với \paperHterAvg\%). Nhóm tái lập đúng phép so sánh này. Nhóm không chọn phạm vi toàn phần vì bốn bộ dữ liệu của OCIM và HQ-WMCA đều cần giảng viên ký thỏa thuận sử dụng; đơn đã chuẩn bị nhưng tính đến 22/12/2026 nhóm chưa nhận được bộ nào. Giảng viên đã đồng ý cho dùng bộ dữ liệu mở thay thế và giải trình khác biệt. Các thực nghiệm còn lại của bài báo được thay bằng phân tích do nhóm tự thiết kế: kiểm tra khác bộ dữ liệu theo từng loại vật giả, chạy nhiều seed để đo nhiễu, và ablation trên dữ liệu mở.
 
-\textbf{Cách thực hiện: chạy mã gốc và tự cài đặt phần cốt lõi.} Nhóm chạy mã chính thức \cite{unidefense} cố định ở commit \code{6213c4e}, chỉ thêm 4 bản vá để mã chạy được (Chương~\ref{ch:code}). Song song, nhóm tự cài đặt lại phần cốt lõi của FSL trong một tệp độc lập (\code{seminar2/models/fsl\_core.py}): bộ mã hóa, bộ giải mã, mất mát tái tạo theo mảnh, DFM, SIM và đầu phân loại. Phần phụ trợ dùng thư viện có sẵn và ghi nguồn: khung ResNet-18 của \code{timm} với trọng số ImageNet \cite{he2016}, bộ dò mặt MTCNN của \code{facenet-pytorch} \cite{zhang2016mtcnn}, tính toán số học của \code{numpy} và vẽ hình bằng \code{matplotlib}; phần tính AUC, APCER, BPCER và ngưỡng do nhóm tự viết. Hai bản được đối chiếu bằng một bài kiểm thử tự động: chép trọng số của mã gốc sang bản tự cài đặt, chạy cả hai ở chế độ suy luận trên ảnh ngẫu nhiên, sai khác logit lớn nhất phải dưới $10^{-5}$ (sau khi đặt về 0 phần bias thừa do lỗi truyền tham số của mã gốc). Các phần chỉ chạy khi huấn luyện được đối chiếu riêng theo Bảng~\ref{tab:code-map}. Các kết quả NUAA, khác bộ và SiW-Mv2 trong báo cáo đều chạy bằng mã gốc. Mô hình dùng cho kết quả chính trên SynthASpoof: \todo{nhóm chốt mã gốc hay bản tự cài đặt, theo kết quả lượt chạy đối chiếu}.
+\textbf{Cách thực hiện: chạy mã gốc và tự cài đặt phần cốt lõi.} Nhóm chạy mã chính thức \cite{unidefense} cố định ở commit \code{6213c4e}, chỉ thêm 4 bản vá để mã chạy được (Chương~\ref{ch:code}). Song song, nhóm tự cài đặt lại phần cốt lõi của FSL trong một tệp độc lập (\code{seminar2/models/fsl\_core.py}): bộ mã hóa, bộ giải mã, mất mát tái tạo theo mảnh, DFM, SIM và đầu phân loại. Phần phụ trợ dùng thư viện có sẵn và ghi nguồn: khung ResNet-18 của \code{timm} với trọng số ImageNet \cite{he2016}, bộ dò mặt MTCNN của \code{facenet-pytorch} \cite{zhang2016mtcnn}, tính toán số học của \code{numpy} và vẽ hình bằng \code{matplotlib}; phần tính AUC, APCER, BPCER và ngưỡng do nhóm tự viết. Hai bản được đối chiếu bằng một bài kiểm thử tự động: chép trọng số của mã gốc sang bản tự cài đặt, chạy cả hai ở chế độ suy luận trên ảnh ngẫu nhiên, sai khác logit lớn nhất phải dưới $10^{-5}$ (sau khi đặt về 0 phần bias thừa do lỗi truyền tham số của mã gốc). Các phần chỉ chạy khi huấn luyện được đối chiếu riêng theo Bảng~\ref{tab:code-map}. Các kết quả NUAA và khác bộ trong báo cáo đều chạy bằng mã gốc. Kết quả chính trên SynthASpoof cũng chạy bằng mã gốc.
 
 \section{Bộ dữ liệu}
 \label{sec:data}
@@ -21,7 +21,7 @@
 \toprule
 \textbf{Bộ dữ liệu} & \textbf{Nguồn và giấy phép} & \textbf{Số đối tượng và số mẫu} & \textbf{Loại tấn công} & \textbf{Vai trò} \\
 \midrule
-OCIM (O, C, I, M) \cite{shao2019} & Thỏa thuận nghiên cứu, cần giảng viên ký; chưa nhận dữ liệu & O 55, C 50, I 50, M 35 người \todo{trích nguồn bài gốc của từng bộ} & In, phát lại & Giao thức của bài báo; chưa chạy \\
+OCIM (O, C, I, M) \cite{shao2019} & Thỏa thuận nghiên cứu, cần giảng viên ký; chưa nhận dữ liệu & O 55, C 50, I 50, M 35 người \cite{boulkenafet2017oulu,zhang2012casia,chingovska2012replay,wen2015msu} & In, phát lại & Giao thức của bài báo; chưa chạy \\
 \addlinespace[2pt]
 SynthASpoof \cite{fang2023synthaspoof} & Fraunhofer IGD, CC BY-NC-SA 4.0; ảnh tổng hợp, không phải người thật & 25.000 danh tính tổng hợp; 103.797 ảnh: 25.000 thật, 3.800 in, 25.000 phát lại qua webcam, 24.999 qua Samsung, 24.998 qua iPad & In, phát lại (không có mặt nạ) & Huấn luyện và kiểm thử trong bộ, chia theo danh tính \\
 \addlinespace[2pt]
@@ -29,10 +29,11 @@ NUAA Photograph Imposter \cite{tan2010} & Đại học Hàng không Vũ trụ Na
 \addlinespace[2pt]
 Mẫu Unidata và Axon Labs \cite{kaggleSamples} & Chủ sở hữu đăng công khai, CC BY-NC 4.0 và CC BY-NC-ND 4.0 & khoảng 40 người thật; 137 mẫu: 75 thật, 9 in A4, 9 in cắt rời, 24 phát lại, 20 ma-nơ-canh 3D & In, cắt rời, phát lại, ma-nơ-canh & Chỉ kiểm thử khác bộ, không bao giờ dùng để học \\
 \addlinespace[2pt]
-SiW-Mv2 \cite{guo2022}, bản phát hành lại trong UniAttack & \todo{xin giảng viên duyệt hoặc bỏ: giấy phép của bản phát hành lại chưa được xác nhận} & Tập con: học 1.500 khung thật và 3.040 khung giả (13 loại); thử 800 khung thật và 250 khung của loại bị bỏ ra & 14 loại, gồm phát lại, giấy, ma-nơ-canh & Thử nghiệm sơ bộ bỏ một loại tấn công \\
 \bottomrule
 \end{tabularx}
 \end{fulltab}
+
+\textbf{Dữ liệu không đưa vào.} Nhóm từng chạy một thử nghiệm sơ bộ trên SiW-Mv2 \cite{guo2022} lấy từ một bản phát hành lại, nhưng bỏ khỏi báo cáo vì chưa xác nhận được giấy phép của bản đó. Thử nghiệm ấy không cho khác biệt nào vượt nhiễu giữa các seed, nên bỏ nó không làm đổi kết luận.
 
 \textbf{Tiền xử lý.} Theo phụ lục bài báo, khuôn mặt được dò bằng MTCNN \cite{zhang2016mtcnn}, lấy khuôn mặt lớn nhất, phóng khung 1,3 lần, đổi cỡ về $256\times256$ và chuẩn hóa về $[-1,1]$. Ngưỡng tin cậy của bộ dò là 0,9 cho mọi tập; ảnh không dò được mặt bị loại như nhau ở mọi tập và được đếm vào FTA. NUAA dùng sẵn bản đã cắt mặt của tác giả bộ dữ liệu. Video được lấy 8 khung cách đều, điểm của video là trung bình điểm các khung có mặt. Phép tăng cường khi huấn luyện giống mã gốc: cắt ngẫu nhiên tỷ lệ 0,2 đến 1,0 và lật ngang với xác suất 0,5.
 
@@ -45,14 +46,14 @@ SiW-Mv2 \cite{guo2022}, bản phát hành lại trong UniAttack & \todo{xin gi�
 
 \textbf{Ngưỡng chọn trên tập riêng.} Trên SynthASpoof, ngưỡng là điểm EER của tập \code{dev} và được giữ nguyên khi áp lên \code{test} và lên mọi tập khác bộ; checkpoint chính là bước cuối, không chọn bằng tập thử. NUAA không có tập phát triển, nên nhóm báo ba con số tách bạch: theo quy tắc của mã gốc (chọn checkpoint và ngưỡng trên tập thử, lạc quan, chỉ để đối chiếu với bài báo), ở bước cuối (checkpoint không chọn bằng tập thử; ngưỡng vẫn là điểm EER như mã gốc), và với ngưỡng chọn tại điểm EER trên tập học (0,057) cho bản demo. Trên tập khác bộ, ngưỡng là 0,5 hoặc ngưỡng mang từ tập nguồn, không chỉnh theo tập đích.
 
-\textbf{Seed.} Mã gốc đặt seed ở hai chỗ (lớp dữ liệu và lớp huấn luyện); nhóm đồng bộ cả hai theo một tham số. NUAA: 8 seed (2022 đến 2029) cho FSL và ResNet-18; khác bộ: 6 seed có checkpoint (2022, 2025 đến 2029); SynthASpoof: 3 seed (2022, 2023, 2024); SiW-Mv2: 3 seed (2022 đến 2024). Mọi bảng báo trung bình và độ lệch chuẩn mẫu (chia $n-1$), so sánh hai mô hình dùng hiệu số ghép cặp theo seed với khoảng tin cậy bootstrap 95\%.
+\textbf{Seed.} Mã gốc đặt seed ở hai chỗ (lớp dữ liệu và lớp huấn luyện); nhóm đồng bộ cả hai theo một tham số. NUAA: 8 seed (2022 đến 2029) cho FSL và ResNet-18; khác bộ: 6 seed có checkpoint (2022, 2025 đến 2029); SynthASpoof: 3 seed (2022, 2023, 2024). Mọi bảng báo trung bình và độ lệch chuẩn mẫu (chia $n-1$), so sánh hai mô hình dùng hiệu số ghép cặp theo seed với khoảng tin cậy bootstrap 95\%.
 
 \section{Cấu hình, phần cứng và thư viện}
 \label{sec:env}
 
 \textbf{Siêu tham số.} Giống bài báo: AdamW, tốc độ học $10^{-4}$, giảm trọng số $5\times10^{-5}$ chỉ trên tham số nhiều chiều, \code{amsgrad}, $\lambda_1=1{,}0$, $\lambda_2=0{,}1$, ảnh $256\times256$, trọng số ImageNet cho bộ mã hóa. Baseline ResNet-18 học bằng \tn{cross-entropy} với đúng bộ tối ưu, dữ liệu, tăng cường ảnh và cách chấm như FSL.
 
-\textbf{Phần cứng.} Kiểm thử quy trình chạy trên GPU NVIDIA Tesla T4; các lượt NUAA chạy trên CPU của dịch vụ Kaggle (FSL khoảng 7,5 giờ mỗi lượt 3.000 bước); thử nghiệm SiW-Mv2 chạy trên một GPU RTX 4060 laptop; SynthASpoof chạy trên hai GPU Tesla T4 của Kaggle (tên GPU lấy từ \code{nvidia-smi} trong log của từng kernel), 30 đến 42 phút mỗi lượt 4.000 bước.
+\textbf{Phần cứng.} Kiểm thử quy trình chạy trên GPU NVIDIA Tesla T4; các lượt NUAA chạy trên CPU của dịch vụ Kaggle (FSL khoảng 7,5 giờ mỗi lượt 3.000 bước); SynthASpoof chạy trên hai GPU Tesla T4 của Kaggle (tên GPU lấy từ \code{nvidia-smi} trong log của từng kernel), 30 đến 42 phút mỗi lượt 4.000 bước.
 
 \textbf{Thư viện.} Python 3.13.16, PyTorch 2.11.0 với CUDA 13.0 (đo trong lượt kiểm thử quy trình), \code{timm} 0.9.16, \code{albumentations} 1.4.2, \code{lmdb} 1.4.1 (khóa cứng vì mã gốc phụ thuộc hành vi của chúng); \code{facenet-pytorch} cài riêng không kéo theo thư viện phụ thuộc.
 
@@ -68,7 +69,7 @@ SiW-Mv2 \cite{guo2022}, bản phát hành lại trong UniAttack & \todo{xin gi�
 \textbf{Hạng mục} & \textbf{Bài báo} & \textbf{Nhóm} & \textbf{Lý do} \\
 \midrule
 Dữ liệu & OCIM: 3 bộ nguồn thật, 1 bộ đích & NUAA (1 bộ, chỉ ảnh in); SynthASpoof (1 nguồn tổng hợp); kiểm thử khác bộ trên mẫu Unidata và Axon & Chưa có giấy phép OCIM; giảng viên đồng ý dùng dữ liệu mở \\
-Số bước, kích thước lô & 8.000 bước, 60 ảnh mỗi bước & NUAA 3.000 bước, 20 ảnh; SynthASpoof 4.000 bước, 40 ảnh; SiW-Mv2 2.000 bước & Giới hạn thời gian GPU và CPU \\
+Số bước, kích thước lô & 8.000 bước, 60 ảnh mỗi bước & NUAA 3.000 bước, 20 ảnh; SynthASpoof 4.000 bước, 40 ảnh & Giới hạn thời gian GPU và CPU \\
 Số mặt nạ DFM $K$ & 4 (phụ lục) & 3 (như cấu hình phát hành), thêm nhánh $K=4$ để so & Mã phát hành đặt 3; kiểm cả hai \\
 Mã nguồn & Không nêu & 4 bản vá để chạy được; bản chạy CPU đổi thêm 5 chỗ môi trường (bỏ SyncBN, đổi thiết bị và giao thức phân tán), không đổi thuật toán & Mã phát hành không chạy được như công bố \\
 Chọn ngưỡng và checkpoint & Theo mã: EER và checkpoint chọn trên tập thử đích & Ngưỡng trên \code{dev}, checkpoint bước cuối; vẫn báo số theo quy tắc của mã để đối chiếu & Tránh nhìn tập thử \\

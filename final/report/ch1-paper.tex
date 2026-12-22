@@ -75,7 +75,7 @@ $\tau$ & ngưỡng PAD, chọn trên tập phát triển & $g(\cdot)$, $\boldsym
 	\label{fig:pipeline}
 \end{figure*}
 
-Hình~\ref{fig:pipeline} đặt phương pháp của bài báo vào một hệ thống sinh trắc đầy đủ. Ở giai đoạn đăng ký, ảnh chân dung đi qua bộ dò mặt MTCNN \cite{zhang2016mtcnn}; ảnh không tìm được khuôn mặt đủ tin cậy bị tính vào FTE. Ảnh qua được cổng PAD mới được đưa vào bộ trích đặc trưng khuôn mặt để tạo \tn{template}, nhờ vậy kẻ gian không đăng ký được bằng ảnh in của người khác. Ở giai đoạn nhận dạng, các bước lặp lại nhưng kết quả cuối là một trong ba quyết định: từ chối vì là tấn công, từ chối vì khác người, hoặc chấp nhận. Bộ trích đặc trưng khuôn mặt trong bản demo là một mô hình huấn luyện sẵn cho vector 512 chiều \todo{tên và nguồn mô hình xác thực khuôn mặt mà nhánh demo chọn, ví dụ FaceNet \cite{schroff2015facenet}}.
+Hình~\ref{fig:pipeline} đặt phương pháp của bài báo vào một hệ thống sinh trắc đầy đủ. Ở giai đoạn đăng ký, ảnh chân dung đi qua bộ dò mặt MTCNN \cite{zhang2016mtcnn}; ảnh không tìm được khuôn mặt đủ tin cậy bị tính vào FTE. Ảnh qua được cổng PAD mới được đưa vào bộ trích đặc trưng khuôn mặt để tạo \tn{template}, nhờ vậy kẻ gian không đăng ký được bằng ảnh in của người khác. Ở giai đoạn nhận dạng, các bước lặp lại nhưng kết quả cuối là một trong ba quyết định: từ chối vì là tấn công, từ chối vì khác người, hoặc chấp nhận. Bộ trích đặc trưng khuôn mặt trong bản demo là InceptionResnetV1 của thư viện \code{facenet-pytorch}, học sẵn trên VGGFace2 \cite{cao2018vggface2} theo hướng FaceNet \cite{schroff2015facenet}, cho vector 512 chiều.
 
 \begin{figure*}[htbp]
 	\centering
