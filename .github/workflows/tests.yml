@@ -30,13 +30,17 @@ jobs:
           python-version: "3.12"
           cache: pip
 
+      # Pins follow the environment the group tested (report ch3: PyTorch 2.11). Without them a clean install
+      # gets torch >= 2.12, where torch.jit.script is gone and timm 0.9.16 fails to import, and OpenCV 5,
+      # which has no cv2.CascadeClassifier for the demo's Haar fallback.
       - name: Install Python packages (CPU torch)
         run: |
           python -m pip install --upgrade pip
-          pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
-          pip install -r requirements.txt
-          pip install hypothesis scikit-image httpx
+          pip install "torch==2.11.*" "torchvision==0.26.*" --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt "opencv-python-headless<5"
+          pip install hypothesis scikit-image httpx requests
           pip install --no-deps facenet-pytorch
+          python -c "import torch, cv2, timm; print('torch', torch.__version__, 'cv2', cv2.__version__, 'timm', timm.__version__)"
 
       - name: Install Lean 4 (core only, no Mathlib)
         run: |
