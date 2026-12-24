@@ -25,6 +25,7 @@
 - Quý cleared lane Quý at 10:08 (b7412a8, rule 2). The Q3 number (0.147) is now sourced from Minh's own kernel output, re-pulled to `seminar2/lanes/minh/h2q3_audit/`. H2 files in lane Hòa (`hoa/freq_audit/`) were also written from Minh's session; Hòa may clear them, the same kernel output in `minh/h2q3_audit/` holds those numbers too.
 
 ## Next steps (open, after 2026-12-22)
+0. Hạn nộp (Moodle, đã xác nhận 16/12): **Seminar 2: 31/12/2026 23:59** (trưởng nhóm nộp, việc ở #11); **Đồ án cuối kỳ: 15/01/2027 23:59** (#13).
 1. E3 (running, see above). The 5-variant screen (`\varBestName`) is not planned in lane Minh.
 2. Needs a person: demo face-verifier name and FMR/FNMR numbers (Nguyên's demo branch), appendix task/percent columns and signatures, Gemini use statement, video link, final commit hash in `main.tex`, OCIM status, SiW-Mv2 licence decision with the lecturer, which model backs the SynthASpoof results (official code, as run).
 3. Optional, if the group wants it: GPU latency on one fixed GPU (`\latFslGpu`).
