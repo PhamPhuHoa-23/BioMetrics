@@ -1,0 +1,58 @@
+# CPU-only checks on every push and pull request (issue #14).
+# Runs the whole test suite of seminar2/lanes/minh/testing/run_all.sh (syntax of every .py/.sh/app.js,
+# unit tests, property tests, the Lean 4 reference model) and recomputes the numbers of the final report.
+# Nothing here needs a GPU, a dataset or a Kaggle account.
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cpu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      PYTHONUTF8: "1"
+      PYTEST_ADDOPTS: "-rs"  # print the reason of every skipped test in the log
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive  # docs/UniDefense at 6213c4e, used by the logit parity test
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      # Pins follow the environment the group tested (report ch3: PyTorch 2.11). Without them a clean install
+      # gets torch >= 2.12, where torch.jit.script is gone and timm 0.9.16 fails to import, and OpenCV 5,
+      # which has no cv2.CascadeClassifier for the demo's Haar fallback.
+      - name: Install Python packages (CPU torch)
+        run: |
+          # run_all.sh expects the interpreter at seminar2/.venv/bin/python (it builds a relative path from PY)
+          python -m venv seminar2/.venv
+          echo "$PWD/seminar2/.venv/bin" >> "$GITHUB_PATH"
+          . seminar2/.venv/bin/activate
+          python -m pip install --upgrade pip
+          pip install "torch==2.11.*" "torchvision==0.26.*" --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt "opencv-python-headless<5"
+          pip install hypothesis scikit-image httpx requests
+          pip install --no-deps facenet-pytorch
+          python -c "import torch, cv2, timm; print('torch', torch.__version__, 'cv2', cv2.__version__, 'timm', timm.__version__)"
+
+      - name: Install Lean 4 (core only, no Mathlib)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain stable
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Report numbers match their source files
+        run: python seminar2/lanes/kiet/audit/check_numbers.py
+
+      - name: Test suite
+        run: sh seminar2/lanes/minh/testing/run_all.sh
