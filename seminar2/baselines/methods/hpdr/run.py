@@ -18,6 +18,8 @@ import fasbench as fb
 
 ap = fb.base_parser("HPDR", steps=2000, batch=5)
 ap.add_argument("--triplets", type=int, default=64)
+ap.add_argument("--w-ii", type=float, default=1.0, help="weight of L_II (the paper sums the terms; weight chosen on source validation only)")
+ap.add_argument("--clip", type=float, default=0.0, help="clip the Euclidean norm of the encoder output to this radius before the exponential map (feature clipping of clipped hyperbolic classifiers); 0 = off")
 args = ap.parse_args()
 repo = fb.find_repo("MADDoG", args.repo)
 sys.path.insert(0, str(repo))
@@ -68,6 +70,13 @@ non_e = nn.Parameter(torch.randn(KN, D, device=dev) * 0.1)
 Wc = nn.Linear(2 * KP, 1).to(dev)
 opt = torch.optim.Adam(list(enc.parameters()) + [leaf_e, non_e] + list(Wc.parameters()), lr=1e-3, betas=(0.9, 0.999))
 rng = np.random.RandomState(args.seed)
+
+
+def emb(x):                                  # encoder -> (optional norm clip) -> exponential map at the origin
+    v = enc(x)
+    if args.clip > 0:
+        v = v * (args.clip / v.norm(dim=-1, keepdim=True).clamp_min(1e-9)).clamp(max=1.0)
+    return expmap0(v)
 
 
 def aug(x):                                  # x [B,3,H,W] in [0,1]
@@ -128,7 +137,7 @@ enc.train()
 for it in range(steps):
     idx = np.concatenate([split.draw((di, c), bs) for di in range(3) for c in (1, 0)])
     y = torch.from_numpy(split.label[idx]).long().to(dev); x = img(idx)
-    z = expmap0(enc(x)); za = expmap0(enc(aug(x)))
+    z = emb(x); za = emb(aug(x))
     Pl, Pn = expmap0(leaf_e), expmap0(non_e)
     asg = assign(z.detach(), split.label[idx], Pl.detach())
     dz = dist(z, Pl)
@@ -137,7 +146,7 @@ for it in range(steps):
     l_ii = dist(z.detach(), za).diagonal().mean() + (dist(z.detach(), Pl) - dza).norm(dim=1).mean()   # Eqs. 8-10
     l_pp = pp_loss(Pl, Pn)
     l_pred = F.binary_cross_entropy_with_logits(Wc(dz).view(-1), y.float())              # Eq. 19
-    loss = l_pred + l_pi + l_ii + l_pp
+    loss = l_pred + l_pi + args.w_ii * l_ii + l_pp
     opt.zero_grad(); loss.backward(); opt.step()
     if it % 100 == 0:
         print(f"it {it}/{steps} pred {l_pred.item():.3f} PI {l_pi.item():.3f} II {l_ii.item():.3f} PP {l_pp.item():.3f} min {(time.time()-t0)/60:.1f}", flush=True)
@@ -147,5 +156,5 @@ with torch.no_grad():
     Pl = expmap0(leaf_e)
     for i in range(0, len(split.score_idx), 64):
         sel = split.score_idx[i:i + 64]
-        scores[sel] = torch.sigmoid(Wc(dist(expmap0(enc(img(sel))), Pl))).view(-1).cpu().numpy()
-fb.finish("HPDR", args, split, scores, t0, {"steps": steps})
+        scores[sel] = torch.sigmoid(Wc(dist(emb(img(sel)), Pl))).view(-1).cpu().numpy()
+fb.finish("HPDR", args, split, scores, t0, {"steps": steps, "w_ii": args.w_ii, "clip": args.clip})

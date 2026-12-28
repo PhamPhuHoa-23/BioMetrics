@@ -142,4 +142,4 @@ def finish(method, args, split, scores, t0, extra=None):
     v = split.val_idx
     print(f"{method} target={args.target} seed={args.seed} steps={args.steps} min={(time.time()-t0)/60:.1f} "
           f"source-val frame AUC={auc(split.label[v], scores[v]):.3f}  -> {f}", flush=True)
-    json.dump({"method": method, "target": args.target, "seed": args.seed, "steps": args.steps, **(extra or {})}, open(str(f) + ".json", "w"))
+    json.dump({"method": method, "target": args.target, "seed": args.seed, "steps": args.steps, "val_frame_auc": auc(split.label[v], scores[v]), **(extra or {})}, open(str(f) + ".json", "w"))

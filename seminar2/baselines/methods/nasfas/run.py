@@ -73,6 +73,9 @@ for it in range(steps):
         for p, gr in zip(net.parameters(), gq):
             p.grad = gr.clone() if p.grad is None else p.grad + gr
         tot += lq.item()
+    with torch.no_grad():                                          # BatchNorm statistics were updated on the copy only: carry them back, otherwise eval-mode BN keeps its initial statistics
+        for b, bf in zip(net.buffers(), fast.buffers()):
+            b.copy_(bf)
     opt.step()
     if it % 100 == 0:
         print(f"it {it}/{steps} query loss {tot/len(sup):.4f} min {(time.time()-t0)/60:.1f}", flush=True)
