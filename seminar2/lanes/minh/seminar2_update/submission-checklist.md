@@ -14,3 +14,14 @@ Biên dịch lại từ mã đã gộp. Mở bản PDF mới, đếm 4 đến 6 
 Thống nhất commit chứa mã demo trước khi Quý quay. Hòa và Quý cần thống nhất cách ghi commit đó trong báo cáo và cách xử lý commit chỉ sửa siêu dữ liệu, nếu có. Không quay lại trên một bản mã đã thay đổi mà vẫn dùng mã commit cũ.
 
 Kiểm tra tệp nén có `Report.pdf`, `url.txt` và `Source/` kèm hướng dẫn chạy, hoặc đường dẫn kho mã thay `Source/` theo đề. Thử hướng dẫn từ bản sao sạch. Thử link video bằng tài khoản có cùng quyền xem với giảng viên và TA. Video phải đọc được chữ ở 1080p và chỉ chia sẻ cho người chấm. Không để ảnh sinh trắc, trọng số lớn hoặc khóa API trong tệp nén hay kho. Đối chiếu từng mục với [đề đồ án](../../../../docs/final_project.txt).
+
+### Các ô còn thiếu trong bản PDF cuối kỳ hiện tại
+
+| Vị trí | Điền khi có bằng chứng |
+|---|---|
+| [Bìa, dòng mã commit](../../../../final/report/main.tex#L113) | Mã commit nhóm đã chốt cho mã demo, đối chiếu với màn hình đầu video. |
+| [Phụ lục A.1, bảng phân công](../../../../final/report/appendix.tex#L18) | Chương mỗi người phụ trách và tỷ lệ hoàn thành do nhóm xác nhận. Để từng thành viên kiểm mục của mình và ký trên bản cuối. |
+| [Phụ lục A.2, khai báo Gemini](../../../../final/report/appendix.tex#L41) | Thành viên đã dùng Gemini điền phần việc cụ thể. Không khai thay người khác. |
+| [Phụ lục A.3, liên kết video](../../../../final/report/appendix.tex#L49) | Link thật sau khi Quý tải lên và người chấm có quyền xem. Dùng cùng link trong `url.txt`. |
+
+Sau khi điền, mở lại PDF và tìm `CẦN BỔ SUNG`, kể cả trong bảng. Chưa đóng gói nếu còn ô chờ xác nhận.
