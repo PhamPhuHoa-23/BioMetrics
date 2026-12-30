@@ -123,10 +123,7 @@ EER_COPIES = {
 }
 
 
-QUY = "lanes/quy/sim_batch_dependence.py"  # another member's lane: reported as an issue, not edited here
-
-
-@pytest.mark.parametrize("name", [pytest.param(n, marks=[pytest.mark.xfail(strict=True)] if n == QUY else []) for n in EER_COPIES])
+@pytest.mark.parametrize("name", list(EER_COPIES))
 def test_every_eer_copy_reaches_the_smallest_gap(answers, name):
     bad = []
     for i, ((live, spoof, _), want) in enumerate(answers[:300]):
