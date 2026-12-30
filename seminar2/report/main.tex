@@ -128,7 +128,7 @@
 
 \chapter*{Bảng thuật ngữ và ký hiệu}
 \addcontentsline{toc}{chapter}{Bảng thuật ngữ và ký hiệu}
-Các thuật ngữ tiếng Anh dưới đây được giữ nguyên (in nghiêng) trong báo cáo vì chưa có cách dịch thống nhất hoặc vì là tên riêng của chỉ số, bộ dữ liệu.
+Các thuật ngữ tiếng Anh dưới đây được giữ nguyên (in nghiêng) trong báo cáo do chưa có cách dịch thống nhất hoặc là tên riêng của chỉ số và bộ dữ liệu.
 
 \small
 \begin{addmargin}[0pt]{-\dimexpr\marginparwidth+\marginparsep\relax}
@@ -137,26 +137,26 @@ Các thuật ngữ tiếng Anh dưới đây được giữ nguyên (in nghiêng
 \textbf{Thuật ngữ, ký hiệu} & \textbf{Ý nghĩa dùng trong báo cáo}\\
 \midrule
 \endhead
-FSL & \tn{Frequency Shortcut Learning}: phương pháp của Cao và Ma \cite{cao2025}, giảm việc mô hình chỉ dựa vào vài dải tần để phân biệt thật và giả.\\
-\tn{frequency shortcut} & Đường tắt tần số: mô hình chỉ dùng một dải tần hẹp để phân loại, đúng trên dữ liệu huấn luyện nhưng sai khi đổi camera hay màn hình.\\
-DFM & \tn{Dynamic Frequency Masking}: che bớt dải tần mà mạng đang dựa vào nhiều nhất khi huấn luyện.\\
-SIM & \tn{Style Inhibited Modulation}: giảm trọng số các kênh đặc trưng mang thông tin phong cách ảnh (màu, ánh sáng, camera).\\
-$K$ & Số mặt nạ tần số DFM thử ở mỗi bước.\\
+FSL & \tn{Frequency Shortcut Learning}: phương pháp của Cao và Ma \cite{cao2025}, hạn chế sự phụ thuộc của mô hình vào một vài dải tần khi phân biệt thật và giả.\\
+\tn{frequency shortcut} & Đường tắt tần số: mô hình chỉ dùng một dải tần hẹp để phân loại, hoạt động tốt trên dữ liệu huấn luyện nhưng suy giảm khi thay đổi camera hoặc thiết bị hiển thị.\\
+DFM & \tn{Dynamic Frequency Masking}: che dải tần mà mạng đang phụ thuộc nhiều nhất trong quá trình huấn luyện.\\
+SIM & \tn{Style Inhibited Modulation}: giảm trọng số các kênh đặc trưng mang thông tin phong cách ảnh (màu sắc, điều kiện ánh sáng, thiết bị ghi hình).\\
+$K$ & Số mặt nạ tần số mà DFM thử ở mỗi bước huấn luyện.\\
 $\mathcal{L}_{\mathrm{ST}}$ & Mất mát bộ ba (\tn{triplet}) trên đặc trưng.\\
-$\mathcal{L}_{\mathrm{FR}}$ & Mất mát tái tạo tần số: sai số giữa phổ Fourier của ảnh dựng lại và ảnh gốc.\\
-OCIM & Giao thức đánh giá trên bốn bộ OULU-NPU, CASIA-FASD, Replay-Attack và MSU-MFSD: huấn luyện trên ba bộ, kiểm thử trên bộ còn lại, lần lượt đổi vai. Nhóm thay Replay-Attack bằng NUAA.\\
-Bộ nguồn, bộ đích & Các bộ dữ liệu dùng để huấn luyện, và bộ dữ liệu chỉ dùng để kiểm thử.\\
-Tập kiểm định & Phần dữ liệu tách ra từ bộ nguồn, không dùng để huấn luyện mà để chọn ngưỡng quyết định.\\
-\tn{baseline} & Phương pháp so sánh với FSL.\\
-\tn{ablation} & Tắt từng thành phần của mô hình để đo riêng đóng góp của thành phần đó.\\
-\tn{batch} & Nhóm ảnh được đưa vào mô hình cùng một lúc.\\
-\tn{seed} & Số khởi tạo bộ sinh ngẫu nhiên; đổi \tn{seed} thì kết quả huấn luyện thay đổi đôi chút.\\
+$\mathcal{L}_{\mathrm{FR}}$ & Mất mát tái tạo tần số: sai số giữa phổ Fourier của ảnh tái tạo và ảnh gốc.\\
+OCIM & Giao thức đánh giá trên bốn bộ OULU-NPU, CASIA-FASD, Replay-Attack và MSU-MFSD: huấn luyện trên ba bộ và kiểm thử trên bộ còn lại, luân phiên cho cả bốn bộ (trong báo cáo này, nhóm thay Replay-Attack bằng NUAA).\\
+Bộ nguồn, bộ đích & Các bộ dữ liệu dùng để huấn luyện và bộ dữ liệu chỉ dùng để kiểm thử.\\
+Tập kiểm định & Phần dữ liệu tách ra từ bộ nguồn, không tham gia quá trình huấn luyện mà được dùng để xác định ngưỡng quyết định.\\
+\tn{baseline} & Mô hình cơ sở dùng làm mốc đối chiếu với FSL.\\
+\tn{ablation} & Loại bỏ lần lượt từng thành phần của mô hình nhằm đánh giá đóng góp riêng của thành phần đó.\\
+\tn{batch} & Tập hợp các ảnh được xử lý đồng thời trong một bước huấn luyện hoặc suy luận.\\
+\tn{seed} & Số khởi tạo bộ sinh ngẫu nhiên; thay đổi \tn{seed} có thể làm kết quả huấn luyện dao động nhẹ.\\
 \tn{genuine}, \tn{impostor} & Cặp ảnh của cùng một người (\tn{genuine}) và của hai người khác nhau (\tn{impostor}) khi so khớp danh tính.\\
-FAR, FRR & Tỷ lệ chấp nhận nhầm vật giả, tỷ lệ từ chối nhầm người thật.\\
+FAR, FRR & Lần lượt là tỷ lệ chấp nhận nhầm vật giả và tỷ lệ từ chối nhầm người thật.\\
 EER & Giá trị lỗi tại ngưỡng mà FAR bằng FRR.\\
-HTER & Trung bình của FAR và FRR; càng thấp càng tốt.\\
-ROC, DET & Hai đường biểu diễn hai loại lỗi qua mọi ngưỡng quyết định; ROC vẽ tỷ lệ đúng theo tỷ lệ sai, DET vẽ trực tiếp hai tỷ lệ lỗi.\\
-AUC & Diện tích dưới đường ROC; càng cao càng tốt.\\
+HTER & Trung bình của FAR và FRR; giá trị càng thấp cho thấy hiệu năng càng tốt.\\
+ROC, DET & Hai đường biểu diễn hai loại lỗi qua mọi ngưỡng quyết định; ROC biểu diễn tỷ lệ dương tính thật (TPR) theo tỷ lệ dương tính giả (FPR), DET biểu diễn trực tiếp hai tỷ lệ lỗi.\\
+AUC & Diện tích dưới đường ROC; giá trị càng cao phản ánh khả năng phân biệt càng tốt.\\
 \bottomrule
 \end{longtable}
 \end{addmargin}
@@ -173,35 +173,37 @@ AUC & Diện tích dưới đường ROC; càng cao càng tốt.\\
 
 \begin{marginfigure}
 \centering\includegraphics[width=\marginparwidth]{images/fig-freq-shortcut.png}
-\caption[Các tần số mô hình dựa vào (SSDG và FSL)]{Các tần số mà mô hình dựa vào nhiều nhất: SSDG (trái) chỉ dùng một dải hẹp, FSL (phải) dùng rộng hơn nhiều. Trích từ Hình~1 của \cite{cao2025}.}
+\caption[Các tần số mô hình dựa vào (SSDG và FSL)]{Các tần số mà mô hình dựa vào nhiều nhất: SSDG (trái) chỉ tập trung vào một dải tần hẹp, trong khi FSL (phải) khai thác phổ tần rộng hơn đáng kể. Trích từ Hình~1 của \cite{cao2025}.}
 \label{fig:freq-shortcut}
 \end{marginfigure}
 
-Các tác giả của bài báo nhóm chọn, Cao và Ma \cite{cao2025}, nhận thấy các mô hình chống giả mạo khuôn mặt thường chỉ dựa vào một vài dải tần số của ảnh để phân biệt mặt thật với vật giả. Những dải tần này có ích trên dữ liệu huấn luyện nhưng không còn đúng khi đổi camera, màn hình hay ánh sáng, nên mô hình dễ sai trên dữ liệu mới (Hình~\ref{fig:freq-shortcut}). Hai tác giả gọi hiện tượng này là \tn{đường tắt tần số} (\tn{frequency shortcut}) và đề xuất phương pháp FSL gồm ba phần như Hình~\ref{fig:fsl}.
+Cao và Ma \cite{cao2025} nhận thấy các mô hình chống giả mạo khuôn mặt thường chỉ dựa vào một vài dải tần số của ảnh để phân biệt mặt thật với vật giả. Những dải tần này hữu ích trên tập huấn luyện nhưng không còn ổn định khi thay đổi camera, màn hình hoặc điều kiện ánh sáng, khiến mô hình giảm độ chính xác trên dữ liệu mới (Hình~\ref{fig:freq-shortcut}). Hai tác giả gọi hiện tượng này là \tn{đường tắt tần số} (\tn{frequency shortcut}) và đề xuất phương pháp FSL gồm ba phần như Hình~\ref{fig:fsl}.
 
 \begin{center}
 \includegraphics[width=\linewidth]{images/fig-fsl-overview.png}\\[2pt]
-\parbox{\linewidth}{\small\captionof{figure}[Sơ đồ huấn luyện của FSL]{Sơ đồ huấn luyện của FSL, trích từ Hình~2 của bài báo gốc. (a) Mạng mã hóa--giải mã dựng lại khuôn mặt. (b) DFM che bớt dải tần. (c) SIM giảm ảnh hưởng của phong cách ảnh.}\label{fig:fsl}}
+\parbox{\linewidth}{\small\captionof{figure}[Sơ đồ huấn luyện của FSL]{Sơ đồ huấn luyện của FSL, trích từ Hình~2 của bài báo gốc. (a) Mạng mã hóa--giải mã tái tạo khuôn mặt. (b) DFM che bớt dải tần. (c) SIM giảm ảnh hưởng của phong cách ảnh.}\label{fig:fsl}}
 \end{center}
 
-\textbf{(a) Dựng lại ảnh để giữ nhiều dải tần.} Đặc trưng do ResNet-18 \cite{he2016} trích ra được dùng cho hai việc: phân loại thật hay giả, và dựng lại khuôn mặt dưới dạng ảnh xám. Khi huấn luyện, phổ tần số của ảnh dựng lại được so với phổ tần số của ảnh gốc, và mạng bị phạt theo mức chênh lệch giữa hai phổ. Muốn dựng lại đúng, ResNet-18 phải giữ thông tin ở nhiều dải tần thay vì chỉ giữ vài dải đủ để phân loại.
+\textbf{(a) Tái tạo ảnh để giữ nhiều dải tần.} Đặc trưng trích xuất từ ResNet-18 \cite{he2016} phục vụ đồng thời hai nhiệm vụ: phân loại thật--giả và tái tạo khuôn mặt dưới dạng ảnh xám. Khi huấn luyện, phổ tần số của ảnh tái tạo được so sánh với phổ tương ứng của ảnh gốc; mất mát tái tạo được tính theo độ sai khác giữa hai phổ. Để tái tạo chính xác, ResNet-18 buộc phải bảo toàn thông tin ở nhiều dải tần thay vì chỉ giữ lại một số dải vừa đủ cho tác vụ phân loại.
 
-\textbf{(b) Che dải tần mà mạng đang dựa vào nhiều nhất (DFM, \tn{Dynamic Frequency Masking}).} Ở bước huấn luyện, DFM lần lượt che thử vài dải tần của đặc trưng và xem che dải nào thì mạng phân loại sai nhiều nhất. Dải đó là dải mạng đang phụ thuộc nhất, nên DFM bỏ nó đi và bắt mạng học cách phân loại bằng những dải còn lại.
+\textbf{(b) Che dải tần mà mạng đang dựa vào nhiều nhất (DFM, \tn{Dynamic Frequency Masking}).} Trên đặc trưng do ResNet-18 trích xuất, DFM lần lượt che thử một số dải tần để xác định trường hợp khiến sai số phân loại tăng cao nhất. Đó là dải mạng phụ thuộc nhiều nhất nên bị loại bỏ, buộc mô hình khai thác các dải còn lại.
 
-\textbf{(c) Giảm ảnh hưởng của phong cách ảnh (SIM, \tn{Style Inhibited Modulation}).} Ảnh dựng lại là ảnh xám nên đặc trưng trong bộ giải mã đã mất bớt thông tin về màu sắc và ánh sáng, còn đặc trưng trong bộ mã hóa thì vẫn giữ. SIM so hai đặc trưng này theo từng kênh: kênh nào chênh lệch nhiều được xem là mang nhiều thông tin phong cách và bị giảm trọng số trước khi phân loại.
+\textbf{(c) Giảm ảnh hưởng của phong cách ảnh (SIM, \tn{Style Inhibited Modulation}).} SIM tận dụng nhánh giải mã ở (a): ảnh tái tạo là ảnh xám nên đặc trưng trong bộ giải mã đã lược bớt thông tin về màu sắc và ánh sáng, trong khi đặc trưng trong bộ mã hóa vẫn lưu giữ các yếu tố này. Hai đặc trưng được so sánh theo từng kênh; kênh có độ chênh lệch lớn được xem là chứa nhiều thông tin phong cách và bị giảm trọng số. Đặc trưng sau khi qua DFM và SIM được đưa vào bộ phân loại, với mục tiêu khai thác phổ tần rộng hơn và giảm phụ thuộc vào phong cách ảnh.
 
 \section{Phạm vi tái lập}
 \label{sec:scope}
 
-Phạm vi tái lập của nhóm là phần cốt lõi của bài báo, gồm bảng so sánh chính (Bảng~1 của bài báo) và bảng đánh giá từng thành phần (Bảng~4 của bài báo):
+Phạm vi tái lập tập trung vào phần cốt lõi của bài báo, gồm bảng so sánh chính (Bảng~1) và bảng đánh giá từng thành phần (Bảng~4):
 \begin{itemize}\setlength\itemsep{2pt}
-\item \textbf{Bảng~1 của bài báo} so FSL với các phương pháp chống giả mạo trước đó. Nhóm chạy lại FSL và các phương pháp ở Mục~\ref{sec:baselines}.
-\item \textbf{Bảng~4 của bài báo} thêm dần từng thành phần vào mạng để xem mỗi thành phần giúp được bao nhiêu. Nhóm chạy ba phiên bản là ResNet-18, FSL bỏ DFM và FSL đầy đủ, nên biết được phần đóng góp của DFM.
+\item \textbf{Bảng~1 của bài báo} so sánh FSL với các phương pháp chống giả mạo trước đó. Nhóm thực nghiệm lại FSL và các phương pháp ở Mục~\ref{sec:baselines}.
+\item \textbf{Bảng~4 của bài báo} đánh giá đóng góp của từng thành phần bằng cách bổ sung lần lượt vào mạng. Nhóm thực nghiệm trên ba cấu hình (ResNet-18, FSL không có DFM và FSL đầy đủ) nhằm định lượng đóng góp của DFM.
 \end{itemize}
 
-\marginnote{\footnotesize\textbf{Tên OCIM} ghép từ chữ cái đầu của bốn bộ dữ liệu: OULU-NPU, CASIA-FASD, Idiap Replay-Attack và MSU-MFSD. Nhóm dùng NUAA ở vị trí của Replay-Attack, lý do ở Mục~\ref{sec:datasets}.}
+Nhóm không tái lập Bảng~2 và Bảng~3 của bài báo vì thiếu dữ liệu. Thí nghiệm ở Bảng~2 yêu cầu bộ dữ liệu HQ-WMCA với các hình thức giả mạo như mặt nạ 3D và trang điểm. Bảng~3 đánh giá mô hình trên các hình thức giả mạo không xuất hiện trong tập huấn luyện, dùng CASIA-FASD, Replay-Attack và MSU-MFSD, trong khi nhóm không có Replay-Attack. Hai bảng này đóng vai trò mở rộng, khảo sát khả năng ứng phó với kiểu tấn công mới. Dù không tái lập phần này, nhóm vẫn kiểm chứng được kết quả chính của bài báo là khả năng tổng quát hóa trên bộ dữ liệu mới, song chưa thể đánh giá mô hình trước mặt nạ 3D hay trang điểm.
 
-Hai bảng này dùng chung một giao thức tên là OCIM \cite{shao2019}. Giao thức này kiểm tra xem mô hình còn phân biệt được thật và giả không khi gặp ảnh từ một bộ dữ liệu chưa từng thấy, với camera và vật giả khác lúc huấn luyện. Cách làm là lấy bốn bộ dữ liệu, huấn luyện trên ba bộ rồi kiểm thử trên bộ còn lại. Ba bộ dùng để huấn luyện gọi là \textbf{bộ nguồn}, bộ dùng để kiểm thử gọi là \textbf{bộ đích}. Vì bộ nào cũng cần được làm bộ đích một lần nên có tất cả bốn lần chia như Hình~\ref{fig:protocol}.
+\marginnote{\footnotesize\textbf{Tên OCIM} ghép từ chữ cái đầu của bốn bộ dữ liệu: OULU-NPU, CASIA-FASD, Idiap Replay-Attack và MSU-MFSD. Nhóm sử dụng NUAA thay cho Replay-Attack (lý do được trình bày ở Mục~\ref{sec:datasets}).}
+
+Bảng~1 và Bảng~4 dùng chung một giao thức tên là OCIM \cite{shao2019}. Giao thức này đánh giá khả năng phân biệt thật--giả của mô hình trên một bộ dữ liệu chưa từng gặp, với camera và vật giả khác với điều kiện huấn luyện. Cụ thể, mô hình được huấn luyện trên ba bộ dữ liệu (\textbf{bộ nguồn}) và kiểm thử trên bộ còn lại (\textbf{bộ đích}); quá trình này được luân phiên cho cả bốn bộ, tạo thành bốn lần chia như Hình~\ref{fig:protocol}. Với mỗi lần chia, mỗi mô hình được huấn luyện ba lần với ba \tn{seed}, tổng cộng $4\times3=12$ lần.
 
 \begin{center}
 \begin{tikzpicture}[
@@ -231,19 +233,15 @@ Hai bảng này dùng chung một giao thức tên là OCIM \cite{shao2019}. Gia
 \end{center}
 \vspace{-8pt}
 
-Với mỗi lần chia, nhóm huấn luyện mỗi mô hình ba lần với ba \tn{seed} khác nhau, tức là mỗi mô hình được huấn luyện $4\times3=12$ lần.
-
-Để chạy các thí nghiệm này, nhóm dùng mã nguồn của tác giả \cite{unidefense}. Nhóm cũng tự cài đặt lại phần cốt lõi của FSL để đối chiếu: khi nạp cùng trọng số và đưa vào cùng ảnh, bản tự cài đặt cho cùng điểm đầu ra với mã của tác giả.
-
-Nhóm không tái lập Bảng~2 và Bảng~3 của bài báo vì thiếu dữ liệu. Bảng~2 cần bộ HQ-WMCA, có các kiểu giả mạo như mặt nạ 3D và trang điểm. Bảng~3 thử những kiểu giả mạo không có lúc huấn luyện trên CASIA-FASD, Replay-Attack và MSU-MFSD, trong khi nhóm không có Replay-Attack. Hai bảng này là phần mở rộng, cho biết FSL xử lý các kiểu giả mạo mới ra sao. Thiếu chúng, nhóm vẫn kiểm tra được kết quả chính của bài là khả năng chạy trên bộ dữ liệu lạ, nhưng không kết luận được gì về mặt nạ 3D hay trang điểm.
+Về mặt triển khai, các thí nghiệm được thực hiện dựa trên mã nguồn của tác giả \cite{unidefense}; đồng thời, nhóm tự cài đặt lại phần cốt lõi của FSL để kiểm chứng: với cùng bộ trọng số và ảnh đầu vào, bản tự cài đặt cho điểm đầu ra khớp với mã của tác giả.
 
 \section{Dữ liệu dùng để tái lập}
 \label{sec:datasets}
 
-Bảng~\ref{tab:datasets} là bốn bộ dữ liệu nhóm dùng. So với bài báo, nhóm thay Replay-Attack \cite{chingovska2012replay} bằng NUAA vì NUAA tải được trực tiếp từ nguồn của tác giả.
+Bốn bộ dữ liệu sử dụng trong thực nghiệm được tóm tắt ở Bảng~\ref{tab:datasets}. So với bài báo, nhóm thay Replay-Attack \cite{chingovska2012replay} bằng NUAA do NUAA có thể tải trực tiếp từ tác giả.
 
 \begin{fulltab}
-\captionof{table}[Dữ liệu nhóm sử dụng]{Dữ liệu nhóm sử dụng. Số người lấy từ công bố gốc, số mẫu tính trên phần dữ liệu nhóm có.}
+\captionof{table}[Dữ liệu nhóm sử dụng]{Dữ liệu nhóm sử dụng. Số người lấy từ công bố gốc, số mẫu được thống kê trên phần dữ liệu nhóm tải về.}
 \label{tab:datasets}
 \small\renewcommand{\arraystretch}{1.17}
 \begin{tabularx}{\linewidth}{@{}llrrrlX@{}}
@@ -260,15 +258,15 @@ NUAA \cite{tan2010} & Tác giả & 15 & 25 & 118 & 143 nhóm ảnh (1.144 ảnh)
 
 \begin{marginfigure}
 \centering\includegraphics[width=\marginparwidth]{images/fig-dataset-samples.png}
-\caption[Ảnh mẫu của các bộ dữ liệu]{Ảnh mẫu của OULU-NPU, CASIA-FASD, Replay-Attack và MSU-MFSD; viền xanh là mặt thật, viền đỏ là vật giả. Trích từ Hình~1 của \cite{shao2019}. Nhóm dùng NUAA thay cho Replay-Attack nên NUAA không có trong hình.}
+\caption[Ảnh mẫu của các bộ dữ liệu]{Ảnh mẫu của OULU-NPU, CASIA-FASD, Replay-Attack và MSU-MFSD; viền xanh là mặt thật, viền đỏ là vật giả. Trích từ Hình~1 của \cite{shao2019}. Hình gốc sử dụng Replay-Attack nên không bao gồm ảnh mẫu của NUAA.}
 \label{fig:dataset-samples}
 \end{marginfigure}
-OULU-NPU, CASIA-FASD và MSU-MFSD là các bản trích đăng trên Kaggle, ít mẫu hơn bản đầy đủ và một số ảnh đã được cắt sẵn khuôn mặt (Hình~\ref{fig:dataset-samples}). Do dữ liệu khác với bài báo, nhóm so các phương pháp với nhau trên cùng dữ liệu của nhóm, còn kết quả trung bình của FSL trong bài (AUC 97,86\%, HTER 7,40\%) \cite{cao2025} chỉ dùng để tham khảo.
+OULU-NPU, CASIA-FASD và MSU-MFSD là các bản rút gọn được đăng tải trên Kaggle, có ít mẫu hơn bản đầy đủ và một số ảnh đã được cắt sẵn khuôn mặt (Hình~\ref{fig:dataset-samples}). Do dữ liệu có khác biệt so với bài báo gốc, các phương pháp được so sánh trực tiếp với nhau trên cùng tập dữ liệu của nhóm, còn kết quả trung bình của FSL trong bài báo (AUC 97,86\%, HTER 7,40\%) \cite{cao2025} chỉ dùng để tham khảo.
 
 \section{Quy trình đánh giá}
 \label{sec:metrics}
 
-Hình~\ref{fig:one-split} cho thấy các bước trong một lần chia. Mỗi bộ nguồn được tách làm hai phần: khoảng 85\% số video để huấn luyện và 15\% còn lại làm \textbf{tập kiểm định}. Ngưỡng quyết định được chọn trên tập kiểm định. Bộ đích chỉ dùng ở bước cuối để tính kết quả.
+Quy trình thực hiện cho mỗi lần chia được minh họa ở Hình~\ref{fig:one-split}. Mỗi bộ nguồn được tách theo video, khoảng 85\% để huấn luyện và 15\% còn lại làm \textbf{tập kiểm định}; ngưỡng quyết định được chọn trên tập kiểm định, trong khi bộ đích chỉ được sử dụng ở bước cuối để đánh giá.
 
 \begin{fulltab}
 \centering
@@ -288,7 +286,7 @@ Hình~\ref{fig:one-split} cho thấy các bước trong một lần chia. Mỗi 
 	\node[val, minimum width=2.6cm, minimum height=1cm] (va) at (4.3,-0.82) {Tập kiểm định\\15\% số video};
 	\node[proc, minimum width=2.5cm, minimum height=1cm] (mo) at (8.2,0.62) {Huấn luyện\\mô hình};
 	\node[proc, minimum width=2.5cm, minimum height=1cm] (th) at (8.2,-0.82) {Chọn ngưỡng\\quyết định};
-	\node[proc, minimum width=2.6cm, minimum height=2.44cm] (te) at (12.1,-0.1) {Chấm điểm\\từng video của\\bộ đích, so với\\ngưỡng};
+	\node[proc, minimum width=2.6cm, minimum height=2.44cm] (te) at (12.1,-0.1) {Chấm điểm\\từng video của\\bộ đích, so sánh\\với ngưỡng};
 	\node[tgt, minimum width=2.6cm, minimum height=0.62cm] (ta) at (12.1,-2.2) {MSU-MFSD};
 	\node[font=\footnotesize\bfseries, text=tgtline, anchor=east] at (10.65,-2.2) {Bộ đích};
 	\draw[arr] (ta) -- (te);
@@ -303,26 +301,26 @@ Hình~\ref{fig:one-split} cho thấy các bước trong một lần chia. Mỗi 
 	\draw[arr] (th.east) -- (te.west |- th.east);
 	\draw[arr] (te) -- (re);
 \end{tikzpicture}\\[3pt]
-\parbox{\linewidth}{\small\captionof{figure}[Các bước trong một lần chia]{Các bước trong một lần chia, lấy lần chia có MSU-MFSD làm bộ đích. Ba lần chia còn lại làm giống vậy với bộ đích khác.}\label{fig:one-split}}
+\parbox{\linewidth}{\small\captionof{figure}[Các bước trong một lần chia]{Các bước trong một lần chia, lấy lần chia có MSU-MFSD làm bộ đích. Ba lần chia còn lại được thực hiện tương tự với các bộ đích tương ứng.}\label{fig:one-split}}
 \end{fulltab}
 
-\marginnote[-0.6em]{\footnotesize\textbf{Về vấn đề trùng định danh.} Nếu một người có mặt ở cả dữ liệu huấn luyện lẫn dữ liệu kiểm thử, mô hình có thể nhớ mặt người đó và kết quả sẽ cao hơn thực tế. Ở đây hai phần này lấy từ những bộ dữ liệu được thu độc lập nên nhóm coi như không trùng người. Riêng tập huấn luyện và tập kiểm định cùng tách từ bộ nguồn nên có thể có chung người.}
+\marginnote[-0.6em]{\footnotesize\textbf{Về vấn đề trùng định danh.} Nếu một người có mặt ở cả dữ liệu huấn luyện lẫn dữ liệu kiểm thử, mô hình có thể ghi nhớ đặc trưng định danh của người đó và kết quả sẽ cao hơn thực tế. Ở đây hai phần này lấy từ những bộ dữ liệu được thu độc lập nên nhóm giả định không có trùng lặp danh tính. Riêng tập huấn luyện và tập kiểm định cùng tách từ bộ nguồn nên có thể trùng lặp danh tính.}
 
-Với mỗi video, mô hình trả về một điểm số là xác suất video đó quay mặt thật. Từ các điểm số này, nhóm tính hai độ đo giống bài báo:
+Với mỗi video, mô hình xuất ra một điểm số là xác suất video đó chứa khuôn mặt thật. Từ các điểm số này, nhóm tính hai độ đo giống bài báo:
 \begin{itemize}\setlength\itemsep{2pt}
-\item \textbf{HTER} là trung bình của hai loại lỗi: tỷ lệ vật giả được chấp nhận nhầm (FAR) và tỷ lệ người thật bị từ chối nhầm (FRR). HTER càng thấp càng tốt. Độ đo này cho biết hệ thống sai bao nhiêu khi đem ngưỡng đã chọn sang một bộ dữ liệu lạ.
-\item \textbf{AUC} là diện tích dưới đường ROC, tức xác suất một video thật được chấm điểm cao hơn một video giả. AUC càng cao càng tốt và không phụ thuộc vào ngưỡng, nên dùng để so khả năng phân biệt của các mô hình.
+\item \textbf{HTER} là trung bình của hai loại lỗi: tỷ lệ vật giả bị chấp nhận nhầm (FAR) và tỷ lệ người thật bị từ chối nhầm (FRR). Độ đo này phản ánh mức lỗi khi áp dụng ngưỡng đã chọn lên một bộ dữ liệu mới; càng thấp càng tốt.
+\item \textbf{AUC} là diện tích dưới đường ROC, tức xác suất một video thật được gán điểm số cao hơn một video giả. AUC càng cao càng tốt và không phụ thuộc vào ngưỡng, nên độ đo này dùng để so sánh khả năng phân biệt giữa các mô hình.
 \end{itemize}
 
-\marginnote{\footnotesize\textbf{Ngưỡng} đặt tại điểm EER của tập kiểm định, tức chỗ FAR bằng FRR. Mã của tác giả chọn ngưỡng ngay trên bộ đích, nên nhóm ghi thêm HTER theo cách đó để tiện đối chiếu.\endgraf\smallskip\textbf{Cặp \tn{genuine}, \tn{impostor}} là cặp ảnh cùng người và khác người, dùng khi so khớp danh tính. Thí nghiệm ở đây chỉ phân biệt mặt thật với vật giả nên không có hai loại cặp này; chúng xuất hiện trong phần demo (Mục~\ref{sec:video}).}
-Kết quả được báo cáo cho từng bộ đích và trung bình bốn bộ, kèm khoảng tin cậy 95\%.
+\marginnote{\footnotesize\textbf{Ngưỡng} đặt tại điểm EER của tập kiểm định, tức điểm mà FAR bằng FRR. Mã của tác giả chọn ngưỡng ngay trên bộ đích, do đó nhóm báo cáo bổ sung HTER theo cách này để thuận tiện đối chiếu.\endgraf\smallskip\textbf{Cặp \tn{genuine}, \tn{impostor}} là cặp ảnh cùng người và khác người, dùng khi so khớp danh tính. Thí nghiệm ở đây chỉ phân biệt mặt thật với vật giả nên không có hai loại cặp này; chúng chỉ được sử dụng trong phần demo (Mục~\ref{sec:video}).}
+Hai độ đo trên được báo cáo cho từng bộ đích và trung bình trên cả bốn bộ, kèm khoảng tin cậy 95\% để thể hiện độ bất định của kết quả.
 
 \section{Phương pháp so sánh}
 \label{sec:baselines}
 
-Nhóm chọn ResNet-18 \cite{he2016} huấn luyện bằng hàm mất mát \tn{cross-entropy} làm \tn{baseline}. Đây là mạng phân loại thật và giả thông thường, không có ba thành phần của FSL, và được huấn luyện trên cùng dữ liệu với cùng siêu tham số như FSL.
+Nhóm chọn ResNet-18 \cite{he2016} huấn luyện bằng hàm mất mát \tn{cross-entropy} làm \tn{baseline}. Đây là mô hình phân loại nhị phân tiêu chuẩn, không tích hợp ba thành phần của FSL và được huấn luyện với cùng tập dữ liệu và siêu tham số như FSL.
 
-Ngoài ra, nhóm so FSL với chín trong 15 phương pháp ở Bảng~1 của bài báo, là những phương pháp có mã nguồn công khai mà nhóm chạy được, và thêm CDCN (Bảng~\ref{tab:baselines}). PatchNet dùng bản cài đặt của cộng đồng, các phương pháp khác dùng mã của tác giả.
+Ngoài ra, nhóm so sánh FSL với chín trong 15 phương pháp ở Bảng~1 của bài báo, gồm những phương pháp có mã nguồn công khai mà nhóm chạy được, đồng thời bổ sung CDCN. Ý tưởng chính được tóm tắt ở Bảng~\ref{tab:baselines}; trong đó PatchNet dùng bản cài đặt của cộng đồng, các phương pháp khác dùng mã của tác giả.
 
 \begin{fulltab}
 \captionof{table}[Các phương pháp so sánh]{Các phương pháp so sánh với FSL.}
@@ -332,16 +330,16 @@ Ngoài ra, nhóm so FSL với chín trong 15 phương pháp ở Bảng~1 của b
 \toprule
 \textbf{Phương pháp} & \textbf{Mô tả} \\
 \midrule
-MADDG \cite{shao2019} & Dùng nhiều bộ phân biệt đối kháng để mạng học những đặc trưng chung cho mọi bộ nguồn. \\
-SSDG \cite{jia2020ssdg} & Gom mặt thật của mọi bộ nguồn lại gần nhau, còn vật giả thì để tách riêng theo từng bộ. \\
-RFM \cite{shao2020rfm} & Huấn luyện theo kiểu \tn{meta-learning}, mỗi bước mô phỏng việc gặp một bộ dữ liệu lạ. \\
-ANRL \cite{liu2021anrl} & Tự chọn cách chuẩn hóa đặc trưng phù hợp cho từng ảnh. \\
-LMFD-PAD \cite{fang2022lmfd} & Học đồng thời từ ảnh màu và từ các thành phần tần số của ảnh. \\
-SSAN \cite{wang2022ssan} & Tách đặc trưng thành nội dung và phong cách, rồi xáo trộn phong cách giữa các ảnh để mạng bớt phụ thuộc vào phong cách. \\
-PatchNet \cite{wang2022patchnet} & Cắt ảnh thành các mảnh nhỏ và phân loại từng mảnh theo thiết bị quay và loại vật giả. \\
-SA-FAS \cite{sun2023safas} & Không ép các bộ nguồn giống nhau, chỉ yêu cầu ranh giới giữa thật và giả giống nhau ở mọi bộ. \\
-CF-PAD \cite{fang2024cfpad} & Can thiệp vào đặc trưng khi huấn luyện để mạng dựa vào dấu hiệu giả mạo thật sự thay vì dấu hiệu trùng hợp. \\
-CDCN \cite{yu2020cdcn} & Dùng tích chập sai phân, tính trên chênh lệch giữa một điểm và các điểm xung quanh, để bắt chi tiết nhỏ trên bề mặt. \\
+MADDG \cite{shao2019} & Dùng nhiều bộ phân biệt đối kháng nhằm học đặc trưng bất biến giữa các bộ nguồn. \\
+SSDG \cite{jia2020ssdg} & Kéo đặc trưng mặt thật của các bộ nguồn lại gần nhau, đồng thời phân tách đặc trưng vật giả theo từng bộ. \\
+RFM \cite{shao2020rfm} & Huấn luyện theo kiểu \tn{meta-learning}, mỗi bước mô phỏng tình huống kiểm thử trên một bộ dữ liệu mới. \\
+ANRL \cite{liu2021anrl} & Tự động lựa chọn phép chuẩn hóa đặc trưng phù hợp với từng ảnh. \\
+LMFD-PAD \cite{fang2022lmfd} & Khai thác đồng thời ảnh màu và các thành phần tần số của ảnh. \\
+SSAN \cite{wang2022ssan} & Tách đặc trưng thành nội dung và phong cách, rồi xáo trộn phong cách giữa các ảnh nhằm giảm sự phụ thuộc của mạng vào phong cách. \\
+PatchNet \cite{wang2022patchnet} & Chia ảnh thành các vùng nhỏ (\tn{patch}) và phân loại từng vùng theo thiết bị quay và loại vật giả. \\
+SA-FAS \cite{sun2023safas} & Không buộc phân bố đặc trưng của các bộ nguồn trùng khớp, chỉ yêu cầu ranh giới thật--giả giống nhau ở mọi bộ. \\
+CF-PAD \cite{fang2024cfpad} & Can thiệp vào đặc trưng khi huấn luyện để mạng dựa vào dấu hiệu giả mạo thực chất thay vì các dấu hiệu chỉ tình cờ tương quan (\tn{spurious cues}). \\
+CDCN \cite{yu2020cdcn} & Dùng tích chập sai phân, tính trên chênh lệch giữa mỗi điểm và vùng lân cận, để nắm bắt chi tiết nhỏ trên bề mặt. \\
 \bottomrule
 \end{tabularx}
 \end{fulltab}
@@ -349,7 +347,7 @@ CDCN \cite{yu2020cdcn} & Dùng tích chập sai phân, tính trên chênh lệch
 \section{Môi trường và siêu tham số}
 \label{sec:env}
 
-Bảng~\ref{tab:env} ghi môi trường chạy và các siêu tham số nhóm chọn cho FSL và ResNet-18. Các phương pháp ở Bảng~\ref{tab:baselines} dùng siêu tham số riêng của từng phương pháp.
+Để bảo đảm so sánh công bằng, FSL và ResNet-18 được huấn luyện với cùng siêu tham số do nhóm chọn (Bảng~\ref{tab:env}), trong khi các phương pháp ở Bảng~\ref{tab:baselines} sử dụng siêu tham số riêng của từng phương pháp.
 
 \begin{fulltab}
 \captionof{table}[Môi trường và siêu tham số]{Môi trường chạy và siêu tham số nhóm chọn.}
@@ -374,7 +372,7 @@ Số ảnh mỗi bước & 30 (5 ảnh thật và 5 ảnh giả từ mỗi bộ 
 Bộ tối ưu & AdamW, tốc độ học $10^{-4}$, \tn{weight decay} $5\times10^{-5}$ \\
 Trọng số mất mát (FSL) & $\lambda_1=1$ cho $\mathcal{L}_{\mathrm{FR}}$, $\lambda_2=0{,}1$ cho $\mathcal{L}_{\mathrm{ST}}$ \\
 Số mặt nạ $K$ của DFM (FSL) & 3 \\
-Mô hình đem kiểm thử & Trọng số ở bước cuối cùng \\
+Mô hình dùng để kiểm thử & Trọng số ở bước cuối cùng \\
 \bottomrule
 \end{tabularx}
 \end{fulltab}
@@ -385,7 +383,7 @@ Mô hình đem kiểm thử & Trọng số ở bước cuối cùng \\
 \section{Đối chiếu mã FSL với bài báo}
 \label{sec:code-map}
 
-Trong kho UniDefense \cite{unidefense}, hai mô hình FSL và UniDefense dùng chung phần nạp dữ liệu nhưng có hàm huấn luyện riêng. Bảng~\ref{tab:code-mapping} trình bày các bước xử lý của FSL, từ lúc đọc ảnh đến khi tính điểm cho video.
+Trong kho mã nguồn UniDefense \cite{unidefense}, hai mô hình FSL và UniDefense dùng chung mô-đun nạp dữ liệu nhưng có hàm huấn luyện riêng. Nhằm làm rõ cách triển khai thực tế, Bảng~\ref{tab:code-mapping} đối chiếu từng bước xử lý của FSL trong mã nguồn, từ lúc đọc ảnh đến khi tính điểm cho video, với mục tương ứng trong bài báo.
 
 \begingroup
 \small\renewcommand{\arraystretch}{1.17}\setlength{\tabcolsep}{5pt}\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
@@ -404,7 +402,7 @@ Trong kho UniDefense \cite{unidefense}, hai mô hình FSL và UniDefense dùng c
 \endfoot
 Tiền xử lý ảnh (mục 4.1) &
 \code{dataset/abstract\_dataset.py}\newline\code{AbstractDataset.load\_item}\newline\code{dataset/ocim.py}\newline\code{OCIMDataset.\_\_init\_\_} &
-Đọc ảnh và áp dụng các phép biến đổi theo tập dữ liệu. Khi huấn luyện, ảnh được cắt ngẫu nhiên và có thể được lật ngang. Khi kiểm thử, ảnh chỉ được đổi kích thước và chuẩn hóa. \\
+Đọc ảnh và áp dụng các phép biến đổi theo tập dữ liệu. Khi huấn luyện, ảnh được cắt ngẫu nhiên và lật ngang ngẫu nhiên. Khi kiểm thử, ảnh chỉ được đổi kích thước và chuẩn hóa. \\
 \addlinespace[1pt]
 Trích xuất đặc trưng (mục 3.2) &
 \code{model/modules.py}\newline\code{ResExtractor.forward} &
@@ -420,19 +418,19 @@ So sánh khoảng cách giữa các đặc trưng để kéo các mẫu cùng l�
 \addlinespace[1pt]
 Che dải tần DFM (mục 3.3, Hình 4) &
 \code{model/modules.py}\newline\code{generate\_disc}\newline\code{model/fsl.py}, \code{FSL.mc\_mask} &
-Tạo tám mặt nạ trên phổ đặc trưng. Mạng thử ngẫu nhiên một số mặt nạ rồi chọn cho mỗi ảnh mặt nạ gây sai số phân loại lớn nhất. \\
+Tạo tám mặt nạ trên phổ đặc trưng. Mạng thử ngẫu nhiên một số mặt nạ rồi chọn ra mặt nạ gây sai số phân loại lớn nhất cho từng ảnh. \\
 \addlinespace[1pt]
 Điều chỉnh trọng số kênh bằng SIM (mục 3.4) &
 \code{model/fsl.py}\newline\code{FSL.attention\_corr}\newline\code{FSL.attention\_head} &
-Tính độ chênh giữa phổ đặc trưng của bộ mã hóa và bộ giải mã. Dùng độ chênh này để điều chỉnh mức đóng góp của từng kênh trước khi phân loại. \\
+Tính độ chênh lệch giữa phổ đặc trưng của bộ mã hóa và bộ giải mã. Độ chênh lệch này được dùng để điều chỉnh mức đóng góp của từng kênh trước khi phân loại. \\
 \addlinespace[1pt]
 Phân loại và huấn luyện (mục 3.5) &
 \code{model/modules.py}\newline\code{Classifier.forward}\newline\code{engine/abstract\_engine.py}\newline\code{train\_fsl\_model} &
-Bộ phân loại trả về hai điểm ứng với hai lớp. Hàm huấn luyện cộng mất mát phân loại, $0{,}1\,\mathcal{L}_{\mathrm{ST}}$ và sai số tái tạo tính riêng cho ảnh thật và ảnh giả. \\
+Bộ phân loại xuất ra hai giá trị điểm (\tn{logit}) tương ứng với hai lớp. Mất mát tổng gồm mất mát phân loại, $0{,}1\,\mathcal{L}_{\mathrm{ST}}$ và sai số tái tạo tính riêng cho ảnh thật và ảnh giả. \\
 \addlinespace[1pt]
 Tính điểm và đánh giá (mục 4.1) &
 \code{engine/ocim\_engine.py}\newline\code{OCIMEngine.validate}, \code{test}\newline\code{utils/statistic.py}, \code{cal\_metrics} &
-Lấy xác suất của lớp mặt thật sau phép \tn{softmax}, tính trung bình theo video rồi dùng điểm này để tính AUC và HTER trong mã gốc. \\
+Lấy xác suất của lớp mặt thật sau phép \tn{softmax}, lấy trung bình theo video rồi sử dụng điểm này để tính AUC và HTER. \\
 \end{longtable}
 \end{addmargin}
 \endgroup
@@ -440,13 +438,13 @@ Lấy xác suất của lớp mặt thật sau phép \tn{softmax}, tính trung b
 \section{Những chi tiết bài báo không nêu}
 \label{sec:undisclosed}
 
-Khi đọc mã, nhóm thấy ba điểm mà bài báo không nói đến hoặc nói khác với mã.
+Qua đối chiếu mã nguồn, nhóm ghi nhận ba chi tiết không được đề cập trong bài báo hoặc có sai khác giữa bài báo và mã.
 
-\textbf{Số dải tần DFM che thử.} Phụ lục của bài \cite{cao2025supp} ghi mỗi lần DFM che thử bốn dải tần, còn mã đặt là ba. Nhóm dùng giá trị trong mã và sẽ thử thêm giá trị bốn. Ngoài ra, DFM chỉ chạy ở khoảng một nửa số bước huấn luyện, có lẽ để mạng vẫn được học trên đặc trưng đầy đủ. Trong lúc che thử, mã cũng tắt Dropout, là kỹ thuật bỏ ngẫu nhiên một số nơ-ron, có lẽ để kết quả giữa các lần che so được với nhau.
+Thứ nhất là các thiết lập thực thi của DFM. Phụ lục của bài báo \cite{cao2025supp} nêu mỗi lần DFM che thử bốn dải tần, trong khi mã nguồn đặt $K=3$; nhóm sử dụng giá trị trong mã nguồn và sẽ khảo sát thêm $K=4$. Ngoài ra, DFM chỉ được kích hoạt ở khoảng một nửa số bước huấn luyện, còn Dropout bị tắt trong quá trình che thử. Tác giả không giải thích hai lựa chọn này; theo nhóm, lựa chọn đầu giúp mạng vẫn được học trên đặc trưng đầy đủ, lựa chọn sau giúp việc so sánh giữa các mặt nạ nhất quán.
 
-\textbf{Kết quả của SIM phụ thuộc theo \tn{batch}.} Với mỗi ảnh, mô hình trả về xác suất ảnh đó là mặt thật. Khi tính trọng số cho từng kênh, SIM chia cho giá trị lớn nhất để đưa các trọng số về khoảng từ 0 đến 1. Mã lấy giá trị lớn nhất này trên cả \tn{batch} thay vì trên từng ảnh, nên cùng một ảnh nhưng nằm trong hai \tn{batch} khác nhau thì xác suất trả về có thể khác nhau. Nhóm xem đây là một hạn chế và sẽ kiểm tra ở Mục~\ref{sec:limits-improve}.
+Thứ hai, kết quả của SIM phụ thuộc theo \tn{batch}. Khi tính trọng số kênh, SIM chuẩn hóa theo giá trị lớn nhất nhằm đưa các giá trị về đoạn $[0,1]$. Mã nguồn lấy giá trị lớn nhất này trên cả \tn{batch} thay vì trên từng ảnh, dẫn đến việc cùng một ảnh có thể nhận các xác suất mặt thật khác nhau khi nằm trong hai \tn{batch} khác nhau. Nhóm xem đây là một hạn chế và sẽ đánh giá định lượng theo kế hoạch ở Mục~\ref{sec:limits-improve}.
 
-\textbf{Mô hình được chọn ngay trên bộ đích.} Trong lúc huấn luyện, mã gốc nhiều lần đo kết quả trên bộ đích rồi giữ lại mô hình tốt nhất. Có lẽ tác giả làm theo thói quen chung của các bài dùng giao thức OCIM, nhưng cách này khiến kết quả có thể cao hơn thực tế. Nhóm lấy mô hình ở bước huấn luyện cuối cùng và chọn ngưỡng trên tập kiểm định (Mục~\ref{sec:metrics}), nên bộ đích không ảnh hưởng đến việc chọn mô hình.
+Thứ ba, mô hình được chọn ngay trên bộ đích. Trong quá trình huấn luyện, mã nguồn nhiều lần đánh giá mô hình trên bộ đích rồi giữ lại mô hình tốt nhất. Bài báo không nêu cách chọn này, trong khi nó có thể khiến ước lượng hiệu năng lạc quan hơn thực tế. Để tránh sai lệch này, nhóm lấy mô hình ở bước huấn luyện cuối cùng và chọn ngưỡng trên tập kiểm định (Mục~\ref{sec:metrics}), nên bộ đích không ảnh hưởng đến việc chọn mô hình.
 
 \chapter{Kế hoạch đến cuối kỳ}
 \label{ch:plan}
@@ -454,20 +452,22 @@ Khi đọc mã, nhóm thấy ba điểm mà bài báo không nói đến hoặc 
 \section{Các hạn chế cần kiểm chứng và hướng cải tiến}
 \label{sec:limits-improve}
 
-Ba hạn chế đầu nhóm đã nêu ở Seminar~1, hạn chế thứ tư nhóm tìm thấy khi đọc mã. Cách kiểm chứng từng hạn chế nằm ở Bảng~\ref{tab:experiments}.
+Bên cạnh ba hạn chế đã phân tích ở Seminar~1, quá trình đọc mã nguồn giúp nhóm phát hiện thêm hạn chế thứ tư. Kế hoạch kiểm chứng được tóm tắt ở Bảng~\ref{tab:experiments}.
 
-\textbf{Hạn chế 1: chưa chứng minh được DFM giúp mô hình dùng nhiều tần số hơn.} Bài báo cho thấy FSL dùng nhiều tần số hơn các phương pháp trước và cũng có kết quả tốt hơn. Tuy nhiên, bài không có thí nghiệm bỏ riêng DFM rồi đo lại số tần số mà mô hình dùng, nên chưa rõ có phải nhờ DFM hay không.
+\textbf{Hạn chế 1: chưa chứng minh được DFM giúp mô hình dùng nhiều tần số hơn.} Bài báo cho thấy FSL dùng nhiều tần số hơn và đạt hiệu năng cao hơn các phương pháp trước. Tuy nhiên, bài báo không có thí nghiệm bỏ riêng DFM rồi đo lại số tần số mà mô hình dùng, nên chưa đủ cơ sở khẳng định hiệu quả này đến từ DFM.
 
-\textbf{Hạn chế 2: DFM có thể che mất dấu hiệu hữu ích.} DFM luôn che dải tần mà mô hình đang dựa vào nhiều nhất. Dải đó có thể là đường tắt, nhưng cũng có thể chứa dấu hiệu giả mạo đúng trên mọi bộ dữ liệu. Bài báo chưa phân biệt hai trường hợp này.
+\textbf{Hạn chế 2: DFM có thể che mất dấu hiệu hữu ích.} DFM luôn che dải tần mà mô hình đang dựa vào nhiều nhất. Dải đó có thể là đường tắt, nhưng cũng có thể chứa dấu hiệu giả mạo có tính tổng quát. Bài báo chưa phân biệt hai trường hợp này.
 
-\textbf{Hạn chế 3: kết quả gộp chung mọi loại vật giả.} Trên giao thức OCIM, bài chỉ báo cáo một HTER và một AUC cho tất cả vật giả. Con số chung có thể vẫn đẹp dù hệ thống bỏ lọt gần hết một loại, như chương sách đã lưu ý \cite{nixon2008}.
+\textbf{Hạn chế 3: kết quả gộp chung mọi loại vật giả.} Trên giao thức OCIM, bài báo chỉ báo cáo một HTER và một AUC cho tất cả vật giả. Chỉ số tổng hợp vẫn có thể tốt ngay cả khi hệ thống bỏ lọt phần lớn một loại vật giả, như chương sách lưu ý \cite{nixon2008}.
 
-\textbf{Hạn chế 4: kết quả của một ảnh phụ thuộc theo \tn{batch}.} Nguyên nhân là cách SIM tính trọng số trên cả \tn{batch}, đã nêu ở Mục~\ref{sec:undisclosed}. Nhóm đã chạy thử 96 ảnh với \tn{batch} 1 và \tn{batch} 96. Xác suất là mặt thật của cùng một ảnh lệch nhau nhiều nhất 0,147, dù chưa ảnh nào bị đổi từ thật sang giả hay ngược lại.
+\textbf{Hạn chế 4: kết quả của một ảnh phụ thuộc theo \tn{batch}.} Nguyên nhân là cách SIM tính trọng số trên cả \tn{batch}, như đã phân tích ở Mục~\ref{sec:undisclosed}. Thử nghiệm sơ bộ trên 96 ảnh với kích thước \tn{batch} 1 và 96 cho thấy xác suất mặt thật của cùng một ảnh lệch nhau nhiều nhất 0,147, dù chưa ghi nhận ảnh nào bị đảo nhãn dự đoán.
 
-\textbf{Hướng cải tiến, gắn với hạn chế 4.} Ở Seminar~1, nhóm đề xuất thay khối \code{ResBlock2} của FSL bằng một khối lọc trong miền Fourier \cite{li2021fno,rao2021gfnet}, giảm số tham số của khối từ 4,7 triệu xuống 0,57 triệu. Lần này nhóm giữ đề xuất đó và sửa thêm SIM để trọng số được tính riêng cho từng ảnh thay vì cho cả \tn{batch}. Hai thay đổi được thử riêng rồi thử kết hợp. Nhóm xem cải tiến là đạt nếu kết quả của một ảnh không còn phụ thuộc theo \tn{batch}, và AUC trung bình giảm không quá 0,01 so với FSL.
+\textbf{Hướng cải tiến gắn với hạn chế 4.} Để khắc phục tình trạng trên, nhóm điều chỉnh SIM sao cho trọng số kênh được chuẩn hóa riêng cho từng ảnh thay vì cho cả \tn{batch}. Bên cạnh đó, nhóm giữ đề xuất ở Seminar~1 là thay khối \code{ResBlock2} bằng một khối lọc trong miền Fourier \cite{li2021fno,rao2021gfnet} để giảm số tham số từ 4,7 triệu xuống 0,57 triệu. Hai thay đổi được đánh giá riêng lẻ trước khi kết hợp. Cải tiến được xem là đạt nếu kết quả của một ảnh không còn phụ thuộc theo \tn{batch} và AUC trung bình giảm tối đa 0,01 so với FSL.
 
 \section{Các thí nghiệm dự kiến}
 \label{sec:exp}
+
+Chín thí nghiệm ở Bảng~\ref{tab:experiments} gồm ba nhóm: tái lập và khảo sát thành phần (1--3), kiểm chứng bốn hạn chế (4--7), đánh giá mô hình cải tiến và ảnh nén (8--9).
 
 \begingroup
 \small\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{5pt}\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
@@ -484,23 +484,23 @@ Ba hạn chế đầu nhóm đã nêu ở Seminar~1, hạn chế thứ tư nhóm
 \endhead
 \bottomrule
 \endfoot
-1. Tái lập bảng so sánh chính & Huấn luyện FSL, ResNet-18 và mười phương pháp ở Bảng~\ref{tab:baselines} trên bốn lần chia, mỗi lần chia ba \tn{seed}. & AUC, HTER từng bộ đích, trung bình và độ lệch chuẩn. FSL có hơn các phương pháp khác nhiều hơn mức dao động giữa các \tn{seed} không. \\
+1. Tái lập bảng so sánh chính & Huấn luyện FSL, ResNet-18 và mười phương pháp ở Bảng~\ref{tab:baselines} trên bốn lần chia, mỗi lần chia ba \tn{seed}. & AUC, HTER từng bộ đích, trung bình và độ lệch chuẩn. Mức chênh lệch giữa FSL và các phương pháp khác so với độ dao động giữa các \tn{seed}. \\
 \addlinespace[2pt]
-2. Đóng góp của DFM & Chạy ResNet-18, FSL tắt DFM và FSL đầy đủ, cùng bốn lần chia và ba \tn{seed}. & Chênh lệch AUC giữa các bản khi cùng \tn{seed} và cùng bộ đích, kèm khoảng tin cậy 95\%. \\
+2. Đóng góp của DFM & Chạy ResNet-18, FSL không có DFM và FSL đầy đủ, cùng bốn lần chia và ba \tn{seed}. & Chênh lệch AUC giữa các phiên bản mô hình khi cùng \tn{seed} và cùng bộ đích, kèm khoảng tin cậy 95\%. \\
 \addlinespace[2pt]
-3. Khảo sát số mặt nạ $K$ & Huấn luyện FSL với $K=3$ như trong mã và $K=4$ như trong phụ lục của bài. & AUC và HTER có thay đổi đáng kể theo $K$ không. \\
+3. Khảo sát số mặt nạ $K$ & Huấn luyện FSL với $K=3$ như trong mã và $K=4$ như trong phụ lục của bài. & Mức thay đổi của AUC và HTER theo $K$. \\
 \addlinespace[2pt]
-4. Tần số mô hình dựa vào (hạn chế 1) & Dùng Thuật toán~1 của bài: xếp hạng tần số theo mức quan trọng, giữ dần các tần số quan trọng nhất cho đến khi AUC trên bộ nguồn đạt 0,90. Làm với ResNet-18, FSL tắt DFM và FSL. & Tỷ lệ tần số phải giữ của ba mô hình, và AUC trên bộ đích khi chỉ còn các tần số đó. \\
+4. Tần số mô hình dựa vào (hạn chế 1) & Dùng Thuật toán~1 của bài báo: xếp hạng tần số theo mức quan trọng, giữ dần các tần số quan trọng nhất cho đến khi AUC trên bộ nguồn đạt 0,90. Thực hiện trên ResNet-18, FSL không có DFM và FSL đầy đủ. & Tỷ lệ tần số cần giữ của ba mô hình và AUC tương ứng trên bộ đích khi chỉ giữ các tần số đó. \\
 \addlinespace[2pt]
-5. Dải tần bị DFM che (hạn chế 2) & Đếm xem DFM hay che dải nào trong tám dải. Sau đó bỏ lần lượt từng dải ở FSL tắt DFM và đo lại AUC. & Nếu bỏ dải DFM hay che mà AUC trên bộ đích giảm, dải đó chứa dấu hiệu hữu ích. \\
+5. Dải tần bị DFM che (hạn chế 2) & Thống kê tần suất bị che của từng dải trong tám dải tần. Bỏ từng dải ở FSL không có DFM và đo lại AUC. & Nếu bỏ dải thường bị DFM che mà AUC trên bộ đích giảm, dải đó chứa dấu hiệu hữu ích. \\
 \addlinespace[2pt]
-6. Lỗi theo loại vật giả (hạn chế 3) & Giữ nguyên mô hình và ngưỡng, tách kết quả thành ảnh in, ảnh cắt khoét và video phát lại ở những bộ có ghi loại. & Tỷ lệ bỏ lọt của từng loại, và loại bị bỏ lọt nhiều nhất. \\
+6. Lỗi theo loại vật giả (hạn chế 3) & Giữ nguyên mô hình và ngưỡng, tách kết quả theo ảnh in, ảnh cắt khoét và video phát lại ở các bộ có nhãn. & Tỷ lệ bỏ lọt (FAR) của từng loại vật giả và loại có tỷ lệ bỏ lọt cao nhất. \\
 \addlinespace[2pt]
-7. Ảnh hưởng của \tn{batch} (hạn chế 4) & Chạy cùng một tập ảnh của bốn bộ với \tn{batch} 1 và \tn{batch} 96. & Mức lệch xác suất và số ảnh bị đổi quyết định, nhất là những ảnh gần ngưỡng. \\
+7. Ảnh hưởng của \tn{batch} (hạn chế 4) & Chạy cùng một tập ảnh của bốn bộ với \tn{batch} 1 và \tn{batch} 96. & Mức lệch xác suất và số ảnh bị thay đổi nhãn dự đoán, đặc biệt ở vùng gần ngưỡng. \\
 \addlinespace[2pt]
-8. Mô hình cải tiến (hạn chế 4) & So bốn bản: FSL gốc, sửa SIM, thay \code{ResBlock2}, và kết hợp cả hai, cùng bốn lần chia và ba \tn{seed}. & Kết quả có còn phụ thuộc theo \tn{batch} không, AUC, số tham số và thời gian xử lý một ảnh. \\
+8. Mô hình cải tiến (hạn chế 4) & So sánh bốn bản: FSL gốc, sửa SIM, thay \code{ResBlock2} và kết hợp cả hai, cùng bốn lần chia và ba \tn{seed}. & Mức phụ thuộc theo \tn{batch}, AUC, số tham số và thời gian xử lý một ảnh. \\
 \addlinespace[2pt]
-9. Ảnh bị nén & Nén JPEG và giảm độ phân giải ảnh của bộ đích rồi chạy lại FSL và ResNet-18, không huấn luyện lại. & AUC giảm bao nhiêu ở mỗi mức nén, vì nén ảnh làm mất tần số cao. \\
+9. Ảnh bị nén & Nén JPEG và giảm độ phân giải ảnh của bộ đích (làm mất tần số cao), không huấn luyện lại. & Mức suy giảm AUC của FSL và ResNet-18 tương ứng với từng mức nén. \\
 \end{longtable}
 \end{addmargin}
 \endgroup
@@ -508,19 +508,21 @@ Ba hạn chế đầu nhóm đã nêu ở Seminar~1, hạn chế thứ tư nhóm
 \section{Kịch bản video demo}
 \label{sec:video}
 
-Video dài khoảng tám phút, thuyết minh bằng tiếng Việt. Hai phút đầu giới thiệu bài toán và cài môi trường. Ba phút tiếp theo chạy huấn luyện một lần chia (tua nhanh phần chờ), chọn ngưỡng trên tập kiểm định rồi vẽ ROC và DET để thấy hai loại lỗi thay đổi thế nào khi tăng ngưỡng. Ba phút cuối là demo LiveCheck: ứng dụng kiểm tra trước camera có phải người thật không, nếu qua mới so khớp với mẫu đã đăng ký.
+Video dài khoảng tám phút, thuyết minh bằng tiếng Việt. Hai phút đầu giới thiệu bài toán và cài đặt môi trường. Ba phút tiếp theo trình bày quá trình huấn luyện một lần chia (tua nhanh giai đoạn chờ), chọn ngưỡng trên tập kiểm định và vẽ đường ROC, DET nhằm minh họa sự biến thiên của hai loại lỗi theo ngưỡng. Ba phút cuối là demo LiveCheck: ứng dụng kiểm tra trước camera có phải người thật không; nếu vượt qua bước này, hệ thống mới tiến hành so khớp với mẫu đã đăng ký. Phần demo này gồm bốn kịch bản sau.
 
-\marginnote{\footnotesize\textbf{Quyền riêng tư.} Chỉ thành viên đồng ý bằng văn bản mới tham gia ghi hình. Nhóm làm mờ khuôn mặt và che thông tin định danh trên bản ghi, giữ lại điểm, ngưỡng và quyết định để người xem theo dõi.}
+\marginnote{\footnotesize\textbf{Quyền riêng tư.} Chỉ thành viên đồng ý bằng văn bản mới tham gia ghi hình. Nhóm làm mờ khuôn mặt và che thông tin định danh trên bản ghi, giữ lại điểm số, ngưỡng và quyết định của hệ thống để người xem theo dõi.}
 
 \begin{enumerate}\setlength\itemsep{2pt}
-\item \textbf{Đúng người (\tn{genuine}).} Thành viên A đăng ký khuôn mặt rồi nhìn lại camera để xác thực.
-\item \textbf{Sai người (\tn{impostor}).} Thành viên B thử đăng nhập vào tài khoản của A. B là người thật nên qua được bước chống giả mạo, hệ thống phải từ chối ở bước so khớp.
-\item \textbf{Ảnh in.} Đưa ảnh in của A trước camera. Hệ thống phải chặn ngay ở bước chống giả mạo.
-\item \textbf{Trường hợp sai.} Chọn một lần hệ thống quyết định sai, dự kiến là từ chối nhầm A khi ngược sáng. Đối chiếu điểm với ngưỡng, rồi quay lại trong điều kiện đủ sáng để kiểm tra.
+\item \textbf{Đúng người (\tn{genuine}).} Thành viên A đăng ký khuôn mặt rồi thực hiện xác thực trước camera.
+\item \textbf{Sai người (\tn{impostor}).} Thành viên B thử đăng nhập vào tài khoản của A. B là người thật nên vượt qua bước chống giả mạo, nhưng hệ thống phải từ chối ở bước so khớp.
+\item \textbf{Ảnh in.} Nhóm đưa ảnh in của A trước camera. Hệ thống phải chặn ngay ở bước chống giả mạo.
+\item \textbf{Trường hợp sai.} Minh họa một trường hợp hệ thống quyết định sai (dự kiến là từ chối nhầm A trong điều kiện ngược sáng). Nhóm đối chiếu điểm số với ngưỡng, sau đó ghi hình lại trong điều kiện đủ sáng để kiểm chứng.
 \end{enumerate}
 
 \section{Phân công theo tuần và phương án dự phòng}
 \label{sec:schedule}
+
+Tiến độ và nhiệm vụ của từng thành viên đến hạn nộp đồ án được trình bày ở Bảng~\ref{tab:schedule-risk}.
 
 \begin{fulltab}
 \captionof{table}[Phân công theo tuần]{Phân công theo tuần đến hạn nộp đồ án ngày 15/01/2027.}
@@ -530,24 +532,26 @@ Video dài khoảng tám phút, thuyết minh bằng tiếng Việt. Hai phút �
 \toprule
 \textbf{Thời gian} & \textbf{Người} & \textbf{Công việc} & \textbf{Kết quả cần có} \\
 \midrule
-28/12--31/12 & Hòa & Hoàn thiện và nộp Seminar~2, gom kết quả các lần huấn luyện. & Báo cáo Seminar~2 và tệp kết quả. \\
+28/12--31/12 & Hòa & Hoàn thiện và nộp Seminar~2, tổng hợp kết quả các lượt huấn luyện. & Báo cáo Seminar~2 và tệp kết quả. \\
 & Kiệt & Kiểm tra cách chia tập và số liệu trong báo cáo. & Danh sách số liệu đã kiểm tra. \\
-& Nguyên & Cài đặt lại từ đầu trên máy khác theo README. & README chạy được. \\
+& Nguyên & Cài đặt lại từ đầu trên máy khác theo README. & Cài đặt và chạy thành công theo README. \\
 \addlinespace[2pt]
-01/01--07/01 & Hòa & Tổng hợp bảng so sánh chính, đóng góp của DFM và khảo sát $K$. & Bảng so sánh chính và bảng \tn{ablation}. \\
+01/01--07/01 & Hòa & Tổng hợp bảng so sánh chính, thí nghiệm đóng góp của DFM và khảo sát $K$. & Bảng so sánh chính và bảng \tn{ablation}. \\
 & Kiệt & Tính khoảng tin cậy và tách lỗi theo loại vật giả. & Bảng lỗi theo loại vật giả. \\
-& Minh & Đo ảnh hưởng của \tn{batch} và huấn luyện các bản cải tiến. & Mô hình cải tiến và bảng so với FSL gốc. \\
-& Nguyên & Vẽ ROC, DET, hoàn thiện ứng dụng LiveCheck. & Hình ROC, DET và bản demo chạy được. \\
-& Quý & Tìm các tần số mà mô hình dựa vào, viết kịch bản chi tiết cho video. & Hình tần số của ba mô hình, kịch bản. \\
+& Minh & Đo ảnh hưởng của \tn{batch} và huấn luyện các bản cải tiến. & Mô hình cải tiến và bảng so sánh với FSL gốc. \\
+& Nguyên & Vẽ đường ROC, DET và hoàn thiện ứng dụng LiveCheck. & Hình ROC, DET và bản demo chạy được. \\
+& Quý & Phân tích các tần số mà mô hình phụ thuộc, viết kịch bản chi tiết cho video. & Hình tần số của ba mô hình, kịch bản. \\
 \addlinespace[2pt]
 08/01--12/01 & Minh, Quý & Kiểm tra dải tần bị DFM che và thử với ảnh bị nén. & Bảng AUC khi bỏ từng dải tần và khi nén ảnh. \\
 & Nguyên, Quý & Quay và dựng video demo. & Video 5 đến 10 phút. \\
-& Hòa, Kiệt & Viết phần kết quả, so với số liệu của bài báo. & Bản nháp báo cáo đồ án. \\
+& Hòa, Kiệt & Viết phần kết quả và so sánh với số liệu của bài báo. & Bản nháp báo cáo đồ án. \\
 \addlinespace[2pt]
 13/01--15/01 & Cả nhóm & Rà soát báo cáo, mã nguồn và video. Hòa nộp bài. & Đồ án nộp trước 23 giờ 59 ngày 15/01. \\
 \bottomrule
 \end{tabularx}
 \end{fulltab}
+
+Bên cạnh kế hoạch theo tuần, nhóm dự trù các rủi ro có thể phát sinh và phương án xử lý tương ứng ở Bảng~\ref{tab:risk}.
 
 \begin{fulltab}
 \captionof{table}[Rủi ro và phương án dự phòng]{Rủi ro và phương án dự phòng.}
@@ -557,9 +561,9 @@ Video dài khoảng tám phút, thuyết minh bằng tiếng Việt. Hai phút �
 \toprule
 \textbf{Rủi ro} & \textbf{Phương án dự phòng} \\
 \midrule
-Phiên GPU bị ngắt giữa chừng & Lưu kết quả sau mỗi lần huấn luyện, mở phiên mới và chỉ chạy những lần còn thiếu. \\
-Không đủ thời gian GPU & Ưu tiên bảng so sánh chính, đóng góp của DFM và mô hình cải tiến. Khảo sát $K$ giảm còn một \tn{seed}. \\
-Cải tiến không đạt mục tiêu & Vẫn báo cáo kết quả và phân tích xem thay đổi nào làm AUC giảm. \\
+Phiên GPU bị ngắt giữa chừng & Lưu kết quả sau mỗi lần huấn luyện, mở phiên mới và chỉ chạy bổ sung các lượt chưa hoàn tất. \\
+Không đủ thời gian GPU & Ưu tiên bảng so sánh chính, đóng góp của DFM và mô hình cải tiến. Giảm thí nghiệm khảo sát $K$ còn một \tn{seed}. \\
+Cải tiến không đạt mục tiêu & Vẫn báo cáo kết quả và phân tích thay đổi nào gây suy giảm AUC. \\
 \bottomrule
 \end{tabularx}
 \end{fulltab}
@@ -589,10 +593,10 @@ Cải tiến không đạt mục tiêu & Vẫn báo cáo kết quả và phân t
 \textbf{Thành viên} & \textbf{MSSV} & \textbf{Công việc phụ trách} & \textbf{Tỷ lệ hoàn thành} \\
 \midrule
 Phạm Phú Hòa & 23122030 & Điều phối công việc, chuẩn bị môi trường, chạy FSL và các phương pháp so sánh, tổng hợp báo cáo. & 100\% \\
-Huỳnh Trung Kiệt & 23122039 & Viết kiểm thử, chuẩn bị các thí nghiệm tắt từng thành phần, đo chi phí tính toán và kiểm tra kết quả. & 100\% \\
+Huỳnh Trung Kiệt & 23122039 & Viết kiểm thử, chuẩn bị các thí nghiệm loại bỏ từng thành phần (\tn{ablation}), đo chi phí tính toán và kiểm tra kết quả. & 100\% \\
 Đào Sỹ Duy Minh & 23122041 & Đối chiếu mã gốc với bài báo, chạy thử trên dữ liệu mở, thử cách chuẩn hóa SIM và khối lọc Fourier. & 100\% \\
 Trần Chí Nguyên & 23122044 & Chuẩn bị dữ liệu, viết lại phần cốt lõi của FSL, tính các độ đo, vẽ ROC và DET, xây dựng LiveCheck. & 100\% \\
-Nguyễn Lâm Phú Quý & 23122048 & Kiểm tra danh tính trên NUAA, phạm vi che của DFM và ảnh hưởng của \tn{batch} đến SIM, chuẩn bị kịch bản video. & 100\% \\
+Nguyễn Lâm Phú Quý & 23122048 & Kiểm tra trùng lặp danh tính trên NUAA, khảo sát phạm vi dải tần DFM che được và ảnh hưởng của \tn{batch} đến SIM, chuẩn bị kịch bản video. & 100\% \\
 \bottomrule
 \end{tabularx}
 \end{fulltab}
@@ -600,7 +604,7 @@ Nguyễn Lâm Phú Quý & 23122048 & Kiểm tra danh tính trên NUAA, phạm vi
 \section{Khai báo sử dụng công cụ AI}
 \label{sec:ai-use}
 
-Nhóm dùng Claude Code (Anthropic) để hỗ trợ đọc mã FSL, lập bảng đối chiếu với bài báo, gỡ lỗi và viết mã phục vụ huấn luyện, đánh giá và demo. Nhóm cũng dùng Claude Code để soạn bản nháp và Codex (OpenAI) để rà soát nội dung theo đề bài, đối chiếu mô tả với mã nguồn và biên tập lại báo cáo.
+Nhóm sử dụng Claude Code (Anthropic) để hỗ trợ đọc mã nguồn FSL, lập bảng đối chiếu với bài báo, gỡ lỗi, viết mã phục vụ huấn luyện, đánh giá và demo, đồng thời soạn bản nháp báo cáo. Codex (OpenAI) được dùng để rà soát nội dung theo đề bài, đối chiếu mô tả với mã nguồn và biên tập lại báo cáo.
 
 \backmatter
 \end{document}
