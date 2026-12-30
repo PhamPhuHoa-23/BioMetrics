@@ -1,0 +1,136 @@
+diff --git a/dataset/abstract_dataset.py b/dataset/abstract_dataset.py
+--- a/dataset/abstract_dataset.py
++++ b/dataset/abstract_dataset.py
+@@ -7,6 +7,19 @@
+ import albumentations
+ from albumentations import Compose
+ from albumentations.pytorch.transforms import ToTensorV2
++
++
++
++import os as _os
++_ENVS = {}
++
++
++def _open_lmdb(path, **kw):
++    """py-lmdb >= 1.5 refuses to open the same environment twice in one process; the real and fake sub-datasets of a slot share one."""
++    key = _os.path.abspath(path)
++    if key not in _ENVS:
++        _ENVS[key] = lmdb.open(path, **kw)
++    return _ENVS[key]
+ 
+ 
+ class AbstractDataset(VisionDataset):
+@@ -25,9 +38,9 @@
+         ds = cfg.get(f"{split}_dataset")
+         if self.use_lmdb:
+             if ds is not None:
+-                self.env = lmdb.open(join(self.root, "lmdb", cfg[ds + '_root']), readonly=True, max_readers=512)
++                self.env = _open_lmdb(join(self.root, "lmdb", cfg[ds + '_root']), readonly=True, lock=False, max_readers=512)
+             else:
+-                self.env = lmdb.open(join(self.root, "lmdb", cfg["lmdb"]), readonly=True, max_readers=512)
++                self.env = _open_lmdb(join(self.root, "lmdb", cfg["lmdb"]), readonly=True, lock=False, max_readers=512)
+             self.lmdb = self.env.begin(write=False)
+         else:
+             self.lmdb = None
+diff --git a/engine/ocim_engine.py b/engine/ocim_engine.py
+--- a/engine/ocim_engine.py
++++ b/engine/ocim_engine.py
+@@ -48,7 +48,7 @@
+         self._mprint("*" * 20)
+ 
+         # distribution
+-        dist.init_process_group(config_cfg["distribute"]["backend"])
++        import fakedist; fakedist.init()
+ 
+         # load training dataset
+         train_dataset = data_cfg["file"]
+@@ -127,10 +127,9 @@
+         # load model
+         self.device = torch.device("cuda:" + str(self.local_rank))
+         self.model = load_model(self.model_name)(**model_cfg)
+-        self.model = torch.nn.SyncBatchNorm.convert_sync_batchnorm(self.model).to(self.device)
++        self.model = self.model.to(self.device)
+         self._mprint(f"Using SyncBatchNorm.")
+-        self.model = torch.nn.parallel.DistributedDataParallel(
+-            self.model, device_ids=[self.local_rank], find_unused_parameters=config_cfg.get("find_unused", True))
++        from fakedist import SingleDevice; self.model = SingleDevice(self.model)
+         self.model_without_ddp = self.model.module
+ 
+         # load optimizer
+@@ -238,7 +237,7 @@
+                     if cur_step % self.train_loaders_len[domain_idx] == 1:
+                         self.train_loaders[domain_idx].sampler.set_epoch(cur_step)
+                         self.train_iters[domain_idx] = iter(self.train_loaders[domain_idx])
+-                    path, tgt = self.train_iters[domain_idx].next()
++                    path, tgt = next(self.train_iters[domain_idx])
+                     out = self.train_loaders[domain_idx].dataset.load_item(path, tgt,
+                                                                            margin=self.train_margin,
+                                                                            crop=self.crop)
+@@ -264,7 +263,7 @@
+                 sum_real = sum(source_shape_real)
+                 sum_fake = sum(source_shape_fake)
+ 
+-                out_dict = self.train_unidefense_model(
++                out_dict = (self.train_fsl_model if self.model_name == "FSL" else self.train_unidefense_model)(
+                     in_data, in_tgt, cur_step, grad_scalar, sum_real, sum_fake)
+ 
+                 cls_out = out_dict['cls_out']
+diff --git a/fakedist.py b/fakedist.py
+new file mode 100644
+--- /dev/null
++++ b/fakedist.py
+@@ -0,0 +1,18 @@
++"""Single-process stand-in for torch.distributed on Windows, where gloo has no usable device in this build."""
++import torch.distributed as dist
++
++
++def init():
++    from torch.testing._internal.distributed.fake_pg import FakeStore
++    dist.init_process_group("fake", store=FakeStore(), rank=0, world_size=1)
++
++
++class SingleDevice(__import__("torch").nn.Module):
++    """Replaces DistributedDataParallel for one process: keeps the .module attribute the engine uses."""
++
++    def __init__(self, module):
++        super().__init__()
++        self.module = module
++
++    def forward(self, *args, **kwargs):
++        return self.module(*args, **kwargs)
+diff --git a/main.py b/main.py
+--- a/main.py
++++ b/main.py
+@@ -18,7 +18,7 @@
+                         help="Specified the engine from 'FE' (Forgery), 'OCIM' (FAS), and 'UE' (UniAttack).")
+     parser.add_argument("--local_rank", "-r",
+                         type=int,
+-                        default=0,
++                        default=int(os.environ.get("LOCAL_RANK", 0)),
+                         help="Specified the node rank for distributed training or the gpu device for single "
+                              "device testing.")
+     parser.add_argument("--exp_id",
+diff --git a/wandb.py b/wandb.py
+new file mode 100644
+--- /dev/null
++++ b/wandb.py
+@@ -0,0 +1,18 @@
++"""Local stub so the official engine runs without the (broken) wandb package; logging is disabled."""
++import types
++
++class _Cfg:
++    def update(self, *a, **k):
++        pass
++
++config = _Cfg()
++run = types.SimpleNamespace(dir=".")
++
++def init(*a, **k):
++    return None
++
++def log(*a, **k):
++    return None
++
++def finish(*a, **k):
++    return None

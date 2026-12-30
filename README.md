@@ -156,7 +156,7 @@ Phân công chi tiết theo người: `seminar2/TASKS.md`. Nhật ký chi tiết
 | Kiểm thử tự động (K1) | **Hoàn tất**: 51/51 + 6/6 trên Kaggle CPU sạch, submodule ở `6213c4e`, 0 skip (`seminar2/lanes/kiet/tests/`) | Chạy lại ở commit nộp cuối |
 | Nhánh NUAA (8 seed FSL vs ResNet-18, ablation 8 seed) và khác bộ (6 seed Unidata/Axon) | **Hoàn tất**; ROC/DET khác bộ đã xuất vào `final/report/figures/` | Không; kiểm trùng người ở `seminar2/results/nuaa_split_audit_20261220/` |
 | `SynthASpoof` (FSL và ResNet-18, 3 seed) | **Chạy xong** (`seminar2/lanes/minh/e1/`) | Đưa vào báo cáo đồ án |
-| Giao thức OCIM: FSL, FSL tắt DFM, ResNet-18 và 10 phương pháp so sánh | **Chạy xong** 4 lần chia x 3 seed | Tổng hợp AUC, HTER và khoảng tin cậy |
+| Giao thức OCIM: FSL, FSL tắt DFM, ResNet-18 và 10 phương pháp so sánh | **Chạy xong** 4 lần chia x 3 seed, đã tổng hợp (`seminar2/results/ocim_20261230/RESULTS.md`); mã ở `seminar2/ocim/` | Đưa vào báo cáo đồ án |
 | Cắt bỏ thành phần, SIM theo từng ảnh, bản gọn nhẹ trên `SynthASpoof` | **Chạy xong** (`seminar2/lanes/minh/k3/`, `h3/`, `e3/`) | Đưa vào báo cáo đồ án |
 | Chi phí mô hình | **Đo xong** (`analysis/results/model_cost_20261217.json`): FSL 12,02M / 6,42 GFLOPs / 76,1 ms CPU; bản cải tiến 7,87M / 4,81 GFLOPs / 53,1 ms | Đo trên GPU nếu cần |
 | Demo LiveCheck | PAD + đăng ký, xác thực 1:1, định danh 1:N (`seminar2/demo/README_VERIFY.md`) | Hoàn thiện video demo (kịch bản: `seminar2/lanes/quy/script.md`) |

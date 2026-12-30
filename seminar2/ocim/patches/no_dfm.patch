@@ -1,0 +1,12 @@
+diff --git a/model/fsl.py b/model/fsl.py
+--- a/model/fsl.py
++++ b/model/fsl.py
+@@ -324,7 +324,7 @@
+             freq_loss = weight_matrix * freq_loss + freq_loss                         # hard freq focus
+             loss_dict["freq"] = freq_loss.mean(dim=[-4, -3, -2, -1])
+ 
+-            if np.random.rand() > 0.5:
++            if False:  # DFM off (ablation)
+                 # monte-carlo frequency bands masking
+                 freq_mask = self.mc_mask(ext_feat3, corr, targets)
+                 freq_mask = freq_mask.unsqueeze(1)

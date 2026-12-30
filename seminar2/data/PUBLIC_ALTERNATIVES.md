@@ -2,6 +2,8 @@
 
 Chỉ tính bộ tải được **từ nguồn chính thức, không cần ký**. Bản do cá nhân đăng lại trên Kaggle (ví dụ `immada/casia-fasd`, `minhtranv/msu-mfsd-...`, `mizaku/oulu-npu-test`) **không dùng**: giấy phép gốc cấm phát tán lại, và nhóm không giải thích được nguồn khi bị hỏi.
 
+**Cập nhật 30/12/2026:** nhóm có dùng ba bản rút gọn trên Kaggle (`mizaku/oulu-npu-test`, `minhnh2107/casiafasd`, `minhtranv/msu-mfsd-processed-into-frames`) cho giao thức OCIM. Dữ liệu chỉ dùng trong đồ án này, không phát tán lại; kết quả ở `seminar2/results/ocim_20261230/`.
+
 ## Mở hoàn toàn
 
 | Bộ | Trang chính thức | Điều khoản | Quy mô, loại tấn công | Dùng trong gói này |

@@ -1,0 +1,37 @@
+diff --git a/engine/abstract_engine.py b/engine/abstract_engine.py
+--- a/engine/abstract_engine.py
++++ b/engine/abstract_engine.py
+@@ -410,9 +410,9 @@
+ 
+             # backward
+             total_loss = cls_loss + \
+-                self.config["config"].get("lambda_triplet", 1.) * triplet_loss + \
+-                self.config["config"].get("lambda_lf", 1.) * real_lf_loss + \
+-                self.config["config"].get("lambda_lf", 1.) * fake_lf_loss
++                0.0 * triplet_loss + \
++                0.0 * real_lf_loss + \
++                0.0 * fake_lf_loss
+ 
+             ret_dict = {
+                 "total_loss": total_loss,
+diff --git a/model/fsl.py b/model/fsl.py
+--- a/model/fsl.py
++++ b/model/fsl.py
+@@ -256,7 +256,7 @@
+         style_resi = style_resi / style_resi.max()
+ 
+         # larger difference, larger stylish features
+-        return 1. - style_resi
++        return torch.zeros_like(style_resi)
+ 
+     def attention_head(self, corr, feat):
+         cur_step = self.cur_step.item()
+@@ -324,7 +324,7 @@
+             freq_loss = weight_matrix * freq_loss + freq_loss                         # hard freq focus
+             loss_dict["freq"] = freq_loss.mean(dim=[-4, -3, -2, -1])
+ 
+-            if np.random.rand() > 0.5:
++            if False:
+                 # monte-carlo frequency bands masking
+                 freq_mask = self.mc_mask(ext_feat3, corr, targets)
+                 freq_mask = freq_mask.unsqueeze(1)
