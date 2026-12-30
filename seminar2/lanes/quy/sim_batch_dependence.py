@@ -141,7 +141,8 @@ def score(f, x):
 
 
 def eer_threshold(s):
-    fpr, tpr, th = roc_curve(y, s)
+    # keep every threshold: by default scikit-learn drops some, and the smallest |APCER - BPCER| can be among them
+    fpr, tpr, th = roc_curve(y, s, drop_intermediate=False)
     return float(th[np.nanargmin(np.abs(fpr - (1 - tpr)))])
 
 

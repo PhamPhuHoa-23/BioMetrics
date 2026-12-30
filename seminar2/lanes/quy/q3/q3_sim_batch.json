@@ -12,13 +12,14 @@
    "v2_fsl_final_s2022.bin",
    "v2_erm_final_s2022.bin"
   ],
-  "line_256_checked": "style_resi = style_resi / style_resi.max()"
+  "line_256_checked": "style_resi = style_resi / style_resi.max()",
+  "eer_note": "eer_threshold and flips_at_alone_eer_threshold recomputed on 2026-12-30 from the scores below (6 decimals) with drop_intermediate=False (issue #8); all other values are from the Kaggle run"
  },
  "arms": {
   "fsl": {
    "alone": {
     "auc": 0.948,
-    "eer_threshold": 0.018653010949492455
+    "eer_threshold": 0.014829
    },
    "contexts": {
     "mixed": {
@@ -30,7 +31,7 @@
      "auc": 0.9516,
      "auc_change": 0.0036000000000000476,
      "flips_at_0.5": 2,
-     "flips_at_alone_eer_threshold": 2
+     "flips_at_alone_eer_threshold": 5
     },
     "live": {
      "max_abs_change": 0.44348375499248505,
@@ -41,7 +42,7 @@
      "auc": 0.9512,
      "auc_change": 0.0032000000000000917,
      "flips_at_0.5": 2,
-     "flips_at_alone_eer_threshold": 3
+     "flips_at_alone_eer_threshold": 5
     },
     "photo": {
      "max_abs_change": 0.3666994869709015,
@@ -52,7 +53,7 @@
      "auc": 0.95,
      "auc_change": 0.0020000000000000018,
      "flips_at_0.5": 1,
-     "flips_at_alone_eer_threshold": 2
+     "flips_at_alone_eer_threshold": 4
     },
     "targets_only": {
      "max_abs_change": 0.3666994869709015,
@@ -63,7 +64,7 @@
      "auc": 0.9503999999999999,
      "auc_change": 0.0023999999999999577,
      "flips_at_0.5": 1,
-     "flips_at_alone_eer_threshold": 2
+     "flips_at_alone_eer_threshold": 3
     }
    },
    "scores": {
@@ -582,7 +583,7 @@
   "fsl_per_sample": {
    "alone": {
     "auc": 0.948,
-    "eer_threshold": 0.018653010949492455
+    "eer_threshold": 0.014829
    },
    "contexts": {
     "mixed": {
@@ -594,7 +595,7 @@
      "auc": 0.948,
      "auc_change": 0.0,
      "flips_at_0.5": 0,
-     "flips_at_alone_eer_threshold": 1
+     "flips_at_alone_eer_threshold": 0
     },
     "live": {
      "max_abs_change": 5.960464477539063e-08,
@@ -605,7 +606,7 @@
      "auc": 0.948,
      "auc_change": 0.0,
      "flips_at_0.5": 0,
-     "flips_at_alone_eer_threshold": 1
+     "flips_at_alone_eer_threshold": 0
     },
     "photo": {
      "max_abs_change": 5.960464477539063e-08,
@@ -616,7 +617,7 @@
      "auc": 0.948,
      "auc_change": 0.0,
      "flips_at_0.5": 0,
-     "flips_at_alone_eer_threshold": 1
+     "flips_at_alone_eer_threshold": 0
     },
     "targets_only": {
      "max_abs_change": 5.960464477539063e-08,
@@ -627,7 +628,7 @@
      "auc": 0.948,
      "auc_change": 0.0,
      "flips_at_0.5": 0,
-     "flips_at_alone_eer_threshold": 1
+     "flips_at_alone_eer_threshold": 0
     }
    },
    "scores": {
@@ -1146,7 +1147,7 @@
   "erm": {
    "alone": {
     "auc": 0.9688,
-    "eer_threshold": 0.008371435105800629
+    "eer_threshold": 0.008371
    },
    "contexts": {
     "mixed": {
