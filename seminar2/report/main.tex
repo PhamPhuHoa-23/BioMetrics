@@ -304,7 +304,7 @@ Quy trình thực hiện cho mỗi lần chia được minh họa ở Hình~\ref
 \parbox{\linewidth}{\small\captionof{figure}[Các bước trong một lần chia]{Các bước trong một lần chia, lấy lần chia có MSU-MFSD làm bộ đích. Ba lần chia còn lại được thực hiện tương tự với các bộ đích tương ứng.}\label{fig:one-split}}
 \end{fulltab}
 
-\marginnote[-0.6em]{\footnotesize\textbf{Về vấn đề trùng định danh.} Nếu một người có mặt ở cả dữ liệu huấn luyện lẫn dữ liệu kiểm thử, mô hình có thể ghi nhớ đặc trưng định danh của người đó và kết quả sẽ cao hơn thực tế. Ở đây hai phần này lấy từ những bộ dữ liệu được thu độc lập nên nhóm giả định không có trùng lặp danh tính. Riêng tập huấn luyện và tập kiểm định cùng tách từ bộ nguồn nên có thể trùng lặp danh tính.}
+\marginnote[-0.6em]{\footnotesize\textbf{Người trong tập huấn luyện và tập kiểm thử.} Bộ đích được thu riêng với ba bộ nguồn, nên nhóm coi như không có ai xuất hiện ở cả hai tập. Nếu có, mô hình có thể nhớ mặt người đó và kết quả sẽ cao hơn thực tế. Tập huấn luyện và tập kiểm định cùng lấy từ bộ nguồn nên có thể có chung người.}
 
 Với mỗi video, mô hình xuất ra một điểm số là xác suất video đó chứa khuôn mặt thật. Từ các điểm số này, nhóm tính hai độ đo giống bài báo:
 \begin{itemize}\setlength\itemsep{2pt}
@@ -362,8 +362,8 @@ CDCN \cite{yu2020cdcn} & Dùng tích chập sai phân, tính trên chênh lệch
 \multicolumn{2}{@{}l}{\textit{Môi trường}} \\
 GPU & NVIDIA RTX PRO 6000, 96~GB VRAM \\
 RAM & 32~GB \\
-% TODO(Hòa): thêm phiên bản PyTorch và CUDA của máy RTX PRO 6000 (chưa ghi lại được từ log).
-Phần mềm & Python 3.13, \code{timm} 0.9.16, \code{albumentations} 1.4.2 \\
+% TODO(Hòa): thêm phiên bản CUDA của máy RTX PRO 6000 (log không ghi).
+Phần mềm & Python 3.13, PyTorch 2.11.0, \code{timm} 0.9.16, \code{albumentations} 1.4.2 \\
 \tn{Seed} & 2022, 2023, 2025 \\
 \midrule
 \multicolumn{2}{@{}l}{\textit{Siêu tham số}} \\
