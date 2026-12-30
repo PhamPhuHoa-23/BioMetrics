@@ -1,0 +1,230 @@
+{
+ "groups": {
+  "axon_mannequin": {
+   "live": 0,
+   "spoof": 20
+  },
+  "axon_replay": {
+   "live": 5,
+   "spoof": 5
+  },
+  "unidata_antispoofing": {
+   "live": 18,
+   "spoof": 27
+  },
+  "unidata_live": {
+   "live": 52,
+   "spoof": 0
+  },
+  "unidata_monitors": {
+   "live": 0,
+   "spoof": 10
+  }
+ },
+ "usable": [
+  "axon_replay",
+  "unidata_antispoofing"
+ ],
+ "boot": {
+  "axon_replay/fsl": {
+   "auc_abs_mean": 0.5333333333333333,
+   "auc_rel_mean": 0.5466666666666667,
+   "diff": 0.013333333333333308,
+   "ci95": [
+    -0.04000000000000001,
+    0.07333333333333333
+   ],
+   "n_seeds": 6,
+   "rel_higher_in_seeds": 4
+  },
+  "axon_replay/erm": {
+   "auc_abs_mean": 0.5,
+   "auc_rel_mean": 0.5,
+   "diff": 0.0,
+   "ci95": [
+    -0.07333333333333335,
+    0.07333333333333332
+   ],
+   "n_seeds": 6,
+   "rel_higher_in_seeds": 1
+  },
+  "unidata_antispoofing/fsl": {
+   "auc_abs_mean": 0.6056241426611796,
+   "auc_rel_mean": 0.6141975308641975,
+   "diff": 0.00857338820301784,
+   "ci95": [
+    -0.005486968449931425,
+    0.026406035665294886
+   ],
+   "n_seeds": 6,
+   "rel_higher_in_seeds": 4
+  },
+  "unidata_antispoofing/erm": {
+   "auc_abs_mean": 0.5997942386831275,
+   "auc_rel_mean": 0.5997942386831275,
+   "diff": -3.700743415417188e-17,
+   "ci95": [
+    -0.007887517146776398,
+    0.007544581618655695
+   ],
+   "n_seeds": 6,
+   "rel_higher_in_seeds": 2
+  },
+  "POOLED/fsl": {
+   "auc_abs_mean": 0.5989583333333334,
+   "auc_rel_mean": 0.6062047101449275,
+   "diff": 0.007246376811594198,
+   "ci95": [
+    -0.02174479166666669,
+    0.03872282608695652
+   ],
+   "n_seeds": 6,
+   "rel_higher_in_seeds": 5,
+   "n_live": 23,
+   "n_spoof": 32,
+   "groups": [
+    "axon_replay",
+    "unidata_antispoofing"
+   ]
+  },
+  "POOLED/erm": {
+   "auc_abs_mean": 0.5912590579710145,
+   "auc_rel_mean": 0.5905797101449275,
+   "diff": -0.0006793478260869364,
+   "ci95": [
+    -0.022871376811594197,
+    0.022871376811594197
+   ],
+   "n_seeds": 6,
+   "rel_higher_in_seeds": 2,
+   "n_live": 23,
+   "n_spoof": 32,
+   "groups": [
+    "axon_replay",
+    "unidata_antispoofing"
+   ]
+  }
+ },
+ "models": {
+  "erm_s2022": {
+   "axon_replay": {
+    "auc_abs": 0.36,
+    "auc_rel": 0.32
+   },
+   "unidata_antispoofing": {
+    "auc_abs": 0.5925925925925926,
+    "auc_rel": 0.5905349794238683
+   }
+  },
+  "fsl_s2022": {
+   "axon_replay": {
+    "auc_abs": 0.32,
+    "auc_rel": 0.36
+   },
+   "unidata_antispoofing": {
+    "auc_abs": 0.6296296296296297,
+    "auc_rel": 0.6296296296296297
+   }
+  },
+  "erm_s2025": {
+   "axon_replay": {
+    "auc_abs": 0.76,
+    "auc_rel": 0.76
+   },
+   "unidata_antispoofing": {
+    "auc_abs": 0.6193415637860082,
+    "auc_rel": 0.6172839506172839
+   }
+  },
+  "fsl_s2025": {
+   "axon_replay": {
+    "auc_abs": 0.44,
+    "auc_rel": 0.48
+   },
+   "unidata_antispoofing": {
+    "auc_abs": 0.6502057613168725,
+    "auc_rel": 0.6502057613168725
+   }
+  },
+  "erm_s2026": {
+   "axon_replay": {
+    "auc_abs": 0.32,
+    "auc_rel": 0.28
+   },
+   "unidata_antispoofing": {
+    "auc_abs": 0.6296296296296297,
+    "auc_rel": 0.6213991769547325
+   }
+  },
+  "fsl_s2026": {
+   "axon_replay": {
+    "auc_abs": 0.56,
+    "auc_rel": 0.56
+   },
+   "unidata_antispoofing": {
+    "auc_abs": 0.6090534979423868,
+    "auc_rel": 0.6172839506172839
+   }
+  },
+  "erm_s2027": {
+   "axon_replay": {
+    "auc_abs": 0.68,
+    "auc_rel": 0.64
+   },
+   "unidata_antispoofing": {
+    "auc_abs": 0.5802469135802469,
+    "auc_rel": 0.5781893004115226
+   }
+  },
+  "fsl_s2027": {
+   "axon_replay": {
+    "auc_abs": 0.68,
+    "auc_rel": 0.72
+   },
+   "unidata_antispoofing": {
+    "auc_abs": 0.602880658436214,
+    "auc_rel": 0.6234567901234568
+   }
+  },
+  "erm_s2028": {
+   "axon_replay": {
+    "auc_abs": 0.44,
+    "auc_rel": 0.4
+   },
+   "unidata_antispoofing": {
+    "auc_abs": 0.6502057613168725,
+    "auc_rel": 0.6522633744855967
+   }
+  },
+  "fsl_s2028": {
+   "axon_replay": {
+    "auc_abs": 0.68,
+    "auc_rel": 0.6
+   },
+   "unidata_antispoofing": {
+    "auc_abs": 0.5493827160493827,
+    "auc_rel": 0.551440329218107
+   }
+  },
+  "erm_s2029": {
+   "axon_replay": {
+    "auc_abs": 0.44,
+    "auc_rel": 0.6
+   },
+   "unidata_antispoofing": {
+    "auc_abs": 0.5267489711934157,
+    "auc_rel": 0.5390946502057613
+   }
+  },
+  "fsl_s2029": {
+   "axon_replay": {
+    "auc_abs": 0.52,
+    "auc_rel": 0.56
+   },
+   "unidata_antispoofing": {
+    "auc_abs": 0.5925925925925926,
+    "auc_rel": 0.6131687242798354
+   }
+  }
+ }
+}
