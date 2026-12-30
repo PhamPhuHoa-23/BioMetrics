@@ -233,7 +233,7 @@ Bảng~1 và Bảng~4 dùng chung một giao thức tên là OCIM \cite{shao2019
 \end{center}
 \vspace{-8pt}
 
-Về mặt triển khai, các thí nghiệm được thực hiện dựa trên mã nguồn của tác giả \cite{unidefense}; đồng thời, nhóm tự cài đặt lại phần cốt lõi của FSL để kiểm chứng: với cùng bộ trọng số và ảnh đầu vào, bản tự cài đặt cho điểm đầu ra khớp với mã của tác giả.
+Về mặt triển khai, các thí nghiệm được thực hiện dựa trên mã nguồn của tác giả \cite{unidefense} (giấy phép MIT); đồng thời, nhóm tự cài đặt lại phần cốt lõi của FSL để kiểm chứng: với cùng bộ trọng số và ảnh đầu vào, bản tự cài đặt cho điểm đầu ra khớp với mã của tác giả.
 
 \section{Dữ liệu dùng để tái lập}
 \label{sec:datasets}
@@ -241,7 +241,7 @@ Về mặt triển khai, các thí nghiệm được thực hiện dựa trên m
 Bốn bộ dữ liệu sử dụng trong thực nghiệm được tóm tắt ở Bảng~\ref{tab:datasets}. So với bài báo, nhóm thay Replay-Attack \cite{chingovska2012replay} bằng NUAA do NUAA có thể tải trực tiếp từ tác giả.
 
 \begin{fulltab}
-\captionof{table}[Dữ liệu nhóm sử dụng]{Dữ liệu nhóm sử dụng. Số người lấy từ công bố gốc, số mẫu được thống kê trên phần dữ liệu nhóm tải về. Nhóm chỉ dùng trong đồ án này và không đăng lại dữ liệu.}
+\captionof{table}[Dữ liệu nhóm sử dụng]{Dữ liệu nhóm sử dụng. Số người lấy từ công bố gốc, số mẫu được thống kê trên phần dữ liệu nhóm tải về. Giấy phép là điều khoản riêng của từng tác giả, không theo mã chuẩn như CC. Nhóm chỉ dùng trong đồ án này và không đăng lại dữ liệu.}
 \label{tab:datasets}
 \small\renewcommand{\arraystretch}{1.17}\setlength{\tabcolsep}{4pt}
 \begin{tabularx}{\linewidth}{@{}llrrrl>{\raggedright\arraybackslash}Xl@{}}
@@ -385,13 +385,13 @@ Mô hình dùng để kiểm thử & Trọng số ở bước cuối cùng \\
 \section{Đối chiếu mã FSL với bài báo}
 \label{sec:code-map}
 
-Trong kho mã nguồn UniDefense \cite{unidefense}, hai mô hình FSL và UniDefense dùng chung mô-đun nạp dữ liệu nhưng có hàm huấn luyện riêng. Nhằm làm rõ cách triển khai thực tế, Bảng~\ref{tab:code-mapping} đối chiếu từng bước xử lý của FSL trong mã nguồn, từ lúc đọc ảnh đến khi tính điểm cho video, với mục tương ứng trong bài báo.
+Trong kho mã nguồn UniDefense \cite{unidefense}, hai mô hình FSL và UniDefense dùng chung mô-đun nạp dữ liệu nhưng có hàm huấn luyện riêng. Bảng~\ref{tab:code-mapping} đối chiếu từng bước xử lý của FSL trong mã nguồn, từ lúc đọc ảnh đến khi tính điểm cho video, với mục và công thức tương ứng trong bài báo.
 
 \begingroup
 \small\renewcommand{\arraystretch}{1.17}\setlength{\tabcolsep}{5pt}\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
 \begin{addmargin}[0pt]{-\dimexpr\marginparwidth+\marginparsep\relax}
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-8.9cm-20pt\relax}@{}}
-\caption[Đối chiếu mã gốc với bài báo]{Các bước xử lý trong mã gốc và mục tương ứng của bài báo \cite{cao2025}.}\label{tab:code-mapping}\\[4pt]
+\caption[Đối chiếu mã gốc với bài báo]{Các bước xử lý trong mã gốc và mục, công thức tương ứng của bài báo \cite{cao2025}.}\label{tab:code-mapping}\\[4pt]
 \toprule
 \textbf{Thành phần} & \textbf{Tệp và hàm} & \textbf{Cách xử lý trong mã gốc} \\
 \midrule
@@ -403,31 +403,31 @@ Trong kho mã nguồn UniDefense \cite{unidefense}, hai mô hình FSL và UniDef
 \bottomrule
 \endfoot
 Tiền xử lý ảnh (mục 4.1) &
-\code{dataset/abstract\_dataset.py}\newline\code{AbstractDataset.load\_item}\newline\code{dataset/ocim.py}\newline\code{OCIMDataset.\_\_init\_\_} &
-Đọc ảnh và áp dụng các phép biến đổi theo tập dữ liệu. Khi huấn luyện, ảnh được cắt ngẫu nhiên và lật ngang ngẫu nhiên. Khi kiểm thử, ảnh chỉ được đổi kích thước và chuẩn hóa. \\
+\code{dataset/abstract\_dataset.py}\newline\code{AbstractDataset.load\_item}\newline\code{dataset/ocim.py}, \code{OCIMDataset} &
+Khi huấn luyện, ảnh được cắt ngẫu nhiên và lật ngang ngẫu nhiên. Khi kiểm thử, ảnh chỉ được đổi kích thước và chuẩn hóa. \\
 \addlinespace[1pt]
 Trích xuất đặc trưng (mục 3.2) &
 \code{model/modules.py}\newline\code{ResExtractor.forward} &
 Dùng ResNet-18 đến hết \code{layer3}. Đầu ra của \code{layer2} được chuyển cho SIM. Đặc trưng ở \code{layer3} đi vào cả nhánh tái tạo và nhánh phân loại. \\
 \addlinespace[1pt]
-Tái tạo ảnh xám (mục 3.2, $\mathcal{L}_{\mathrm{FR}}$) &
+Tái tạo ảnh xám (mục 3.2, công thức 1 và 2) &
 \code{model/fsl.py}\newline\code{FSL.forward}, \code{FSL.patchify} &
 Chia ảnh xám và ảnh tái tạo thành các vùng $16\times16$ rồi biến đổi Fourier từng vùng. Những tần số có sai số tái tạo lớn được gán trọng số cao hơn. \\
 \addlinespace[1pt]
-Mất mát bộ ba (mục 3.2, $\mathcal{L}_{\mathrm{ST}}$) &
+Mất mát bộ ba (mục 3.2, công thức 3) &
 \code{loss/triplet\_loss.py}\newline\code{OriginalTripletLoss.forward} &
 So sánh khoảng cách giữa các đặc trưng để kéo các mẫu cùng lớp lại gần nhau và đẩy hai lớp thật, giả ra xa nhau. \\
 \addlinespace[1pt]
-Che dải tần DFM (mục 3.3, Hình 4) &
+Che dải tần DFM (mục 3.3, công thức 4) &
 \code{model/modules.py}\newline\code{generate\_disc}\newline\code{model/fsl.py}, \code{FSL.mc\_mask} &
 Tạo tám mặt nạ trên phổ đặc trưng. Mạng thử ngẫu nhiên một số mặt nạ rồi chọn ra mặt nạ gây sai số phân loại lớn nhất cho từng ảnh. \\
 \addlinespace[1pt]
-Điều chỉnh trọng số kênh bằng SIM (mục 3.4) &
+Trọng số kênh SIM (mục 3.4, công thức 5 đến 9) &
 \code{model/fsl.py}\newline\code{FSL.attention\_corr}\newline\code{FSL.attention\_head} &
-Tính độ chênh lệch giữa phổ đặc trưng của bộ mã hóa và bộ giải mã. Độ chênh lệch này được dùng để điều chỉnh mức đóng góp của từng kênh trước khi phân loại. \\
+Tính độ chênh lệch giữa phổ đặc trưng của bộ mã hóa và bộ giải mã, rồi giảm trọng số những kênh chênh lệch nhiều trước khi phân loại. \\
 \addlinespace[1pt]
-Phân loại và huấn luyện (mục 3.5) &
-\code{model/modules.py}\newline\code{Classifier.forward}\newline\code{engine/abstract\_engine.py}\newline\code{train\_fsl\_model} &
+Phân loại và huấn luyện (mục 3.5, công thức 10) &
+\code{model/modules.py}, \code{Classifier}\newline\code{engine/abstract\_engine.py}\newline\code{train\_fsl\_model} &
 Bộ phân loại xuất ra hai giá trị điểm (\tn{logit}) tương ứng với hai lớp. Mất mát tổng gồm mất mát phân loại, $0{,}1\,\mathcal{L}_{\mathrm{ST}}$ và sai số tái tạo tính riêng cho ảnh thật và ảnh giả. \\
 \addlinespace[1pt]
 Tính điểm và đánh giá (mục 4.1) &
@@ -440,13 +440,13 @@ Lấy xác suất của lớp mặt thật sau phép \tn{softmax}, lấy trung b
 \section{Những chi tiết bài báo không nêu}
 \label{sec:undisclosed}
 
-Qua đối chiếu mã nguồn, nhóm ghi nhận ba chi tiết không được đề cập trong bài báo hoặc có sai khác giữa bài báo và mã.
+Nhóm ghi nhận ba chi tiết mà bài báo không nêu hoặc nêu khác với mã.
 
-Thứ nhất là các thiết lập thực thi của DFM. Phụ lục của bài báo \cite{cao2025supp} nêu mỗi lần DFM che thử bốn dải tần, trong khi mã nguồn đặt $K=3$; nhóm sử dụng giá trị trong mã nguồn và sẽ khảo sát thêm $K=4$. Ngoài ra, DFM chỉ được kích hoạt ở khoảng một nửa số bước huấn luyện, còn trong lúc che thử, mã chuyển mô hình sang chế độ đánh giá: tắt Dropout và cho BatchNorm dùng thống kê đã lưu. Tác giả không giải thích hai lựa chọn này. Theo nhóm, lựa chọn đầu giúp mạng vẫn được học trên đặc trưng đầy đủ, lựa chọn sau giúp các mặt nạ được so sánh trong cùng điều kiện.
+Thứ nhất là các thiết lập thực thi của DFM. Phụ lục của bài báo \cite{cao2025supp} nêu mỗi lần DFM che thử bốn dải tần, trong khi mã nguồn đặt $K=3$; nhóm sử dụng giá trị trong mã nguồn và sẽ khảo sát thêm $K=4$. Chỉ thử vài mặt nạ là để tiết kiệm tính toán, vì mỗi mặt nạ phải chạy thêm một lượt qua phần sau của mạng. Ngoài ra, DFM chỉ được kích hoạt ở khoảng một nửa số bước huấn luyện, còn trong lúc che thử, mã chuyển mô hình sang chế độ đánh giá: tắt Dropout và cho BatchNorm dùng thống kê đã lưu. Tác giả không giải thích hai lựa chọn này. Theo nhóm, lựa chọn đầu giúp mạng vẫn được học trên đặc trưng đầy đủ, lựa chọn sau giúp các mặt nạ được so sánh trong cùng điều kiện.
 
-Thứ hai, kết quả của SIM phụ thuộc theo \tn{batch}. Khi tính trọng số kênh, SIM chuẩn hóa theo giá trị lớn nhất nhằm đưa các giá trị về đoạn $[0,1]$. Mã nguồn lấy giá trị lớn nhất này trên cả \tn{batch} thay vì trên từng ảnh, dẫn đến việc cùng một ảnh có thể nhận các xác suất mặt thật khác nhau khi nằm trong hai \tn{batch} khác nhau. Nhóm xem đây là một hạn chế (Mục~\ref{sec:limits-improve}).
+Thứ hai, kết quả của SIM phụ thuộc theo \tn{batch}. Khi tính trọng số kênh, mã nguồn chia đầu ra của \tn{softmax} cho giá trị lớn nhất, bước này không có trong công thức 8 của bài báo. Theo nhóm, đầu ra \tn{softmax} trên 256 kênh có tổng bằng 1 nên rất nhỏ, phải chia thì trọng số các kênh mới khác nhau rõ. Tuy nhiên, giá trị lớn nhất được lấy trên cả \tn{batch} thay vì từng ảnh, dẫn đến việc cùng một ảnh có thể nhận các xác suất mặt thật khác nhau khi nằm trong hai \tn{batch} khác nhau. Nhóm xem đây là một hạn chế (Mục~\ref{sec:limits-improve}).
 
-Thứ ba, mô hình được chọn ngay trên bộ đích. Trong quá trình huấn luyện, mã nguồn nhiều lần đánh giá mô hình trên bộ đích rồi giữ lại mô hình tốt nhất. Bài báo không nêu cách chọn này, và nó có thể khiến kết quả cao hơn thực tế. Nhóm lấy mô hình ở bước cuối cùng và chọn ngưỡng trên tập kiểm định (Mục~\ref{sec:metrics}).
+Thứ ba, mô hình được chọn ngay trên bộ đích. Trong lúc huấn luyện, mã nhiều lần đánh giá mô hình trên bộ đích rồi giữ lại mô hình tốt nhất. Có thể lý do là giao thức OCIM không có sẵn tập kiểm định, nhưng cách này dễ làm kết quả cao hơn thực tế. Nhóm lấy mô hình ở bước cuối cùng và chọn ngưỡng trên tập kiểm định (Mục~\ref{sec:metrics}).
 
 \chapter{Kế hoạch đến cuối kỳ}
 \label{ch:plan}
