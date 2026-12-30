@@ -241,17 +241,17 @@ Về mặt triển khai, các thí nghiệm được thực hiện dựa trên m
 Bốn bộ dữ liệu sử dụng trong thực nghiệm được tóm tắt ở Bảng~\ref{tab:datasets}. So với bài báo, nhóm thay Replay-Attack \cite{chingovska2012replay} bằng NUAA do NUAA có thể tải trực tiếp từ tác giả.
 
 \begin{fulltab}
-\captionof{table}[Dữ liệu nhóm sử dụng]{Dữ liệu nhóm sử dụng. Số người lấy từ công bố gốc, số mẫu được thống kê trên phần dữ liệu nhóm tải về. Cả bốn bộ đều không được phát tán lại; nhóm chỉ dùng trong đồ án này.}
+\captionof{table}[Dữ liệu nhóm sử dụng]{Dữ liệu nhóm sử dụng. Số người lấy từ công bố gốc, số mẫu được thống kê trên phần dữ liệu nhóm tải về. Nhóm chỉ dùng trong đồ án này và không đăng lại dữ liệu.}
 \label{tab:datasets}
-\small\renewcommand{\arraystretch}{1.17}
-\begin{tabularx}{\linewidth}{@{}llrrrlXl@{}}
+\small\renewcommand{\arraystretch}{1.17}\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}llrrrl>{\raggedright\arraybackslash}Xl@{}}
 \toprule
 \textbf{Bộ dữ liệu} & \textbf{Nguồn tải} & \textbf{Số người} & \textbf{Thật} & \textbf{Giả} & \textbf{Tổng số mẫu} & \textbf{Hình thức giả mạo} & \textbf{Giấy phép} \\
 \midrule
-OULU-NPU \cite{boulkenafet2017oulu} & Kaggle & 55 & 172 & 194 & 366 video (366 khung) & Ảnh in, video phát lại & Phi thương mại \\
-CASIA-FASD \cite{zhang2012casia} & Kaggle & 50 & 90 & 135 & 225 video (892 khung) & Ảnh in, cắt khoét, video phát lại & Giữ mọi quyền \\
-MSU-MFSD \cite{wen2015msu} & Kaggle & 35 & 40 & 119 & 159 video (1.272 khung) & Ảnh in, video phát lại & Phi thương mại \\
-NUAA \cite{tan2010} & Tác giả & 15 & 25 & 118 & 143 nhóm ảnh (1.144 ảnh) & Ảnh in & Phi thương mại \\
+OULU-NPU \cite{boulkenafet2017oulu} & Kaggle & 55 & 172 & 194 & 366 video (366 khung) & Ảnh in, video phát lại & Nghiên cứu, phi thương mại \\
+CASIA-FASD \cite{zhang2012casia} & Kaggle & 50 & 90 & 135 & 225 video (892 khung) & Ảnh in, cắt khoét, video phát lại & Nghiên cứu và giáo dục \\
+MSU-MFSD \cite{wen2015msu} & Kaggle & 35 & 40 & 119 & 159 video (1.272 khung) & Ảnh in, video phát lại & Học thuật, phi thương mại \\
+NUAA \cite{tan2010} & Tác giả & 15 & 25 & 118 & 143 nhóm ảnh (1.144 ảnh) & Ảnh in & Nghiên cứu, phi thương mại \\
 \bottomrule
 \end{tabularx}
 \end{fulltab}
@@ -261,7 +261,7 @@ NUAA \cite{tan2010} & Tác giả & 15 & 25 & 118 & 143 nhóm ảnh (1.144 ảnh)
 \caption[Ảnh mẫu của các bộ dữ liệu]{Ảnh mẫu của OULU-NPU, CASIA-FASD, Replay-Attack và MSU-MFSD; viền xanh là mặt thật, viền đỏ là vật giả. Trích từ Hình~1 của \cite{shao2019}. Hình gốc sử dụng Replay-Attack nên không bao gồm ảnh mẫu của NUAA.}
 \label{fig:dataset-samples}
 \end{marginfigure}
-OULU-NPU, CASIA-FASD và MSU-MFSD là các bản rút gọn được đăng tải trên Kaggle, có ít mẫu hơn bản đầy đủ và một số ảnh đã được cắt sẵn khuôn mặt (Hình~\ref{fig:dataset-samples}). Do dữ liệu có khác biệt so với bài báo gốc, các phương pháp được so sánh trực tiếp với nhau trên cùng tập dữ liệu của nhóm, còn kết quả trung bình của FSL trong bài báo (AUC 97,86\%, HTER 7,40\%) \cite{cao2025} chỉ dùng để tham khảo.
+Với OULU-NPU, CASIA-FASD và MSU-MFSD, nhóm chỉ tải được một phần dữ liệu qua bản rút gọn trên Kaggle, trong đó một số ảnh đã được cắt sẵn khuôn mặt (Hình~\ref{fig:dataset-samples}). Do dữ liệu có khác biệt so với bài báo gốc, các phương pháp được so sánh trực tiếp với nhau trên cùng tập dữ liệu của nhóm, còn kết quả trung bình của FSL trong bài báo (AUC 97,86\%, HTER 7,40\%) \cite{cao2025} chỉ dùng để tham khảo.
 
 \section{Quy trình đánh giá}
 \label{sec:metrics}
