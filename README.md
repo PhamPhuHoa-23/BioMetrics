@@ -69,7 +69,7 @@ pytest -p no:cacheprovider seminar2/data/test_synthaspoof.py seminar2/eval/test_
 
 | Bộ dữ liệu | Nguồn và giấy phép | Vai trò và cách chuẩn bị |
 |---|---|---|
-| **OCIM** (OULU-NPU, CASIA-MFSD, Replay-Attack, MSU-MFSD) | Yêu cầu giảng viên ký thỏa thuận nghiên cứu (mẫu đơn trong `seminar2/data/emails/`) | Giao thức gốc của bài báo (mỗi bộ làm miền đích 1 lần). Khi có dữ liệu, chuẩn hóa về định dạng LMDB cắt mặt MTCNN phóng `1,3x` bằng `seminar2/data/prepare_ocim.py`. |
+| **OULU-NPU, CASIA-FASD, MSU-MFSD** | Bản rút gọn trên Kaggle: `mizaku/oulu-npu-test`, `minhnh2107/casiafasd`, `minhtranv/msu-mfsd-processed-into-frames`. Theo điều khoản của tác giả: OULU-NPU và MSU-MFSD chỉ dùng cho nghiên cứu phi thương mại, CASIA-FASD giữ mọi quyền; cả ba không được phát tán lại. Nhóm chỉ dùng trong đồ án này, không đưa ảnh lên kho | Giao thức OCIM (mỗi bộ làm bộ đích một lần), NUAA thay cho Replay-Attack. Ảnh khuôn mặt đã cắt, `256x256`; 15% số video của mỗi bộ nguồn làm tập kiểm định. Bản đầy đủ của các bộ này chuẩn hóa bằng `seminar2/data/prepare_ocim.py`. |
 | **SynthASpoof** (103.797 ảnh PNG sạch, 25.000 ID tổng hợp) | Fang et al. (CVPRW 2023), CC BY-NC-SA 4.0; bản sạch lưu riêng tư trên Kaggle (`chinguyeen/bio-data-synthaspoof-fetch`, `SynthASpoof.zip` 12,37 GB, SHA-256 `08a1422c6ba0c7c9814b6f4d9531fe5e38dc05353848989e56ccb50a9498ff48`) | Bộ huấn luyện mở quy mô lớn có ảnh in và phát lại màn hình (Webcam, Samsung, iPad, Print; không có mặt nạ 3D). Nạp trực tiếp từ ZIP không cần giải nén qua `seminar2/data/synthaspoof.py` (chia **70/15/15 `train/dev/test`** theo ID, 0 trùng ID); tạo cache hộp mặt MTCNN `1,3x` (`min_prob=0.9`, ~5 MB) bằng `seminar2/data/precompute_synthaspoof_boxes.py`. |
 | **NUAA Photograph Imposter** (12.614 ảnh, 15 người) | Tan et al. (ECCV 2010), nghiên cứu phi thương mại (cấm phát tán lại link tải) | Nhánh dữ liệu mở đầu tiên để kiểm tra độ ổn định nhiều seed. Ghi Google Drive ID tự xin vào file gitignore `seminar2/data/.nuaa_drive_id`, chuẩn bị bằng `seminar2/data/prepare_nuaa.py`. |
 | **Unidata và Axon Labs** (137 mẫu ảnh/video, khoảng 40 người thật: 75 thật, 62 giả gồm 9 in A4, 9 in cắt rời, 24 phát lại, 20 ma-nơ-canh 3D) | Mẫu công khai phi thương mại trên Kaggle | Tập kiểm thử khác bộ dữ liệu (*cross-dataset*) để tách đánh giá theo từng loại vật giả theo ISO/IEC 30107-3. |
@@ -78,7 +78,7 @@ Danh sách đầy đủ link tải (mã gốc, trọng số, dữ liệu, trạn
 
 ## 5. Lệnh chạy dự kiến và cố định random seed
 
-**Quy ước cố định seed:** Mã gốc đặt `seed=2022` ở lớp `AbstractDataset` (ảnh hưởng khởi tạo mô hình) và ghi đè `fixed_randomness(seed=42)` ở `AbstractEngine` (ảnh hưởng lấy mẫu, tăng cường ảnh và chọn mặt nạ DFM). Các script huấn luyện của nhóm đồng bộ cả hai điểm đặt seed theo tham số `--seed` với bộ seed cố định `2022, 2023, 2024` (chuẩn 3 seed báo cáo trung bình +/- độ lệch chuẩn; nhánh NUAA đã mở rộng 8 seed `2022..2029`).
+**Quy ước cố định seed:** Mã gốc đặt `seed=2022` ở lớp `AbstractDataset` (ảnh hưởng khởi tạo mô hình) và ghi đè `fixed_randomness(seed=42)` ở `AbstractEngine` (ảnh hưởng lấy mẫu, tăng cường ảnh và chọn mặt nạ DFM). Các script huấn luyện của nhóm đồng bộ cả hai điểm đặt seed theo tham số `--seed` với bộ seed cố định `2022, 2023, 2024` (chuẩn 3 seed báo cáo trung bình +/- độ lệch chuẩn; nhánh NUAA đã mở rộng 8 seed `2022..2029`). Riêng các lượt chạy OCIM dùng seed `2022, 2023, 2025` và chỉ đổi seed ở `AbstractDataset`.
 
 ### 5.1. Smoke test quy trình (không cần dữ liệu thật)
 ```bash
@@ -99,7 +99,7 @@ python seminar2/kaggle/build_kernel.py seminar2/kaggle/stage_fsl_2022 --nuaa --c
   --only-seed 2022 --only-model fsl --owner <kaggle-owner> --slug biometrics-s2-nuaa-fsl-2022
 kaggle kernels push -p seminar2/kaggle/stage_fsl_2022
 
-# Huấn luyện theo từng giao thức OCIM (P trong M, C, I, O) với 3 seed 2022, 2023, 2024:
+# Huấn luyện theo từng giao thức OCIM (P trong M, C, I, O) với 3 seed 2022, 2023, 2025:
 python seminar2/kaggle/build_kernel.py seminar2/kaggle/stage_full_M --protocol M \
   --data <owner>/<private-ocim-dataset> --slug biometrics-s2-full-m --seed 2022
 kaggle kernels push -p seminar2/kaggle/stage_full_M
@@ -150,26 +150,27 @@ cd seminar2/report && pdflatex main && pdflatex main && pdflatex main
 
 Phân công chi tiết theo người: `seminar2/TASKS.md`. Nhật ký chi tiết: `STATE.md`.
 
-| Hạng mục | Trạng thái (17/12/2026) | Việc còn lại |
+| Hạng mục | Trạng thái (30/12/2026) | Việc còn lại |
 |---|---|---|
-| Đọc hiểu mã gốc `UniDefense`, 4 bản vá, smoke test Kaggle T4 | **Hoàn tất** (`seminar2/results/smoke_20261111/`) | Minh kiểm từng dòng bảng đối chiếu (M1) |
-| Kiểm thử tự động (K1) | **Hoàn tất**: 51/51 + 6/6 trên Kaggle CPU sạch, submodule ở `6213c4e`, 0 skip (`seminar2/results/tests_20261217/`) | Chạy lại ở commit nộp cuối |
-| Nhánh NUAA (8 seed FSL vs ResNet-18, ablation 8 seed) và khác bộ (6 seed Unidata/Axon) | **Hoàn tất**; ROC/DET khác bộ đã xuất vào `final/report/figures/` | Quý kiểm trùng người train/test NUAA (Q1) |
-| `SynthASpoof` + hộp mặt MTCNN | **Hộp mặt xong** (103.797 khóa, 50 ảnh không thấy mặt) | Nguyên xác nhận (N1) và smoke (N2); Minh chạy E1 trên mã gốc (M2) sau khi Hòa xác nhận |
-| Cắt bỏ thành phần trên mã gốc (K2) | **Đã chuẩn bị**: công tắc tắt DFM/SIM + test, PREREG, smoke 4 cấu hình × 200 bước chạy xong | 12 lượt dài chờ Hòa xác nhận (lệnh trong `STATE.md`) |
+| Đọc hiểu mã gốc `UniDefense`, 4 bản vá, smoke test Kaggle T4 | **Hoàn tất** (`seminar2/results/smoke_20261111/`) | Không |
+| Kiểm thử tự động (K1) | **Hoàn tất**: 51/51 + 6/6 trên Kaggle CPU sạch, submodule ở `6213c4e`, 0 skip (`seminar2/lanes/kiet/tests/`) | Chạy lại ở commit nộp cuối |
+| Nhánh NUAA (8 seed FSL vs ResNet-18, ablation 8 seed) và khác bộ (6 seed Unidata/Axon) | **Hoàn tất**; ROC/DET khác bộ đã xuất vào `final/report/figures/` | Không; kiểm trùng người ở `seminar2/results/nuaa_split_audit_20261220/` |
+| `SynthASpoof` (FSL và ResNet-18, 3 seed) | **Chạy xong** (`seminar2/lanes/minh/e1/`) | Đưa vào báo cáo đồ án |
+| Giao thức OCIM: FSL, FSL tắt DFM, ResNet-18 và 10 phương pháp so sánh | **Chạy xong** 4 lần chia x 3 seed | Tổng hợp AUC, HTER và khoảng tin cậy |
+| Cắt bỏ thành phần, SIM theo từng ảnh, bản gọn nhẹ trên `SynthASpoof` | **Chạy xong** (`seminar2/lanes/minh/k3/`, `h3/`, `e3/`) | Đưa vào báo cáo đồ án |
 | Chi phí mô hình | **Đo xong** (`analysis/results/model_cost_20261217.json`): FSL 12,02M / 6,42 GFLOPs / 76,1 ms CPU; bản cải tiến 7,87M / 4,81 GFLOPs / 53,1 ms | Đo trên GPU nếu cần |
-| Demo LiveCheck | PAD + đăng ký, xác thực 1:1, định danh 1:N (`seminar2/demo/README_VERIFY.md`) | Kiểm giao diện bằng mắt; Quý viết kịch bản và quay video (Q5) |
+| Demo LiveCheck | PAD + đăng ký, xác thực 1:1, định danh 1:N (`seminar2/demo/README_VERIFY.md`) | Hoàn thiện video demo (kịch bản: `seminar2/lanes/quy/script.md`) |
 | Đường tái lập cho TA | `seminar2/repro/` (smoke CPU không cần dữ liệu, tính lại bảng từ JSON đã commit) | Chạy lại ở commit nộp cuối |
-| Báo cáo Seminar 2 (`seminar2/report/main.tex`) | Bản đầy đủ, 6 trang nội dung, build 0 lỗi | Hòa điền góp ý TA Seminar 1; nộp trước **31/12/2026 23:59** |
-| Báo cáo Đồ án (`final/report/`) | Khung đủ R1-R5, 25 trang; ô đỏ [CẦN BỔ SUNG] cho số chưa có | Điền số E1/K2/hậu kiểm khi có; ký phân công; nộp trước **15/01/2027 23:59** |
+| Báo cáo Seminar 2 (`seminar2/report/main.tex`) | Bản đầy đủ, 6 trang nội dung, build 0 lỗi | Nộp trước **31/12/2026 23:59** |
+| Báo cáo Đồ án (`final/report/`) | Khung đủ R1-R5, 25 trang; ô đỏ [CẦN BỔ SUNG] cho số chưa có | Điền số còn thiếu; ký phân công; nộp trước **15/01/2027 23:59** |
 
 ## 7. Phân công thành viên
 
 Mỗi thành viên thực hiện commit bằng tài khoản GitHub cá nhân tương ứng phần phụ trách (không viết lại lịch sử commit của kho mã):
 
-| Thành viên | MSSV | Tài khoản GitHub | Phụ trách chính (Seminar 2 và Đồ án cuối kỳ) | Tỷ lệ |
+| Thành viên | MSSV | Tài khoản GitHub | Phụ trách chính (Seminar 2 và Đồ án cuối kỳ) | Tỷ lệ đóng góp |
 |---|---|---|---|---|
-| Phạm Phú Hòa (Trưởng nhóm) | 23122030 | `PhamPhuHoa-23` | Quản lý kho mã, đối chiếu góp ý TA Seminar 1, chạy mã gốc UniDefense + 4 bản vá, kernel Kaggle OCIM/NUAA, nộp bài | 20% |
+| Phạm Phú Hòa (Trưởng nhóm) | 23122030 | `PhamPhuHoa-23` | Quản lý kho mã, chạy FSL và các phương pháp so sánh trên giao thức OCIM, tổng hợp báo cáo, nộp bài | 20% |
 | Huỳnh Trung Kiệt | 23122039 | `trungkiet2005` | Chuẩn hóa độ đo sinh trắc ISO/IEC 30107-3, đo chi phí mô hình (`analysis/fsl_cost.py`), kiểm tra chéo và hỗ trợ kịch bản demo | 20% |
 | Đào Sỹ Duy Minh | 23122041 | `technoob05` | Đọc hiểu chuyên sâu mã nguồn gốc (`model/fsl.py`, `ocim_engine.py`), bảng đối chiếu công thức, thiết lập thực nghiệm và tổng hợp báo cáo | 20% |
 | Trần Chí Nguyên | 23122044 | `chisngyen` | Đường ống dữ liệu mở `SynthASpoof` không rò rỉ ID, bộ đánh giá 5 chỉ số + ROC/DET (`seminar2/eval/`), nâng cấp web demo LiveCheck và hướng cải tiến miền tần số | 20% |

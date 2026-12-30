@@ -16,5 +16,4 @@ Chạy đủ 3 lượt để ổn định số trang và tham chiếu chéo. Kh�
 
 ## Việc cần hoàn thiện trước 31/12/2026
 
-1. Trưởng nhóm (Phạm Phú Hòa) kiểm tra hộp bình luận chấm điểm Seminar 1 trên Moodle và cập nhật nguyên văn góp ý của TA vào Bảng phản hồi ở Mục 1.5 (`main.tex`).
-2. Kiểm tra lại bảng phân công ở Phụ lục A khớp với lịch sử commit thực tế của cả 5 thành viên trước khi xuất PDF nộp.
+1. Kiểm tra lại bảng phân công ở Phụ lục A khớp với lịch sử commit thực tế của cả 5 thành viên trước khi xuất PDF nộp.
