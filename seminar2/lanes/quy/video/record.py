@@ -200,6 +200,7 @@ class Shell:
             ev["timed_out"] = True
         ev["rc"], ev["t_done"] = m[0], float(m[1])
         ev["minutes"] = round((ev["t_done"] - ev["t_enter"]) / 60, 2)
+        self.rec.snap()  # same reason as in demo_steps: the last lines of output may be in a dropped frame
         self.page.wait_for_timeout(int(hold * 1000))
         ev["t_end"] = time.time()  # noqa: F821
         ev["screen"] = screen_tail()
@@ -244,7 +245,10 @@ def demo_steps(page, rec, nuaa):
         page.wait_for_timeout(300)
         page.wait_for_function("!document.getElementById('vf-run').disabled", timeout=120000)
         page.wait_for_selector("#vf-result:not([hidden])", timeout=60000)
-        page.wait_for_timeout(4500)
+        page.wait_for_timeout(400)
+        rec.snap()  # _frame drops a frame that comes within min_dt of the last one, which can be the one with the result
+        ev["snap"] = True
+        page.wait_for_timeout(4100)
         ev["result"] = page.inner_text("#vf-result")
         ev["gallery"] = page.inner_text("#vf-list")
         ev["t_end"] = time.time()  # noqa: F821

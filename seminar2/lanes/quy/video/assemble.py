@@ -35,7 +35,8 @@ MOTION = ("intro_title.mp4", "terminal_frame.png", "s1_explainer.mp4", "s1_voice
           "s4_charts.mp4", "s4_voice.wav", "s6_dfm.mp4", "s6_voice.wav",
           "s5_enroll.mp4", "s5a_voice.wav", "s5b_voice.wav", "wipe_1", "wipe_2", "wipe_3", "wipe_4", "wipe_5", "wipe_6")
 WIPE, WIPE_CUT = 60, 32  # frames of a section change; from frame WIPE_CUT the next scene is underneath
-FACES = ((444, 112, 588, 968), (1056, 236, 80, 80))  # x, y, w, h of the input panel and the thumbnail on the LiveCheck page
+FACES = ((444, 112, 588, 872), (1056, 236, 80, 80))  # x, y, w, h of the input panel and the thumbnail on the LiveCheck page
+RECENT = (1046, 930, 76, 74)  # photo in the list "Gần đây"; the first enrolment result pushes it off the screen
 TERM_CROP = (1200, 540)      # part of the recording shown in the S0 window (top left, where the text is)
 TERM_BOX = (184, 228, 1552, 698)  # x, y, w, h on screen, inside HOLE of the Remotion TerminalFrame
 
@@ -82,13 +83,14 @@ class Builder:
         return os.path.join(self.tmp, f"{self.n:04d}.{ext}")
 
     # -- pieces: silent 1920x1080 clips ------------------------------------------------------------
-    def clip(self, a, b, speed=1.0, badge=None, web=False):
+    def clip(self, a, b, speed=1.0, badge=None, web=False, recent=0):
         out = self.name()
         a, b = max(a - self.t0, 0), b - self.t0
         vf = f"setpts=(PTS-STARTPTS)/{speed},fps={FPS},scale={W}:{H}"
         if web and self.a.blur_faces:  # the scores, thresholds and decisions beside the photo stay readable
-            for i, (x, y, w, h) in enumerate(FACES):
-                vf += f",split[m{i}][c{i}];[c{i}]crop={w}:{h}:{x}:{y},gblur=sigma=22:steps=3[b{i}];[m{i}][b{i}]overlay={x}:{y}"
+            for i, (x, y, w, h) in enumerate(FACES + ((RECENT,) if recent else ())):
+                until = f":enable='lt(t,{recent / speed:.3f})'" if i == len(FACES) else ""
+                vf += f",split[m{i}][c{i}];[c{i}]crop={w}:{h}:{x}:{y},gblur=sigma=22:steps=3[b{i}];[m{i}][b{i}]overlay={x}:{y}{until}"
         cmd = ["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{a:.3f}", "-t", f"{b - a:.3f}", "-i", self.src]
         if badge:
             png = self.name("png")
@@ -158,6 +160,15 @@ class Builder:
         run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{max(a - self.t0, 0):.3f}", "-t", f"{b - a:.3f}", "-i", self.src,
              *imgs, "-filter_complex", fc, "-map", "[o]", "-an", *ENC, "-colorspace", "bt470bg", out])
         return {"file": out, "len": dur(out), "still": False}
+
+    def web_step(self, e):
+        """One verification on the LiveCheck page. In a recording without `snap` the frame with the result could be
+        dropped, so the page showed the previous result until the next step began. The frame recorded at that moment
+        (same photo, this result) is then held from the time the result came back."""
+        if e.get("snap") or not e["label"].startswith(("impostor", "error")):
+            return [self.clip(e["t_start"], e["t_end"], web=True)]
+        t, late = e["t_click"] + 0.4, e["t_end"] + 0.19
+        return [self.clip(e["t_start"], t, web=True), self.clip(late, late + 0.04, 0.04 / (e["t_end"] - t), web=True)]
 
     def intro_terminal(self, evs, frame):
         """S0 terminal: the wait of `git clone` is played fast (with the badge), so that the commit is on screen when
@@ -303,7 +314,8 @@ def main():
             span = enroll[-1]["t_end"] - enroll[0]["t_start"]
             speed = max(1.0, span / 22)
             badge = fast_text(span - span / speed) if speed > 1.05 else None
-            lead.append(B.clip(enroll[0]["t_start"], enroll[-1]["t_end"], speed, badge, web=True))
+            lead.append(B.clip(enroll[0]["t_start"], enroll[-1]["t_end"], speed, badge, web=True,
+                               recent=enroll[0]["t_click"] + 1.4 - enroll[0]["t_start"]))
         if motion:  # animation under the voice, then the start of the demo (its loading time played fast), then the web page
             out.append(B.scene("S5_enroll", sec(5, [B.video(enrol)]), audio_files=[s5a]))
             chk = [e for e in cmds["S5"] if e.get("label") != "cd"][0]
@@ -318,7 +330,7 @@ def main():
             if e["mode"] == "enroll":
                 continue
             key = "S5_" + e["label"].split()[0]
-            out.append(B.scene(key, [B.clip(e["t_start"], e["t_end"], web=True)]))
+            out.append(B.scene(key, B.web_step(e)))
     if "S6" in cmds and motion:
         q1, q2, q3 = cmds["S6"]  # the q2 command is typed under the end of the first paragraph, then the chart opens
         out.append(B.scene("S6_1", sec(6, B.command(q1)) + [B.clip(q2["t_type"], q2["t_done"] + 1)]))
