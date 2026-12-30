@@ -1,13 +1,12 @@
-# Q5. Kịch bản video demo đồ án (Quý, bản 3, 22/12/2026)
+# Q5. Kịch bản video demo đồ án (Quý, bản 4, 30/12/2026)
 
 Cách quay, lịch và rủi ro: `video_plan.md`. Đây là danh sách cảnh: mỗi cảnh ghi mục của đề, thời lượng, những gì hiện trên màn hình, lệnh gõ thật, và lời thuyết minh nguyên văn.
 
 Quy ước:
 - `{...}` là số đọc từ chính lượt chạy trong video, điền khi dựng.
-- `[CHỜ ...]` là số chưa có trong báo cáo. Chưa có thì bỏ câu đó, không đoán.
 - Mọi lệnh chạy trong web terminal `ttyd` trên kernel Kaggle quay video (GPU T4), ở bản clone tại commit nộp bài.
-- Lời thuyết minh nguyên văn để đọc nằm ở `video/narration.md` (giọng ElevenLabs, `video/make_audio.py`); các đoạn dưới đây là bản gốc.
-- Không làm mờ khuôn mặt: video chỉ gửi thầy và trợ giảng chấm.
+- Lời thuyết minh nguyên văn để đọc nằm ở `video/narration.md` (giọng AI VieNeu-TTS, `video/make_audio.py`); các đoạn dưới đây là bản gốc.
+- Làm mờ ảnh mặt NUAA ở cảnh 5 (`assemble.py --blur-faces`), giữ rõ điểm, ngưỡng và quyết định. Video chỉ gửi thầy và trợ giảng chấm.
 
 Tổng thời lượng dự kiến: **9 phút 30 giây**.
 
@@ -103,7 +102,7 @@ python seminar2/demo/run_demo.py --check
 python seminar2/demo/run_demo.py --device auto      # http://127.0.0.1:8000
 ```
 
-Ảnh lấy theo `video/pick/samples.json` do `pick_samples.py` chọn trước, cùng máy chủ demo, cùng checkpoint: người 0004, 0006, 0007 (ba người có ảnh thật ở cả train và test, Q1), mỗi người đăng ký 2 ảnh. Không làm mờ.
+Ảnh lấy theo `video/pick/samples.json` do `pick_samples.py` chọn trước, cùng máy chủ demo, cùng checkpoint: người 0004, 0006, 0007 (ba người có ảnh thật ở cả train và test, Q1), mỗi người đăng ký 2 ảnh. Ảnh mặt được làm mờ khi dựng.
 
 | Bước | Ảnh (NUAA `ClientFace/`) | Kết quả khi chọn |
 |---|---|---|
@@ -127,7 +126,7 @@ Lúc chọn: 23/36 lượt genuine được chấp nhận, 0/36 impostor lọt, 
 
 **Màn hình:** `seminar2/lanes/quy/q2/dfm_coverage.png`; bảng Q3 trong `seminar2/lanes/quy/RESULT.md`; bảng cải tiến và cắt bỏ trong báo cáo.
 
-**Thuyết minh:** "Nhóm kiểm thêm ba hạn chế của phương pháp. Một: trên NUAA, mọi người ở tập train đều có mặt ở tập test, nhưng ở phiên chụp khác, và không ảnh nào trùng. Nghĩa là số trên NUAA đo người đã gặp ở phiên chụp mới, chưa đo được với người lạ. Hai: mặt nạ DFM chỉ che được 142 trên 256 ô tần số, còn 113 ô tần số cao ở bốn góc không bao giờ bị che. Ba: khối SIM chia cho giá trị lớn nhất của cả batch, nên điểm của một ảnh phụ thuộc các ảnh đi cùng. Trên NUAA, điểm lệch tới 0,44 và làm đổi một đến hai quyết định trên một trăm ảnh. Sửa đúng một dòng để chia theo từng ảnh thì độ lệch biến mất. [CHỜ E3, K3, H3: một câu cho mỗi kết quả cải tiến và cắt bỏ, đọc từ báo cáo.]"
+**Thuyết minh:** "Nhóm kiểm thêm ba hạn chế của phương pháp. Một: trên NUAA, mọi người ở tập train đều có mặt ở tập test, nhưng ở phiên chụp khác, và không ảnh nào trùng. Nghĩa là số trên NUAA đo người đã gặp ở phiên chụp mới, chưa đo được với người lạ. Hai: mặt nạ DFM chỉ che được 142 trên 256 ô tần số, còn 113 ô tần số cao ở bốn góc không bao giờ bị che. Ba: khối SIM chia cho giá trị lớn nhất của cả batch, nên điểm của một ảnh phụ thuộc các ảnh đi cùng. Trên NUAA, điểm lệch tới 0,44 và làm đổi một đến hai quyết định trên một trăm ảnh. Sửa đúng một dòng để chia theo từng ảnh thì độ lệch biến mất. Nhóm còn chạy thêm trên SynthASpoof, mỗi cấu hình ba seed. Tắt lần lượt từng thành phần của FSL: chưa thấy khác biệt nào vượt mức nhiễu. Tính SIM theo từng ảnh: điểm hết phụ thuộc batch, AUC trong cùng bộ vẫn là 99,99 phần trăm. Bản gọn nhẹ: bớt 35 phần trăm số tham số mà không kém trong cùng bộ. Nhưng khi đổi sang bộ khác, chưa bản nào tốt hơn rõ rệt."
 
 ## Cảnh 7. Kết (9:15-9:30)
 

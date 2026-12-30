@@ -35,6 +35,7 @@ MOTION = ("intro_title.mp4", "terminal_frame.png", "s1_explainer.mp4", "s1_voice
           "s4_charts.mp4", "s4_voice.wav", "s6_dfm.mp4", "s6_voice.wav",
           "s5_enroll.mp4", "s5a_voice.wav", "s5b_voice.wav", "wipe_1", "wipe_2", "wipe_3", "wipe_4", "wipe_5", "wipe_6")
 WIPE, WIPE_CUT = 60, 32  # frames of a section change; from frame WIPE_CUT the next scene is underneath
+FACES = ((444, 112, 588, 968), (1056, 236, 80, 80))  # x, y, w, h of the input panel and the thumbnail on the LiveCheck page
 TERM_CROP = (1200, 540)      # part of the recording shown in the S0 window (top left, where the text is)
 TERM_BOX = (184, 228, 1552, 698)  # x, y, w, h on screen, inside HOLE of the Remotion TerminalFrame
 
@@ -81,10 +82,13 @@ class Builder:
         return os.path.join(self.tmp, f"{self.n:04d}.{ext}")
 
     # -- pieces: silent 1920x1080 clips ------------------------------------------------------------
-    def clip(self, a, b, speed=1.0, badge=None):
+    def clip(self, a, b, speed=1.0, badge=None, web=False):
         out = self.name()
         a, b = max(a - self.t0, 0), b - self.t0
         vf = f"setpts=(PTS-STARTPTS)/{speed},fps={FPS},scale={W}:{H}"
+        if web and self.a.blur_faces:  # the scores, thresholds and decisions beside the photo stay readable
+            for i, (x, y, w, h) in enumerate(FACES):
+                vf += f",split[m{i}][c{i}];[c{i}]crop={w}:{h}:{x}:{y},gblur=sigma=22:steps=3[b{i}];[m{i}][b{i}]overlay={x}:{y}"
         cmd = ["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{a:.3f}", "-t", f"{b - a:.3f}", "-i", self.src]
         if badge:
             png = self.name("png")
@@ -244,6 +248,7 @@ def main():
     ap.add_argument("--out", default=os.path.expanduser("~/working_space/.work/biometrics/video/q5.mp4"))
     ap.add_argument("--motion", default=os.path.expanduser("~/working_space/.work/biometrics/remotion-intro/out"),
                     help="folder with " + ", ".join(MOTION) + "; '' = do not use them")
+    ap.add_argument("--blur-faces", action="store_true", help="blur the NUAA photos on the LiveCheck page (S5)")
     a = ap.parse_args()
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
     tl = json.load(open(os.path.join(a.rec, "timeline.json")))
@@ -298,7 +303,7 @@ def main():
             span = enroll[-1]["t_end"] - enroll[0]["t_start"]
             speed = max(1.0, span / 22)
             badge = fast_text(span - span / speed) if speed > 1.05 else None
-            lead.append(B.clip(enroll[0]["t_start"], enroll[-1]["t_end"], speed, badge))
+            lead.append(B.clip(enroll[0]["t_start"], enroll[-1]["t_end"], speed, badge, web=True))
         if motion:  # animation under the voice, then the start of the demo (its loading time played fast), then the web page
             out.append(B.scene("S5_enroll", sec(5, [B.video(enrol)]), audio_files=[s5a]))
             chk = [e for e in cmds["S5"] if e.get("label") != "cd"][0]
@@ -313,12 +318,15 @@ def main():
             if e["mode"] == "enroll":
                 continue
             key = "S5_" + e["label"].split()[0]
-            out.append(B.scene(key, [B.clip(e["t_start"], e["t_end"])]))
+            out.append(B.scene(key, [B.clip(e["t_start"], e["t_end"], web=True)]))
     if "S6" in cmds and motion:
         q1, q2, q3 = cmds["S6"]  # the q2 command is typed under the end of the first paragraph, then the chart opens
         out.append(B.scene("S6_1", sec(6, B.command(q1)) + [B.clip(q2["t_type"], q2["t_done"] + 1)]))
         out.append(B.scene("S6_2", [B.video(s6_dfm)], audio_files=[s6_voice]))
         out.append(B.scene("S6_3", B.command(q3)))
+        ablation = os.path.join(a.motion, "s6_ablation.mp4")
+        if os.path.exists(ablation):
+            out.append(B.scene("S6_abl", [B.video(ablation)], ["S6_k3", "S6_h3", "S6_e3", "S6_end"]))
     elif "S6" in cmds:
         out.append(B.scene("S6", term("S6") + [B.still(p, 3) for p in files("tmp/q2/*.png")], ["S6_1", "S6_2", "S6_3"]))
     out.append(B.scene("S7", [B.video(outro)] if motion else [B.still(rep("tab_assign.png"), 4)]))

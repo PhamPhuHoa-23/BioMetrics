@@ -75,5 +75,19 @@ Hai: mặt nạ DFM chỉ che được 142 trên 256 ô tần số; 114 ô khôn
 ## S6_3
 Ba: khối SIM chia cho giá trị lớn nhất của cả batch, nên điểm của một ảnh phụ thuộc các ảnh đi cùng. Trên NUAA, điểm lệch tới 0,44 và đổi một đến hai quyết định trên một trăm ảnh. Sửa đúng một dòng để chia theo từng ảnh thì độ lệch biến mất.
 
+> Bốn đoạn dưới đọc trên bảng `s6_ablation.mp4` (thêm 30/12/2026), số lấy từ `seminar2/lanes/minh/{k3,h3,e3}/RESULT.md`.
+
+## S6_k3
+Nhóm còn chạy thêm trên SynthASpoof, mỗi cấu hình ba seed. Tắt lần lượt từng thành phần của FSL: chưa thấy khác biệt nào vượt mức nhiễu.
+
+## S6_h3
+Tính SIM theo từng ảnh: điểm hết phụ thuộc batch, AUC trong cùng bộ vẫn là 99,99 phần trăm.
+
+## S6_e3
+Bản gọn nhẹ: bớt 35 phần trăm số tham số mà không kém trong cùng bộ.
+
+## S6_end
+Nhưng khi đổi sang bộ khác, chưa bản nào tốt hơn rõ rệt.
+
 ## S7
 Mã gốc, lệnh chạy và kết quả của nhóm đều có trong kho. Cảm ơn thầy cô đã theo dõi.

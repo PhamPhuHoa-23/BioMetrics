@@ -70,7 +70,7 @@ python fill_values.py --rec <output>/rec
 python make_audio.py --values <output>/rec/values.json          # VieNeu-TTS, giọng mặc định "Minh Quân"
 # 5. dựng hoạt hình mở đầu / kết (S0, S1, S7), biểu đồ (S4, S6), hoạt hình đăng ký (S5), chuyển cảnh, chạy sau make_audio.py, trước assemble.py
 ~/working_space/.work/biometrics/remotion-intro/render.sh       # ra remotion-intro/out/{intro_title,s1_explainer,outro,s4_charts,s5_enroll,s6_dfm}.mp4, {s1,s4,s5a,s5b,s6}_voice.wav, wipe_1..6/, terminal_frame.png
-python assemble.py --rec <output>/rec --out ~/working_space/.work/biometrics/video/q5_draft6.mp4
+python assemble.py --rec <output>/rec --out ~/working_space/.work/biometrics/video/d7/q5_draft7.mp4 --blur-faces
 ```
 
 Hoạt hình S0, S1, S7 làm bằng Remotion 4.0.551 (Node 26, miễn phí cho cá nhân), nằm **ngoài repo** ở
@@ -85,6 +85,8 @@ báo cáo. ROC của lượt quay đọc ngược từ PNG do mã xuất (điể
 `cues_charts.mjs` nối các đoạn `S4_*`, `S6_2` và lấy mốc để hình bám theo lời.
 `Wipe.tsx` là chuyển cảnh mở sáu phần của đề (khung PNG có alpha, `assemble.py` đặt khung cuối cảnh trước và khung đầu cảnh sau ở dưới).
 `Enroll.tsx` minh hoạ một lượt đăng ký dưới lời S5; các cột số là minh hoạ, câu cuối của S5_enroll đọc khi trang web hiện.
+`Ablation.tsx` (cảnh 6, 30/12/2026) là bảng K3, H3, E3: chạy `ablation_data.py` (kiểm số với `summary.json` của lane Minh, lấy mốc từ giọng đọc) rồi
+`npx remotion render src/index.ts s6-ablation out/s6_ablation.mp4 --codec=h264 --crf=14 --pixel-format=yuv420p --image-format=png --color-space=bt709 --muted`.
 Thiếu các file này (hoặc `--motion ''`) thì `assemble.py` dùng ảnh chụp báo cáo như bản cũ.
 
 Giọng đọc: VieNeu-TTS v3 Turbo (Apache-2.0, đọc lẫn Anh–Việt), chạy CPU trên máy cá nhân trong env riêng
