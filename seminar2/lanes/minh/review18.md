@@ -26,7 +26,4 @@ Thay `ResBlock2` không làm mất phụ thuộc theo batch, chỉ sửa SIM m�
 - SIM lấy giá trị lớn nhất trên cả batch (dòng 256).
 - Mô hình tốt nhất được chọn theo kết quả trên bộ đích.
 - `ResBlock2` khoảng 4,7 triệu tham số; khối đề xuất 0,57 triệu khớp ghi chú trong `seminar2/models/fsl_core.py`.
-
-## Chưa kiểm
-
-- Câu "phụ lục của bài ghi bốn dải tần": mình chưa đối chiếu với phụ lục.
+- Câu "phụ lục của bài ghi bốn dải tần": đúng, mục 1 của phụ lục đặt số mặt nạ được chọn K = 4.
